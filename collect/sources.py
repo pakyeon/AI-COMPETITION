@@ -181,6 +181,10 @@ def tool_json(binary, args):
         raise ValueError(f"{binary} is unavailable")
     result = subprocess.run([binary, *args], text=True, capture_output=True, timeout=30)
     if result.returncode:
+        if binary == "x" and result.returncode == 5:
+            raise ValueError("X public timeline rate-limited")
+        if binary == "th" and result.returncode == 3:
+            raise ValueError("Threads public search returned no available posts")
         raise ValueError(f"{binary} exited with status {result.returncode}")
     output = result.stdout.strip()
     if not output:
@@ -248,26 +252,3 @@ def instagram_posts(account):
     profile = instaloader.Profile.from_username(loader.context, account)
     rows = [{"caption": post.caption, "url": f"https://www.instagram.com/p/{post.shortcode}/"} for post in islice(profile.get_posts(), 5)]
     yield from social_records("Instagram", rows, f"https://www.instagram.com/{account}/")
-
-
-def searxng(query):
-    base = os.getenv("SEARXNG_URL", "").rstrip("/")
-    raw, _ = request(base + "/search?" + urlencode({
-        "q": query + " (site:instagram.com OR site:threads.com OR site:x.com)",
-        "format": "json",
-    }))
-    for row in json.loads(raw).get("results", [])[:12]:
-        url = row["url"]
-        if social_hosts(url):
-            # The indexed URL is retained as provenance. The candidate must lead to an official page.
-            yield {"source": "SearXNG", "url": url, "social_page": True, "discovery_url": url}
-
-
-def social_page_links(candidate):
-    raw, final = request(candidate["url"])
-    page = Page(raw, final)
-    for url, label in page.links[:120]:
-        if not (AI.search(label) or re.search(r"register|event|hackathon|competi|apply|접수|대회", url, re.I)):
-            continue
-        if url.startswith("https://") and not social_hosts(url):
-            yield {**candidate, "url": url, "social_page": False}

@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from .network import canonical
 from .openai_client import OpenAI
-from . import sources
+from . import social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 SEOUL = ZoneInfo("Asia/Seoul")
@@ -119,6 +119,8 @@ def merge(events, incoming, review, current, overrides):
     same_url = next((previous for previous in events.values() if previous["official_url"] == event["official_url"]), None)
     lookup = aliases.get(event["official_url"], event["id"])
     previous = events.get(lookup) or same_url
+    if not previous and social_search.platform_for(event.get("discovery_url", "")) and event_status(event, current) == "ended":
+        return None
     if not previous and (same_name := names.get(key_title(event))):
         if same_name["status"] != "ended":
             review.append({"url": event["official_url"], "matched_url": same_name["official_url"], "message": "같은 이름의 대회가 다른 주소에 있습니다."})
@@ -161,7 +163,7 @@ def rotating(items, count, day):
     return [items[(offset + index) % len(items)] for index in range(min(count, len(items)))]
 
 
-def source_jobs(config, ai, day, smoke):
+def source_jobs(config, day, smoke):
     jobs = [("Devpost", sources.devpost), ("MLH", sources.mlh), ("DrivenData", sources.drivendata)]
     if smoke:
         return jobs
@@ -177,13 +179,28 @@ def source_jobs(config, ai, day, smoke):
             jobs.append(("Instagram", lambda account=account: sources.instagram_posts(account)))
     for query in rotating(config["searches"], config["social_daily_queries"], day):
         jobs.append(("Threads", lambda query=query: sources.threads_posts(query)))
-        if os.getenv("SEARXNG_URL"):
-            jobs.append(("SearXNG", lambda query=query: sources.searxng(query)))
-    if ai.key:
-        limit = min(10, config["discovery_daily_queries"])
-        searches = config["searches"] + ([] if os.getenv("KAGGLE_API_TOKEN") else ["site:kaggle.com/competitions active machine learning competition deadline"])
-        for query in rotating(searches, limit, day):
-            jobs.append(("OpenAI 웹 검색", lambda query=query: ai.discover(query)))
+    if config["social_daily_queries"] > 0 and social_search.available():
+        localized = [query for query in config["searches"] if query != config["searches"][0]]
+        queries = ['"AI hackathon"'] + rotating(localized, max(0, config["social_daily_queries"] - 1), day)
+        for platform in social_search.PLATFORMS:
+            jobs.append((social_search.indexed_name(platform),
+                         lambda platform=platform: social_search.indexed_posts(platform, queries)))
+    return jobs
+
+
+def discovery_jobs(config, ai, day, stats):
+    limit = min(10, config["discovery_daily_queries"])
+    if not ai.key or limit <= 0:
+        return []
+    missing = tuple(platform for platform in social_search.PLATFORMS if not (
+        stats.get(platform, {}).get("found") or stats.get(social_search.indexed_name(platform), {}).get("found")
+    ))
+    jobs = []
+    if missing:
+        jobs.append(("OpenAI 소셜 검색", lambda: ai.discover(config["searches"][0], missing)))
+    searches = config["searches"] + ([] if os.getenv("KAGGLE_API_TOKEN") else ["site:kaggle.com/competitions active machine learning competition deadline"])
+    for query in rotating(searches, limit - len(jobs), day):
+        jobs.append(("OpenAI 웹 검색", lambda query=query: ai.discover(query)))
     return jobs
 
 
@@ -200,6 +217,17 @@ def collect_job(job):
         # Integrations include external subprocesses and libraries with their own exception types.
         error = type(exc).__name__
     return name, found, error
+
+
+def collect_jobs(executor, jobs, stats, candidates):
+    for name, found, error in executor.map(collect_job, jobs):
+        summary = stats.setdefault(name, {"found": 0, "new": 0, "changed": 0, "errors": [], "successful_jobs": 0})
+        summary["found"] += len(found)
+        if error:
+            summary["errors"].append(error)
+        else:
+            summary["successful_jobs"] += 1
+        candidates.extend(found)
 
 
 def failure(exc):
@@ -224,14 +252,9 @@ def work(state_dir, site_dir, smoke=False):
     stats = {}
     candidates = []
     with ThreadPoolExecutor(max_workers=8) as executor:
-        for name, found, error in executor.map(collect_job, source_jobs(config, ai, day, smoke)):
-            summary = stats.setdefault(name, {"found": 0, "new": 0, "changed": 0, "errors": [], "successful_jobs": 0})
-            summary["found"] += len(found)
-            if error:
-                summary["errors"].append(error)
-            else:
-                summary["successful_jobs"] += 1
-            candidates.extend(found)
+        collect_jobs(executor, source_jobs(config, day, smoke), stats, candidates)
+        if not smoke:
+            collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
     structured = [candidate for candidate in candidates if "event" in candidate]
     discovered = [candidate for candidate in candidates if "event" not in candidate]
     if ai.key and not smoke:
@@ -257,6 +280,7 @@ def work(state_dir, site_dir, smoke=False):
     ][:3]
     normalized_urls = set()
     checked = set()
+    social_checks = {}
     consumed = 0
     limit = min(40, config["detail_daily_limit"])
     queue = deque(structured + prior + discovered)
@@ -269,9 +293,10 @@ def work(state_dir, site_dir, smoke=False):
                 continue
             normalized_urls.add(url)
             if candidate.get("social_page"):
-                if ai.key and consumed < limit:
-                    consumed += 1
-                    discovered_links = list(sources.social_page_links(candidate))[:3]
+                platform = social_search.platform_for(url)
+                if ai.key and consumed < limit and social_checks.get(platform, 0) < 2:
+                    social_checks[platform] = social_checks.get(platform, 0) + 1
+                    discovered_links = list(social_search.official_links(candidate))
                     # Later extraction uses the exact linked official page.
                     queue.extendleft(reversed(discovered_links))
                 continue
@@ -313,7 +338,7 @@ def work(state_dir, site_dir, smoke=False):
             failure_days[name] = {"date": day.isoformat(), "count": count}
     report = {
         "date": day.isoformat(), "sources": stats, "confirmed": len(events),
-        "openai_enabled": bool(ai.key), "searxng_enabled": bool(os.getenv("SEARXNG_URL")),
+        "openai_enabled": bool(ai.key), "searxng_enabled": social_search.available(),
         "detail_checks": consumed, "failure_days": failure_days,
         "review_count": len(accumulated), "verified_today": len(checked),
     }

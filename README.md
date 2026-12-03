@@ -8,11 +8,11 @@
 - 예약은 매일 **08:20 KST**(전날 23:20 UTC)입니다. [GitHub Actions 예약 실행](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 - GitHub **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 지정합니다. 기본 브랜치는 `main`입니다.
 - **Settings → Secrets and variables → Actions**에 `OPENAI_API_KEY`를 등록하면 새 공고 발굴과 상세 필드 추출이 활성화됩니다. 필요하면 변수 `OPENAI_MODEL`로 모델을 지정합니다. 기본값은 `gpt-5-mini`입니다.
-- SearXNG는 JSON 출력이 허용된 공개 HTTPS 주소를 시크릿 `SEARXNG_URL`에 등록합니다. Instagram의 지정 공개 계정도 읽으려면 Actions 변수 `ENABLE_INSTALOADER=1`을 지정합니다. X와 Threads 도구에는 공개 접근 모드만 사용합니다.
+- GitHub Actions는 워크플로 실행 중에만 러너 내부에서 SearXNG를 띄워 X·Threads·Instagram의 공개 게시물을 검색합니다. 별도 서버를 사용할 때는 JSON 출력을 허용하는 HTTPS 주소를 시크릿 `SEARXNG_URL`에 등록합니다. Instagram의 지정 공개 계정도 읽으려면 Actions 변수 `ENABLE_INSTALOADER=1`을 지정합니다.
 
 일정·공고 출처는 [config/sources.json](config/sources.json)에서 수정합니다. Devpost, MLH, DrivenData의 구조화된 일정은 API 키 없이도 갱신됩니다. DACON, AIcrowd, Zindi, Unstop, connpass는 공개 응답에서 확인되는 범위에서 조회합니다. Kaggle은 `KAGGLE_API_TOKEN` 시크릿이 있으면 대회 API를 호출하며, 미설정 시 웹 검색에서 공식 공고를 찾습니다. 공개 목록 차단이나 클라이언트 렌더링으로 링크를 얻기 어려운 플랫폼은 다국어 웹 검색에서 찾은 공식 공고를 보완 출처로 사용합니다.
 
-기본 일일 OpenAI 웹 검색 요청은 3회이며, 요청당 검색 도구 호출은 1회로 설정합니다. 상세 페이지 확인도 기본 16회로 제한합니다. 페이지 내용과 모델이 같으면 추출 결과를 재사용합니다. 초기 검증에서 검색 품질이 낮은 플랫폼은 설정을 조정하거나 제외할 수 있습니다.
+기본 일일 OpenAI 웹 검색 요청은 3회이며, 요청당 검색 도구 호출은 1회로 설정합니다. 공개 게시물을 찾지 못한 플랫폼이 있으면 그중 1회를 소셜 검색에 사용합니다. X·Threads의 공개 수집 도구와 SearXNG 색인 검색 결과는 보고서의 별도 행에서 확인할 수 있습니다. 게시물에서 연결된 공식 페이지를 확인하고, 별도로 검색한 공식 페이지는 게시물과 대회명이 일치하는 경우에만 반영합니다. 상세 페이지 확인은 기본 16회로 제한하며, 확인에 사용하는 내용과 모델이 같으면 추출 결과를 재사용합니다.
 
 ## 데이터와 검토
 

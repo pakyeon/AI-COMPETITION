@@ -53,6 +53,33 @@ jobs:
         if: vars.ENABLE_INSTALOADER == '1'
         continue-on-error: true
         run: python -m pip install 'instaloader==4.15'
+      - name: Start runner-local SearXNG
+        continue-on-error: true
+        env:
+          SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
+        run: |
+          if [ -n "$SEARXNG_URL" ]; then
+            exit 0
+          fi
+          settings_dir="$(mktemp -d)"
+          chmod 755 "$settings_dir"
+          cp config/searxng/settings.yml "$settings_dir/"
+          export SEARXNG_SECRET
+          SEARXNG_SECRET="$(openssl rand -hex 32)"
+          docker run --detach --rm --name calendar-searxng \
+            --publish 127.0.0.1:9320:8080 \
+            --mount "type=bind,source=$settings_dir,target=/etc/searxng" \
+            --env SEARXNG_SECRET \
+            docker.io/searxng/searxng@sha256:d33fb80abb0cfc1fcb131d2d6eb85f9de0db11c6b0c37b173f2131611cc5566e
+          for attempt in {1..20}; do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:9320/healthz; then
+              echo "SEARXNG_LOCAL=1" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::SearXNG did not start. The run can use OpenAI discovery within its normal request limit."
+          exit 1
       - name: Refresh and validate catalogue
         id: refresh
         continue-on-error: true

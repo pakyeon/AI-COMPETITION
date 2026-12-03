@@ -40,6 +40,11 @@ class PublicRedirects(HTTPRedirectHandler):
         return super().redirect_request(request, fp, code, message, headers, newurl)
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
 def request(url, *, payload=None, headers=None, timeout=12):
     public(url)
     request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json,text/html;q=0.9"}
@@ -52,9 +57,6 @@ def request(url, *, payload=None, headers=None, timeout=12):
     req = Request(url, data=body, headers=request_headers)
     if "Authorization" in request_headers:
         # Never transfer a credential to a redirect destination.
-        class NoRedirect(HTTPRedirectHandler):
-            def redirect_request(self, *args):
-                return None
         opener = build_opener(NoRedirect())
     else:
         opener = build_opener(PublicRedirects())

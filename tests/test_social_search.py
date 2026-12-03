@@ -1,0 +1,44 @@
+import unittest
+from datetime import date
+from unittest.mock import Mock, patch
+
+from collect import social_search
+from collect.pipeline import discovery_jobs
+
+
+class SocialSearchTests(unittest.TestCase):
+    def test_indexed_search_keeps_individual_posts_from_the_requested_platform(self):
+        post = "https://www.instagram.com/p/ABC123/"
+        results = {"results": [
+            {"url": "https://www.instagram.com/organizer/", "title": "AI Hackathon"},
+            {"url": "https://x.com/organizer/status/123", "title": "AI Hackathon"},
+            {"url": post, "title": "<b>AI Hackathon</b>", "content": "Applications open"},
+            {"url": post, "title": "AI Hackathon", "content": "Duplicate"},
+        ]}
+        with patch.object(social_search, "search", return_value=results):
+            records = list(social_search.indexed_posts("Instagram", ["AI hackathon"]))
+        self.assertEqual([record["url"] for record in records], [post])
+        self.assertEqual(records[0]["source"], "Instagram · SearXNG")
+        self.assertEqual(records[0]["social_title"], "AI Hackathon")
+
+    def test_indexed_lead_requires_a_match_when_the_post_has_no_public_event_link(self):
+        post = "https://www.threads.com/@org/post/abc123"
+        candidate = {"source": "Threads · SearXNG", "url": post, "discovery_url": post,
+                     "social_context": "South Region AI Hackathon registration begins today"}
+        results = {"results": [{"url": "https://example.org/hackathon"}]}
+        with patch.object(social_search, "request", side_effect=OSError("unavailable")), \
+             patch.object(social_search, "available", return_value=True), \
+             patch.object(social_search, "search", return_value=results):
+            linked = list(social_search.official_links(candidate))
+        self.assertEqual(linked[0]["discovery_url"], post)
+        self.assertTrue(linked[0]["match_social_context"])
+
+    def test_openai_social_fallback_keeps_the_total_request_limit(self):
+        api = Mock(key="available")
+        config = {"discovery_daily_queries": 3, "searches": ["AI hackathon", "ML competition", "AI contest"]}
+        stats = {"X · SearXNG": {"found": 2}, "Threads": {"found": 1}}
+        jobs = discovery_jobs(config, api, date(2026, 12, 4), stats)
+        for name, job in jobs:
+            job()
+        self.assertEqual(len(jobs), 3)
+        api.discover.assert_any_call("AI hackathon", ("Instagram",))
