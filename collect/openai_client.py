@@ -30,6 +30,7 @@ class OpenAI:
             "https://api.openai.com/v1/responses",
             payload={"model": self.model, "store": False, **data},
             headers={"Authorization": "Bearer " + self.key},
+            timeout=55,
         )
         result = json.loads(raw)
         if result.get("status") != "completed":
@@ -39,7 +40,7 @@ class OpenAI:
     def discover(self, query):
         parts = self.authenticate(
             tools=[{"type": "web_search", "search_context_size": "low"}],
-            tool_choice="required", max_tool_calls=1, max_output_tokens=1000,
+            tool_choice="required", max_tool_calls=1, max_output_tokens=1600,
             input="Discover current public AI hackathons or AI competitions. Cite only organizer announcements and registration pages for specific events. Search focus: " + query,
         )
         for part in parts:

@@ -40,7 +40,7 @@ class PublicRedirects(HTTPRedirectHandler):
         return super().redirect_request(request, fp, code, message, headers, newurl)
 
 
-def request(url, *, payload=None, headers=None):
+def request(url, *, payload=None, headers=None, timeout=12):
     public(url)
     request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json,text/html;q=0.9"}
     if headers:
@@ -58,7 +58,7 @@ def request(url, *, payload=None, headers=None):
         opener = build_opener(NoRedirect())
     else:
         opener = build_opener(PublicRedirects())
-    with opener.open(req, timeout=12) as response:
+    with opener.open(req, timeout=timeout) as response:
         raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise ValueError("response exceeds size limit")
