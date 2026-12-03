@@ -52,7 +52,7 @@ def dates_in_evidence(event, evidence):
 class OpenAI:
     def __init__(self):
         self.key = os.getenv("OPENAI_API_KEY")
-        self.model = os.getenv("OPENAI_MODEL") or "gpt-5-mini"
+        self.model = os.getenv("OPENAI_MODEL") or "gpt-6-luna"
 
     def authenticate(self, **data):
         raw, _ = request(
@@ -154,7 +154,7 @@ class OpenAI:
             "evidence_lines": {"type": "array", "items": {"type": "integer"}},
         }, "required": ["eligible", "event", "evidence", "evidence_lines"]}
         parts = self.authenticate(
-            input=prompt, reasoning={"effort": "minimal"}, max_output_tokens=1900,
+            input=prompt, reasoning={"effort": "low"}, max_output_tokens=1900,
             text={"format": {"type": "json_schema", "name": "competition", "strict": True, "schema": schema}},
         )
         result = json.loads("".join(part["text"] for part in parts))

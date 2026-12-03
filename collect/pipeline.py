@@ -369,7 +369,8 @@ def work(state_dir, site_dir, smoke=False):
             failure_days[name] = {"date": day.isoformat(), "count": count}
     report = {
         "date": day.isoformat(), "sources": stats, "confirmed": len(events),
-        "openai_enabled": bool(ai.key), "searxng_enabled": social_search.available(),
+        "openai_enabled": bool(ai.key), "openai_model": ai.model if ai.key else None,
+        "searxng_enabled": social_search.available(),
         "detail_checks": consumed, "failure_days": failure_days,
         "review_count": len(accumulated), "verified_today": len(checked),
     }

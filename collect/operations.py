@@ -26,7 +26,8 @@ def summary():
     print("\n| 출처 | 발견 | 신규 | 변경 | 오류 |\n|---|---:|---:|---:|---:|")
     for name, row in sorted(report["sources"].items()):
         print(f"| {name} | {row['found']} | {row['new']} | {row['changed']} | {len(row['errors'])} |")
-    print("\nOpenAI API " + ("활성" if report["openai_enabled"] else "미설정"))
+    model = report.get("openai_model")
+    print("\nOpenAI API " + ((model or "활성") if report["openai_enabled"] else "미설정"))
     print("\nSearXNG " + ("활성" if report["searxng_enabled"] else "미설정"))
 
 
