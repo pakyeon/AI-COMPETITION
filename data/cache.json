@@ -3,6 +3,36 @@
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
   },
+  "https://aifactory.space/en": {
+    "digest": "19356813ff3f35727df2d97980eb8fa97c4250bddb5c138417e0ab9a3ea2dd27",
+    "event": null
+  },
+  "https://aifactory.space/ko/competitions/9320": {
+    "digest": "68316c40013402737d85519018386616d8593c49399f41ba94873305093dce43",
+    "event": null
+  },
+  "https://aifactory.space/ko/competitions/9326": {
+    "digest": "f27ee9a3be173b8f1a3752ed30ff51647fb18210b46d28c8a87f7614f809b25b",
+    "event": {
+      "application_deadline": "2026-12-21T20:00:00+09:00",
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-12-21T20:00:00+09:00",
+      "event_start": "2026-12-07T20:00:00+09:00",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "Online",
+      "mode": "online",
+      "official_url": "https://aifactory.space/ko/competitions/9326",
+      "organizer": "LangChain KR (랭체인코리아)",
+      "participants": 23,
+      "prize": "TBD",
+      "status": "open",
+      "submission_deadline": "2026-12-21T20:00:00+09:00",
+      "title": "2026 LangChain Personal Agent Hackathon"
+    }
+  },
   "https://aihackathon.jp/special/1220": {
     "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
     "event": null
@@ -65,6 +95,28 @@
     "digest": "8e504cd80465dd46c698b720abb2862f9669c889766d8ad5c8d47f386005b063",
     "event": null
   },
+  "https://daker.ai/public/hackathons/kic-ai-agent-competition": {
+    "digest": "e86d7f5702b867d0a3123a318e9a1caddc52466a0e8533d07bae7bd8a4bd5c58",
+    "event": {
+      "application_deadline": "2026-11-12T10:00:00+09:00",
+      "country": "",
+      "eligibility": "누구나 참가 가능; 만 14세 미만은 참가 신청 전 문의 필요",
+      "eligible_regions": "",
+      "event_end": "2027-01-11",
+      "event_start": "2026-10-01",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
+      "organizer": "한국투자공사(KIC); hosted on DAKER",
+      "participants": 1231,
+      "prize": "총 15,000,000원",
+      "status": "open",
+      "submission_deadline": "2026-12-22T10:00:00+09:00",
+      "title": "국부펀드 KIC, AI 에이전트 공모전"
+    }
+  },
   "https://dictionary.cambridge.org/dictionary/english/agentic": {
     "digest": "8f932c3582a0efb62314724cc062d66cbeb91483b5131959f6e1fdaa4d9a971f",
     "event": null
@@ -115,7 +167,7 @@
     "event": null
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
-    "digest": "76efe8a742d8165bf40d0b6d3bbed9fe08b70b6823f1a338b5e105ee5326934e",
+    "digest": "f60ef18eb439660cb53849e8b87148b5e9aac68dc1565b2370a5471933d68e15",
     "event": {
       "application_deadline": null,
       "country": "",
@@ -124,8 +176,9 @@
       "event_end": "2024-06-01",
       "event_start": null,
       "kind": "competition",
+      "korea_eligible": null,
       "location": "",
-      "mode": "unknown",
+      "mode": "online",
       "official_url": "https://eval.ai/web/challenges/challenge-page/2099/overview",
       "organizer": "",
       "participants": null,
@@ -136,22 +189,23 @@
     }
   },
   "https://eval.ai/web/challenges/challenge-page/2703/overview": {
-    "digest": "34cf7f33f6551c6c18924af0162f64ffee9bd05e0cfd720ad1356ca26924cf86",
+    "digest": "d5738d9515df2555314bfceebdfae6768afd20e5b334491acb138a1210b6699f",
     "event": {
       "application_deadline": null,
       "country": "",
-      "eligibility": "Open to entrants as described on challenge page; contact organizers at cadenzachallengecontact@gmail.com",
+      "eligibility": "",
       "eligible_regions": "",
-      "event_end": "2026-10-01",
-      "event_start": "2026-07-01",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
+      "korea_eligible": null,
       "location": "",
       "mode": "online",
       "official_url": "https://eval.ai/web/challenges/challenge-page/2703/overview",
-      "organizer": "Cadenza (challenge page on Eval.ai)",
+      "organizer": "Cadenza challenge organizers",
       "participants": null,
       "prize": "",
-      "status": "open",
+      "status": "scheduled",
       "submission_deadline": "2026-11-01",
       "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
     }
@@ -160,9 +214,53 @@
     "digest": "56ac82534c05bc4ae1da9432913bf04c84258b20f2ca910caff2e4feac65fffb",
     "event": null
   },
+  "https://fluidsbench.org/run": {
+    "digest": "5aaa372a18c88d21ceace86ab941cfca5267429152e3865ef9ab1ea11150629e",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-12-05T23:59:59-12:00",
+      "event_start": "2026-10-06T15:00:00Z",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://fluidsbench.org/run",
+      "organizer": "FluidsBench",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-05T23:59:59-12:00",
+      "title": "FluidsBench First Release"
+    }
+  },
   "https://ghci.anitabindia.org/": {
     "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
     "event": null
+  },
+  "https://hackathon.imaginationgroup.co.kr/kwater": {
+    "digest": "636788f20e5956586831cbc120ebc1ccbc732585107cc81579d2617de98e7be0",
+    "event": {
+      "application_deadline": "2026-12-06",
+      "country": "",
+      "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
+      "eligible_regions": "대한민국",
+      "event_end": "2026-12-13",
+      "event_start": "2026-11-20",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://hackathon.imaginationgroup.co.kr/kwater",
+      "organizer": "한국수자원공사(K-water)",
+      "participants": null,
+      "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
+      "status": "open",
+      "submission_deadline": "2026-12-13",
+      "title": "2026 제5회 대국민 K-water AI 경진대회"
+    }
   },
   "https://hackernoon.com/about/decentralizeai": {
     "digest": "f7da693a6913fd3edc86ebfec54b22e1b004fb20f49453a2efd0978555749da9",
@@ -212,6 +310,28 @@
       "status": "open",
       "submission_deadline": "2026-07-27",
       "title": "MedVidU Challenge (MedVidU @ ECCV 2026)"
+    }
+  },
+  "https://smartcity-ai.kr/": {
+    "digest": "ae5e7fc8e2d22ef847e7fd4556a9e93b682f321c4ef85de567971b8a0b650c7a",
+    "event": {
+      "application_deadline": "2026-12-14",
+      "country": "",
+      "eligibility": "Track 01: 국민 누구나(만 14세 미만은 법정대리인 동의서 필요); Track 02: AI 기술·서비스를 개발·보유한 기업·대학·연구기관·스타트업",
+      "eligible_regions": "대한민국",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://smartcity-ai.kr/",
+      "organizer": "스마트도시협회",
+      "participants": null,
+      "prize": "Track 01: 대상 100만 원, 최우수상 60만 원, 우수상 각 30만 원, 장려상 각 10만 원. Track 02: 대상 300만 원, 최우수상 200만 원, 우수상 각 100만 원, 장려상 각 30만 원.",
+      "status": "open",
+      "submission_deadline": "2026-12-14",
+      "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
     }
   },
   "https://theamse.org/hackathon/AgenticAIHackathon2026": {
@@ -274,6 +394,36 @@
   },
   "https://www.aicrowd.com/challenges/neurips-2023-citylearn-challenge": {
     "digest": "c440376a6dfa119ce38a3b14e94ad3f7895efaf4159b1653f0f8643c259db1a6",
+    "event": null
+  },
+  "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
+    "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
+    "event": null
+  },
+  "https://www.yapp.co.kr/hackathon": {
+    "digest": "c9a208798f43acce2f617a18d6ae8677e1d15d5c7fe633b73158e02a0e292912",
+    "event": {
+      "application_deadline": "2026-12-05",
+      "country": "KR",
+      "eligibility": "Open to anyone who can use vibe coding; YAPP members and external participants may apply. External applicants are selected through application review.",
+      "eligible_regions": "",
+      "event_end": "2026-12-19T21:00:00+09:00",
+      "event_start": "2026-12-19T09:00:00+09:00",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "아키스케치 성수 3층, Seoul",
+      "mode": "onsite",
+      "official_url": "https://www.yapp.co.kr/hackathon",
+      "organizer": "YAPP × goorm",
+      "participants": 70,
+      "prize": "1st: AirPods; 2nd: Leopold keyboard; 3rd: vertical mouse; top five teams receive a waiver of the YAPP 30th cohort application document screening.",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-19T17:00:00+09:00",
+      "title": "YAPP × goorm Hackathon (얍커톤)"
+    }
+  },
+  "https://yoill.com/event-725b4885c1": {
+    "digest": "d693d586aa31a68dfad18631222756912618a3753d6d9a661a17326a2d9312cd",
     "event": null
   }
 }
