@@ -1,0 +1,121 @@
+"""Bounded requests and parsing shared by the source adapters."""
+
+import ipaddress
+import json
+import re
+import socket
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+USER_AGENT = "AICompetitionCalendar/1.0 (public event discovery)"
+MAX_BYTES = 4_000_000
+
+
+def canonical(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError("expected a public HTTPS URL")
+    if parsed.port not in (None, 443):
+        raise ValueError("expected the standard HTTPS port")
+    host = parsed.hostname.lower()
+    if host == "www.devpost.com":
+        host = "devpost.com"
+    if ":" in host:
+        host = f"[{host}]"
+    return urlunsplit(("https", host, parsed.path.rstrip("/") or "/", "", ""))
+
+
+def public(url):
+    canonical(url)
+    host = urlsplit(url).hostname
+    addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    if not addresses or any(not ipaddress.ip_address(entry[4][0]).is_global for entry in addresses):
+        raise ValueError("expected a public address")
+
+
+class PublicRedirects(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        public(newurl)
+        return super().redirect_request(request, fp, code, message, headers, newurl)
+
+
+def request(url, *, payload=None, headers=None):
+    public(url)
+    request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json,text/html;q=0.9"}
+    if headers:
+        request_headers.update(headers)
+    body = None
+    if payload is not None:
+        body = json.dumps(payload, ensure_ascii=False).encode()
+        request_headers["Content-Type"] = "application/json"
+    req = Request(url, data=body, headers=request_headers)
+    if "Authorization" in request_headers:
+        # Never transfer a credential to a redirect destination.
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self, *args):
+                return None
+        opener = build_opener(NoRedirect())
+    else:
+        opener = build_opener(PublicRedirects())
+    with opener.open(req, timeout=12) as response:
+        raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise ValueError("response exceeds size limit")
+        if not raw.strip():
+            raise ValueError(f"empty response (HTTP {response.status})")
+        return raw.decode(response.headers.get_content_charset() or "utf-8", "replace"), response.url
+
+
+class Page(HTMLParser):
+    def __init__(self, raw, url):
+        super().__init__(convert_charrefs=True)
+        self.url = url
+        self.links = []
+        self.text = []
+        self.scripts = []
+        self._link = None
+        self._script = None
+        self._ignored = None
+        self.feed(raw)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self._link = [urljoin(self.url, attrs["href"]), []]
+        if tag in {"script", "style", "noscript"}:
+            self._ignored = tag
+            if tag == "script":
+                self._script = (attrs, [])
+        if tag in {"p", "div", "h1", "h2", "h3", "li", "tr", "br", "section", "time"}:
+            self.text.append("\n")
+        if tag == "time" and attrs.get("datetime"):
+            self.text.append(attrs["datetime"] + " ")
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._link:
+            url, parts = self._link
+            self.links.append((url, " ".join(" ".join(parts).split())))
+            self._link = None
+        if tag == self._ignored:
+            if self._script:
+                attrs, chunks = self._script
+                if attrs.get("type") in {"application/json", "application/ld+json"}:
+                    try:
+                        self.scripts.append((attrs, json.loads("".join(chunks))))
+                    except ValueError:
+                        pass
+            self._ignored = self._script = None
+
+    def handle_data(self, data):
+        if self._script:
+            self._script[1].append(data)
+        if self._ignored:
+            return
+        if self._link:
+            self._link[1].append(data)
+        self.text.append(data)
+
+    @property
+    def content(self):
+        return re.sub(r"\n+", "\n", re.sub(r"[^\S\n]+", " ", "".join(self.text))).strip()

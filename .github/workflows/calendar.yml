@@ -1,0 +1,117 @@
+name: AI competition calendar
+
+on:
+  schedule:
+    - cron: '20 23 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run the full daily refresh or publish the current catalogue
+        type: choice
+        options: [refresh, deploy]
+        default: refresh
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/calendar.yml']
+
+concurrency:
+  group: competition-calendar
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  collect:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      catalogue_commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+        continue-on-error: true
+      - name: Install pinned public social search tools
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/calendar-bin"
+          echo "$RUNNER_TEMP/calendar-bin" >> "$GITHUB_PATH"
+          status=0
+          GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/x-cli/cmd/x@ff9aa9e77c415b724c115a0ee8f7a978784c9b68 || status=1
+          GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/threads-cli/cmd/th@cbf00eb0f68e49f95cc315c9379b4287697ea81d || status=1
+          exit "$status"
+      - name: Install optional Instagram profile reader
+        if: vars.ENABLE_INSTALOADER == '1'
+        continue-on-error: true
+        run: python -m pip install 'instaloader==4.15'
+      - name: Refresh and validate catalogue
+        id: refresh
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
+          ENABLE_INSTALOADER: ${{ vars.ENABLE_INSTALOADER }}
+        run: |
+          python -m collect.pipeline
+          python -m collect.verify site/events.json
+      - name: Append run summary
+        if: always()
+        run: python -m collect.operations summary >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist catalogue and operations state
+        id: commit
+        if: steps.refresh.outcome == 'success'
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site/events.json data/cache.json data/review.json data/report.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh AI competition calendar'
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Update operations issue
+        continue-on-error: true
+        if: always() && hashFiles('data/report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m collect.operations issue
+      - name: Flag a failed refresh
+        if: steps.refresh.outcome != 'success'
+        run: exit 1
+
+  deploy:
+    needs: collect
+    if: always() && (needs.collect.result == 'success' || (needs.collect.result == 'skipped' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy' && github.ref_name == github.event.repository.default_branch))))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.collect.outputs.catalogue_commit || github.sha }}
+      - name: Validate the publishable data
+        run: python3 -m collect.verify site/events.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 마감, 제출 마감, 행사 일정을 한곳에서 확인하세요.">
+  <meta name="theme-color" content="#142e34">
+  <title>AI 대회 캘린더</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./calendar.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame header-row">
+      <a class="brand" href="./" aria-label="AI 대회 캘린더 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> AI 대회 캘린더</a>
+      <span id="updated" class="updated"></span>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro">
+      <div>
+        <h1>AI 해커톤·경진대회</h1>
+        <p>전 세계 대회의 접수 마감, 제출 마감, 행사 일정을 확인하세요.</p>
+      </div>
+      <p class="timezone">한국 시간 · 날짜만 공개된 일정은 공고 기준</p>
+    </section>
+    <form id="filters" class="filters" aria-label="대회 필터">
+      <label class="search"><span>대회 검색</span><input id="search" type="search" placeholder="대회명 또는 주최사" autocomplete="off"></label>
+      <label><span>개최 국가</span><select id="country"><option value="">모든 국가</option></select></label>
+      <label><span>대회 유형</span><select id="kind"><option value="">모든 유형</option><option value="hackathon">해커톤</option><option value="competition">경진대회</option><option value="challenge">챌린지</option></select></label>
+      <label><span>참가 방식</span><select id="mode"><option value="">모든 방식</option><option value="online">온라인</option><option value="onsite">오프라인</option><option value="hybrid">하이브리드</option><option value="unknown">미공개</option></select></label>
+      <label><span>대회 규모</span><select id="scale"><option value="">모든 규모</option><option value="large">대규모</option><option value="medium">중규모</option><option value="small">소규모</option><option value="unknown">미공개</option></select></label>
+      <button id="reset" class="quiet reset" type="reset">필터 초기화</button>
+    </form>
+    <div class="workspace">
+      <section class="panel primary" aria-label="대회 일정">
+        <div class="toolbar">
+          <div class="month-controls">
+            <button id="prev" type="button" class="icon" aria-label="이전 달"><span class="chevron left" aria-hidden="true"></span></button>
+            <h2 id="month" aria-live="polite"></h2>
+            <button id="next" type="button" class="icon" aria-label="다음 달"><span class="chevron" aria-hidden="true"></span></button>
+            <button id="today" type="button" class="quiet">오늘</button>
+          </div>
+          <div class="segmented" aria-label="보기 방식">
+            <button id="calendar-view" type="button" aria-pressed="true">달력</button>
+            <button id="list-view" type="button" aria-pressed="false">목록</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <div class="legend"><span class="application">접수 마감</span><span class="submission">제출 마감</span><span class="event">행사</span></div>
+          <label id="sort-control" hidden><span class="visually-hidden">목록 정렬</span><select id="sort"><option value="deadline">마감일순</option><option value="event">행사 시작일순</option><option value="name">대회명순</option></select></label>
+          <p id="count" aria-live="polite"></p>
+        </div>
+        <div id="calendar">
+          <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div id="days" class="days"></div>
+        </div>
+        <div id="list" class="full-list" hidden></div>
+        <p id="load-error" class="message" hidden>대회 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+      </section>
+      <aside class="panel agenda" aria-labelledby="agenda-title">
+        <div class="agenda-head">
+          <h2 id="agenda-title">날짜별 일정</h2>
+          <p id="agenda-date"></p>
+        </div>
+        <div id="agenda-items"></div>
+        <div class="upcoming" id="upcoming" hidden>
+          <h3>이후 일정</h3>
+          <div id="upcoming-items"></div>
+        </div>
+      </aside>
+    </div>
+    <footer>일정은 변경될 수 있습니다. 참여 전 대회의 공식 공고를 확인하세요.</footer>
+  </main>
+  <dialog id="detail">
+    <div class="detail-head"><p id="detail-type"></p><form method="dialog"><button class="icon close" aria-label="상세 닫기">×</button></form></div>
+    <h2 id="detail-title"></h2>
+    <dl id="detail-fields"></dl>
+    <div id="detail-links" class="links"></div>
+  </dialog>
+</body>
+</html>

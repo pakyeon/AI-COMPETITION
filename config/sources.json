@@ -1,0 +1,27 @@
+{
+  "searches": [
+    "AI hackathon registration OR machine learning competition submission deadline",
+    "AI 해커톤 참가 모집 OR 인공지능 경진대회 접수",
+    "AI ハッカソン 参加募集 OR 機械学習 コンペ 締切",
+    "hackathon intelligence artificielle inscription OR concours IA",
+    "hackatón IA inscripción OR competencia inteligencia artificial",
+    "hackathon IA inscrições OR competição inteligência artificial",
+    "AI hackathon Africa OR machine learning challenge Zindi",
+    "AI hackathon India OR AI competition Unstop",
+    "人工智能 黑客松 报名 OR 机器学习竞赛",
+    "هاكاثون الذكاء الاصطناعي التسجيل"
+  ],
+  "feeds": [
+    {"name": "DrivenData", "url": "https://www.drivendata.org/competitions/", "path": "^/competitions/[0-9]+/[^/]+/$", "kind": "competition"},
+    {"name": "AIcrowd", "url": "https://www.aicrowd.com/challenges", "path": "^/challenges/[^/]+$", "kind": "competition"},
+    {"name": "DACON", "url": "https://dacon.io/competitions", "path": "^/competitions/(official|open)/[0-9]+", "kind": "competition"},
+    {"name": "Zindi", "url": "https://zindi.world/competitions", "path": "^/competitions/[^/]+$", "kind": "competition"},
+    {"name": "Unstop", "url": "https://unstop.com/hackathons", "path": "^/(hackathons|competitions)/[^/]+-[0-9]+/?$"},
+    {"name": "connpass", "url": "https://connpass.com/search/?q=AI", "path": "^/event/[0-9]+/?$", "subdomains": true}
+  ],
+  "x_accounts": ["devpost", "kaggle", "MLHacks", "DrivenDataOrg", "ZindiAfrica", "aicrowdHQ"],
+  "instagram_accounts": ["devpost", "mlhacks"],
+  "social_daily_queries": 2,
+  "discovery_daily_queries": 3,
+  "detail_daily_limit": 16
+}

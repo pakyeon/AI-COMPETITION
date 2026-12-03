@@ -1,0 +1,263 @@
+"""Discover event links and read platform data exposed in public pages."""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from datetime import date, datetime, timezone
+from html import unescape
+from itertools import islice
+from urllib.parse import urlencode, urljoin, urlsplit
+
+from .network import Page, canonical, request
+
+AI = re.compile(r"\b(?:ai|genai|llm|machine learning|data science|computer vision|neural network)\b|인공지능|기계학습|머신러닝|人工知能|生成AI|機械学習|人工智能|inteligencia artificial|intelligence artificielle|inteligência artificial", re.I)
+MONTH = r"[A-Za-z]{3}"
+DEVPOST_RANGE = re.compile(
+    rf"({MONTH})\s+(\d{{1,2}})(?:,\s*(\d{{4}}))?\s*[–-]\s*(?:({MONTH})\s+)?(\d{{1,2}}),\s*(\d{{4}})"
+)
+
+
+def clean(text):
+    return unescape(re.sub(r"<[^>]+>", "", text or "")).strip()
+
+
+def iso(value):
+    if not value:
+        return None
+    if len(value) == 10:
+        return date.fromisoformat(value).isoformat()
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("datetime requires an explicit offset")
+    return parsed.isoformat()
+
+
+def devpost():
+    for status in ("open", "upcoming"):
+        for page in range(1, 5):
+            query = urlencode({"status[]": status, "themes[]": "Machine Learning/AI", "page": page})
+            payload = json.loads(request("https://devpost.com/api/hackathons?" + query)[0])
+            rows = payload["hackathons"]
+            for row in rows:
+                if not AI.search(row["title"] + " " + " ".join(theme["name"] for theme in row["themes"])):
+                    continue
+                match = DEVPOST_RANGE.fullmatch(row.get("submission_period_dates") or "")
+                if not match:
+                    yield {"source": "Devpost", "url": row["url"], "kind": "hackathon"}
+                    continue
+                _, _, _, month, day, year = match.groups()
+                deadline = datetime.strptime(f"{month or match[1]} {day} {year}", "%b %d %Y").date()
+                location = row.get("displayed_location") or {}
+                yield {
+                    "source": "Devpost",
+                    "url": row["url"],
+                    "event": {
+                        "id": f"devpost-{row['id']}",
+                        "title": row["title"],
+                        "organizer": row.get("organization_name") or "",
+                        "kind": "hackathon",
+                        "mode": "online" if location.get("icon") == "globe" else "onsite" if location.get("location") else "unknown",
+                        "location": location.get("location") or "",
+                        "status": "upcoming" if status == "upcoming" else "open",
+                        "submission_deadline": deadline.isoformat(),
+                        "prize": clean(row.get("prize_amount")),
+                        "participants": row.get("registrations_count"),
+                    },
+                }
+            if not rows or page >= payload["meta"]["total_count"] / len(rows):
+                break
+
+
+def mlh():
+    today = date.today()
+    season = today.year + int(today.month >= 7)
+    url = f"https://www.mlh.com/seasons/{season}/events"
+    raw, final = request(url)
+    props = next((item["props"] for attrs, item in Page(raw, final).scripts if attrs.get("data-page") == "app"), None)
+    if not props:
+        raise ValueError("MLH event data missing")
+    for row in props["upcomingEvents"]:
+        official = urljoin(final, row["url"])
+        topic = row["name"] + " " + " ".join(row.get("customFields", {}).get("hackathon_focus") or [])
+        if AI.search(topic):
+            yield {
+                "source": "MLH",
+                "url": official,
+                "event": {
+                    "id": "mlh-" + row["id"],
+                    "title": row["name"],
+                    "organizer": row.get("organizationName") or "",
+                    "kind": "hackathon",
+                    "mode": {"digital": "online", "virtual": "online", "physical": "onsite", "hybrid": "hybrid"}.get(row.get("formatType"), "unknown"),
+                    "country": (row.get("venueAddress") or {}).get("country") or "",
+                    "location": row.get("location") or "",
+                    "event_start": iso(row["startsAt"]),
+                    "event_end": iso(row.get("endsAt")),
+                },
+            }
+        elif row.get("websiteUrl"):
+            yield {"source": "MLH", "url": row["websiteUrl"], "kind": "hackathon", "discovery_url": official}
+
+
+def listing(feed):
+    raw, final = request(feed["url"])
+    host = urlsplit(final).hostname.removeprefix("www.")
+    seen = set()
+    for url, text in Page(raw, final).links:
+        parsed = urlsplit(url)
+        domain = (parsed.hostname or "").removeprefix("www.")
+        if domain != host and not (feed.get("subdomains") and domain.endswith("." + host)):
+            continue
+        if not re.search(feed["path"], parsed.path):
+            continue
+        url = canonical(url)
+        if url not in seen:
+            seen.add(url)
+            yield {"source": feed["name"], "url": url, "kind": feed.get("kind"), "discovery_url": final}
+    if not seen:
+        raise ValueError("no matching public event links")
+
+
+def drivendata():
+    raw, final = request("https://www.drivendata.org/competitions/")
+    active = re.search(r'<section id="prize">(.*?)</section>', raw, flags=re.S)
+    if not active:
+        raise ValueError("DrivenData active prize section is missing")
+    cards = re.split(r'(?=<h3 class="[^"]*panel-competition-title")', active[1])
+    for card in cards[1:]:
+        link = next(((url, title) for url, title in Page(card, final).links
+                     if title and re.match(r"/competitions/[0-9]+/", urlsplit(url).path)), None)
+        deadline = re.search(r'<span class="end-date"(?: title="([^"]+)")?>(.*?)</span>', card, flags=re.S)
+        if not link or not deadline:
+            continue
+        text = deadline[1] or clean(deadline[2]).removeprefix("Until ").strip()
+        text = re.sub(r"\b([ap])\.m\.", r"\1m", text, flags=re.I)
+        text = re.sub(r"([A-Za-z]{3})\.", r"\1", text)
+        parsed = None
+        for pattern in ("%b %d, %Y, %I:%M %p UTC", "%b %d, %Y, %I %p UTC", "%B %d, %Y, %I:%M %p UTC", "%b %d, %Y", "%B %d, %Y"):
+            try:
+                parsed = datetime.strptime(text, pattern)
+                break
+            except ValueError:
+                continue
+        if not parsed:
+            continue
+        prize = re.search(r'<span class="prize">\s*<strong>(.*?)</strong>', card, flags=re.S)
+        yield {"source": "DrivenData", "url": link[0], "event": {
+            "title": link[1], "kind": "competition", "mode": "online", "status": "open",
+            "submission_deadline": parsed.replace(tzinfo=timezone.utc).isoformat() if text.endswith("UTC") else parsed.date().isoformat(),
+            "prize": clean(prize[1]) if prize else "",
+        }}
+
+
+def kaggle():
+    raw, _ = request("https://www.kaggle.com/api/v1/competitions/list?group=general&sortBy=latestDeadline&page=1")
+    rows = json.loads(raw)
+    for row in rows:
+        url = row.get("url")
+        deadline = row.get("deadline")
+        if not url or not deadline or date.fromisoformat(deadline[:10]) < date.today():
+            continue
+        if row.get("category", "").lower() == "getting started":
+            continue
+        # The public listing supplies a UTC deadline and a formatted reward.
+        if "T" in deadline and not re.search(r"(Z|[+-]\d\d:\d\d)$", deadline):
+            deadline += "Z"
+        yield {"source": "Kaggle", "url": url, "event": {
+            "title": row["title"], "kind": "competition", "mode": "online",
+            "submission_deadline": iso(deadline), "prize": row.get("reward") or "",
+        }}
+
+
+def tool_json(binary, args):
+    if not shutil.which(binary):
+        raise ValueError(f"{binary} is unavailable")
+    result = subprocess.run([binary, *args], text=True, capture_output=True, timeout=30)
+    if result.returncode:
+        raise ValueError(f"{binary} exited with status {result.returncode}")
+    output = result.stdout.strip()
+    if not output:
+        return []
+    try:
+        value = json.loads(output)
+    except ValueError:
+        value = [json.loads(line) for line in output.splitlines() if line.strip()]
+    if isinstance(value, dict):
+        for key in ("posts", "tweets", "items", "data"):
+            if isinstance(value.get(key), list):
+                return value[key]
+        return [value]
+    return value
+
+
+def social_hosts(url):
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return any(host == name or host.endswith("." + name) for name in (
+        "x.com", "twitter.com", "threads.net", "threads.com", "instagram.com", "t.co",
+        "facebook.com", "linkedin.com", "youtube.com",
+    ))
+
+
+def social_records(name, rows, origin):
+    for row in rows:
+        text = str(row.get("text") or row.get("full_text") or row.get("caption") or "")
+        links = re.findall(r"https?://[^\s<>\]\)\"']+", text)
+        for link in row.get("urls") or []:
+            if isinstance(link, dict):
+                links.append(link.get("expanded_url") or link.get("url") or "")
+            elif isinstance(link, str):
+                links.append(link)
+        if not AI.search(text):
+            continue
+        social_url = row.get("permalink") or row.get("url") or origin
+        for link in links:
+            link = link.rstrip(".,;")
+            if link.startswith("https://") and not social_hosts(link):
+                yield {"source": name, "url": link, "discovery_url": social_url}
+
+
+def x_posts(account):
+    rows = tool_json("x", ["timeline", account, "-n", "10", "-o", "json"])
+    for row in rows:
+        if row.get("id") and not row.get("url"):
+            row["url"] = f"https://x.com/{account}/status/{row['id']}"
+    yield from social_records("X", rows, f"https://x.com/{account}")
+
+
+def threads_posts(query):
+    yield from social_records("Threads", tool_json("th", ["search", query, "-n", "10", "-o", "json"]), "https://www.threads.com/")
+
+
+def instagram_posts(account):
+    if os.getenv("ENABLE_INSTALOADER") != "1":
+        return
+    import instaloader
+    loader = instaloader.Instaloader(sleep=False, max_connection_attempts=1, request_timeout=10, quiet=True)
+    profile = instaloader.Profile.from_username(loader.context, account)
+    rows = [{"caption": post.caption, "url": f"https://www.instagram.com/p/{post.shortcode}/"} for post in islice(profile.get_posts(), 5)]
+    yield from social_records("Instagram", rows, f"https://www.instagram.com/{account}/")
+
+
+def searxng(query):
+    base = os.getenv("SEARXNG_URL", "").rstrip("/")
+    raw, _ = request(base + "/search?" + urlencode({
+        "q": query + " (site:instagram.com OR site:threads.com OR site:x.com)",
+        "format": "json",
+    }))
+    for row in json.loads(raw).get("results", [])[:12]:
+        url = row["url"]
+        if social_hosts(url):
+            # The indexed URL is retained as provenance. The candidate must lead to an official page.
+            yield {"source": "SearXNG", "url": url, "social_page": True, "discovery_url": url}
+
+
+def social_page_links(candidate):
+    raw, final = request(candidate["url"])
+    page = Page(raw, final)
+    for url, label in page.links[:120]:
+        if not (AI.search(label) or re.search(r"register|event|hackathon|competi|apply|접수|대회", url, re.I)):
+            continue
+        if url.startswith("https://") and not social_hosts(url):
+            yield {**candidate, "url": url, "social_page": False}

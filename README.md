@@ -1,0 +1,31 @@
+# AI 대회 캘린더
+
+전 세계 AI 해커톤·경진대회의 접수 마감, 제출 마감, 행사 일정을 모아 GitHub Pages에 게시합니다. 달력은 한국 시간으로 표시하며, 날짜만 공개된 공고는 해당 날짜를 그대로 사용합니다.
+
+## 실행과 배포
+
+- **Actions → AI competition calendar → Run workflow → refresh**에서 수집·검증·배포를 실행합니다. **deploy**는 현재 저장된 데이터만 배포합니다.
+- 예약은 매일 **08:20 KST**(전날 23:20 UTC)입니다. [GitHub Actions 예약 실행](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+- GitHub **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 지정합니다. 기본 브랜치는 `main`입니다.
+- **Settings → Secrets and variables → Actions**에 `OPENAI_API_KEY`를 등록하면 새 공고 발굴과 상세 필드 추출이 활성화됩니다. 필요하면 변수 `OPENAI_MODEL`로 모델을 지정합니다. 기본값은 `gpt-5-mini`입니다.
+- SearXNG는 JSON 출력이 허용된 공개 HTTPS 주소를 시크릿 `SEARXNG_URL`에 등록합니다. Instagram의 지정 공개 계정도 읽으려면 Actions 변수 `ENABLE_INSTALOADER=1`을 지정합니다. X와 Threads 도구에는 공개 접근 모드만 사용합니다.
+
+일정·공고 출처는 [config/sources.json](config/sources.json)에서 수정합니다. Devpost, MLH, DrivenData의 구조화된 일정은 API 키 없이도 갱신됩니다. Kaggle, DACON, AIcrowd, Zindi, Unstop, connpass는 공개 응답에서 확인되는 범위에서 조회합니다. 공개 목록 차단이나 클라이언트 렌더링으로 링크를 얻기 어려운 플랫폼은 다국어 웹 검색에서 찾은 공식 공고를 보완 출처로 사용합니다.
+
+기본 일일 OpenAI 웹 검색 요청은 3회이며, 요청당 검색 도구 호출은 1회로 설정합니다. 상세 페이지 확인도 기본 16회로 제한합니다. 페이지 내용과 모델이 같으면 추출 결과를 재사용합니다. 초기 검증에서 검색 품질이 낮은 플랫폼은 설정을 조정하거나 제외할 수 있습니다.
+
+## 데이터와 검토
+
+- `site/events.json`은 공개 달력의 확정 데이터이며 Actions가 갱신합니다. 이미 확인된 공고를 수집하지 못한 날에는 마지막으로 확인한 일정을 유지합니다.
+- `data/report.json`은 최근 실행의 출처별 집계입니다. 실패가 연속 3일 기록되거나 확인이 필요한 공고가 있으면 운영 Issue 하나를 업데이트합니다.
+- `data/review.json`은 보류 주소를 유지합니다. `config/overrides.json`의 `aliases`에 `"공식 URL": "기존 이벤트 ID"`를 추가하면 동일 대회로 연결합니다. `events`에 `"이벤트 ID": {"submission_deadline": "2027-01-31"}`처럼 확인한 필드를 추가하면 이후 자동 갱신에도 적용됩니다. 확인을 마친 주소는 `resolved_review_urls` 배열에 기록합니다.
+- 대회 규모는 공개 참가 등록 수 또는 USD 상금을 기준으로 합니다. 1,000명 또는 $50,000 이상은 대규모, 100명 또는 $5,000 이상은 중규모입니다. 공개 기준이 그보다 낮으면 소규모이며, 사용할 수 있는 수치가 없으면 미공개입니다. 다른 통화로 공고된 상금은 원문으로 보여줍니다.
+
+## 로컬 확인
+
+```sh
+python -m collect.pipeline --smoke
+python -m collect.verify site/events.json
+python -m unittest discover -s tests
+python -m http.server 3000 --directory site
+```
