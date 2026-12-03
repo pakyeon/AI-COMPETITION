@@ -15,8 +15,20 @@
     "digest": "8e504cd80465dd46c698b720abb2862f9669c889766d8ad5c8d47f386005b063",
     "event": null
   },
+  "https://dictionary.cambridge.org/dictionary/english/decentralize": {
+    "digest": "640a690858b99d531a16536fd931829e808bce03beb2ea61bb88e582c5be4ca4",
+    "event": null
+  },
   "https://django.connpass.com/event/5307": {
     "digest": "c5316162f4ea2b67bc4e739476cb4cbc2e5df50eb8858fc397ca5b1af76dfe45",
+    "event": null
+  },
+  "https://en.wikipedia.org/wiki/The": {
+    "digest": "190771103f9bfcc253fbb22f09345bb5e08c43447472cd021c7f6bc32dee0acd",
+    "event": null
+  },
+  "https://hackernoon.com/about/decentralizeai": {
+    "digest": "f7da693a6913fd3edc86ebfec54b22e1b004fb20f49453a2efd0978555749da9",
     "event": null
   },
   "https://leedshack.com/": {

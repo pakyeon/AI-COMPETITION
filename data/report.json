@@ -3,15 +3,15 @@
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
-    "AIcrowd": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
     "DACON": {
       "count": 1,
       "date": "2026-12-04"
     },
     "Devpost": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "Instagram · SearXNG": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -27,11 +27,19 @@
       "count": 1,
       "date": "2026-12-04"
     },
+    "Threads · SearXNG": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
     "Unstop": {
       "count": 1,
       "date": "2026-12-04"
     },
     "X": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "X · SearXNG": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -41,14 +49,12 @@
     }
   },
   "openai_enabled": true,
-  "review_count": 3,
-  "searxng_enabled": false,
+  "review_count": 4,
+  "searxng_enabled": true,
   "sources": {
     "AIcrowd": {
       "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)"
-      ],
+      "errors": [],
       "found": 18,
       "new": 0,
       "successful_jobs": 1
@@ -63,10 +69,8 @@
       "successful_jobs": 0
     },
     "Devpost": {
-      "changed": 12,
+      "changed": 14,
       "errors": [
-        "HTTP 403",
-        "HTTP 403",
         "HTTP 403"
       ],
       "found": 64,
@@ -77,6 +81,15 @@
       "changed": 0,
       "errors": [],
       "found": 2,
+      "new": 0,
+      "successful_jobs": 1
+    },
+    "Instagram · SearXNG": {
+      "changed": 0,
+      "errors": [
+        "HTTP 403"
+      ],
+      "found": 3,
       "new": 0,
       "successful_jobs": 1
     },
@@ -93,9 +106,7 @@
     "OpenAI 웹 검색": {
       "changed": 0,
       "errors": [
-        "ValueError (official date evidence needs review)",
-        "HTTP 403",
-        "HTTP 403"
+        "ValueError (official date evidence needs review)"
       ],
       "found": 15,
       "new": 0,
@@ -104,12 +115,21 @@
     "Threads": {
       "changed": 0,
       "errors": [
-        "ValueError (th exited with status 3)",
-        "ValueError (th exited with status 3)"
+        "ValueError (Threads public search returned no available posts)",
+        "ValueError (Threads public search returned no available posts)"
       ],
       "found": 0,
       "new": 0,
       "successful_jobs": 0
+    },
+    "Threads · SearXNG": {
+      "changed": 0,
+      "errors": [
+        "HTTP 403"
+      ],
+      "found": 2,
+      "new": 0,
+      "successful_jobs": 1
     },
     "Unstop": {
       "changed": 0,
@@ -123,16 +143,23 @@
     "X": {
       "changed": 0,
       "errors": [
-        "ValueError (x exited with status 5)",
-        "ValueError (x exited with status 5)",
-        "ValueError (x exited with status 5)",
-        "ValueError (x exited with status 5)",
-        "ValueError (x exited with status 5)",
-        "ValueError (x exited with status 5)"
+        "ValueError (x exited with status 6)",
+        "ValueError (x exited with status 6)",
+        "ValueError (x exited with status 6)"
       ],
-      "found": 0,
+      "found": 3,
       "new": 0,
-      "successful_jobs": 0
+      "successful_jobs": 3
+    },
+    "X · SearXNG": {
+      "changed": 0,
+      "errors": [
+        "HTTP 403",
+        "HTTP 403"
+      ],
+      "found": 4,
+      "new": 0,
+      "successful_jobs": 1
     },
     "Zindi": {
       "changed": 0,
