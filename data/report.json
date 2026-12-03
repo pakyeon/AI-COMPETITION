@@ -41,7 +41,7 @@
     }
   },
   "openai_enabled": true,
-  "review_count": 2,
+  "review_count": 3,
   "searxng_enabled": false,
   "sources": {
     "AIcrowd": {
@@ -63,15 +63,14 @@
       "successful_jobs": 0
     },
     "Devpost": {
-      "changed": 40,
+      "changed": 12,
       "errors": [
-        "HTTP 403",
         "HTTP 403",
         "HTTP 403",
         "HTTP 403"
       ],
       "found": 64,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1
     },
     "DrivenData": {
@@ -85,8 +84,7 @@
       "changed": 0,
       "errors": [
         "ValueError (event page has too little readable text)",
-        "ValueError (official date evidence needs review)",
-        "ValueError (event page has too little readable text)"
+        "ValueError (official date evidence needs review)"
       ],
       "found": 24,
       "new": 0,
@@ -95,13 +93,13 @@
     "OpenAI 웹 검색": {
       "changed": 0,
       "errors": [
-        "ValueError (OpenAI response did not complete)",
-        "ValueError (OpenAI response did not complete)",
-        "ValueError (OpenAI response did not complete)"
+        "ValueError (official date evidence needs review)",
+        "HTTP 403",
+        "HTTP 403"
       ],
-      "found": 0,
+      "found": 15,
       "new": 0,
-      "successful_jobs": 0
+      "successful_jobs": 3
     },
     "Threads": {
       "changed": 0,
