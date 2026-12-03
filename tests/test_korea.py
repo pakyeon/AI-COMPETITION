@@ -45,6 +45,19 @@ class KoreanSourcesTests(unittest.TestCase):
         self.assertTrue(dates_in_evidence(event, "2026.12.02 ~ 2027.01.29\n참가 접수 12/2 10:00 ~ 1/4 10:00"))
         self.assertFalse(dates_in_evidence(event, "2026.12.02 ~ 2026.12.29\n참가 접수 12/2 10:00 ~ 1/4 10:00"))
         self.assertFalse(dates_in_evidence(event, "2026.12.02 ~ 2027.01.29\n참가 접수 12/2 10:00 ~ 1/14 10:00"))
+        self.assertFalse(dates_in_evidence(event, "다음 대회 2027.01.29\n참가 접수 마감 2026.01.04"))
+
+    def test_daker_stage_table_keeps_entry_and_final_submission_separate(self):
+        content = (
+            "상세 일정\n2026.12.02 ~ 2027.01.29\n진행중\n기타\n#1\n참가 접수\n\n12/2 10:00 ~ 1/4 10:00\n\n"
+            "진행중\n제출\n#2\n1차 기획서 제출\n\n12/2 10:00 ~ 1/4 10:00\n\n"
+            "예정\n제출\n#3\n발표 자료 제출\n\n1/20 10:00 ~ 1/23 10:00\n\n"
+            "예정\n최종\n#4\n발표 평가\n\n1/29 10:00 ~ 1/29 17:00\n\n상금 및 혜택\n"
+        )
+        self.assertEqual(korea.daker_schedule(content), {
+            "event_start": "2026-12-02", "event_end": "2027-01-29",
+            "application_deadline": "2027-01-04T10:00:00+09:00", "submission_deadline": "2027-01-23T10:00:00+09:00",
+        })
 
     def test_korean_index_ignores_the_comparison_catalogue_and_recaps(self):
         query = "2026 AI 해커톤 참가 모집"

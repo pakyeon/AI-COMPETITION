@@ -67,6 +67,8 @@ def event_status(event, current):
     ]
     if local_days and max(local_days) < current:
         return "ended"
+    if event["status"] == "open" and event.get("application_deadline") and local_days[0] < current:
+        return "scheduled"
     return event["status"]
 
 
@@ -179,7 +181,7 @@ def source_jobs(config, day, smoke):
     jobs.extend(korea.organizer_jobs())
     if social_search.available():
         for template in searches.get("korean_index", []):
-            query = template.format(year=day.year)
+            query = template.format(year=day.year, month=day.month)
             jobs.append((korea.INDEX, lambda query=query: korea.indexed(query, day), query))
     jobs.append(("EvalAI", lambda: sources.evalai(day), ""))
     if os.getenv("KAGGLE_API_TOKEN"):
@@ -219,7 +221,7 @@ def discovery_jobs(config, ai, day, stats):
             name = "OpenAI 웹 검색 · " + label
             jobs.append((name, lambda query=query, kind=kind: ai.discover(query, kind=kind, day=day), query))
     for query in rotating(searches.get("korean_web", []), int(len(jobs) < limit), day):
-        query = query.format(year=day.year)
+        query = query.format(year=day.year, month=day.month)
         jobs.append((korea.OPENAI, lambda query=query: ai.discover(query, korean=True, day=day), query))
     if missing and len(jobs) < limit:
         query = "AI hackathon registration or machine learning competition submission deadline"
@@ -288,6 +290,9 @@ def work(state_dir, site_dir, smoke=False):
     priority = []
     if ai.key and not smoke:
         # First cover each reporting channel, then work through their remaining links.
+        korean_searches = {korea.INDEX, korea.OPENAI}
+        direct_urls = {candidate["url"] for candidate in discovered
+                       if candidate["source"] in korea.DOMESTIC_SOURCES - korean_searches}
         groups = {}
         for candidate in discovered:
             key = (candidate["source"], candidate.get("keyword", ""))
@@ -295,6 +300,8 @@ def work(state_dir, site_dir, smoke=False):
         for key, group in groups.items():
             if key[0] in korea.DOMESTIC_SOURCES:
                 count = 2 if key[0] in {*korea.PLATFORMS, korea.OPENAI} else 1
+                if key[0] in korean_searches:
+                    group = sorted(group, key=lambda candidate: candidate["url"].split("?", 1)[0].rstrip("/") in direct_urls)
                 priority.extend(group[:count])
                 groups[key] = group[count:]
             elif key[0] == "OpenAI 웹 검색 · 경진대회":

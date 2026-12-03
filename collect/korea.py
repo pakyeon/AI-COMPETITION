@@ -2,14 +2,17 @@
 
 import re
 import shutil
+from datetime import date, datetime
 from socket import gaierror
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from . import social_search, sources
 from .network import Page, canonical, request
 
 EVENT = re.compile(r"해커톤|얍커톤|경진\s*대회|공모전|데이터톤|챌린지|hackathon|datathon", re.I)
+AI = re.compile(r"(?<![A-Za-z0-9])(?:AI|LLM)(?![A-Za-z0-9])|생성형|인공지능|머신러닝", re.I)
 RECAP = re.compile(r"수상(작|자|팀)\s*(발표|소개)|결과\s*발표|수상작 선정|선착 마감으로 인한 조기 종료|\[연습용\]")
 SIGNUP = re.compile(r"참가.{0,6}(모집|신청|접수)|접수.{0,6}마감|제출.{0,6}마감")
 PLATFORMS = {
@@ -25,6 +28,7 @@ INDEX = "한국어 검색 · SearXNG"
 OPENAI = "OpenAI 웹 검색 · 한국어"
 DOMESTIC_SOURCES = {*PLATFORMS, *ORGANIZERS, "YAPP 공고", INDEX, OPENAI}
 RENDER_SLOTS = BoundedSemaphore(2)
+SEOUL = ZoneInfo("Asia/Seoul")
 
 
 def public_page(url):
@@ -49,7 +53,7 @@ def listing(name):
             continue
         if active and not re.search(active, label):
             continue
-        if not active and not (EVENT.search(label) and sources.AI.search(label)):
+        if not active and not (EVENT.search(label) and AI.search(label)):
             continue
         url = canonical(link)
         if url in seen:
@@ -91,7 +95,7 @@ def indexed(query, day):
         url = row.get("url") or ""
         title = sources.clean(row.get("title"))
         content = title + " " + sources.clean(row.get("content"))
-        if not (EVENT.search(content) and sources.AI.search(content)) or RECAP.search(title):
+        if not (EVENT.search(content) and AI.search(content)) or RECAP.search(title):
             continue
         if not url.startswith("https://") or sources.social_hosts(url) or comparison_source(url):
             continue
@@ -99,10 +103,14 @@ def indexed(query, day):
             url = canonical(url)
         except ValueError:
             continue
-        if urlsplit(url).path == "/" and not SIGNUP.search(content):
+        path = urlsplit(url).path.lower()
+        if re.search(r"(?:^|/)(?:download|attachments?)(?:/|$)|\.(?:pdf|hwp|hwpx|docx?)$", path):
+            continue
+        if path in {"/ko", "/en", "/ko/competition", "/public/hackathons"} or (path == "/" and not SIGNUP.search(content)):
             continue
         posted = social_search.publication_date(row, content)
-        rank = (not SIGNUP.search(content), str(day.year) not in content, -(posted.toordinal() if posted else 0))
+        rank = (not bool(EVENT.search(title) and AI.search(title)), not SIGNUP.search(content),
+                str(day.year) not in content, -(posted.toordinal() if posted else 0))
         candidates.setdefault(url, rank)
     for url in sorted(candidates, key=candidates.get)[:4]:
         yield {"source": INDEX, "url": url}
@@ -147,3 +155,71 @@ def rendered_detail(url):
     if parsed.hostname == "daker.ai":
         content = re.sub(r"(?s)현재 시간\n.*?(?=주요 일정|참가 신청|대회 개요\n)", "", content, count=1)
     return content
+
+
+def local_timestamp(day, clock):
+    return datetime.fromisoformat(f"{day.isoformat()}T{clock}").replace(tzinfo=SEOUL).isoformat()
+
+
+def daker_schedule(content):
+    """Use the public stage table, including the event's published year range."""
+    table = re.search(r"^상세 일정\s*\n(20\d\d\.\d\d\.\d\d)\s*~\s*(20\d\d\.\d\d\.\d\d)([\s\S]*?)^상금 및 혜택", content, re.M)
+    if not table:
+        return {}
+    start, end = (date.fromisoformat(value.replace(".", "-")) for value in table.groups()[:2])
+    schedule = {"event_start": start.isoformat(), "event_end": end.isoformat()}
+    submissions = []
+
+    def stage_time(value):
+        month_day, clock = value.split()
+        month, day = map(int, month_day.split("/"))
+        for year in range(start.year, end.year + 1):
+            try:
+                actual = date(year, month, day)
+            except ValueError:
+                continue
+            if start <= actual <= end:
+                return local_timestamp(actual, clock)
+        return None
+
+    rows = re.findall(
+        r"^(기타|제출)\n#\d+\n([^\n]+)\s*\n\s*(\d{1,2}/\d{1,2} \d\d:\d\d)\s*~\s*(\d{1,2}/\d{1,2} \d\d:\d\d)",
+        table[3], re.M,
+    )
+    for kind, label, _, closing in rows:
+        if kind == "기타" and "참가 접수" in label and (deadline := stage_time(closing)):
+            schedule["application_deadline"] = deadline
+        elif kind == "제출" and (deadline := stage_time(closing)):
+            submissions.append(deadline)
+    if submissions:
+        schedule["submission_deadline"] = max(submissions)
+    return schedule if schedule.get("application_deadline") and submissions else {}
+
+
+def notice_schedule(candidate, content):
+    """Read separately labelled published deadlines on official Korean pages."""
+    url = urlsplit(candidate["url"])
+    if url.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], url.path.rstrip("/")):
+        return daker_schedule(content)
+    if candidate["source"] == "K-water 공고":
+        schedule = {}
+        rows = re.findall(
+            r"^\s*(참가 신청|리더보드 제출)\s+(20\d\d)년\s+(\d{1,2})월\s+(\d{1,2})일(?:\([^)]*\))?\s+(\d\d:\d\d)\s*~\s*"
+            r"(\d{1,2})월\s+(\d{1,2})일(?:\([^)]*\))?\s+(\d\d:\d\d)", content, re.M,
+        )
+        for label, year, start_month, start_day, start_clock, end_month, end_day, end_clock in rows:
+            opening = date(int(year), int(start_month), int(start_day))
+            closing = date(int(year) + (int(end_month) < opening.month), int(end_month), int(end_day))
+            if label == "참가 신청":
+                schedule["application_deadline"] = local_timestamp(closing, end_clock)
+            else:
+                schedule["event_start"] = local_timestamp(opening, start_clock)
+                schedule["event_end"] = schedule["submission_deadline"] = local_timestamp(closing, end_clock)
+        return schedule
+    if candidate["source"] == "NIPA 공고" and url.hostname == "smartcity-ai.kr":
+        match = re.search(r"접수 기간:\s*(20\d\d)\.\s*\d{1,2}\.\s*\d{1,2}\.\([^)]*\)\s*~\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*(\d\d:\d\d)", content)
+        if match:
+            year, month, day, clock = match.groups()
+            deadline = local_timestamp(date(int(year), int(month), int(day)), clock)
+            return {"application_deadline": deadline, "submission_deadline": deadline}
+    return {}

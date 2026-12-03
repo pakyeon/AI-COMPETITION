@@ -12,7 +12,7 @@
 
 일정·공고 출처는 [config/sources.json](config/sources.json)에서 수정합니다. Devpost, MLH, DrivenData의 구조화된 일정은 API 키 없이도 갱신됩니다. EvalAI의 공개 목록에서는 주최사 안내문으로 제출 일정을 확인합니다. DACON, AIcrowd, Zindi, Unstop, connpass는 공개 응답에서 확인되는 범위에서 조회합니다. Kaggle은 `KAGGLE_API_TOKEN` 시크릿이 있으면 대회 API를 호출하며, 미설정 시 웹 검색에서 공식 공고를 찾습니다. 공개 목록 차단이나 클라이언트 렌더링으로 링크를 얻기 어려운 플랫폼은 다국어 웹 검색에서 찾은 공식 공고를 보완 출처로 사용합니다.
 
-국내 대회는 DAKER·AI Factory의 진행 목록과 NIPA·K-water·YAPP 공개 공고를 확인합니다. DAKER와 YAPP는 Chromium으로 공개 대회 페이지를 렌더링해 일정을 읽습니다. 국내 대회 검색은 SearXNG에서 해커톤과 경진대회·공모전을 매일 각각 검색합니다. 달력에서 `대한민국 개최`는 실제 개최지가 확인된 행사, `한국 대상 (참가 자격)`은 국적·거주지 등 한국 대상 조건이 공고에 명시된 행사입니다.
+국내 대회는 DAKER·AI Factory의 진행 목록과 NIPA·K-water·YAPP 공개 공고를 확인합니다. DAKER와 YAPP는 Chromium으로 공개 대회 페이지를 렌더링해 일정을 읽습니다. SearXNG에서 국내 해커톤, 경진대회·공모전, 대학 공고를 매일 검색합니다. 달력에서 `대한민국 개최`는 실제 개최지가 확인된 행사, `한국 대상 (참가 자격)`은 국적·거주지 등 한국 대상 조건이 공고에 명시된 행사입니다.
 
 기본 일일 OpenAI 웹 검색 요청은 3회이며, 요청당 검색 도구 호출은 1회입니다. 모델·데이터 경진대회와 해커톤을 각각 검색하고, 세 번째 요청은 한국어 전용 검색에 씁니다. X·Threads·Instagram은 SearXNG로 계속 검색합니다. 출처와 검색어별로 발견, 공식 검증, 신규 게시 건수를 `data/report.json`에 기록합니다.
 
