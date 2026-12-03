@@ -32,6 +32,27 @@
       "title": "BanglaKnight (BLP-2027 Task 1)"
     }
   },
+  "https://competition.phail.ai/": {
+    "digest": "6ef10bf2c3305239cae6f9f01127e07779e0a5da127e2d9dc7912c7cd1411f83",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Not stated.",
+      "eligible_regions": "Not stated; competition includes online simulation and a real-robot finale.",
+      "event_end": "2026-12-18",
+      "event_start": "2026-10-18",
+      "kind": "competition",
+      "location": "Online simulation; real-robot finale (location not stated)",
+      "mode": "hybrid",
+      "official_url": "https://competition.phail.ai/",
+      "organizer": "Nebius and Positronic Robotics",
+      "participants": null,
+      "prize": "Nebius GPU credits and Positronic Eval credits; amounts not stated.",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "title": "Physical AI Competition"
+    }
+  },
   "https://connpass.com/event/3052": {
     "digest": "f9eda8661db8c3e7ca8e85bdcc9e5b746e0d1d3e7b0e92458eb74e439ea1d1fe",
     "event": null
@@ -52,32 +73,65 @@
     "digest": "640a690858b99d531a16536fd931829e808bce03beb2ea61bb88e582c5be4ca4",
     "event": null
   },
+  "https://dictionary.cambridge.org/dictionary/english/the": {
+    "digest": "475f7523a32131ba65de18ce830bb888a548630fb5a6997d06e10b44e51881f2",
+    "event": null
+  },
+  "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/essay": {
+    "digest": "0c5336673c76a9abc7f8eb3dddc01a8610618b8cd5268cedfe0e32d1335f6684",
+    "event": null
+  },
   "https://django.connpass.com/event/5307": {
     "digest": "c5316162f4ea2b67bc4e739476cb4cbc2e5df50eb8858fc397ca5b1af76dfe45",
     "event": null
   },
+  "https://efficient-embodied-ai.github.io/challenge": {
+    "digest": "1e7cd9eb485a22236103bd0bc1b439126c9a093533111739a6fe5754424e2d8b",
+    "event": {
+      "application_deadline": null,
+      "country": "US",
+      "eligibility": "Not specified; the page describes the benchmark as open.",
+      "eligible_regions": "Not specified; submissions are accepted through public pull requests.",
+      "event_end": "2026-12-18",
+      "event_start": "2026-10-30",
+      "kind": "competition",
+      "location": "Online; CoRL 2026 EEAI Workshop in Austin, Texas",
+      "mode": "online",
+      "official_url": "https://efficient-embodied-ai.github.io/challenge",
+      "organizer": "Efficient Foundation Models for Real-Time Embodied AI (CoRL 2026 EEAI Workshop)",
+      "participants": null,
+      "prize": "Monetary prizes, CoRL 2026 EEAI Workshop Award Certificates, an invitation to apply for Google Cloud credits, and Season 1 Systems Report co-authorship.",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-18T23:59:00-12:00",
+      "title": "EmbodiedX Benchmark and Challenge — Season 1"
+    }
+  },
+  "https://en.wikipedia.org/wiki/Essay": {
+    "digest": "b7a8ef943ca469154e04c95dd1b5bd9b3f5eaee96aef7a750311402f4dd1b431",
+    "event": null
+  },
   "https://en.wikipedia.org/wiki/The": {
-    "digest": "190771103f9bfcc253fbb22f09345bb5e08c43447472cd021c7f6bc32dee0acd",
+    "digest": "aefe0082a1430ba3935097c155e6085fdfa10950f1929f5b4135698dbc71fbe5",
     "event": null
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
-    "digest": "8a97a65db7aa9f4efbab8d2d6539b61fc3022428e5306745cd2715f2d7df2c4f",
+    "digest": "76efe8a742d8165bf40d0b6d3bbed9fe08b70b6823f1a338b5e105ee5326934e",
     "event": {
       "application_deadline": null,
       "country": "",
-      "eligibility": "Open to participants who submit ranked model predictions per challenge rules on Eval.ai",
-      "eligible_regions": "Remote participation allowed (implied by Eval.ai platform)",
+      "eligibility": "",
+      "eligible_regions": "",
       "event_end": "2024-06-01",
       "event_start": null,
       "kind": "competition",
       "location": "",
-      "mode": "online",
+      "mode": "unknown",
       "official_url": "https://eval.ai/web/challenges/challenge-page/2099/overview",
-      "organizer": "Unknown (Eval.ai challenge page)",
+      "organizer": "",
       "participants": null,
       "prize": "",
       "status": "ended",
-      "submission_deadline": "2024-06-01",
+      "submission_deadline": null,
       "title": "Brain-to-Text Benchmark '24"
     }
   },
@@ -101,6 +155,10 @@
       "submission_deadline": "2026-11-01",
       "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
     }
+  },
+  "https://fib-2027.org/wp-content/uploads/2026/11/fib2027_AI-competition_Rules.pdf": {
+    "digest": "56ac82534c05bc4ae1da9432913bf04c84258b20f2ca910caff2e4feac65fffb",
+    "event": null
   },
   "https://ghci.anitabindia.org/": {
     "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
@@ -156,6 +214,27 @@
       "title": "MedVidU Challenge (MedVidU @ ECCV 2026)"
     }
   },
+  "https://theamse.org/hackathon/AgenticAIHackathon2026": {
+    "digest": "6e904a216187e3145e33a3eeb18d41c5697aeb8910bf13bcbc6981ce972da8d9",
+    "event": {
+      "application_deadline": null,
+      "country": "GB",
+      "eligibility": "Not specified",
+      "eligible_regions": "",
+      "event_end": "2026-11-22",
+      "event_start": "2026-11-21",
+      "kind": "hackathon",
+      "location": "Ulster University, UK",
+      "mode": "unknown",
+      "official_url": "https://theamse.org/hackathon/AgenticAIHackathon2026",
+      "organizer": "Ulster University, UK",
+      "participants": null,
+      "prize": "Total prize pool: $1,200",
+      "status": "upcoming",
+      "submission_deadline": "2026-11-22",
+      "title": "Agentic AI Hackathon 2026"
+    }
+  },
   "https://wallethub.com/answers/cc/is-capital-one-quicksilver-accepted-everywhere-2140689900": {
     "digest": "394b2904223d0063f28e4e2d9249348c74260e7497de845139dd9874d8f4aab2",
     "event": null
@@ -163,6 +242,27 @@
   "https://wallethub.com/answers/cc/upgrade-capital-one-quicksilver-to-venture-2140684501": {
     "digest": "5f9356826be4b93457360ef1ec0387d9fb8aec02a85564ab97fa3407614ca90a",
     "event": null
+  },
+  "https://wsdm2027-cup.github.io/agenticsearch": {
+    "digest": "3b218439fcc678d2882488cf4e3d99d21ffc69ff7ee491652b3a500a84132334",
+    "event": {
+      "application_deadline": "2026-12-27",
+      "country": "HK",
+      "eligibility": "No restrictions based on country or region, participant status, institutional affiliation, or team size. Each person may be a member of one team only. In-person attendance is not required.",
+      "eligible_regions": "All countries and regions",
+      "event_end": "2027-02-05",
+      "event_start": "2026-11-18",
+      "kind": "competition",
+      "location": "Hong Kong (conference); online participation",
+      "mode": "online",
+      "official_url": "https://wsdm2027-cup.github.io/agenticsearch",
+      "organizer": "openJiuwen; Huawei Technologies, Co., Ltd.",
+      "participants": null,
+      "prize": "$10,000 total: Gold $3,000, Silver $2,000 each for two teams, Bronze $1,000 each for three teams.",
+      "status": "scheduled",
+      "submission_deadline": "2027-02-05",
+      "title": "Agentic Search over Instruction Trajectories — WSDM Cup 2027"
+    }
   },
   "https://www.aicrowd.com/challenges/hackaprompt-2023": {
     "digest": "ccd22e90fb16a611ebcac27a2a8c77a572689d1f86ff3d28b7efe59372664881",
