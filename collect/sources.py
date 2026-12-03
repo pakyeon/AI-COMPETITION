@@ -14,6 +14,7 @@ from .network import Page, canonical, request
 
 AI = re.compile(r"\b(?:ai|genai|llm|machine learning|data science|computer vision|neural network)\b|인공지능|기계학습|머신러닝|人工知能|生成AI|機械学習|人工智能|inteligencia artificial|intelligence artificielle|inteligência artificial", re.I)
 MONTH = r"[A-Za-z]{3}"
+ENGLISH_DATE = r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:st|nd|rd|th)?,? \d{4}"
 DEVPOST_RANGE = re.compile(
     rf"({MONTH})\s+(\d{{1,2}})(?:,\s*(\d{{4}}))?\s*[–-]\s*(?:({MONTH})\s+)?(\d{{1,2}}),\s*(\d{{4}})"
 )
@@ -192,10 +193,32 @@ def evalai(day):
                 # Platform dates can include post-competition phases. Use the organizer's public rules for deadlines.
                 description = "\n".join(Page(row[field], url).content for field in
                                         ("description", "submission_guidelines") if row.get(field))
+                final = re.search(rf"({ENGLISH_DATE})\s*[:–—-]\s*final submission deadline\b", description, re.I)
+                if final:
+                    entry = re.search(rf"\bregister\b[^.\n]{{0,120}}?\bby (?:the end of )?({ENGLISH_DATE})", description, re.I)
+                    submission_day = english_date(final[1])
+                    if submission_day:
+                        if submission_day >= day:
+                            entry_day = english_date(entry[1]) if entry else None
+                            yield {"source": "EvalAI", "url": url, "event": {
+                                "title": row["title"], "kind": "competition", "mode": "online",
+                                "status": "upcoming" if stage == "future" else "open" if row.get("is_registration_open") else "scheduled",
+                                "application_deadline": entry_day.isoformat() if entry_day else None,
+                                "submission_deadline": submission_day.isoformat(),
+                            }}
+                        continue
                 yield {"source": "EvalAI", "url": url, "kind": "competition",
                        "official_text": row["title"] + "\n" + description}
             if not page.get("next"):
                 break
+
+
+def english_date(value):
+    plain = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b", "", value).replace(",", "")
+    try:
+        return datetime.strptime(plain, "%B %d %Y").date()
+    except ValueError:
+        return None
 
 
 def tool_json(binary, args):

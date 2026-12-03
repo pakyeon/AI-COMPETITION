@@ -1,8 +1,10 @@
 import unittest
+import json
 from datetime import date
 from unittest.mock import patch
 
 from collect import sources
+from collect.openai_client import dates_in_evidence
 from collect.pipeline import event_status, merge, normalize, rotating, scale
 
 
@@ -60,6 +62,24 @@ class PipelineTests(unittest.TestCase):
         with patch.object(sources, "request", return_value=(markup, "https://www.drivendata.org/competitions/")):
             events = list(sources.drivendata())
         self.assertEqual(events[0]["event"]["submission_deadline"], "2026-12-03T22:00:00+00:00")
+
+    def test_evalai_uses_deadlines_in_the_announcement(self):
+        current = {"id": 2742, "title": "Model Competition", "end_date": "2027-01-30T21:00:00Z",
+                   "description": "<p>Each member must register on this form by the end of December 14th, 2026.</p>"
+                   "<p>January 15, 2027: Final Submission deadline.</p>"}
+        evergreen = {**current, "id": 2743, "end_date": "2099-01-01T00:00:00Z"}
+        ongoing = (json.dumps({"results": [current, evergreen]}), "https://eval.ai/api")
+        future = (json.dumps({"results": []}), "https://eval.ai/api")
+        with patch.object(sources, "request", side_effect=[ongoing, future]):
+            events = list(sources.evalai(self.day))
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["event"]["application_deadline"], "2026-12-14")
+        self.assertEqual(events[0]["event"]["submission_deadline"], "2027-01-15")
+
+    def test_numbered_evidence_has_to_support_each_claimed_day(self):
+        event = {"application_deadline": "2026-12-14", "submission_deadline": "2027-01-15"}
+        self.assertTrue(dates_in_evidence(event, "Registration: December 14th, 2026\n2027年1月15日 提出締切"))
+        self.assertFalse(dates_in_evidence(event, "Registration: December 14th, 2026\nJanuary 16, 2027"))
 
 
 if __name__ == "__main__":

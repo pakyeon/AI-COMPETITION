@@ -4,6 +4,7 @@ import json
 import os
 import re
 from datetime import date, datetime, timedelta
+from threading import BoundedSemaphore
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
@@ -11,6 +12,7 @@ from .network import MAX_BYTES, NoRedirect, Page, request
 from .sources import clean, social_hosts
 
 LOCAL_SEARCH = "http://127.0.0.1:9320"
+SEARCH_SLOTS = BoundedSemaphore(3)
 PLATFORMS = {
     "X": (("x.com", "twitter.com"), re.compile(r"/(?:[^/]+/status|i/web/status)/\d+(?=/|$)")),
     "Threads": (("threads.com", "threads.net"), re.compile(r"/@[^/]+/post/[\w-]+(?=/|$)")),
@@ -52,13 +54,14 @@ def search(query):
     suffix = "/search?" + urlencode({"q": query, "format": "json", "language": "auto"})
     external_base = os.getenv("SEARXNG_URL", "").rstrip("/")
     if external_base:
-        raw, _ = request(external_base + suffix, timeout=18)
+        with SEARCH_SLOTS:
+            raw, _ = request(external_base + suffix, timeout=18)
         return json.loads(raw)
     if os.getenv("SEARXNG_LOCAL") != "1":
         return {"results": []}
     # The bundled service runs on a fixed port bound to IPv4 loopback. External targets still go through request().
     req = Request(LOCAL_SEARCH + suffix, headers={"Accept": "application/json"})
-    with build_opener(NoRedirect()).open(req, timeout=18) as response:
+    with SEARCH_SLOTS, build_opener(NoRedirect()).open(req, timeout=18) as response:
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("SearXNG response exceeds size limit")
