@@ -17,10 +17,6 @@
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://eval.ai/web/challenges/challenge-page/2742/overview"
-  },
-  {
-    "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://eval.ai/web/challenges/challenge-page/2703/overview"
   },
   {
@@ -42,5 +38,13 @@
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning/blob/main/README.md?utm_source=openai"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon/"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.aicrowd.com/challenges/meltingpot-challenge-2023"
   }
 ]

@@ -1,7 +1,36 @@
 {
+  "https://agentic.ai/what-is-agentic-ai": {
+    "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
+    "event": null
+  },
+  "https://aihackathon.jp/special/1220": {
+    "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
+    "event": null
+  },
   "https://api.unstop.com/hackathons/forge-26-indias-biggest-gen-ai-buildathon-nxtwave-launchpad-1783707": {
     "digest": "2dfd3ebd5ff8bd58b16d77d6b95180e3c30a55cfed4c879b14413fb3e79310c5",
     "event": null
+  },
+  "https://banglaknight.github.io/participate": {
+    "digest": "05f8ca538686ed493992ba1216b9828b53dcfca29d700e2dc54f26a12f3ec0f5",
+    "event": {
+      "application_deadline": "2027-01-17",
+      "country": "US",
+      "eligibility": "Individuals and teams (up to 5 members). Register on CodaBench.",
+      "eligible_regions": "worldwide",
+      "event_end": "2027-02-03",
+      "event_start": "2027-01-08",
+      "kind": "competition",
+      "location": "San Francisco, CA (workshop co-located at NAACL 2027)",
+      "mode": "online",
+      "official_url": "https://banglaknight.github.io/participate",
+      "organizer": "Third Workshop on Bangla Language Processing (BLP 2027) / BanglaKnight organizers",
+      "participants": null,
+      "prize": "",
+      "status": "open",
+      "submission_deadline": "2027-01-24",
+      "title": "BanglaKnight (BLP-2027 Task 1)"
+    }
   },
   "https://connpass.com/event/3052": {
     "digest": "f9eda8661db8c3e7ca8e85bdcc9e5b746e0d1d3e7b0e92458eb74e439ea1d1fe",
@@ -13,6 +42,10 @@
   },
   "https://connpass.com/event/7177": {
     "digest": "8e504cd80465dd46c698b720abb2862f9669c889766d8ad5c8d47f386005b063",
+    "event": null
+  },
+  "https://dictionary.cambridge.org/dictionary/english/agentic": {
+    "digest": "8f932c3582a0efb62314724cc062d66cbeb91483b5131959f6e1fdaa4d9a971f",
     "event": null
   },
   "https://dictionary.cambridge.org/dictionary/english/decentralize": {
@@ -28,7 +61,49 @@
     "event": null
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
-    "digest": "fbcb4e81e51a1e5280f82f5be4e1b35bf49bcf194b571b9bbf515f0b7ce05a09",
+    "digest": "8a97a65db7aa9f4efbab8d2d6539b61fc3022428e5306745cd2715f2d7df2c4f",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Open to participants who submit ranked model predictions per challenge rules on Eval.ai",
+      "eligible_regions": "Remote participation allowed (implied by Eval.ai platform)",
+      "event_end": "2024-06-01",
+      "event_start": null,
+      "kind": "competition",
+      "location": "",
+      "mode": "online",
+      "official_url": "https://eval.ai/web/challenges/challenge-page/2099/overview",
+      "organizer": "Unknown (Eval.ai challenge page)",
+      "participants": null,
+      "prize": "",
+      "status": "ended",
+      "submission_deadline": "2024-06-01",
+      "title": "Brain-to-Text Benchmark '24"
+    }
+  },
+  "https://eval.ai/web/challenges/challenge-page/2703/overview": {
+    "digest": "34cf7f33f6551c6c18924af0162f64ffee9bd05e0cfd720ad1356ca26924cf86",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Open to entrants as described on challenge page; contact organizers at cadenzachallengecontact@gmail.com",
+      "eligible_regions": "",
+      "event_end": "2026-10-01",
+      "event_start": "2026-07-01",
+      "kind": "competition",
+      "location": "",
+      "mode": "online",
+      "official_url": "https://eval.ai/web/challenges/challenge-page/2703/overview",
+      "organizer": "Cadenza (challenge page on Eval.ai)",
+      "participants": null,
+      "prize": "",
+      "status": "open",
+      "submission_deadline": "2026-11-01",
+      "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
+    }
+  },
+  "https://ghci.anitabindia.org/": {
+    "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
     "event": null
   },
   "https://hackernoon.com/about/decentralizeai": {
@@ -37,6 +112,56 @@
   },
   "https://leedshack.com/": {
     "digest": "cf9bbb89cd5e52b6e9d2acd046b47450ceb324cce2c872b4832d07114b75c1b4",
+    "event": null
+  },
+  "https://luma.com/lablab-ckep": {
+    "digest": "953d46310a9e9a37e181b7b98589072cf3da4e26d965b1f8522ee03fab19630c",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Open to developers worldwide (online participation)",
+      "eligible_regions": "Worldwide",
+      "event_end": "2026-12-13",
+      "event_start": "2026-12-11",
+      "kind": "hackathon",
+      "location": "Online",
+      "mode": "online",
+      "official_url": "https://luma.com/lablab-ckep",
+      "organizer": "lablab",
+      "participants": 119,
+      "prize": "To be announced",
+      "status": "scheduled",
+      "submission_deadline": "2026-12-13",
+      "title": "Agent Stack 48: Online AI Agents & MCP Hackathon"
+    }
+  },
+  "https://medvidu.github.io/": {
+    "digest": "5dd44655d49b49ef96f933986d90728cd7c9be1b709063953dee6977905bc0a9",
+    "event": {
+      "application_deadline": "2026-07-27",
+      "country": "SE",
+      "eligibility": "Open to participants who register and submit predictions to the MedVidBench leaderboard; challenge participants are required to submit a workshop paper on OpenReview (per page)",
+      "eligible_regions": "remote participation allowed (dataset/leaderboard online)",
+      "event_end": "2026-09-09",
+      "event_start": "2026-09-09",
+      "kind": "challenge",
+      "location": "Malmö",
+      "mode": "onsite",
+      "official_url": "https://medvidu.github.io/",
+      "organizer": "Workshop on Medical Video Understanding (MedVidU) / United Imaging Intelligence, University of Strasbourg, TUM",
+      "participants": null,
+      "prize": "1st place — $800; 2nd place — $200 (sponsored by United Imaging Intelligence)",
+      "status": "open",
+      "submission_deadline": "2026-07-27",
+      "title": "MedVidU Challenge (MedVidU @ ECCV 2026)"
+    }
+  },
+  "https://wallethub.com/answers/cc/is-capital-one-quicksilver-accepted-everywhere-2140689900": {
+    "digest": "394b2904223d0063f28e4e2d9249348c74260e7497de845139dd9874d8f4aab2",
+    "event": null
+  },
+  "https://wallethub.com/answers/cc/upgrade-capital-one-quicksilver-to-venture-2140684501": {
+    "digest": "5f9356826be4b93457360ef1ec0387d9fb8aec02a85564ab97fa3407614ca90a",
     "event": null
   },
   "https://www.aicrowd.com/challenges/hackaprompt-2023": {

@@ -1,5 +1,5 @@
 {
-  "confirmed": 63,
+  "confirmed": 66,
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
@@ -15,7 +15,7 @@
       "count": 1,
       "date": "2026-12-04"
     },
-    "EvalAI": {
+    "Instagram · SearXNG": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -24,10 +24,6 @@
       "date": "2026-12-04"
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "OpenAI 웹 검색 · 해커톤": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -49,13 +45,13 @@
     }
   },
   "openai_enabled": true,
-  "review_count": 11,
+  "review_count": 12,
   "searxng_enabled": true,
   "sources": {
     "AIcrowd": {
       "changed": 0,
       "errors": [
-        "ValueError (OpenAI response incomplete: max_output_tokens)"
+        "ValueError (official date evidence needs review)"
       ],
       "found": 18,
       "new": 0,
@@ -73,9 +69,8 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 16,
+      "changed": 13,
       "errors": [
-        "HTTP 403",
         "HTTP 403"
       ],
       "found": 64,
@@ -93,30 +88,29 @@
     },
     "EvalAI": {
       "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)",
-        "ValueError (official date evidence needs review)"
-      ],
+      "errors": [],
       "found": 3,
-      "new": 0,
+      "new": 1,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Instagram · SearXNG": {
       "changed": 0,
-      "errors": [],
-      "found": 0,
+      "errors": [
+        "ValueError (official date evidence needs review)"
+      ],
+      "found": 8,
       "new": 0,
       "queries": {
         "\"AI hackathon\" registration": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         },
         "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         }
@@ -127,8 +121,7 @@
     "MLH": {
       "changed": 0,
       "errors": [
-        "ValueError (event page has too little readable text)",
-        "ValueError (official date evidence needs review)"
+        "ValueError (event page has too little readable text)"
       ],
       "found": 24,
       "new": 0,
@@ -154,43 +147,36 @@
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
       "errors": [
-        "ValueError (official date evidence needs review)",
-        "ValueError (official date evidence needs review)",
-        "ValueError (event page has too little readable text)",
-        "ValueError (official date evidence needs review)",
         "ValueError (official date evidence needs review)"
       ],
       "found": 5,
-      "new": 0,
+      "new": 1,
       "queries": {
         "AI benchmark competition official test set leaderboard challenge submit predictions open": {
           "error": null,
           "found": 5,
-          "new": 0,
-          "verified": 0
+          "new": 1,
+          "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "OpenAI 웹 검색 · 해커톤": {
       "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)",
-        "URLError"
-      ],
+      "errors": [],
       "found": 5,
-      "new": 0,
+      "new": 1,
       "queries": {
         "generative AI LLM agentic AI hackathon apply registration open": {
           "error": null,
           "found": 5,
-          "new": 0,
-          "verified": 0
+          "new": 1,
+          "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Threads": {
       "changed": 0,
@@ -267,18 +253,18 @@
     "X · SearXNG": {
       "changed": 0,
       "errors": [],
-      "found": 0,
+      "found": 8,
       "new": 0,
       "queries": {
         "\"AI agent hackathon\" registration": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         },
         "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         }
@@ -305,5 +291,5 @@
       "verified": 0
     }
   },
-  "verified_today": 63
+  "verified_today": 66
 }
