@@ -1,25 +1,9 @@
 {
-  "confirmed": 75,
+  "confirmed": 77,
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
     "DACON": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "DAKER": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "Devpost": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "MLH": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "OpenAI 웹 검색 · 경진대회": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -38,18 +22,22 @@
     "Zindi": {
       "count": 1,
       "date": "2026-12-04"
+    },
+    "한국어 검색 · SearXNG": {
+      "count": 1,
+      "date": "2026-12-04"
     }
   },
   "openai_enabled": true,
   "openai_model": "gpt-6-luna",
-  "review_count": 14,
+  "review_count": 13,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
-      "changed": 0,
+      "changed": 1,
       "errors": [],
       "found": 2,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 1
     },
@@ -72,20 +60,16 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)"
-      ],
+      "changed": 1,
+      "errors": [],
       "found": 2,
       "new": 1,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 2
     },
     "Devpost": {
-      "changed": 10,
-      "errors": [
-        "HTTP 403"
-      ],
+      "changed": 5,
+      "errors": [],
       "found": 64,
       "new": 0,
       "successful_jobs": 1,
@@ -130,36 +114,32 @@
       "verified": 0
     },
     "K-water 공고": {
-      "changed": 0,
+      "changed": 1,
       "errors": [],
       "found": 1,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 1
     },
     "MLH": {
       "changed": 0,
-      "errors": [
-        "ValueError (event page has too little readable text)"
-      ],
+      "errors": [],
       "found": 24,
       "new": 0,
       "successful_jobs": 1,
       "verified": 3
     },
     "NIPA 공고": {
-      "changed": 0,
+      "changed": 1,
       "errors": [],
       "found": 1,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 1
     },
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)"
-      ],
+      "errors": [],
       "found": 5,
       "new": 1,
       "queries": {
@@ -167,21 +147,21 @@
           "error": null,
           "found": 5,
           "new": 1,
-          "verified": 1
+          "verified": 2
         }
       },
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 2
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "errors": [],
-      "found": 1,
+      "found": 3,
       "new": 0,
       "queries": {
-        "2026 국내 생성형 AI 해커톤 LLM 에이전트 바이브코딩 참가자 모집": {
+        "2026년 12월 국내 AI 해커톤 참가자 모집 및 인공지능 경진대회 접수 중": {
           "error": null,
-          "found": 1,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -269,11 +249,12 @@
         "ValueError (X public timeline rate-limited)",
         "ValueError (X public timeline rate-limited)",
         "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)",
         "ValueError (X public timeline rate-limited)"
       ],
       "found": 0,
       "new": 0,
-      "successful_jobs": 1,
+      "successful_jobs": 0,
       "verified": 0
     },
     "X · SearXNG": {
@@ -299,10 +280,10 @@
       "verified": 0
     },
     "YAPP 공고": {
-      "changed": 0,
+      "changed": 1,
       "errors": [],
       "found": 1,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 1
     },
@@ -326,26 +307,34 @@
     },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "errors": [],
-      "found": 8,
+      "errors": [
+        "ValueError (event page has too little readable text)"
+      ],
+      "found": 12,
       "new": 0,
       "queries": {
-        "2026 AI 해커톤 참가 모집 생성형 AI": {
+        "2026년 12월 AI 해커톤 참가 신청": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "2026 인공지능 경진대회 공모전 데이터톤 접수 마감": {
+        "2026년 12월 인공지능 경진대회 공모전 접수": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "site:ac.kr 2026 AI 해커톤 참가자 모집": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         }
       },
-      "successful_jobs": 2,
+      "successful_jobs": 3,
       "verified": 0
     }
   },
-  "verified_today": 70
+  "verified_today": 72
 }
