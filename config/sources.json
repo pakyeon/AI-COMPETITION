@@ -1,16 +1,45 @@
 {
-  "searches": [
-    "AI hackathon registration OR machine learning competition submission deadline",
-    "AI 해커톤 참가 모집 OR 인공지능 경진대회 접수",
-    "AI ハッカソン 参加募集 OR 機械学習 コンペ 締切",
-    "hackathon intelligence artificielle inscription OR concours IA",
-    "hackatón IA inscripción OR competencia inteligencia artificial",
-    "hackathon IA inscrições OR competição inteligência artificial",
-    "AI hackathon Africa OR machine learning challenge Zindi",
-    "AI hackathon India OR AI competition Unstop",
-    "人工智能 黑客松 报名 OR 机器学习竞赛",
-    "هاكاثون الذكاء الاصطناعي التسجيل"
-  ],
+  "searches": {
+    "competition": [
+      "machine learning competition submission deadline active Kaggle DrivenData AIcrowd Zindi EvalAI CodaBench",
+      "AI shared task leaderboard final prediction submission deadline workshop SemEval WSDM NLP",
+      "model evaluation challenge dataset leaderboard open submission multimodal computer vision speech",
+      "data science datathon registrations open final solution submission deadlines",
+      "AI benchmark competition official test set leaderboard challenge submit predictions open"
+    ],
+    "hackathon": [
+      "AI hackathon official registration open apply now registration deadline",
+      "generative AI LLM agentic AI hackathon apply registration open",
+      "multimodal AI computer vision speech robotics hackathon register open"
+    ],
+    "regional": [
+      "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감",
+      "生成AI ハッカソン 参加募集 機械学習 コンペ 締切",
+      "人工智能 黑客松 报名 数据科学竞赛 截止",
+      "hackathon intelligence artificielle inscription concours IA date limite",
+      "hackatón inteligencia artificial inscripción competencia aprendizaje automático fecha límite",
+      "hackathon inteligência artificial inscrições competição ciência de dados prazo",
+      "هاكاثون الذكاء الاصطناعي التسجيل موعد مسابقة تعلم الآلة",
+      "AI hackathon registration India Unstop or machine learning competition apply India",
+      "Africa AI hackathon registration or data science competition deadline Zindi"
+    ],
+    "social": {
+      "X": [
+        "\"AI hackathon\" registration",
+        "(\"machine learning competition\" OR \"AI competition\") deadline",
+        "\"AI agent hackathon\" registration",
+        "\"machine learning\" shared task submission deadline"
+      ],
+      "Threads": [
+        "\"AI hackathon\"",
+        "\"machine learning competition\"",
+        "\"generative AI\" hackathon"
+      ],
+      "Instagram": [
+        "\"AI hackathon\" registration"
+      ]
+    }
+  },
   "feeds": [
     {"name": "DrivenData", "url": "https://www.drivendata.org/competitions/", "path": "^/competitions/[0-9]+/[^/]+/$", "kind": "competition"},
     {"name": "AIcrowd", "url": "https://www.aicrowd.com/challenges", "path": "^/challenges/[^/]+$", "kind": "competition"},

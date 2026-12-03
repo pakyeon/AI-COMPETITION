@@ -3,6 +3,7 @@
 import json
 import os
 import re
+from datetime import date, datetime, timedelta
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
@@ -16,9 +17,15 @@ PLATFORMS = {
     "Instagram": (("instagram.com",), re.compile(r"/(?:[\w.]+/)?(?:p|reel|tv)/[\w-]+(?=/|$)")),
 }
 EVENT_HINT = re.compile(
-    r"hackath[oó]n|hackat[oó]n|competition|challenge|registration|해커톤|경진대회|모집|"
-    r"ハッカソン|コンペ|黑客松|竞赛|concours|competiç|هاكاثون", re.I,
+    r"hackath[oó]n|hackat[oó]n|datathon|competition|challenge|shared task|registration|"
+    r"해커톤|경진대회|공모전|모집|접수|ハッカソン|コンペ|参加募集|締切|黑客松|竞赛|报名|"
+    r"concours|competiç|convocatoria|هاكاثون|مسابقة", re.I,
 )
+SIGNUP = re.compile(r"regist(?:er|rations?)(?: are| is)? (?:now )?open|apply now|submission deadline|"
+                    r"참가 모집|접수 마감|参加募集|応募締切|报名|截止|inscri[cçp]", re.I)
+RECAP = re.compile(r"a wrap|winner(?:s)? (?:announced|revealed)|recap|results are in|수상작|수상자 발표|結果発表", re.I)
+POST_DATE = re.compile(r"^([A-Z][a-z]{2} \d{1,2}, \d{4})(?:\b| ·)")
+EVENT_NAME = re.compile(r"\b(?:(?:[A-Z][\w.-]*|[0-9]{2,4})\s+){1,4}(?:Hackathon|Datathon|Challenge|Competition)\b")
 EXTERNAL_LINK = re.compile(r"https://[^\s<>\]\)\"']+")
 
 
@@ -58,32 +65,50 @@ def search(query):
     return json.loads(raw)
 
 
-def indexed_posts(platform, queries):
+def publication_date(row, snippet):
+    iso_date = row.get("publishedDate")
+    if isinstance(iso_date, str):
+        try:
+            return date.fromisoformat(iso_date[:10])
+        except ValueError:
+            pass
+    if match := POST_DATE.match(snippet):
+        try:
+            return datetime.strptime(match[1], "%b %d, %Y").date()
+        except ValueError:
+            pass
+    return None
+
+
+def indexed_posts(platform, query, day):
     domains, _ = PLATFORMS[platform]
     site_query = " OR ".join(f"site:{domain}" for domain in domains)
     found = set()
-    finishes = 0
-    for query in queries:
-        restriction = f"({site_query})" if len(domains) > 1 else site_query
-        result = search(f"{restriction} {query}")
-        rows = result.get("results", [])
-        if rows or not result.get("unresponsive_engines"):
-            finishes += 1
-        for row in rows[:20]:
-            url = row.get("url") or ""
-            if platform_for(url) != platform or url in found:
-                continue
-            title = clean(row.get("title"))
-            snippet = clean(row.get("content"))
-            if not EVENT_HINT.search(title + " " + snippet):
-                continue
-            found.add(url)
-            yield {"source": indexed_name(platform), "url": url, "social_page": True,
-                   "discovery_url": url, "social_title": title[:250], "social_context": (title + "\n" + snippet)[:600]}
-            if len(found) >= 8:
-                return
-    if not finishes:
+    restriction = f"({site_query})" if len(domains) > 1 else site_query
+    result = search(f"{restriction} {query}")
+    rows = result.get("results", [])
+    if not rows and result.get("unresponsive_engines"):
         raise ValueError("SearXNG upstream engines were unavailable")
+    candidates = []
+    for row in rows[:30]:
+        url = row.get("url") or ""
+        if platform_for(url) != platform or url in found:
+            continue
+        title = clean(row.get("title"))
+        snippet = clean(row.get("content"))
+        text = title + "\n" + snippet
+        if not EVENT_HINT.search(text):
+            continue
+        found.add(url)
+        posted = publication_date(row, snippet)
+        recency = posted or date.min
+        signup = bool(SIGNUP.search(text))
+        rank = (bool(RECAP.search(text)) and not signup, bool(posted and posted < day - timedelta(days=90)),
+                not signup, -recency.toordinal())
+        candidates.append((rank, {"source": indexed_name(platform), "url": url, "social_page": True,
+                                  "discovery_url": url, "social_title": title[:250], "social_context": text[:600]}))
+    for _, candidate in sorted(candidates, key=lambda pair: pair[0])[:4]:
+        yield candidate
 
 
 def official_links(candidate):
@@ -111,7 +136,9 @@ def official_links(candidate):
         return
     if not available() or not EVENT_HINT.search(context):
         return
-    # Use the visible caption as a search lead and require the downstream verifier to match the named event.
+    # Prefer the event's name to generic captions when finding the organizer's announcement.
+    names = EVENT_NAME.findall(context)
+    specific = max(names, key=lambda title: (bool(re.search(r"\d", title)), len(title)), default="")
     lines = context.splitlines()
     lead = next((line for line in lines if re.search(r"hackath[oó]n|hackat[oó]n|해커톤|ハッカソン|黑客松", line, re.I)), lines[0])
     match = EVENT_HINT.search(lead)
@@ -119,9 +146,9 @@ def official_links(candidate):
         lead = lead[max(0, match.start() - 78):match.end() + 84]
     words = re.findall(r"[^\s\"'<>]+", lead)
     words = [word for word in words if not word.lower().startswith(("http", "instagram", "threads"))]
-    if len(words) < 4:
+    if not specific and len(words) < 4:
         return
-    query = " ".join(words[:14])
+    query = f'"{specific}"' if specific else " ".join(words[:14])
     results = search(query).get("results", [])
     for row in results[:3]:
         url = row.get("url") or ""

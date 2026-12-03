@@ -16,7 +16,7 @@ class SocialSearchTests(unittest.TestCase):
             {"url": post, "title": "AI Hackathon", "content": "Duplicate"},
         ]}
         with patch.object(social_search, "search", return_value=results):
-            records = list(social_search.indexed_posts("Instagram", ["AI hackathon"]))
+            records = list(social_search.indexed_posts("Instagram", "AI hackathon", date(2026, 12, 4)))
         self.assertEqual([record["url"] for record in records], [post])
         self.assertEqual(records[0]["source"], "Instagram · SearXNG")
         self.assertEqual(records[0]["social_title"], "AI Hackathon")
@@ -35,10 +35,26 @@ class SocialSearchTests(unittest.TestCase):
 
     def test_openai_social_fallback_keeps_the_total_request_limit(self):
         api = Mock(key="available")
-        config = {"discovery_daily_queries": 3, "searches": ["AI hackathon", "ML competition", "AI contest"]}
+        config = {"discovery_daily_queries": 3, "searches": {
+            "competition": ["ML competition"], "hackathon": ["AI hackathon"], "regional": ["AI 공모전"]
+        }}
+        day = date(2026, 12, 4)
         stats = {"X · SearXNG": {"found": 2}, "Threads": {"found": 1}}
-        jobs = discovery_jobs(config, api, date(2026, 12, 4), stats)
-        for name, job in jobs:
+        jobs = discovery_jobs(config, api, day, stats)
+        for _, job, _ in jobs:
             job()
         self.assertEqual(len(jobs), 3)
-        api.discover.assert_any_call("AI hackathon", ("Instagram",))
+        api.discover.assert_any_call("ML competition", kind="competition", day=day)
+        api.discover.assert_any_call("AI hackathon", kind="hackathon", day=day)
+        api.discover.assert_any_call("AI hackathon registration or machine learning competition submission deadline", ("Instagram",), day=day)
+
+    def test_ranks_recent_datathon_signup_above_a_recap(self):
+        results = {"results": [
+            {"url": "https://www.threads.com/@host/post/old", "title": "The AI hackathon is a wrap",
+             "content": "Jun 1, 2026 · Winner announced"},
+            {"url": "https://www.threads.com/@host/post/current", "title": "City Datathon",
+             "content": "Dec 1, 2026 · Apply now", "publishedDate": "2026-12-01T01:00:00Z"},
+        ]}
+        with patch.object(social_search, "search", return_value=results):
+            records = list(social_search.indexed_posts("Threads", "datathon", date(2026, 12, 4)))
+        self.assertEqual([record["url"].rsplit("/", 1)[-1] for record in records], ["current", "old"])

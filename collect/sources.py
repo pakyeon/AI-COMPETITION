@@ -5,7 +5,7 @@ import os
 import re
 import shutil
 import subprocess
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from itertools import islice
 from urllib.parse import urlencode, urljoin, urlsplit
@@ -174,6 +174,28 @@ def kaggle():
             "title": row["title"], "kind": "competition", "mode": "online",
             "submission_deadline": iso(deadline), "prize": row.get("reward") or "",
         }}
+
+
+def evalai(day):
+    base = "https://eval.ai"
+    for stage in ("present", "future"):
+        for index in range(1, 4):
+            endpoint = f"{base}/api/challenges/challenge/{stage}/approved/public?page={index}"
+            page = json.loads(request(endpoint)[0])
+            for row in page["results"]:
+                if not row.get("end_date") or not row.get("description"):
+                    continue
+                end_day = date.fromisoformat(row["end_date"][:10])
+                if not day <= end_day <= day + timedelta(days=366):
+                    continue
+                url = f"{base}/web/challenges/challenge-page/{int(row['id'])}/overview"
+                # Platform dates can include post-competition phases. Use the organizer's public rules for deadlines.
+                description = "\n".join(Page(row[field], url).content for field in
+                                        ("description", "submission_guidelines") if row.get(field))
+                yield {"source": "EvalAI", "url": url, "kind": "competition",
+                       "official_text": row["title"] + "\n" + description}
+            if not page.get("next"):
+                break
 
 
 def tool_json(binary, args):
