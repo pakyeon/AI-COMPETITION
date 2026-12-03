@@ -97,6 +97,7 @@ jobs:
     if: always() && (needs.collect.result == 'success' || (needs.collect.result == 'skipped' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy' && github.ref_name == github.event.repository.default_branch))))
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -109,10 +110,23 @@ jobs:
           ref: ${{ needs.collect.outputs.catalogue_commit || github.sha }}
       - name: Validate the publishable data
         run: python3 -m collect.verify site/events.json
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      - name: Wait for the Pages artifact to be indexed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..10}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+                --jq 'any(.artifacts[]; .name == "github-pages" and .expired == false)' | grep -qx true; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::The uploaded Pages artifact was not indexed within 30 seconds."
+          exit 1
       - name: Publish GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

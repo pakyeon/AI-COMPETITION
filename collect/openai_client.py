@@ -34,14 +34,17 @@ class OpenAI:
         )
         result = json.loads(raw)
         if result.get("status") != "completed":
+            reason = (result.get("incomplete_details") or {}).get("reason")
+            if reason in {"max_output_tokens", "content_filter"}:
+                raise ValueError(f"OpenAI response incomplete: {reason}")
             raise ValueError("OpenAI response did not complete")
         return [item for output in result.get("output", []) for item in output.get("content", []) if item.get("type") == "output_text"]
 
     def discover(self, query):
         parts = self.authenticate(
             tools=[{"type": "web_search", "search_context_size": "low"}],
-            tool_choice="required", max_tool_calls=1, max_output_tokens=1600,
-            input="Discover current public AI hackathons or AI competitions. Cite only organizer announcements and registration pages for specific events. Search focus: " + query,
+            reasoning={"effort": "low"}, tool_choice="required", max_tool_calls=1, max_output_tokens=3000,
+            input="Find active or upcoming public AI hackathons or AI competitions. Give up to five brief results. Cite only official organizer announcements or registration pages for specific events. Search focus: " + query,
         )
         for part in parts:
             for citation in part.get("annotations", []):
