@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 from collect import korea
 from collect.network import canonical
 from collect.openai_client import dates_in_evidence
-from collect.pipeline import discovery_jobs
+from collect.pipeline import discovery_jobs, event_status, normalize
 
 
 class KoreanSourcesTests(unittest.TestCase):
@@ -56,6 +56,7 @@ class KoreanSourcesTests(unittest.TestCase):
         )
         self.assertEqual(korea.daker_schedule(content), {
             "event_start": "2026-12-02", "event_end": "2027-01-29",
+            "application_start": "2026-12-02T10:00:00+09:00",
             "application_deadline": "2027-01-04T10:00:00+09:00", "submission_deadline": "2027-01-23T10:00:00+09:00",
         })
 
@@ -71,3 +72,16 @@ class KoreanSourcesTests(unittest.TestCase):
             records = list(korea.indexed(query, date(2026, 12, 4)))
         search.assert_called_once_with(query, language="ko-KR")
         self.assertEqual([record["url"] for record in records], [official])
+
+    def test_domestic_online_event_uses_official_entry_window_without_a_venue(self):
+        event = normalize({
+            "official_url": "https://example.org/ai", "title": "AI 공모전", "source": "NIPA 공고",
+            "kind": "competition", "mode": "online", "status": "upcoming", "country": "KR",
+            "application_start": "2026-11-16", "application_deadline": "2026-12-10", "submission_deadline": "2026-12-14",
+            "korea_eligible": True,
+        })
+        self.assertEqual(event["country"], "")
+        self.assertTrue(event["korea_eligible"])
+        self.assertEqual(event_status(event, date(2026, 11, 15)), "upcoming")
+        self.assertEqual(event_status(event, date(2026, 12, 4)), "open")
+        self.assertEqual(event_status(event, date(2026, 12, 12)), "scheduled")

@@ -186,8 +186,9 @@ def daker_schedule(content):
         r"^(기타|제출)\n#\d+\n([^\n]+)\s*\n\s*(\d{1,2}/\d{1,2} \d\d:\d\d)\s*~\s*(\d{1,2}/\d{1,2} \d\d:\d\d)",
         table[3], re.M,
     )
-    for kind, label, _, closing in rows:
+    for kind, label, opening, closing in rows:
         if kind == "기타" and "참가 접수" in label and (deadline := stage_time(closing)):
+            schedule["application_start"] = stage_time(opening)
             schedule["application_deadline"] = deadline
         elif kind == "제출" and (deadline := stage_time(closing)):
             submissions.append(deadline)
@@ -211,15 +212,23 @@ def notice_schedule(candidate, content):
             opening = date(int(year), int(start_month), int(start_day))
             closing = date(int(year) + (int(end_month) < opening.month), int(end_month), int(end_day))
             if label == "참가 신청":
+                schedule["application_start"] = local_timestamp(opening, start_clock)
                 schedule["application_deadline"] = local_timestamp(closing, end_clock)
             else:
                 schedule["event_start"] = local_timestamp(opening, start_clock)
                 schedule["event_end"] = schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
     if candidate["source"] == "NIPA 공고" and url.hostname == "smartcity-ai.kr":
-        match = re.search(r"접수 기간:\s*(20\d\d)\.\s*\d{1,2}\.\s*\d{1,2}\.\([^)]*\)\s*~\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*(\d\d:\d\d)", content)
+        match = re.search(r"접수 기간:\s*(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*~\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*(\d\d:\d\d)", content)
         if match:
-            year, month, day, clock = match.groups()
-            deadline = local_timestamp(date(int(year), int(month), int(day)), clock)
-            return {"application_deadline": deadline, "submission_deadline": deadline}
+            year, start_month, start_day, end_month, end_day = map(int, match.groups()[:5])
+            deadline = local_timestamp(date(year + (end_month < start_month), end_month, end_day), match[6])
+            return {"application_start": date(year, start_month, start_day).isoformat(),
+                    "application_deadline": deadline, "submission_deadline": deadline}
+    if canonical(candidate["url"]) == canonical(YAPP):
+        match = re.search(r"모집 기간\s+(20\d\d)\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{1,2})\.(\d{1,2})", content)
+        if match:
+            year, start_month, start_day, end_month, end_day = map(int, match.groups())
+            return {"application_start": date(year, start_month, start_day).isoformat(),
+                    "application_deadline": date(year + (end_month < start_month), end_month, end_day).isoformat()}
     return {}

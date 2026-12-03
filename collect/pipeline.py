@@ -53,6 +53,12 @@ def key_title(event):
     return re.sub(r"[^\w]", "", normalized)
 
 
+def local_day(value):
+    if len(value) == 10:
+        return date.fromisoformat(value)
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(SEOUL).date()
+
+
 def event_status(event, current):
     if event["status"] in {"cancelled", "ended"}:
         return event["status"]
@@ -61,14 +67,16 @@ def event_status(event, current):
         deadlines.append(event["event_end"])
     elif event.get("event_start"):
         deadlines.append(event["event_start"])
-    local_days = [
-        date.fromisoformat(value) if len(value) == 10 else datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(SEOUL).date()
-        for value in deadlines
-    ]
+    local_days = [local_day(value) for value in deadlines]
     if local_days and max(local_days) < current:
         return "ended"
-    if event["status"] == "open" and event.get("application_deadline") and local_days[0] < current:
-        return "scheduled"
+    if deadline := event.get("application_deadline"):
+        if opening := event.get("application_start"):
+            if current < local_day(opening):
+                return "upcoming"
+            return "open" if current <= local_day(deadline) else "scheduled"
+        if event["status"] == "open" and local_day(deadline) < current:
+            return "scheduled"
     return event["status"]
 
 
@@ -108,8 +116,12 @@ def normalize(event):
         raise ValueError("missing verifiable schedule")
     if event["event_start"] and event["event_end"] and event["event_start"][:10] > event["event_end"][:10]:
         raise ValueError("event ends before it starts")
+    if event.get("application_start"):
+        event["application_start"] = sources.iso(event["application_start"])
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
+    if event.get("source") in korea.DOMESTIC_SOURCES and event["mode"] == "online":
+        event["country"] = ""
     if event.get("korea_eligible") is not None and not isinstance(event["korea_eligible"], bool):
         raise ValueError("invalid Korean eligibility")
     event["scale"] = scale(event)
@@ -144,7 +156,7 @@ def merge(events, incoming, review, current, overrides):
                 return None
             event = {**event, **previous}
         # Keep richer fields if a lightweight refresh omits them.
-        for key in (*DATE_FIELDS, "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
+        for key in (*DATE_FIELDS, "application_start", "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
                 event[key] = previous[key]
         event["discovery_url"] = previous.get("discovery_url") or event.get("discovery_url")

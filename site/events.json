@@ -1302,6 +1302,7 @@
     },
     {
       "application_deadline": "2027-01-04T10:00:00+09:00",
+      "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
       "discovery_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
       "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
@@ -1388,6 +1389,7 @@
     },
     {
       "application_deadline": "2026-11-12T10:00:00+09:00",
+      "application_start": "2026-10-01T10:00:00+09:00",
       "country": "",
       "discovery_url": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
       "eligibility": "Anyone may participate; participants may enter individually or as a team of up to five.",
@@ -1413,6 +1415,7 @@
     },
     {
       "application_deadline": "2026-12-14T18:00:00+09:00",
+      "application_start": "2026-11-16",
       "country": "",
       "discovery_url": "https://www.nipa.kr/home/2-1/17003",
       "eligibility": "Track 01 is open to citizens (parent or guardian consent required for applicants under 14); Track 02 is for organizations with AI technology or services.",
@@ -1425,20 +1428,20 @@
       "korea_eligible": true,
       "last_verified": "2026-12-04",
       "location": "",
-      "mode": "unknown",
+      "mode": "online",
       "official_url": "https://smartcity-ai.kr/",
       "organizer": "Smart City Association",
       "participants": null,
       "prize": "Track 01: prizes of KRW 100,000–1,000,000; Track 02: prizes of KRW 300,000–3,000,000.",
       "scale": "unknown",
       "source": "NIPA 공고",
-      "status": "upcoming",
+      "status": "open",
       "submission_deadline": "2026-12-14T18:00:00+09:00",
-      "title": "2026 National Pilot City AI Idea & Technology Competition"
+      "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
     },
     {
       "application_deadline": "2026-12-21T20:00:00+09:00",
-      "country": "KR",
+      "country": "",
       "discovery_url": "https://aifactory.space/ko/competitions/9326",
       "eligibility": "",
       "eligible_regions": "",
@@ -1463,6 +1466,7 @@
     },
     {
       "application_deadline": "2026-12-05",
+      "application_start": "2026-11-28",
       "country": "KR",
       "discovery_url": "https://www.yapp.co.kr/hackathon",
       "eligibility": "Anyone able to use vibe coding may apply; non-YAPP members may apply as external participants. Applicants are selected through application review.",
@@ -1482,7 +1486,7 @@
       "prize": "AirPods (1st), Leopold keyboard (2nd), vertical mouse (3rd); top five teams receive exemption from YAPP 30th cohort document screening.",
       "scale": "small",
       "source": "YAPP 공고",
-      "status": "upcoming",
+      "status": "open",
       "submission_deadline": "2026-12-19T17:00:00+09:00",
       "title": "YAPP × goorm AI Hackathon (얍커톤)"
     },
@@ -1513,6 +1517,7 @@
     },
     {
       "application_deadline": "2026-12-06T23:59:00+09:00",
+      "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
       "discovery_url": "https://m.kwater.or.kr/kiwe/news/notiView.do?brdId=KW17&s_mid=2034&seq=141216",
       "eligibility": "대한민국 국민 누구나 참가 가능; 개인 또는 최대 5인 팀",
@@ -1532,7 +1537,7 @@
       "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
       "scale": "unknown",
       "source": "K-water 공고",
-      "status": "upcoming",
+      "status": "open",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
       "title": "2026 제5회 대국민 K-water AI 경진대회"
     },
@@ -1713,5 +1718,5 @@
       "title": "TechNova"
     }
   ],
-  "updated_at": "2026-12-04T05:44:35+09:00"
+  "updated_at": "2026-12-04T05:46:28+09:00"
 }
