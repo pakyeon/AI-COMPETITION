@@ -4,7 +4,7 @@
     "event": null
   },
   "https://connpass.com/event/3052": {
-    "digest": "ddedc7b46a333d615c0cfea7bb01fd32837783704eb29f407bba43b2f160e89b",
+    "digest": "f9eda8661db8c3e7ca8e85bdcc9e5b746e0d1d3e7b0e92458eb74e439ea1d1fe",
     "event": null
   },
   "https://connpass.com/event/6655": {
@@ -25,6 +25,10 @@
   },
   "https://en.wikipedia.org/wiki/The": {
     "digest": "190771103f9bfcc253fbb22f09345bb5e08c43447472cd021c7f6bc32dee0acd",
+    "event": null
+  },
+  "https://eval.ai/web/challenges/challenge-page/2099/overview": {
+    "digest": "fbcb4e81e51a1e5280f82f5be4e1b35bf49bcf194b571b9bbf515f0b7ce05a09",
     "event": null
   },
   "https://hackernoon.com/about/decentralizeai": {

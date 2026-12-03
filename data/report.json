@@ -3,6 +3,10 @@
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
+    "AIcrowd": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
     "DACON": {
       "count": 1,
       "date": "2026-12-04"
@@ -11,7 +15,7 @@
       "count": 1,
       "date": "2026-12-04"
     },
-    "Instagram · SearXNG": {
+    "EvalAI": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -19,15 +23,15 @@
       "count": 1,
       "date": "2026-12-04"
     },
-    "OpenAI 웹 검색": {
+    "OpenAI 웹 검색 · 경진대회": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "OpenAI 웹 검색 · 해커톤": {
       "count": 1,
       "date": "2026-12-04"
     },
     "Threads": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "Threads · SearXNG": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -36,10 +40,6 @@
       "date": "2026-12-04"
     },
     "X": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "X · SearXNG": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -49,15 +49,18 @@
     }
   },
   "openai_enabled": true,
-  "review_count": 4,
+  "review_count": 11,
   "searxng_enabled": true,
   "sources": {
     "AIcrowd": {
       "changed": 0,
-      "errors": [],
+      "errors": [
+        "ValueError (OpenAI response incomplete: max_output_tokens)"
+      ],
       "found": 18,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 0
     },
     "DACON": {
       "changed": 0,
@@ -66,32 +69,60 @@
       ],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0
+      "successful_jobs": 0,
+      "verified": 0
     },
     "Devpost": {
-      "changed": 14,
+      "changed": 16,
       "errors": [
+        "HTTP 403",
         "HTTP 403"
       ],
       "found": 64,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 58
     },
     "DrivenData": {
       "changed": 0,
       "errors": [],
       "found": 2,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 2
     },
-    "Instagram · SearXNG": {
+    "EvalAI": {
       "changed": 0,
       "errors": [
-        "HTTP 403"
+        "ValueError (official date evidence needs review)",
+        "ValueError (official date evidence needs review)"
       ],
       "found": 3,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "Instagram · SearXNG": {
+      "changed": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "queries": {
+        "\"AI hackathon\" registration": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        },
+        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
     },
     "MLH": {
       "changed": 0,
@@ -101,16 +132,65 @@
       ],
       "found": 24,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 3
     },
-    "OpenAI 웹 검색": {
+    "OpenAI 소셜 검색": {
+      "changed": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "queries": {
+        "AI hackathon registration or machine learning competition submission deadline": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
       "errors": [
+        "ValueError (official date evidence needs review)",
+        "ValueError (official date evidence needs review)",
+        "ValueError (event page has too little readable text)",
+        "ValueError (official date evidence needs review)",
         "ValueError (official date evidence needs review)"
       ],
-      "found": 15,
+      "found": 5,
       "new": 0,
-      "successful_jobs": 3
+      "queries": {
+        "AI benchmark competition official test set leaderboard challenge submit predictions open": {
+          "error": null,
+          "found": 5,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "OpenAI 웹 검색 · 해커톤": {
+      "changed": 0,
+      "errors": [
+        "ValueError (official date evidence needs review)",
+        "URLError"
+      ],
+      "found": 5,
+      "new": 0,
+      "queries": {
+        "generative AI LLM agentic AI hackathon apply registration open": {
+          "error": null,
+          "found": 5,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 0
     },
     "Threads": {
       "changed": 0,
@@ -120,16 +200,44 @@
       ],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0
+      "queries": {
+        "\"machine learning competition\"": {
+          "error": "ValueError (Threads public search returned no available posts)",
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        },
+        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+          "error": "ValueError (Threads public search returned no available posts)",
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 0,
+      "verified": 0
     },
     "Threads · SearXNG": {
       "changed": 0,
-      "errors": [
-        "HTTP 403"
-      ],
-      "found": 2,
+      "errors": [],
+      "found": 0,
       "new": 0,
-      "successful_jobs": 1
+      "queries": {
+        "\"machine learning competition\"": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        },
+        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
     },
     "Unstop": {
       "changed": 0,
@@ -138,28 +246,45 @@
       ],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0
+      "successful_jobs": 0,
+      "verified": 0
     },
     "X": {
       "changed": 0,
       "errors": [
-        "ValueError (x exited with status 6)",
-        "ValueError (x exited with status 6)",
-        "ValueError (x exited with status 6)"
+        "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)",
+        "ValueError (X public timeline rate-limited)"
       ],
-      "found": 3,
+      "found": 0,
       "new": 0,
-      "successful_jobs": 3
+      "successful_jobs": 0,
+      "verified": 0
     },
     "X · SearXNG": {
       "changed": 0,
-      "errors": [
-        "HTTP 403",
-        "HTTP 403"
-      ],
-      "found": 4,
+      "errors": [],
+      "found": 0,
       "new": 0,
-      "successful_jobs": 1
+      "queries": {
+        "\"AI agent hackathon\" registration": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        },
+        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
     },
     "Zindi": {
       "changed": 0,
@@ -168,14 +293,16 @@
       ],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0
+      "successful_jobs": 0,
+      "verified": 0
     },
     "connpass": {
       "changed": 0,
       "errors": [],
       "found": 20,
       "new": 0,
-      "successful_jobs": 1
+      "successful_jobs": 1,
+      "verified": 0
     }
   },
   "verified_today": 63
