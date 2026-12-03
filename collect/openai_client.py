@@ -121,7 +121,7 @@ class OpenAI:
         if len(source_text) < 150:
             raise ValueError("event page has too little readable text")
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        digest = hashlib.sha256((self.model + "\0v4\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
+        digest = hashlib.sha256((self.model + "\0v5\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
             return cache[url]["event"]
         match_instruction = (
@@ -139,7 +139,8 @@ class OpenAI:
             "A listing, third-party article, permanent practice leaderboard, or ambiguous date is insufficient. "
             "Classify ranked model, dataset, code or prediction submissions as competitions, including workshop shared tasks. "
             "Use the actual entry deadline and final competitive submission deadline. A paper deadline alone is insufficient. "
-            "Provide normalized ISO dates only for explicit schedule fields. Use YYYY-MM-DD for local date-only, and include an offset for timestamps. "
+            "Use the overall event opening and closing for event_start and event_end. Never use the release of a leaderboard, announcement of winners, or opening of a single evaluation phase as the event boundary. "
+            "Provide normalized ISO dates only for explicit schedule fields. Preserve the time with its UTC offset when both are published, including Anywhere on Earth (AoE, UTC-12:00) and CET (UTC+01:00). Use YYYY-MM-DD when only the date is unambiguous. "
             "Leave uncertain or unpublished fields blank or null. Never use a year from today's date. "
             "For each date, cite the number of the original line tying that date to this event and milestone. "
             "If the year appears separately, include that line number too. Short verbatim quotes can also support the dates. "

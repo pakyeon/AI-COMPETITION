@@ -1282,8 +1282,8 @@
       "discovery_url": "https://luma.com/lablab-ckep",
       "eligibility": "Open to developers worldwide (online participation)",
       "eligible_regions": "Worldwide",
-      "event_end": "2026-12-13",
-      "event_start": "2026-12-11",
+      "event_end": "2026-12-13T18:00:00+01:00",
+      "event_start": "2026-12-11T17:00:00+01:00",
       "first_seen": "2026-12-04",
       "id": "event-1f4d74692571bfec",
       "kind": "hackathon",
@@ -1297,7 +1297,7 @@
       "scale": "medium",
       "source": "OpenAI 웹 검색 · 해커톤",
       "status": "scheduled",
-      "submission_deadline": "2026-12-13",
+      "submission_deadline": "2026-12-13T17:00:00+01:00",
       "title": "Agent Stack 48: Online AI Agents & MCP Hackathon"
     },
     {
@@ -1362,8 +1362,8 @@
       "discovery_url": "https://banglaknight.github.io/participate",
       "eligibility": "Individuals and teams (up to 5 members). Register on CodaBench.",
       "eligible_regions": "worldwide",
-      "event_end": "2027-02-03",
-      "event_start": "2027-01-08",
+      "event_end": null,
+      "event_start": null,
       "first_seen": "2026-12-04",
       "id": "event-c1f8cd6338926df0",
       "kind": "competition",
@@ -1377,7 +1377,7 @@
       "scale": "unknown",
       "source": "OpenAI 웹 검색 · 경진대회",
       "status": "open",
-      "submission_deadline": "2027-01-24",
+      "submission_deadline": "2027-01-24T23:59:00-12:00",
       "title": "BanglaKnight (BLP-2027 Task 1)"
     },
     {
@@ -1441,5 +1441,5 @@
       "title": "TechNova"
     }
   ],
-  "updated_at": "2026-12-04T03:03:54+09:00"
+  "updated_at": "2026-12-04T03:06:19+09:00"
 }

@@ -1,1 +1,15 @@
-{"aliases": {}, "events": {}}
+{
+  "aliases": {},
+  "events": {
+    "event-1f4d74692571bfec": {
+      "event_end": "2026-12-13T18:00:00+01:00",
+      "event_start": "2026-12-11T17:00:00+01:00",
+      "submission_deadline": "2026-12-13T17:00:00+01:00"
+    },
+    "event-c1f8cd6338926df0": {
+      "event_end": null,
+      "event_start": null,
+      "submission_deadline": "2027-01-24T23:59:00-12:00"
+    }
+  }
+}
