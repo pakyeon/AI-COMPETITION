@@ -51,6 +51,7 @@ function filtered() {
     const text = [event.title, event.organizer, event.location, country(event.country), event.source].join(" ").toLocaleLowerCase("ko");
     return text.includes(query) && filterFields.every((field) => {
       const value = $(field).value;
+      if (field === "country" && value === "eligible-kr") return event.korea_eligible === true;
       return !value || (event[field] || "unknown") === value;
     });
   });
@@ -76,7 +77,8 @@ function showDetails(event) {
   const fields = [
     ...dates.map(([field, label]) => [label, event[field] && formatDate(event[field])]),
     ["주최사", event.organizer], ["개최 국가", country(event.country)], ["장소", event.location],
-    ["참가 가능 지역", event.eligible_regions], ["참가 자격", event.eligibility], ["대회 규모", scales[event.scale]], ["공개 상금", event.prize],
+    ["참가 가능 지역", event.eligible_regions || (event.korea_eligible ? "한국 대상" : "")],
+    ["참가 자격", event.eligibility], ["대회 규모", scales[event.scale]], ["공개 상금", event.prize],
     ["공개 참가 등록 수", event.participants > 0 ? event.participants.toLocaleString("ko-KR") : ""],
     ["마지막 확인", event.last_verified],
   ];
@@ -244,8 +246,13 @@ try {
   state.events = data.events;
   const codes = [...new Set(state.events.map((event) => event.country || "unknown"))];
   codes.sort((a, b) => country(a === "unknown" ? "" : a).localeCompare(country(b === "unknown" ? "" : b), "ko"));
+  if (state.events.some((event) => event.korea_eligible === true)) {
+    const eligibility = node("option", "한국 대상 (참가 자격)");
+    eligibility.value = "eligible-kr";
+    $("country").append(eligibility);
+  }
   for (const code of codes) {
-    const option = node("option", country(code === "unknown" ? "" : code));
+    const option = node("option", code === "KR" ? "대한민국 개최" : country(code === "unknown" ? "" : code));
     option.value = code;
     $("country").append(option);
   }

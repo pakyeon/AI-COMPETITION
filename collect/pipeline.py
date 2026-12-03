@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from .network import canonical
 from .openai_client import OpenAI
-from . import social_search, sources
+from . import korea, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 SEOUL = ZoneInfo("Asia/Seoul")
@@ -108,6 +108,8 @@ def normalize(event):
         raise ValueError("event ends before it starts")
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
+    if event.get("korea_eligible") is not None and not isinstance(event["korea_eligible"], bool):
+        raise ValueError("invalid Korean eligibility")
     event["scale"] = scale(event)
     return event
 
@@ -120,7 +122,7 @@ def merge(events, incoming, review, current, overrides):
     lookup = aliases.get(event["official_url"], event["id"])
     previous = events.get(lookup) or same_url
     source = event.get("source", "")
-    discovered = source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
+    discovered = source in korea.DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
     if not previous and discovered and event_status(event, current) == "ended":
         return None
     if not previous and (same_name := names.get(key_title(event))):
@@ -140,10 +142,12 @@ def merge(events, incoming, review, current, overrides):
                 return None
             event = {**event, **previous}
         # Keep richer fields if a lightweight refresh omits them.
-        for key in (*DATE_FIELDS, "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants"):
+        for key in (*DATE_FIELDS, "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
                 event[key] = previous[key]
         event["discovery_url"] = previous.get("discovery_url") or event.get("discovery_url")
+        if previous.get("source") in korea.DOMESTIC_SOURCES:
+            event["source"] = previous["source"]
         event["first_seen"] = previous.get("first_seen", day)
     else:
         event["first_seen"] = day
@@ -170,6 +174,13 @@ def source_jobs(config, day, smoke):
     if smoke:
         return jobs
     searches = config["searches"]
+    for name in korea.PLATFORMS:
+        jobs.append((name, lambda name=name: korea.listing(name), ""))
+    jobs.extend(korea.organizer_jobs())
+    if social_search.available():
+        for template in searches.get("korean_index", []):
+            query = template.format(year=day.year)
+            jobs.append((korea.INDEX, lambda query=query: korea.indexed(query, day), query))
     jobs.append(("EvalAI", lambda: sources.evalai(day), ""))
     if os.getenv("KAGGLE_API_TOKEN"):
         jobs.append(("Kaggle", sources.kaggle, ""))
@@ -207,6 +218,9 @@ def discovery_jobs(config, ai, day, stats):
         for query in rotating(searches[kind], int(len(jobs) < limit), day):
             name = "OpenAI 웹 검색 · " + label
             jobs.append((name, lambda query=query, kind=kind: ai.discover(query, kind=kind, day=day), query))
+    for query in rotating(searches.get("korean_web", []), int(len(jobs) < limit), day):
+        query = query.format(year=day.year)
+        jobs.append((korea.OPENAI, lambda query=query: ai.discover(query, korean=True, day=day), query))
     if missing and len(jobs) < limit:
         query = "AI hackathon registration or machine learning competition submission deadline"
         jobs.append(("OpenAI 소셜 검색", lambda: ai.discover(query, missing, day=day), query))
@@ -279,7 +293,11 @@ def work(state_dir, site_dir, smoke=False):
             key = (candidate["source"], candidate.get("keyword", ""))
             groups.setdefault(key, []).append(candidate)
         for key, group in groups.items():
-            if key[0] == "OpenAI 웹 검색 · 경진대회":
+            if key[0] in korea.DOMESTIC_SOURCES:
+                count = 2 if key[0] in {*korea.PLATFORMS, korea.OPENAI} else 1
+                priority.extend(group[:count])
+                groups[key] = group[count:]
+            elif key[0] == "OpenAI 웹 검색 · 경진대회":
                 priority.extend(group[:3])
                 groups[key] = group[3:]
             elif key[0] == "EvalAI":

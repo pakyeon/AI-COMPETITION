@@ -12,6 +12,15 @@
       "generative AI LLM agentic AI hackathon apply registration open",
       "multimodal AI computer vision speech robotics hackathon register open"
     ],
+    "korean_index": [
+      "{year} AI 해커톤 참가 모집 생성형 AI",
+      "{year} 인공지능 경진대회 공모전 데이터톤 접수 마감"
+    ],
+    "korean_web": [
+      "{year} 한국 AI 경진대회 머신러닝 데이터톤 제출 마감, 공공기관·대학·데이콘 공고",
+      "{year} 국내 생성형 AI 해커톤 LLM 에이전트 바이브코딩 참가자 모집",
+      "{year} 국내 인공지능 공모전 AI 서비스 아이디어 접수 마감 및 공공데이터 경진대회"
+    ],
     "regional": [
       "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감",
       "生成AI ハッカソン 参加募集 機械学習 コンペ 締切",

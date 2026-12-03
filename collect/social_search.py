@@ -50,8 +50,8 @@ def indexed_name(platform):
     return platform + " · SearXNG"
 
 
-def search(query):
-    suffix = "/search?" + urlencode({"q": query, "format": "json", "language": "auto"})
+def search(query, *, language="auto"):
+    suffix = "/search?" + urlencode({"q": query, "format": "json", "language": language})
     external_base = os.getenv("SEARXNG_URL", "").rstrip("/")
     if external_base:
         with SEARCH_SLOTS:

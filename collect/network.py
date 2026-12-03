@@ -5,7 +5,7 @@ import json
 import re
 import socket
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 USER_AGENT = "AICompetitionCalendar/1.0 (public event discovery)"
@@ -21,9 +21,15 @@ def canonical(url):
     host = parsed.hostname.lower()
     if host == "www.devpost.com":
         host = "devpost.com"
+    path = parsed.path.rstrip("/") or "/"
+    query = ""
+    if host in {"m.kwater.or.kr", "www.kwater.or.kr"} and path == "/kiwe/news/notiView.do":
+        params = parse_qs(parsed.query)
+        query = urlencode({key: params[key][0] for key in ("brdId", "s_mid", "seq") if key in params})
+        host = "m.kwater.or.kr"
     if ":" in host:
         host = f"[{host}]"
-    return urlunsplit(("https", host, parsed.path.rstrip("/") or "/", "", ""))
+    return urlunsplit(("https", host, path, query, ""))
 
 
 def public(url):
