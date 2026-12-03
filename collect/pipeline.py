@@ -162,9 +162,11 @@ def rotating(items, count, day):
 
 
 def source_jobs(config, ai, day, smoke):
-    jobs = [("Devpost", sources.devpost), ("MLH", sources.mlh), ("DrivenData", sources.drivendata), ("Kaggle", sources.kaggle)]
+    jobs = [("Devpost", sources.devpost), ("MLH", sources.mlh), ("DrivenData", sources.drivendata)]
     if smoke:
-        return jobs[:3]
+        return jobs
+    if os.getenv("KAGGLE_API_TOKEN"):
+        jobs.append(("Kaggle", sources.kaggle))
     for feed in config["feeds"]:
         if feed["name"] != "DrivenData":
             jobs.append((feed["name"], lambda feed=feed: sources.listing(feed)))
@@ -179,7 +181,8 @@ def source_jobs(config, ai, day, smoke):
             jobs.append(("SearXNG", lambda query=query: sources.searxng(query)))
     if ai.key:
         limit = min(10, config["discovery_daily_queries"])
-        for query in rotating(config["searches"], limit, day):
+        searches = config["searches"] + ([] if os.getenv("KAGGLE_API_TOKEN") else ["site:kaggle.com/competitions active machine learning competition deadline"])
+        for query in rotating(searches, limit, day):
             jobs.append(("OpenAI 웹 검색", lambda query=query: ai.discover(query)))
     return jobs
 
@@ -246,11 +249,17 @@ def work(state_dir, site_dir, smoke=False):
         for index in range(max(map(len, groups.values()), default=0)):
             ranked.extend(groups[name][index] for name in names if index < len(groups[name]))
         discovered = ranked
+    prior = [
+        {"source": event["source"], "url": event["official_url"], "kind": event["kind"],
+         "discovery_url": event.get("discovery_url")}
+        for event in sorted(events.values(), key=lambda item: (item.get("last_verified", ""), item["id"]))
+        if event["status"] not in {"ended", "cancelled"} and event["source"] in stats
+    ][:3]
     normalized_urls = set()
     checked = set()
     consumed = 0
     limit = min(40, config["detail_daily_limit"])
-    queue = deque(structured + discovered)
+    queue = deque(structured + prior + discovered)
     while queue:
         candidate = queue.popleft()
         name = candidate["source"]

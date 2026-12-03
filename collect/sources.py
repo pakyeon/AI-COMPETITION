@@ -153,10 +153,15 @@ def drivendata():
 
 
 def kaggle():
-    raw, _ = request("https://www.kaggle.com/api/v1/competitions/list?group=general&sortBy=latestDeadline&page=1")
+    raw, _ = request(
+        "https://api.kaggle.com/v1/competitions/list?group=general&sortBy=latestDeadline&page=1",
+        headers={"Authorization": "Bearer " + os.environ["KAGGLE_API_TOKEN"]},
+    )
     rows = json.loads(raw)
     for row in rows:
-        url = row.get("url")
+        url = row.get("url") or row.get("ref")
+        if url and not url.startswith("https://"):
+            url = urljoin("https://www.kaggle.com/", url if "/" in url else "competitions/" + url)
         deadline = row.get("deadline")
         if not url or not deadline or date.fromisoformat(deadline[:10]) < date.today():
             continue
@@ -204,7 +209,12 @@ def social_records(name, rows, origin):
     for row in rows:
         text = str(row.get("text") or row.get("full_text") or row.get("caption") or "")
         links = re.findall(r"https?://[^\s<>\]\)\"']+", text)
-        for link in row.get("urls") or []:
+        entities = row.get("entities") or {}
+        attachments = row.get("urls") or entities.get("urls") or []
+        for field in ("link_attachment_url", "link_url", "external_url"):
+            if row.get(field):
+                attachments = [*attachments, row[field]]
+        for link in attachments:
             if isinstance(link, dict):
                 links.append(link.get("expanded_url") or link.get("url") or "")
             elif isinstance(link, str):
@@ -214,7 +224,7 @@ def social_records(name, rows, origin):
         social_url = row.get("permalink") or row.get("url") or origin
         for link in links:
             link = link.rstrip(".,;")
-            if link.startswith("https://") and not social_hosts(link):
+            if link.startswith("https://") and (not social_hosts(link) or urlsplit(link).hostname == "t.co"):
                 yield {"source": name, "url": link, "discovery_url": social_url}
 
 
