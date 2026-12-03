@@ -1,33 +1,157 @@
 {
-  "confirmed": 62,
-  "date": "2026-12-03",
-  "detail_checks": 0,
-  "failure_days": {},
-  "openai_enabled": false,
-  "review_count": 0,
+  "confirmed": 63,
+  "date": "2026-12-04",
+  "detail_checks": 16,
+  "failure_days": {
+    "AIcrowd": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "DACON": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "Devpost": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "MLH": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "OpenAI 웹 검색": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "Threads": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "Unstop": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "X": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "Zindi": {
+      "count": 1,
+      "date": "2026-12-04"
+    }
+  },
+  "openai_enabled": true,
+  "review_count": 2,
   "searxng_enabled": false,
   "sources": {
-    "Devpost": {
-      "changed": 9,
-      "errors": [],
-      "found": 63,
+    "AIcrowd": {
+      "changed": 0,
+      "errors": [
+        "ValueError (official date evidence needs review)"
+      ],
+      "found": 18,
       "new": 0,
+      "successful_jobs": 1
+    },
+    "DACON": {
+      "changed": 0,
+      "errors": [
+        "ValueError (no matching public event links)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "Devpost": {
+      "changed": 40,
+      "errors": [
+        "HTTP 403",
+        "HTTP 403",
+        "HTTP 403",
+        "HTTP 403"
+      ],
+      "found": 64,
+      "new": 1,
       "successful_jobs": 1
     },
     "DrivenData": {
       "changed": 0,
       "errors": [],
       "found": 2,
-      "new": 2,
+      "new": 0,
       "successful_jobs": 1
     },
     "MLH": {
       "changed": 0,
-      "errors": [],
+      "errors": [
+        "ValueError (event page has too little readable text)",
+        "ValueError (official date evidence needs review)",
+        "ValueError (event page has too little readable text)"
+      ],
       "found": 24,
+      "new": 0,
+      "successful_jobs": 1
+    },
+    "OpenAI 웹 검색": {
+      "changed": 0,
+      "errors": [
+        "ValueError (OpenAI response did not complete)",
+        "ValueError (OpenAI response did not complete)",
+        "ValueError (OpenAI response did not complete)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "Threads": {
+      "changed": 0,
+      "errors": [
+        "ValueError (th exited with status 3)",
+        "ValueError (th exited with status 3)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "Unstop": {
+      "changed": 0,
+      "errors": [
+        "ValueError (no matching public event links)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "X": {
+      "changed": 0,
+      "errors": [
+        "ValueError (x exited with status 5)",
+        "ValueError (x exited with status 5)",
+        "ValueError (x exited with status 5)",
+        "ValueError (x exited with status 5)",
+        "ValueError (x exited with status 5)",
+        "ValueError (x exited with status 5)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "Zindi": {
+      "changed": 0,
+      "errors": [
+        "ValueError (no matching public event links)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0
+    },
+    "connpass": {
+      "changed": 0,
+      "errors": [],
+      "found": 20,
       "new": 0,
       "successful_jobs": 1
     }
   },
-  "verified_today": 62
+  "verified_today": 63
 }

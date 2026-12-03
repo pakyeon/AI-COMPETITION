@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://hackbu.org/"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.aicrowd.com/challenges/neurips-2023-the-neural-mmo-challenge"
+  }
+]
