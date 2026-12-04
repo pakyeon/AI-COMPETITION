@@ -1,8 +1,12 @@
 {
-  "confirmed": 77,
+  "confirmed": 86,
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
+    "AI Factory": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
     "DACON": {
       "count": 1,
       "date": "2026-12-04"
@@ -23,23 +27,38 @@
       "count": 1,
       "date": "2026-12-04"
     },
+    "계명대 창업지원단": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "매일경제 주최 공고": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
     "한국어 검색 · SearXNG": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "한전KPS 공고": {
       "count": 1,
       "date": "2026-12-04"
     }
   },
   "openai_enabled": true,
+  "openai_extraction_requests": 13,
   "openai_model": "gpt-6-luna",
-  "review_count": 13,
+  "review_count": 15,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
-      "changed": 1,
-      "errors": [],
+      "changed": 0,
+      "errors": [
+        "ValueError (datetime requires an explicit offset)"
+      ],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "AIcrowd": {
       "changed": 0,
@@ -48,6 +67,14 @@
       "new": 0,
       "successful_jobs": 1,
       "verified": 0
+    },
+    "BDAI": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
+      "successful_jobs": 1,
+      "verified": 1
     },
     "DACON": {
       "changed": 0,
@@ -60,34 +87,50 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 1,
-      "errors": [],
-      "found": 2,
-      "new": 1,
-      "successful_jobs": 1,
-      "verified": 2
-    },
-    "Devpost": {
-      "changed": 5,
-      "errors": [],
-      "found": 64,
-      "new": 0,
-      "successful_jobs": 1,
-      "verified": 58
-    },
-    "DrivenData": {
       "changed": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 0
+    },
+    "DAKER 공지": {
+      "changed": 0,
+      "errors": [],
+      "found": 2,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "Devpost": {
+      "changed": 40,
+      "errors": [],
+      "found": 65,
+      "new": 2,
+      "successful_jobs": 1,
+      "verified": 60
+    },
+    "DrivenData": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
     },
     "EvalAI": {
       "changed": 0,
       "errors": [],
       "found": 3,
       "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "HACK:ON": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
       "successful_jobs": 1,
       "verified": 1
     },
@@ -114,10 +157,18 @@
       "verified": 0
     },
     "K-water 공고": {
-      "changed": 1,
+      "changed": 0,
       "errors": [],
       "found": 1,
       "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "Luma 서울": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
       "successful_jobs": 1,
       "verified": 1
     },
@@ -130,12 +181,12 @@
       "verified": 3
     },
     "NIPA 공고": {
-      "changed": 1,
+      "changed": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
@@ -156,12 +207,12 @@
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "errors": [],
-      "found": 3,
+      "found": 1,
       "new": 0,
       "queries": {
-        "2026년 12월 국내 AI 해커톤 참가자 모집 및 인공지능 경진대회 접수 중": {
+        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
           "error": null,
-          "found": 3,
+          "found": 1,
           "new": 0,
           "verified": 0
         }
@@ -279,14 +330,6 @@
       "successful_jobs": 2,
       "verified": 0
     },
-    "YAPP 공고": {
-      "changed": 1,
-      "errors": [],
-      "found": 1,
-      "new": 0,
-      "successful_jobs": 1,
-      "verified": 1
-    },
     "Zindi": {
       "changed": 0,
       "errors": [
@@ -305,27 +348,79 @@
       "successful_jobs": 1,
       "verified": 0
     },
+    "계명대 창업지원단": {
+      "changed": 0,
+      "errors": [
+        "URLError"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "국토안전관리원 공모": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "매일경제 주최 공고": {
+      "changed": 0,
+      "errors": [
+        "ValueError (official date evidence needs review)"
+      ],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "상지대 일반공지": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "서울대 ANCHOR": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "세종사이버대 AI학과": {
+      "changed": 0,
+      "errors": [],
+      "found": 1,
+      "new": 1,
+      "successful_jobs": 1,
+      "verified": 1
+    },
     "한국어 검색 · SearXNG": {
       "changed": 0,
       "errors": [
-        "ValueError (event page has too little readable text)"
+        "HTTP 404"
       ],
       "found": 12,
       "new": 0,
       "queries": {
-        "2026년 12월 AI 해커톤 참가 신청": {
+        "AI 창업 아이디어 경진대회 참가 모집": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "2026년 12월 인공지능 경진대회 공모전 접수": {
+        "site:ac.kr AI 경진대회 참가팀 모집": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "site:ac.kr 2026 AI 해커톤 참가자 모집": {
+        "site:go.kr AI 활용 아이디어 공모전 접수": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -334,7 +429,17 @@
       },
       "successful_jobs": 3,
       "verified": 0
+    },
+    "한전KPS 공고": {
+      "changed": 0,
+      "errors": [
+        "ValueError (official date evidence needs review)"
+      ],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
     }
   },
-  "verified_today": 72
+  "verified_today": 73
 }

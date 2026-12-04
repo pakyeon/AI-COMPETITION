@@ -50,5 +50,13 @@
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://competition.measurementdb.org/?utm_source=openai"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.mk.co.kr/news/it/12221176"
   }
 ]

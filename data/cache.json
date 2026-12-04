@@ -8,8 +8,26 @@
     "event": null
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "01cf8834a4e592f513f987702b407d9ddefcb72d4ae98a89332b937fdf323758",
-    "event": null
+    "digest": "6a69e4d4ff976c2dd517784c04cc518fc4c7fc981422c695ce9e911026b58a00",
+    "event": {
+      "application_deadline": "2026-12-07T23:59",
+      "country": "KR",
+      "eligibility": "만 15세 이상 39세 이하 청년, 대학생 등; 개인 또는 팀(최대 5인), 팀당 개발 가능 인원 1명 이상",
+      "eligible_regions": "전국 공개모집",
+      "event_end": "2026-12-19",
+      "event_start": "2026-11-18",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "예선 온라인; 본선·시상식 KT&G 상상플래닛(성수), 서울",
+      "mode": "hybrid",
+      "official_url": "https://aifactory.space/ko/competitions/9320",
+      "organizer": "서울특별시, 서울창업허브, 서울경제진흥원(SBA)",
+      "participants": 610,
+      "prize": "총 1,500만 원; 대상 500만 원. 서울시장상 및 SBA 대표이사상",
+      "status": "open",
+      "submission_deadline": "2026-12-07T23:59",
+      "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
+    }
   },
   "https://aifactory.space/ko/competitions/9326": {
     "digest": "8249dc3f9fba3536a3082fd663a4a5c862ae99d9f6d39156ab5f8045789df224",
@@ -64,6 +82,72 @@
       "status": "open",
       "submission_deadline": "2027-01-24",
       "title": "BanglaKnight (BLP-2027 Task 1)"
+    }
+  },
+  "https://bdai.co.kr/lectures/contest/18": {
+    "digest": "04d3ffbf29622a1c36986171c8eb3ab9137ba5c491979468e8f9184d7edf9f2c",
+    "event": {
+      "application_deadline": "2027-01-10",
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-02-27",
+      "event_start": "2026-11-16",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "최종 발표 및 시상식 장소 미정",
+      "mode": "hybrid",
+      "official_url": "https://bdai.co.kr/lectures/contest/18",
+      "organizer": "Superb AI × BDAI",
+      "participants": null,
+      "prize": "100만원",
+      "status": "open",
+      "submission_deadline": "2027-02-14",
+      "title": "2027 제 2회 Superb AI X BDAI Vision AI Hackathon"
+    }
+  },
+  "https://bigtori.kalis.or.kr/contest/ai-idea-contest": {
+    "digest": "13a548edc493537ff991f2d481b94edbc25b1e19ec388d4a549bedb71c1ac541",
+    "event": {
+      "application_deadline": "2026-12-10",
+      "country": "",
+      "eligibility": "대한민국 국민 누구나 (국토안전관리원 임직원 제외)",
+      "eligible_regions": "대한민국",
+      "event_end": "2026-12-10",
+      "event_start": "2026-11-23",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
+      "organizer": "국토안전관리원 (KALIS)",
+      "participants": null,
+      "prize": "총 상금 90만원 상당. AI 부문: 최우수 20만원, 우수 10만원.",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-10",
+      "title": "대국민 혁신 아이디어 공모전"
+    }
+  },
+  "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
+    "digest": "16320fe24651e0a1beec27b6f1b81183150da5ea44b5caa284787f193e51d364",
+    "event": {
+      "application_deadline": "2026-12-11",
+      "country": "",
+      "eligibility": "Anyone; individuals or teams of up to 3 people.",
+      "eligible_regions": "",
+      "event_end": "2026-12-22",
+      "event_start": "2026-10-06",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
+      "organizer": "세종사이버대학교 AI학과",
+      "participants": null,
+      "prize": "Grand prize: KRW 300,000 (1 team); Excellence prize: KRW 200,000 (1 team).",
+      "status": "open",
+      "submission_deadline": "2026-12-11",
+      "title": "일상의 편리를 위한 AI서비스개발 공모전"
     }
   },
   "https://competition.phail.ai/": {
@@ -197,7 +281,7 @@
     "event": null
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
-    "digest": "f60ef18eb439660cb53849e8b87148b5e9aac68dc1565b2370a5471933d68e15",
+    "digest": "ce23d1892e6a31af0d461b095928765c3735557d9600bc6d4b0dcbae2fa728bf",
     "event": {
       "application_deadline": null,
       "country": "",
@@ -214,7 +298,7 @@
       "participants": null,
       "prize": "",
       "status": "ended",
-      "submission_deadline": null,
+      "submission_deadline": "2024-06-01",
       "title": "Brain-to-Text Benchmark '24"
     }
   },
@@ -296,6 +380,28 @@
     "digest": "f7da693a6913fd3edc86ebfec54b22e1b004fb20f49453a2efd0978555749da9",
     "event": null
   },
+  "https://hackon.kr/e/d0c8a7e5": {
+    "digest": "3c85c1d39aedf6373147ee99e567915edb6796e93d6202ebbd3ded83b17f2908",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-12-12",
+      "event_start": "2026-10-26",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://hackon.kr/e/d0c8a7e5",
+      "organizer": "HACK:ON",
+      "participants": null,
+      "prize": "ElevenLabs Pro subscription and Tripo credits",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-12",
+      "title": "HACK:ON AI Game Hackathon 2026"
+    }
+  },
   "https://hackon.kr/hackathons": {
     "digest": "49bd4cecc1b118c102920cc79dfbc4b3cf244acd8088da0b6842271ac92ade82",
     "event": null
@@ -366,6 +472,32 @@
       "status": "open",
       "submission_deadline": "2026-07-27",
       "title": "MedVidU Challenge (MedVidU @ ECCV 2026)"
+    }
+  },
+  "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do": {
+    "digest": "17a9fc7cdc8f719a2b80ffd616d5badf7efdc43da95b790f1c0790fc092351dc",
+    "event": null
+  },
+  "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v": {
+    "digest": "2fb87a1a564f92af522f483a51180a8b225a0750a823e3abb343f90f8b70d6c1",
+    "event": {
+      "application_deadline": "2026-12-14T23:59:00+09:00",
+      "country": "KR",
+      "eligibility": "대학(원)생 및 박사후연구원으로 구성된 팀; 팀당 2~4명, 지도교수 확인서 제출 필수",
+      "eligible_regions": "전국",
+      "event_end": "2027-01-29",
+      "event_start": "2026-11-30",
+      "kind": "challenge",
+      "korea_eligible": null,
+      "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
+      "mode": "hybrid",
+      "official_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
+      "organizer": "서울대학교 ANCHOR 사업단",
+      "participants": null,
+      "prize": "1등: 상금 100만원 및 서울대학교 명의 상장; 2~3등: 서울대학교 명의 상장",
+      "status": "open",
+      "submission_deadline": "2027-01-11T18:00:00+09:00",
+      "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
     }
   },
   "https://smartcity-ai.kr/": {
@@ -460,6 +592,32 @@
     "digest": "20193d7b4a03e58341ebc06920594bcc48d0a1f0cddd6dd3030d7002ed08a798",
     "event": null
   },
+  "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live": {
+    "digest": "5a01c70ab15ab137ad9ce4ff803c95662b8ee6f34e6571888a35b6903e378770",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Open to individuals aged 18 and older in eligible countries.",
+      "eligible_regions": "Individuals 18 and older in eligible countries; eligible countries are not specified.",
+      "event_end": "2026-12-15T09:00:00-06:00",
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live",
+      "organizer": "Moores Lab AI",
+      "participants": null,
+      "prize": "$2,250 shared among the top three: $1,000 for first place, $750 for second, and $500 for third.",
+      "status": "open",
+      "submission_deadline": "2026-12-15T09:00:00-06:00",
+      "title": "Moores Lab AI Benchmarking Challenge"
+    }
+  },
+  "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q": {
+    "digest": "8191c191531e8d69a069ac3a09db9ba3877a13bc6d835aa03e3c36349b2c60b1",
+    "event": null
+  },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",
     "event": {
@@ -480,6 +638,28 @@
       "status": "upcoming",
       "submission_deadline": "2026-12-19T17:00:00+09:00",
       "title": "YAPP × goorm AI Hackathon (얍커톤)"
+    }
+  },
+  "https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=232048709&mode=view": {
+    "digest": "e6ec58bdfa93675e7d96ad7758c6b0bcabcc8d775a98b32377f6cb7b0db8d47c",
+    "event": {
+      "application_deadline": "2026-10-30",
+      "country": "KR",
+      "eligibility": "AI 기술 기반 창업 아이디어를 보유한 경북지역 대학(원)생 및 일반인",
+      "eligible_regions": "경북지역 대학(원)생 및 일반인",
+      "event_end": "2026-11-22",
+      "event_start": "2026-11-22",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "영남대학교 천마아트센터 이시원컨벤션홀, 경산, 대한민국",
+      "mode": "onsite",
+      "official_url": "https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=232048709&mode=view",
+      "organizer": "영남대학교 산학협력단",
+      "participants": null,
+      "prize": "최우수상 1팀 200만원, 우수상 2팀 각 100만원, 장려상 4팀 각 50만원",
+      "status": "open",
+      "submission_deadline": "2026-11-18",
+      "title": "2026 AI 창업 경진대회"
     }
   },
   "https://yoill.com/event-725b4885c1": {
