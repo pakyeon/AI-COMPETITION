@@ -1,0 +1,141 @@
+"""Reusable Korean competition indexes, notice boards, and public event metadata."""
+
+import re
+from datetime import date, timedelta
+from urllib.parse import urlencode, urljoin, urlsplit
+from xml.etree import ElementTree
+
+from . import korea, sources
+from .network import canonical, comparison_source, request
+
+FEEDS = {
+    "서울대 ANCHOR": ("https://rise.snu.ac.kr/boards/notice", r"/boards/notice\?bbsidx=\d+&md=v"),
+    "계명대 창업지원단": ("https://kubic.kmu.ac.kr/kubic2025/35015/subview.do", r"/bbs/[^/]+/\d+/\d+/artclView\.do"),
+    "세종사이버대 AI학과": ("https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do", r"/artificial-intelligence/community/data\.do\?articleNo=\d+&mode=view"),
+    "상지대 일반공지": ("https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/list.do", r"/prog/bbsArticle/[^/]+/view\.do\?nttId=\w+"),
+    "한전KPS 공고": ("https://www.kps.co.kr/web/communication/kpsnews/notice.do", r"/web/Board/\d+/detailView\.do\?menu=\d+"),
+    "국토안전관리원 공모": ("https://bigtori.kalis.or.kr/contest/list", r"/contest/[\w-]+"),
+    "BDAI": ("https://bdai.co.kr/lectures/contest/", r"/lectures/contest/\d+"),
+    "HACK:ON": ("https://hackon.kr/", r"/e/[\w-]+"),
+    "매일경제 주최 공고": ("https://www.mk.co.kr/search?" + urlencode({"word": "AI 경진대회"}), r"/news/[^/]+/\d+"),
+}
+NAME_DAKER = "DAKER 공지"
+NAME_LUMA = "Luma 서울"
+NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA}
+DATE_RANGE = re.compile(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)")
+DAKER_COMMUNITY = re.compile(r"(?:^|[-/])(?:apply|application|registration|signup|proposal-submission)(?:-|$)", re.I)
+
+
+def listing(name, day):
+    index, path = FEEDS[name]
+    if name == "국토안전관리원 공모":
+        _, links = korea.browser_page(index, {urlsplit(index).hostname}, r"접수일\s*:")
+    else:
+        page = korea.public_page(index)
+        links = page.links.copy()
+        for action, label in page.link_actions:
+            if name == "한전KPS 공고" and (match := re.fullmatch(r"pf_DetailMove\('(\d+)'\);?", action)):
+                links.append((urljoin(index, f"/web/Board/{match[1]}/detailView.do?menu=2467"), label))
+            if name == "상지대 일반공지" and (match := re.search(r"fn_search_detail\('(\w+)'\)", action)):
+                links.append((index.replace("/list.do", "/view.do") + "?nttId=" + match[1], label))
+    seen = set()
+    for link, label in links:
+        if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
+            continue
+        if name == "매일경제 주최 공고" and not re.search(r"매경\s*주최|매일경제.{0,12}주최", label):
+            continue
+        if not link.startswith("https://") or urlsplit(link).hostname != urlsplit(index).hostname:
+            continue
+        url = canonical(link)
+        key = urlsplit(url).path + ("?" + urlsplit(url).query if urlsplit(url).query else "")
+        if not re.fullmatch(path, key) or url in seen:
+            continue
+        if span := DATE_RANGE.search(label):
+            if date.fromisoformat(span[2].replace(".", "-")) < day:
+                continue
+        if name == "BDAI" and "참가신청중" not in label and "참가신청 예정" not in label:
+            continue
+        seen.add(url)
+        candidate = {"source": name, "url": url, "listing_title": label[:250]}
+        if name == "BDAI" and span:
+            # The organizer's schedule tab lists distinct registration and delivery milestones.
+            schedule = korea.public_page(url + "/?section=schedule&tab=overview").content
+            candidate["official_text"] = label + "\n" + schedule
+        yield candidate
+        if len(seen) >= 3:
+            break
+
+
+def daker_announcements(day):
+    raw, _ = request("https://daker.ai/sitemap.xml")
+    candidates = []
+    for row in ElementTree.fromstring(raw):
+        fields = {child.tag.rsplit("}", 1)[-1]: child.text for child in row}
+        url = fields.get("loc", "")
+        link = urlsplit(url)
+        if link.hostname != "daker.ai" or not link.path.startswith("/community/") or not DAKER_COMMUNITY.search(link.path):
+            continue
+        try:
+            modified = date.fromisoformat(fields.get("lastmod", "")[:10])
+        except ValueError:
+            continue
+        if day - timedelta(days=45) <= modified <= day:
+            candidates.append((modified, url))
+    seen = set()
+    for _, url in sorted(candidates, key=lambda row: row[0], reverse=True)[:5]:
+        try:
+            _, links = korea.browser_page(url, {"daker.ai"}, r"목록으로")
+        except ValueError:
+            continue
+        for target, label in links:
+            parsed = urlsplit(target)
+            if parsed.hostname != "daker.ai" or not re.fullmatch(korea.PLATFORMS["DAKER"][2], parsed.path.rstrip("/")):
+                continue
+            official = canonical(target)
+            if official in seen or not korea.EVENT.search(label):
+                continue
+            seen.add(official)
+            try:
+                content = korea.rendered_detail(official) or ""
+            except ValueError:
+                continue
+            schedule = korea.daker_schedule(content)
+            if not any(schedule.get(field, "")[:10] >= day.isoformat() for field in ("application_deadline", "submission_deadline")):
+                continue
+            yield {"source": NAME_DAKER, "url": official, "discovery_url": url, "official_text": content}
+
+
+def luma_seoul(day):
+    index = "https://luma.com/seoul"
+    for _, document in korea.public_page(index).scripts:
+        if not isinstance(document, dict):
+            continue
+        for row in document.get("itemListElement", []):
+            event = row.get("item", {})
+            title = event.get("name", "")
+            url = event.get("url", "")
+            if event.get("@type") != "Event" or urlsplit(url).hostname != "luma.com" or comparison_source(url):
+                continue
+            if not (korea.EVENT.search(title) and korea.AI.search(title)) or korea.RECAP.search(title):
+                continue
+            start = sources.iso(event.get("startDate"))
+            end = sources.iso(event.get("endDate"))
+            if not start or (end or start)[:10] < day.isoformat() or event.get("eventStatus", "").endswith("EventCancelled"):
+                continue
+            if not any(offer.get("availability", "").endswith("InStock") for offer in event.get("offers", [])):
+                continue
+            location = event.get("location", {})
+            hosts = list(dict.fromkeys(person["name"] for person in event.get("organizer", []) if person.get("name")))
+            yield {"source": NAME_LUMA, "url": url, "discovery_url": index, "event": {
+                "title": title, "organizer": " · ".join(hosts),
+                "kind": "hackathon" if re.search(r"해커톤|hackathon", title, re.I) else "competition",
+                "status": "scheduled", "mode": "onsite", "country": location.get("address", {}).get("addressCountry", ""),
+                "location": location.get("name", ""), "event_start": start, "event_end": end,
+            }}
+
+
+def jobs(day):
+    yield NAME_DAKER, lambda: daker_announcements(day), ""
+    yield NAME_LUMA, lambda: luma_seoul(day), ""
+    for name in FEEDS:
+        yield name, lambda name=name: listing(name, day), ""

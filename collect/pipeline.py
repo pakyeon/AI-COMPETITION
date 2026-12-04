@@ -14,9 +14,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
-from .network import canonical
+from .network import canonical, comparison_source
 from .openai_client import OpenAI
-from . import korea, social_search, sources
+from . import korea, korean_feeds, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 SEOUL = ZoneInfo("Asia/Seoul")
@@ -24,6 +24,7 @@ DATE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "ev
 LABELS = {"hackathon", "competition", "challenge"}
 MODES = {"online", "onsite", "hybrid", "unknown"}
 STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
+DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES
 
 
 def today():
@@ -120,7 +121,7 @@ def normalize(event):
         event["application_start"] = sources.iso(event["application_start"])
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
-    if event.get("source") in korea.DOMESTIC_SOURCES and event["mode"] == "online":
+    if event.get("source") in DOMESTIC_SOURCES and event["mode"] == "online":
         event["country"] = ""
     if event.get("korea_eligible") is not None and not isinstance(event["korea_eligible"], bool):
         raise ValueError("invalid Korean eligibility")
@@ -136,7 +137,7 @@ def merge(events, incoming, review, current, overrides):
     lookup = aliases.get(event["official_url"], event["id"])
     previous = events.get(lookup) or same_url
     source = event.get("source", "")
-    discovered = source in korea.DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
+    discovered = source in DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
     if not previous and discovered and event_status(event, current) == "ended":
         return None
     if not previous and (same_name := names.get(key_title(event))):
@@ -160,7 +161,7 @@ def merge(events, incoming, review, current, overrides):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
                 event[key] = previous[key]
         event["discovery_url"] = previous.get("discovery_url") or event.get("discovery_url")
-        if previous.get("source") in korea.DOMESTIC_SOURCES:
+        if previous.get("source") in DOMESTIC_SOURCES:
             event["source"] = previous["source"]
         event["first_seen"] = previous.get("first_seen", day)
     else:
@@ -191,8 +192,9 @@ def source_jobs(config, day, smoke):
     for name in korea.PLATFORMS:
         jobs.append((name, lambda name=name: korea.listing(name), ""))
     jobs.extend(korea.organizer_jobs())
+    jobs.extend(korean_feeds.jobs(day))
     if social_search.available():
-        for template in searches.get("korean_index", []):
+        for template in rotating(searches.get("korean_index", []), 3, day):
             query = template.format(year=day.year, month=day.month)
             jobs.append((korea.INDEX, lambda query=query: korea.indexed(query, day), query))
     jobs.append(("EvalAI", lambda: sources.evalai(day), ""))
@@ -304,18 +306,22 @@ def work(state_dir, site_dir, smoke=False):
         # First cover each reporting channel, then work through their remaining links.
         korean_searches = {korea.INDEX, korea.OPENAI}
         direct_urls = {candidate["url"] for candidate in discovered
-                       if candidate["source"] in korea.DOMESTIC_SOURCES - korean_searches}
+                       if candidate["source"] in DOMESTIC_SOURCES - korean_searches}
+        known_urls = {event["official_url"] for event in events.values()}
         groups = {}
         for candidate in discovered:
             key = (candidate["source"], candidate.get("keyword", ""))
             groups.setdefault(key, []).append(candidate)
         for key, group in groups.items():
-            if key[0] in korea.DOMESTIC_SOURCES:
+            if key[0] in DOMESTIC_SOURCES:
                 count = 2 if key[0] in {*korea.PLATFORMS, korea.OPENAI} else 1
+                fresh, known = [], []
+                for candidate in group:
+                    (known if candidate["url"] in known_urls else fresh).append(candidate)
                 if key[0] in korean_searches:
-                    group = sorted(group, key=lambda candidate: candidate["url"].split("?", 1)[0].rstrip("/") in direct_urls)
-                priority.extend(group[:count])
-                groups[key] = group[count:]
+                    fresh.sort(key=lambda candidate: candidate["url"].split("?", 1)[0].rstrip("/") in direct_urls)
+                priority.extend(fresh[:count])
+                groups[key] = fresh[count:] + known
             elif key[0] == "OpenAI 웹 검색 · 경진대회":
                 priority.extend(group[:3])
                 groups[key] = group[3:]
@@ -349,6 +355,8 @@ def work(state_dir, site_dir, smoke=False):
         name = candidate["source"]
         try:
             url = canonical(candidate["url"])
+            if comparison_source(url) or comparison_source(candidate.get("discovery_url") or ""):
+                continue
             context = candidate.get("discovery_url", "") if candidate.get("match_social_context") else ""
             link_key = (url, context)
             if url in checked or link_key in normalized_urls:
@@ -408,7 +416,7 @@ def work(state_dir, site_dir, smoke=False):
         "date": day.isoformat(), "sources": stats, "confirmed": len(events),
         "openai_enabled": bool(ai.key), "openai_model": ai.model if ai.key else None,
         "searxng_enabled": social_search.available(),
-        "detail_checks": consumed, "failure_days": failure_days,
+        "detail_checks": consumed, "openai_extraction_requests": ai.extraction_requests, "failure_days": failure_days,
         "review_count": len(accumulated), "verified_today": len(checked),
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))

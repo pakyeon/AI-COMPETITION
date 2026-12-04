@@ -9,10 +9,10 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from . import social_search, sources
-from .network import Page, canonical, request
+from .network import Page, canonical, comparison_source, request
 
-EVENT = re.compile(r"해커톤|얍커톤|경진\s*대회|공모전|데이터톤|챌린지|hackathon|datathon", re.I)
-AI = re.compile(r"(?<![A-Za-z0-9])(?:AI|LLM)(?![A-Za-z0-9])|생성형|인공지능|머신러닝", re.I)
+EVENT = re.compile(r"해커톤|경진\s*대회|공모(?:전|\s|$)|데이터톤|챌린지|아이디어톤|hackathon|datathon|build\s*challenge", re.I)
+AI = re.compile(r"(?<![A-Za-z0-9])(?:AI|LLM)(?![A-Za-z0-9])|생성형|인공지능|머신러닝|자율\s*드론|바이브\s*코딩", re.I)
 RECAP = re.compile(r"수상(작|자|팀)\s*(발표|소개)|결과\s*발표|수상작 선정|선착 마감으로 인한 조기 종료|\[연습용\]")
 SIGNUP = re.compile(r"참가.{0,6}(모집|신청|접수)|접수.{0,6}마감|제출.{0,6}마감")
 PLATFORMS = {
@@ -23,10 +23,9 @@ ORGANIZERS = {
     "NIPA 공고": ("https://www.nipa.kr/home/2-1", r"/home/2-1/\d+"),
     "K-water 공고": ("https://m.kwater.or.kr/kiwe/news/notiList.do?brdId=KW17&s_mid=2034", r"/kiwe/news/notiView\.do"),
 }
-YAPP = "https://www.yapp.co.kr/hackathon"
 INDEX = "한국어 검색 · SearXNG"
 OPENAI = "OpenAI 웹 검색 · 한국어"
-DOMESTIC_SOURCES = {*PLATFORMS, *ORGANIZERS, "YAPP 공고", INDEX, OPENAI}
+DOMESTIC_SOURCES = {*PLATFORMS, *ORGANIZERS, INDEX, OPENAI, "YAPP 공고"}
 RENDER_SLOTS = BoundedSemaphore(2)
 SEOUL = ZoneInfo("Asia/Seoul")
 
@@ -62,8 +61,15 @@ def listing(name):
         # These government notice boards also carry general institutional announcements.
         if not active:
             page = public_page(link)
-            hosts = {"hackathon.imaginationgroup.co.kr"} if name == "K-water 공고" else {"smartcity-ai.kr"}
-            url = next((canonical(target) for target, _ in page.links if urlsplit(target).hostname in hosts), url)
+            for target, label in page.links:
+                if not target.startswith("https://") or urlsplit(target).hostname == host or comparison_source(target):
+                    continue
+                if urlsplit(target).hostname in {"forms.gle", "docs.google.com", "form.naver.com", "naver.me"}:
+                    continue
+                marker = r"공식 홈페이지|대회 홈페이지|참가 신청|대회 안내 및 참가 접수"
+                if re.search(marker, label) or re.search(rf"(?:{marker})[^\n]*\n\s*{re.escape(target)}", page.content):
+                    url = canonical(target)
+                    break
             yield {"source": name, "url": url, "discovery_url": canonical(link), "official_text": page.content}
         else:
             yield {"source": name, "url": url}
@@ -74,19 +80,10 @@ def listing(name):
 def organizer_jobs():
     for name in ORGANIZERS:
         yield name, lambda name=name: listing(name), ""
-    yield "YAPP 공고", lambda: ({"source": "YAPP 공고", "url": YAPP},), ""
-
-
-def comparison_source(url):
-    parsed = urlsplit(url)
-    return parsed.hostname in {"devevent.app", "www.devevent.app"} or (
-        parsed.hostname in {"github.com", "raw.githubusercontent.com"}
-        and parsed.path.lower().startswith("/brave-people/dev-event")
-    )
 
 
 def indexed(query, day):
-    results = social_search.search(query, language="ko-KR")
+    results = social_search.search(query + " -site:devevent.app -site:github.com/brave-people/Dev-Event", language="ko-KR")
     rows = results.get("results", [])
     if not rows and results.get("unresponsive_engines"):
         raise ValueError("SearXNG upstream engines were unavailable")
@@ -116,20 +113,7 @@ def indexed(query, day):
         yield {"source": INDEX, "url": url}
 
 
-def rendered_detail(url):
-    """Read the browser-visible public detail for providers that serve HTML shells."""
-    parsed = urlsplit(url)
-    if parsed.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], parsed.path):
-        ready = "상세 일정"
-        schedule = r"^상세 일정\n20\d\d\."
-        hosts = {"daker.ai"}
-    elif canonical(url) == canonical(YAPP):
-        ready = "행사 일시"
-        schedule = r"^행사 일시\n20\d\d\."
-        hosts = {"yapp.co.kr", "www.yapp.co.kr"}
-    else:
-        return None
-
+def browser_page(url, hosts, ready):
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError as exc:
@@ -144,13 +128,31 @@ def rendered_detail(url):
                     and route.request.resource_type not in {"image", "font", "media"}
                 ) else route.abort())
                 page.goto(url, wait_until="domcontentloaded", timeout=18_000)
-                page.get_by_text(ready, exact=True).first.wait_for(timeout=12_000)
-                page.wait_for_function("pattern => new RegExp(pattern, 'm').test(document.body.innerText)", arg=schedule, timeout=10_000)
+                page.wait_for_function("pattern => new RegExp(pattern, 'm').test(document.body.innerText)", arg=ready, timeout=12_000)
                 content = page.title() + "\n" + page.locator("body").inner_text()
+                links = page.locator("a[href]").evaluate_all("links => links.map(a => [a.href, a.innerText])")
             finally:
                 browser.close()
     except Error as exc:
         raise ValueError("public Korean event schedule did not render") from exc
+    return content, links
+
+
+def rendered_detail(url):
+    """Read the browser-visible public detail for known client-rendered providers."""
+    parsed = urlsplit(url)
+    if parsed.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], parsed.path.rstrip("/")):
+        ready = r"^상세 일정\s*\n20\d\d\."
+        hosts = {"daker.ai"}
+    elif parsed.hostname in {"www.yapp.co.kr", "yapp.co.kr"} and re.match(r"/(hackathon|events)(/|$)", parsed.path):
+        ready = r"^행사 일시\s*\n20\d\d\."
+        hosts = {"yapp.co.kr", "www.yapp.co.kr"}
+    elif parsed.hostname == "bigtori.kalis.or.kr" and parsed.path.startswith("/contest/"):
+        ready = r"공모 접수|접수 방법|접수 기간"
+        hosts = {"bigtori.kalis.or.kr"}
+    else:
+        return None
+    content, _ = browser_page(url, hosts, ready)
     # An on-page countdown changes every second. Keep the official rules and schedule stable for the cache.
     if parsed.hostname == "daker.ai":
         content = re.sub(r"(?s)현재 시간\n.*?(?=주요 일정|참가 신청|대회 개요\n)", "", content, count=1)
@@ -218,17 +220,15 @@ def notice_schedule(candidate, content):
                 schedule["event_start"] = local_timestamp(opening, start_clock)
                 schedule["event_end"] = schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
-    if candidate["source"] == "NIPA 공고" and url.hostname == "smartcity-ai.kr":
+    if candidate["source"] in ORGANIZERS:
         match = re.search(r"접수 기간:\s*(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*~\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*(\d\d:\d\d)", content)
         if match:
             year, start_month, start_day, end_month, end_day = map(int, match.groups()[:5])
             deadline = local_timestamp(date(year + (end_month < start_month), end_month, end_day), match[6])
-            return {"application_start": date(year, start_month, start_day).isoformat(),
-                    "application_deadline": deadline, "submission_deadline": deadline}
-    if canonical(candidate["url"]) == canonical(YAPP):
-        match = re.search(r"모집 기간\s+(20\d\d)\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{1,2})\.(\d{1,2})", content)
-        if match:
-            year, start_month, start_day, end_month, end_day = map(int, match.groups())
-            return {"application_start": date(year, start_month, start_day).isoformat(),
-                    "application_deadline": date(year + (end_month < start_month), end_month, end_day).isoformat()}
+            return {"application_start": date(year, start_month, start_day).isoformat(), "application_deadline": deadline}
+    match = re.search(r"모집 기간\s+(20\d\d)\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{1,2})\.(\d{1,2})", content)
+    if match:
+        year, start_month, start_day, end_month, end_day = map(int, match.groups())
+        return {"application_start": date(year, start_month, start_day).isoformat(),
+                "application_deadline": date(year + (end_month < start_month), end_month, end_day).isoformat()}
     return {}

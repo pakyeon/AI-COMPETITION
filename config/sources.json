@@ -13,14 +13,20 @@
       "multimodal AI computer vision speech robotics hackathon register open"
     ],
     "korean_index": [
-      "{year}년 {month}월 AI 해커톤 참가 신청",
-      "{year}년 {month}월 인공지능 경진대회 공모전 접수",
-      "site:ac.kr {year} AI 해커톤 참가자 모집"
+      "AI 해커톤 참가 신청 국내",
+      "인공지능 경진대회 참가자 모집 공고",
+      "AI 서비스 개발 공모전 접수",
+      "site:ac.kr AI 경진대회 참가팀 모집",
+      "AI 창업 아이디어 경진대회 참가 모집",
+      "site:go.kr AI 활용 아이디어 공모전 접수",
+      "국내 AI 에이전트 바이브코딩 챌린지 참가 모집",
+      "비전 AI 피지컬 AI 자율주행 경진대회 모집",
+      "site:luma.com Seoul AI hackathon registration"
     ],
     "korean_web": [
-      "{year} 한국 AI 경진대회 머신러닝 데이터톤 제출 마감, 공공기관·대학·데이콘 공고",
-      "{year}년 {month}월 국내 AI 해커톤 참가자 모집 및 인공지능 경진대회 접수 중",
-      "{year} 국내 인공지능 공모전 AI 서비스 아이디어 접수 마감 및 공공데이터 경진대회"
+      "한국 대학 사업단·공공기관의 AI 경진대회 참가팀 모집 공식 공고",
+      "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함",
+      "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정"
     ],
     "regional": [
       "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감",

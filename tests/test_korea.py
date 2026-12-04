@@ -2,8 +2,8 @@ import unittest
 from datetime import date
 from unittest.mock import Mock, patch
 
-from collect import korea
-from collect.network import canonical
+from collect import korea, korean_feeds
+from collect.network import Page, canonical, comparison_source
 from collect.openai_client import dates_in_evidence
 from collect.pipeline import discovery_jobs, event_status, normalize
 
@@ -70,8 +70,28 @@ class KoreanSourcesTests(unittest.TestCase):
         ]}
         with patch.object(korea.social_search, "search", return_value=results) as search:
             records = list(korea.indexed(query, date(2026, 12, 4)))
-        search.assert_called_once_with(query, language="ko-KR")
+        self.assertIn("-site:devevent.app", search.call_args.args[0])
+        self.assertEqual(search.call_args.kwargs, {"language": "ko-KR"})
         self.assertEqual([record["url"] for record in records], [official])
+
+    def test_notice_links_keep_distinct_identifiers(self):
+        base = "https://example.ac.kr/boards/notice"
+        self.assertEqual(canonical(base + "?md=v&bbsidx=17&page=4"), base + "?bbsidx=17&md=v")
+        self.assertNotEqual(canonical(base + "?bbsidx=1"), canonical(base + "?bbsidx=2"))
+        self.assertTrue(comparison_source("https://www.devevent.app/event/detail/1"))
+        self.assertTrue(comparison_source("https://raw.githubusercontent.com/chanyeong-dev/Dev-Event/main/README.md"))
+
+    def test_notice_board_extracts_each_post_from_its_link(self):
+        url = korean_feeds.FEEDS["한전KPS 공고"][0]
+        content = '''<a href="javascript:;" onclick="pf_DetailMove('100')">AI 서비스 경진대회 참가 모집</a>
+        <a href="javascript:;" onclick="pf_DetailMove('200')">인공지능 아이디어 공모</a>
+        <a href="javascript:;" onclick="pf_DetailMove('300')">AI 공모전 수상작 발표</a>'''
+        with patch.object(korea, "public_page", return_value=Page(content, url)):
+            records = list(korean_feeds.listing("한전KPS 공고", date(2026, 12, 4)))
+        self.assertEqual([row["url"] for row in records], [
+            "https://www.kps.co.kr/web/Board/100/detailView.do?menu=2467",
+            "https://www.kps.co.kr/web/Board/200/detailView.do?menu=2467",
+        ])
 
     def test_domestic_online_event_uses_official_entry_window_without_a_venue(self):
         event = normalize({

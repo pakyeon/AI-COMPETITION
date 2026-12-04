@@ -12,6 +12,15 @@ USER_AGENT = "AICompetitionCalendar/1.0 (public event discovery)"
 MAX_BYTES = 4_000_000
 
 
+def comparison_source(url):
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    return host == "devevent.app" or host.endswith(".devevent.app") or (
+        host in {"github.com", "raw.githubusercontent.com"}
+        and re.match(r"/(?:brave-people|chanyeong-dev)/dev-event(?:/|\.git$|$)", parsed.path.lower()) is not None
+    )
+
+
 def canonical(url):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
@@ -27,6 +36,14 @@ def canonical(url):
         params = parse_qs(parsed.query)
         query = urlencode({key: params[key][0] for key in ("brdId", "s_mid", "seq") if key in params})
         host = "m.kwater.or.kr"
+    elif host.endswith(".ac.kr"):
+        params = parse_qs(parsed.query)
+        identity = ("articleNo", "bbsidx", "nttId", "wr_id")
+        if any(key in params for key in identity):
+            query = urlencode({key: params[key][0] for key in (*identity, "mode", "md", "bo_table") if key in params})
+    elif host == "www.kps.co.kr" and re.fullmatch(r"/web/Board/\d+/detailView\.do", path):
+        if menu := parse_qs(parsed.query).get("menu"):
+            query = urlencode({"menu": menu[0]})
     if ":" in host:
         host = f"[{host}]"
     return urlunsplit(("https", host, path, query, ""))
@@ -34,6 +51,8 @@ def canonical(url):
 
 def public(url):
     canonical(url)
+    if comparison_source(url):
+        raise ValueError("comparison source is excluded from collection")
     host = urlsplit(url).hostname
     addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
     if not addresses or any(not ipaddress.ip_address(entry[4][0]).is_global for entry in addresses):
@@ -80,6 +99,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.url = url
         self.links = []
+        self.link_actions = []
         self.text = []
         self.scripts = []
         self._link = None
@@ -90,7 +110,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a" and attrs.get("href"):
-            self._link = [urljoin(self.url, attrs["href"]), []]
+            self._link = [urljoin(self.url, attrs["href"]), [], attrs.get("onclick")]
         if tag in {"script", "style", "noscript"}:
             self._ignored = tag
             if tag == "script":
@@ -99,11 +119,16 @@ class Page(HTMLParser):
             self.text.append("\n")
         if tag == "time" and attrs.get("datetime"):
             self.text.append(attrs["datetime"] + " ")
+        if tag == "img" and attrs.get("alt"):
+            self.text.append("\n" + attrs["alt"] + "\n")
 
     def handle_endtag(self, tag):
         if tag == "a" and self._link:
-            url, parts = self._link
-            self.links.append((url, " ".join(" ".join(parts).split())))
+            url, parts, action = self._link
+            label = " ".join(" ".join(parts).split())
+            self.links.append((url, label))
+            if action:
+                self.link_actions.append((action, label))
             self._link = None
         if tag == self._ignored:
             if self._script:
