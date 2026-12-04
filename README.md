@@ -2,6 +2,8 @@
 
 전 세계 AI 해커톤·경진대회의 접수 마감, 제출 마감, 행사 일정을 모아 GitHub Pages에 게시합니다. 달력은 한국 시간으로 표시하며, 날짜만 공개된 공고는 해당 날짜를 그대로 사용합니다.
 
+기본 화면은 날짜별 타임라인입니다. 달력에서 날짜를 선택하면 그날의 일정을 볼 수 있고, 목록에서는 전체 기간의 대회를 마감이나 행사 시작일로 정렬할 수 있습니다. 접수 마감·제출 마감·행사 일정은 각각 선택할 수 있습니다. 상세 필터는 접수 상태, 대회 형태, 기술 주제, 참가 방식, 개최 국가, 참가 지역 조건, 규모를 지원합니다. 기술 주제는 대회명에 명시된 용어에서 분류하며, 검색어와 필터는 페이지 주소로 공유할 수 있습니다.
+
 ## 실행과 배포
 
 - **Actions → AI competition calendar → Run workflow → refresh**에서 수집·검증·배포를 실행합니다. **deploy**는 현재 저장된 데이터만 배포합니다.
@@ -12,7 +14,7 @@
 
 일정·공고 출처는 [config/sources.json](config/sources.json)에서 수정합니다. Devpost, MLH, DrivenData의 구조화된 일정은 API 키 없이도 갱신됩니다. EvalAI의 공개 목록에서는 주최사 안내문으로 제출 일정을 확인합니다. DACON, AIcrowd, Zindi, Unstop, connpass는 공개 응답에서 확인되는 범위에서 조회합니다. Kaggle은 `KAGGLE_API_TOKEN` 시크릿이 있으면 대회 API를 호출하며, 미설정 시 웹 검색에서 공식 공고를 찾습니다. 공개 목록 차단이나 클라이언트 렌더링으로 링크를 얻기 어려운 플랫폼은 다국어 웹 검색에서 찾은 공식 공고를 보완 출처로 사용합니다.
 
-국내 대회는 DAKER·AI Factory의 목록, DAKER의 최근 모집 공지, Luma 서울, BDAI·HACK:ON과 대학·공공기관의 공개 공고 목록을 확인합니다. 출처 목록은 [collect/korean_feeds.py](collect/korean_feeds.py)와 [collect/korea.py](collect/korea.py)에 있습니다. Chromium은 목록이나 일정이 브라우저에서 표시되는 출처에 사용합니다. SearXNG는 행사 유형과 공고 도메인별 국내 검색어를 하루 세 개씩 순환합니다. 달력에서 `대한민국 개최`는 실제 개최지가 확인된 행사, `한국 대상 (참가 자격)`은 국적·거주지 등 한국 대상 조건이 공고에 명시된 행사입니다.
+국내 대회는 DAKER·AI Factory의 목록, DAKER의 최근 모집 공지, Luma 서울, BDAI·HACK:ON과 대학·공공기관의 공개 공고 목록을 확인합니다. 출처 목록은 [collect/korean_feeds.py](collect/korean_feeds.py)와 [collect/korea.py](collect/korea.py)에 있습니다. Chromium은 목록이나 일정이 브라우저에서 표시되는 출처에 사용합니다. SearXNG는 행사 유형과 공고 도메인별 국내 검색어를 하루 세 개씩 순환합니다. `개최 국가`는 확인된 개최지를, 참가 지역 조건의 `한국 대상 명시`는 국적·거주지 등 공고에 명시된 참가 조건을 기준으로 합니다.
 
 기본 일일 OpenAI 웹 검색 요청은 3회이며, 요청당 검색 도구 호출은 1회입니다. 모델·데이터 경진대회와 해커톤을 각각 검색하고, 세 번째 요청은 한국어 전용 검색에 씁니다. X·Threads·Instagram은 SearXNG로 계속 검색합니다. 출처와 검색어별로 발견, 공식 검증, 신규 게시 건수를 `data/report.json`에 기록합니다.
 
@@ -35,5 +37,6 @@ Actions에서 단계가 시작되기 전에 실패하면 실행 페이지의 **A
 python -m collect.pipeline --smoke
 python -m collect.verify site/events.json
 python -m unittest discover -s tests
+node --test tests/calendar-model.test.mjs
 python -m http.server 3000 --directory site
 ```

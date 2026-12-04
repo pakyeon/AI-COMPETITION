@@ -1,0 +1,42 @@
+import { strict as assert } from "node:assert";
+import test from "node:test";
+import {
+  boundary, dayKey, eventTopics, filterEvents, groupByDate, participation,
+} from "../site/event-model.js";
+
+const now = Date.parse("2026-12-04T09:00:00Z");
+
+test("a submission deadline alone does not imply open applications", () => {
+  assert.equal(participation({ status: "open", submission_deadline: "2026-12-05" }, now), "unknown");
+  assert.equal(participation({ status: "open", application_deadline: "2026-12-03" }, now), "closed");
+  assert.equal(participation({ status: "scheduled", event_start: "2026-12-04T09:00:00+09:00" }, now), "unknown");
+});
+
+test("application windows respect their published times in Seoul", () => {
+  assert.equal(dayKey("2026-12-04T17:00:00Z"), "2026-12-05");
+  assert.equal(boundary("2026-12-04", true), Date.parse("2026-12-04T14:59:59.999Z"));
+  assert.equal(participation({ status: "open", application_start: "2026-12-05", application_deadline: "2026-12-10" }, now), "upcoming");
+  assert.equal(participation({ status: "open", application_deadline: "2026-12-04" }, now), "open");
+  assert.equal(participation({ status: "open", application_deadline: "2026-12-04T14:30:00+09:00", event_end: "2026-12-10" }, now), "closed");
+});
+
+test("hosting and regional eligibility are independent filters", () => {
+  const events = [
+    { id: "local", title: "로봇 해커톤", country: "KR" },
+    { id: "remote", title: "AI 에이전트 챌린지", mode: "online", korea_eligible: true },
+    { id: "both", title: "비전 AI 경진대회", country: "KR", korea_eligible: true },
+  ];
+  assert.deepEqual(filterEvents(events, { country: "KR" }, "", "", now).map((event) => event.id), ["local", "both"]);
+  assert.deepEqual(filterEvents(events, { eligibility: "kr" }, "", "", now).map((event) => event.id), ["remote", "both"]);
+  assert.deepEqual(filterEvents(events, { country: "KR", eligibility: "kr" }, "", "", now).map((event) => event.id), ["both"]);
+  assert.deepEqual(eventTopics({ title: "AI 해커톤" }), []);
+  assert.deepEqual(eventTopics({ title: "비전 AI와 자율드론 챌린지" }), ["vision", "robotics"]);
+});
+
+test("a day counts an event once and keeps its different deadlines", () => {
+  const event = { id: "example", title: "Example", application_deadline: "2026-12-04", submission_deadline: "2026-12-04" };
+  const day = groupByDate([event], "").get("2026-12-04");
+  assert.equal(day.size, 1);
+  assert.deepEqual(day.get(event.id).items.map((item) => item.stage), ["application", "submission"]);
+  assert.equal(groupByDate([event], "event").size, 0);
+});
