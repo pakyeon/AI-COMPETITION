@@ -8,24 +8,24 @@
     "event": null
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "6a69e4d4ff976c2dd517784c04cc518fc4c7fc981422c695ce9e911026b58a00",
+    "digest": "7787851245952b5258b24aff9d0968d24efaf4c30ffab28cff91ed88a11652b4",
     "event": {
-      "application_deadline": "2026-12-07T23:59",
+      "application_deadline": "2026-12-07",
       "country": "KR",
-      "eligibility": "만 15세 이상 39세 이하 청년, 대학생 등; 개인 또는 팀(최대 5인), 팀당 개발 가능 인원 1명 이상",
+      "eligibility": "서울 야간경제에 관심 있는 만 15세 이상 39세 이하 청년·대학생 등. 개인 또는 최대 5인 팀으로 참가 가능하며, 팀마다 개발 가능 인원 1명 이상 필요.",
       "eligible_regions": "전국 공개모집",
       "event_end": "2026-12-19",
       "event_start": "2026-11-18",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "예선 온라인; 본선·시상식 KT&G 상상플래닛(성수), 서울",
+      "location": "KT&G 상상플래닛(성수)",
       "mode": "hybrid",
       "official_url": "https://aifactory.space/ko/competitions/9320",
-      "organizer": "서울특별시, 서울창업허브, 서울경제진흥원(SBA)",
-      "participants": 610,
-      "prize": "총 1,500만 원; 대상 500만 원. 서울시장상 및 SBA 대표이사상",
+      "organizer": "서울특별시; 서울창업허브; 서울경제진흥원(SBA)",
+      "participants": null,
+      "prize": "총 1,500만 원; 대상 500만 원. 서울시장상 및 SBA 대표이사상.",
       "status": "open",
-      "submission_deadline": "2026-12-07T23:59",
+      "submission_deadline": "2026-12-07",
       "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
     }
   },
@@ -107,11 +107,11 @@
     }
   },
   "https://bigtori.kalis.or.kr/contest/ai-idea-contest": {
-    "digest": "13a548edc493537ff991f2d481b94edbc25b1e19ec388d4a549bedb71c1ac541",
+    "digest": "97ce88384a2fe85052966afcb51e99d9eb18acbf106bd10b4d55dfe560458f46",
     "event": {
       "application_deadline": "2026-12-10",
       "country": "",
-      "eligibility": "대한민국 국민 누구나 (국토안전관리원 임직원 제외)",
+      "eligibility": "대한민국 국민 누구나(국토안전원 임직원 제외)",
       "eligible_regions": "대한민국",
       "event_end": "2026-12-10",
       "event_start": "2026-11-23",
@@ -120,12 +120,35 @@
       "location": "",
       "mode": "online",
       "official_url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
-      "organizer": "국토안전관리원 (KALIS)",
+      "organizer": "국토안전관리원",
       "participants": null,
-      "prize": "총 상금 90만원 상당. AI 부문: 최우수 20만원, 우수 10만원.",
-      "status": "upcoming",
+      "prize": "AI 부문: 최우수 20만원, 우수 10만원",
+      "status": "scheduled",
       "submission_deadline": "2026-12-10",
       "title": "대국민 혁신 아이디어 공모전"
+    }
+  },
+  "https://challenge.vibe-x.app/": {
+    "digest": "830203d97282f8c715755b3c8233943e2e87da31824ddded965f94ff60c1f86b",
+    "event": {
+      "application_deadline": "2026-12-20",
+      "application_start": "2026-12-01",
+      "country": "KR",
+      "eligibility": "Anyone may participate regardless of age, occupation, or development experience; individual participation, one account per person.",
+      "eligible_regions": "",
+      "event_end": "2027-03-12",
+      "event_start": "2026-12-01",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "매일경제 대강당",
+      "mode": "hybrid",
+      "official_url": "https://challenge.vibe-x.app/",
+      "organizer": "매일경제 · 고투엑스",
+      "participants": 1000,
+      "prize": "총 시상금 1,700만원 (1위 1,000만원, 2위 500만원, 3위 200만원)",
+      "status": "upcoming",
+      "submission_deadline": "2027-02-05",
+      "title": "매경 AladdinX AI 창업경진대회"
     }
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
@@ -475,7 +498,7 @@
     }
   },
   "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do": {
-    "digest": "17a9fc7cdc8f719a2b80ffd616d5badf7efdc43da95b790f1c0790fc092351dc",
+    "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
   "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v": {
@@ -588,6 +611,51 @@
     "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
     "event": null
   },
+  "https://www.inu.ac.kr/isis/3538/subview.do": {
+    "digest": "50fe8cc3caadfa7f0896925abc26e895eaeaa03aa39a3076b1caf048bb38803b",
+    "event": {
+      "application_deadline": "2026-12-09",
+      "country": "KR",
+      "eligibility": "인천대학교·울산대학교 재학생 총 40명(대학별 20명, 학과·학년 무관)",
+      "eligible_regions": "인천대학교 및 울산대학교 재학생",
+      "event_end": "2026-12-24",
+      "event_start": "2026-12-22",
+      "kind": "hackathon",
+      "korea_eligible": true,
+      "location": "머큐어 앰배서더 울산 호텔, 울산, 대한민국",
+      "mode": "onsite",
+      "official_url": "https://www.inu.ac.kr/isis/3538/subview.do",
+      "organizer": "인천대학교·울산대학교",
+      "participants": 40,
+      "prize": "팀당 최대 160만 원",
+      "status": "open",
+      "submission_deadline": null,
+      "title": "인천대학교–울산대학교 초광역 피지컬 AI 해커톤"
+    }
+  },
+  "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
+    "digest": "ed8a0bbba83a80ee78e43cc1abbcf26664a46cb0b95ca3f05ecb6752dca53268",
+    "event": {
+      "application_deadline": "2026-12-06",
+      "application_start": "2026-11-23",
+      "country": "",
+      "eligibility": "Individuals or teams from the public; SMEs, partner companies, and KEPCO KPS employees are included.",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467",
+      "organizer": "한전KPS",
+      "participants": null,
+      "prize": "KRW 3,000,000 total: 1 team receives KRW 1,000,000; 2 teams receive KRW 500,000 each; 5 teams receive KRW 200,000 each. KEPCO KPS employees are subject to internal rules.",
+      "status": "open",
+      "submission_deadline": null,
+      "title": "한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모"
+    }
+  },
   "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do": {
     "digest": "20193d7b4a03e58341ebc06920594bcc48d0a1f0cddd6dd3030d7002ed08a798",
     "event": null
@@ -615,8 +683,49 @@
     }
   },
   "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q": {
-    "digest": "8191c191531e8d69a069ac3a09db9ba3877a13bc6d835aa03e3c36349b2c60b1",
-    "event": null
+    "digest": "d04a6eeb0010e9f8719e37c4c702325374103fb44fb15dc2d2bba7a8e84fdeb3",
+    "event": {
+      "application_deadline": "2026-12-07",
+      "application_start": "2026-11-18",
+      "country": "",
+      "eligibility": "강원특별자치도 소재 대학 재학생",
+      "eligible_regions": "강원특별자치도",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q",
+      "organizer": "상지대학교 앵커사업단",
+      "participants": null,
+      "prize": "",
+      "status": "open",
+      "submission_deadline": null,
+      "title": "강원 AI 활용 창업아이디어 경진대회"
+    }
+  },
+  "https://www.sejong.ac.kr/kor/intro/notice1.do%3BCMS_JSESSIONID%3D4b359ad22acb4f199a37ec2d884be654408b97940c89f7905f4f%21577642272?articleNo=897498&mode=view": {
+    "digest": "24cac4acbbd269069c0d12d3bc947b56935738a2aa52234e87780ca5164718de",
+    "event": {
+      "application_deadline": "2026-12-17",
+      "country": "",
+      "eligibility": "Teams must consist of undergraduate students. Track 1 is for students in or below their second year (up to four semesters registered); Track 2 has no year restriction.",
+      "eligible_regions": "",
+      "event_end": "2027-01-25",
+      "event_start": "2026-12-22",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://www.sejong.ac.kr/kor/intro/notice1.do%3BCMS_JSESSIONID%3D4b359ad22acb4f199a37ec2d884be654408b97940c89f7905f4f%21577642272?articleNo=897498&mode=view",
+      "organizer": "세종대학교 사물인터넷 혁신융합대학사업단",
+      "participants": null,
+      "prize": "",
+      "status": "open",
+      "submission_deadline": null,
+      "title": "제3회 IoT & AI Open Platform Challenge(동계 개발자 챌린지)"
+    }
   },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",
@@ -641,17 +750,18 @@
     }
   },
   "https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=232048709&mode=view": {
-    "digest": "e6ec58bdfa93675e7d96ad7758c6b0bcabcc8d775a98b32377f6cb7b0db8d47c",
+    "digest": "aca4ed85e41114a9a173f2ab72ae1126a8f3166444a1b2e86a4dec5bf2855ec6",
     "event": {
       "application_deadline": "2026-10-30",
+      "application_start": "2026-10-12",
       "country": "KR",
-      "eligibility": "AI 기술 기반 창업 아이디어를 보유한 경북지역 대학(원)생 및 일반인",
-      "eligible_regions": "경북지역 대학(원)생 및 일반인",
+      "eligibility": "경북지역 대학(원)생 및 일반인으로, AI 기술 기반 창업 아이디어 보유자",
+      "eligible_regions": "경북지역",
       "event_end": "2026-11-22",
       "event_start": "2026-11-22",
       "kind": "competition",
       "korea_eligible": true,
-      "location": "영남대학교 천마아트센터 이시원컨벤션홀, 경산, 대한민국",
+      "location": "영남대학교 천마아트센터 이시원컨벤션홀",
       "mode": "onsite",
       "official_url": "https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=232048709&mode=view",
       "organizer": "영남대학교 산학협력단",
