@@ -21,7 +21,7 @@ FEEDS = {
 NAME_DAKER = "DAKER 공지"
 NAME_LUMA = "Luma 서울"
 NAME_DIRECTORY = "HACK:ON 주최사 링크"
-NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY, "매일경제 주최 공고"}
+NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY}
 DATE_RANGE = re.compile(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)")
 DAKER_COMMUNITY = re.compile(r"(?:^|[-/])(?:apply|application|registration|signup|proposal-submission)(?:-|$)", re.I)
 
@@ -76,7 +76,10 @@ def directory_links(day):
             continue
         if not (korea.EVENT.search(title) and korea.AI.search(title)) or not url.startswith("https://") or comparison_source(url):
             continue
-        url = canonical(url)
+        try:
+            url = canonical(url)
+        except ValueError:
+            continue
         if url not in seen:
             seen.add(url)
             yield {"source": NAME_DIRECTORY, "url": url, "discovery_url": index,

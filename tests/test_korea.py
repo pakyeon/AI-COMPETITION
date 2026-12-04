@@ -80,6 +80,9 @@ class KoreanSourcesTests(unittest.TestCase):
         self.assertNotEqual(canonical(base + "?bbsidx=1"), canonical(base + "?bbsidx=2"))
         self.assertTrue(comparison_source("https://www.devevent.app/event/detail/1"))
         self.assertTrue(comparison_source("https://raw.githubusercontent.com/chanyeong-dev/Dev-Event/main/README.md"))
+        self.assertTrue(comparison_source("https://api.github.com/repos/brave-people/Dev-Event/contents/README.md"))
+        self.assertEqual(canonical("https://example.ac.kr/notice.do%3BCMS_JSESSIONID%3Dexample?articleNo=17&mode=view"),
+                         "https://example.ac.kr/notice.do?articleNo=17&mode=view")
 
     def test_notice_board_extracts_each_post_from_its_link(self):
         url = korean_feeds.FEEDS["한전KPS 공고"][0]

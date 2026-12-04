@@ -1652,6 +1652,30 @@
       "title": "인천대학교–울산대학교 초광역 피지컬 AI 해커톤"
     },
     {
+      "application_deadline": "2026-12-09T18:00:00+09:00",
+      "application_start": "2026-11-23",
+      "country": "KR",
+      "discovery_url": "https://hackon.kr/hackathons",
+      "eligibility": "AI 행정혁신에 관심 있는 만 19~39세 청년. 개인 또는 3인 이내 팀.",
+      "eligible_regions": "전국",
+      "event_end": null,
+      "event_start": "2026-12-18",
+      "first_seen": "2026-12-04",
+      "id": "event-8de40c1ce4392677",
+      "kind": "competition",
+      "last_verified": "2026-12-04",
+      "location": "계명대학교 대명동산관 (발표심사)",
+      "mode": "onsite",
+      "official_url": "https://kubic.kmu.ac.kr/bbs/kubic2025/2441/241917/artclView.do",
+      "organizer": "대구광역시 남구청 · 계명대학교 창업지원단",
+      "prize": "우수 3개 개인·팀에 각 3,000만 원 상당의 사업화 지원",
+      "scale": "unknown",
+      "source": "공식 공고 확인",
+      "status": "open",
+      "submission_deadline": null,
+      "title": "대구광역시 남구 AI 행정혁신 경진대회"
+    },
+    {
       "application_deadline": "2026-12-21T20:00:00+09:00",
       "country": "",
       "discovery_url": "https://aifactory.space/ko/competitions/9326",
@@ -2024,7 +2048,7 @@
     {
       "application_deadline": "2026-12-17",
       "country": "",
-      "discovery_url": "https://www.sejong.ac.kr/kor/intro/notice1.do%3BCMS_JSESSIONID%3D4b359ad22acb4f199a37ec2d884be654408b97940c89f7905f4f%21577642272?articleNo=897498&mode=view",
+      "discovery_url": "https://www.sejong.ac.kr/kor/intro/notice1.do?articleNo=897498&mode=view",
       "eligibility": "Teams must consist of undergraduate students. Track 1 is for students in or below their second year (up to four semesters registered); Track 2 has no year restriction.",
       "eligible_regions": "",
       "event_end": "2027-01-25",
@@ -2036,7 +2060,7 @@
       "last_verified": "2026-12-04",
       "location": "",
       "mode": "unknown",
-      "official_url": "https://www.sejong.ac.kr/kor/intro/notice1.do%3BCMS_JSESSIONID%3D4b359ad22acb4f199a37ec2d884be654408b97940c89f7905f4f%21577642272?articleNo=897498&mode=view",
+      "official_url": "https://www.sejong.ac.kr/kor/intro/notice1.do?articleNo=897498&mode=view",
       "organizer": "세종대학교 사물인터넷 혁신융합대학사업단",
       "participants": null,
       "prize": "",
@@ -2107,5 +2131,5 @@
       "title": "TechNova"
     }
   ],
-  "updated_at": "2026-12-04T16:08:41+09:00"
+  "updated_at": "2026-12-04T16:11:01+09:00"
 }

@@ -15,9 +15,10 @@ MAX_BYTES = 4_000_000
 def comparison_source(url):
     parsed = urlsplit(url)
     host = (parsed.hostname or "").lower().rstrip(".")
+    repo = r"/(?:brave-people|chanyeong-dev)/dev-event(?:/|\.git$|$)"
     return host == "devevent.app" or host.endswith(".devevent.app") or (
-        host in {"github.com", "raw.githubusercontent.com"}
-        and re.match(r"/(?:brave-people|chanyeong-dev)/dev-event(?:/|\.git$|$)", parsed.path.lower()) is not None
+        host in {"github.com", "raw.githubusercontent.com", "codeload.github.com", "api.github.com"}
+        and re.match(repo, parsed.path.lower().removeprefix("/repos")) is not None
     )
 
 
@@ -37,6 +38,7 @@ def canonical(url):
         query = urlencode({key: params[key][0] for key in ("brdId", "s_mid", "seq") if key in params})
         host = "m.kwater.or.kr"
     elif host.endswith(".ac.kr"):
+        path = re.sub(r"(?:;|%3b)(?:cms_)?jsessionid(?:=|%3d)[^/]*", "", path, flags=re.I)
         params = parse_qs(parsed.query)
         identity = ("articleNo", "bbsidx", "nttId", "wr_id")
         if any(key in params for key in identity):

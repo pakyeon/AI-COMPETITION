@@ -11,7 +11,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
 from .network import canonical, comparison_source
@@ -397,6 +397,10 @@ def work(state_dir, site_dir, smoke=False):
             stats[name]["errors"].append(failure(exc))
             if isinstance(exc, ValueError) and str(exc) == "official date evidence needs review":
                 review.append({"url": candidate["url"], "message": "공고 일정의 근거를 확인해 주세요."})
+            elif candidate.get("korean_notice") and isinstance(exc, (URLError, TimeoutError)):
+                if not isinstance(exc, HTTPError) or exc.code >= 500:
+                    if not any(event["official_url"] == url for event in events.values()):
+                        review.append({"url": url, "message": "발견한 공식 공고에 접속할 수 없습니다. 원문과 일정을 확인해 주세요."})
     for event_id, event in events.items():
         patch = overrides["events"].get(event_id, {})
         events[event_id] = normalize({**event, **patch}) if patch else event
