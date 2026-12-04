@@ -2,7 +2,7 @@
 
 import re
 from datetime import date, timedelta
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 from . import korea, sources
@@ -17,11 +17,11 @@ FEEDS = {
     "국토안전관리원 공모": ("https://bigtori.kalis.or.kr/contest/list", r"/contest/[\w-]+"),
     "BDAI": ("https://bdai.co.kr/lectures/contest/", r"/lectures/contest/\d+"),
     "HACK:ON": ("https://hackon.kr/", r"/e/[\w-]+"),
-    "매일경제 주최 공고": ("https://www.mk.co.kr/search?" + urlencode({"word": "AI 경진대회"}), r"/news/[^/]+/\d+"),
 }
 NAME_DAKER = "DAKER 공지"
 NAME_LUMA = "Luma 서울"
-NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA}
+NAME_DIRECTORY = "HACK:ON 주최사 링크"
+NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY, "매일경제 주최 공고"}
 DATE_RANGE = re.compile(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)")
 DAKER_COMMUNITY = re.compile(r"(?:^|[-/])(?:apply|application|registration|signup|proposal-submission)(?:-|$)", re.I)
 
@@ -42,8 +42,6 @@ def listing(name, day):
     for link, label in links:
         if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
             continue
-        if name == "매일경제 주최 공고" and not re.search(r"매경\s*주최|매일경제.{0,12}주최", label):
-            continue
         if not link.startswith("https://") or urlsplit(link).hostname != urlsplit(index).hostname:
             continue
         url = canonical(link)
@@ -56,13 +54,34 @@ def listing(name, day):
         if name == "BDAI" and "참가신청중" not in label and "참가신청 예정" not in label:
             continue
         seen.add(url)
-        candidate = {"source": name, "url": url, "listing_title": label[:250]}
+        candidate = {"source": name, "url": url, "listing_title": label[:250], "korean_notice": True}
         if name == "BDAI" and span:
             # The organizer's schedule tab lists distinct registration and delivery milestones.
             schedule = korea.public_page(url + "/?section=schedule&tab=overview").content
             candidate["official_text"] = label + "\n" + schedule
         yield candidate
         if len(seen) >= 3:
+            break
+
+
+def directory_links(day):
+    """Use public directory links as leads and verify dates on the linked organizer page."""
+    index = "https://hackon.kr/hackathons"
+    page = korea.public_page(index)
+    data = next((value for attrs, value in page.scripts if attrs.get("id") == "hk-data"), {})
+    seen = set()
+    for row in data.get("rows", []):
+        title, url = row.get("t", ""), row.get("url", "")
+        if row.get("abroad") or row.get("state") or (row.get("until") or "")[:10] < day.isoformat():
+            continue
+        if not (korea.EVENT.search(title) and korea.AI.search(title)) or not url.startswith("https://") or comparison_source(url):
+            continue
+        url = canonical(url)
+        if url not in seen:
+            seen.add(url)
+            yield {"source": NAME_DIRECTORY, "url": url, "discovery_url": index,
+                   "listing_title": title, "korean_notice": True}
+        if len(seen) >= 12:
             break
 
 
@@ -125,11 +144,13 @@ def luma_seoul(day):
             if not any(offer.get("availability", "").endswith("InStock") for offer in event.get("offers", [])):
                 continue
             location = event.get("location", {})
+            mode = {"OfflineEventAttendanceMode": "onsite", "MixedEventAttendanceMode": "hybrid",
+                    "OnlineEventAttendanceMode": "online"}.get(event.get("eventAttendanceMode", "").rsplit("/", 1)[-1], "unknown")
             hosts = list(dict.fromkeys(person["name"] for person in event.get("organizer", []) if person.get("name")))
             yield {"source": NAME_LUMA, "url": url, "discovery_url": index, "event": {
                 "title": title, "organizer": " · ".join(hosts),
                 "kind": "hackathon" if re.search(r"해커톤|hackathon", title, re.I) else "competition",
-                "status": "scheduled", "mode": "onsite", "country": location.get("address", {}).get("addressCountry", ""),
+                "status": "scheduled", "mode": mode, "country": location.get("address", {}).get("addressCountry", ""),
                 "location": location.get("name", ""), "event_start": start, "event_end": end,
             }}
 
@@ -139,3 +160,4 @@ def jobs(day):
     yield NAME_LUMA, lambda: luma_seoul(day), ""
     for name in FEEDS:
         yield name, lambda name=name: listing(name, day), ""
+    yield NAME_DIRECTORY, lambda: directory_links(day), ""

@@ -315,6 +315,8 @@ def work(state_dir, site_dir, smoke=False):
         for key, group in groups.items():
             if key[0] in DOMESTIC_SOURCES:
                 count = 2 if key[0] in {*korea.PLATFORMS, korea.OPENAI} else 1
+                if key[0] == korean_feeds.NAME_DIRECTORY:
+                    count = 3
                 fresh, known = [], []
                 for candidate in group:
                     (known if candidate["url"] in known_urls else fresh).append(candidate)

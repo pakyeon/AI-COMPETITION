@@ -93,6 +93,19 @@ class KoreanSourcesTests(unittest.TestCase):
             "https://www.kps.co.kr/web/Board/200/detailView.do?menu=2467",
         ])
 
+    def test_short_korean_years_and_midnight_use_the_published_window(self):
+        self.assertEqual(korea.application_window("● 접수기간: ‘26. 11. 23.(월) ~ 12. 6.(일) ● 공모내용"), {
+            "application_start": "2026-11-23", "application_deadline": "2026-12-06",
+        })
+        self.assertEqual(korea.application_window("접수 기간 2026년 12월 23일 ~ 1월 6일 24:00"), {
+            "application_start": "2026-12-23", "application_deadline": "2027-01-07T00:00:00+09:00",
+        })
+
+    def test_public_renderer_reports_an_invitation_only_competition(self):
+        with patch.object(korea, "browser_page", return_value=(korea.INVITE_ONLY, [])):
+            with self.assertRaisesRegex(ValueError, "invitation-only"):
+                korea.rendered_detail("https://daker.ai/public/hackathons/a-competition")
+
     def test_domestic_online_event_uses_official_entry_window_without_a_venue(self):
         event = normalize({
             "official_url": "https://example.org/ai", "title": "AI 공모전", "source": "NIPA 공고",

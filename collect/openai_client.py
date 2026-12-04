@@ -119,9 +119,10 @@ class OpenAI:
                     yield {"source": "OpenAI 웹 검색", "url": url, "kind": kind}
 
     def extract(self, candidate, cache):
+        domestic = candidate["source"] in korea.DOMESTIC_SOURCES | korean_feeds.NAMES
         if text := candidate.get("official_text") or korea.rendered_detail(candidate["url"]):
             url = canonical(candidate["url"])
-            source_text = text[:22000].strip()
+            source_text = text.strip()
         else:
             raw, final = request(candidate["url"])
             if social_hosts(final):
@@ -129,13 +130,15 @@ class OpenAI:
             url = canonical(final)
             page = Page(raw, final)
             structured = [value for attrs, value in page.scripts if attrs.get("type") == "application/ld+json"]
-            source_text = (json.dumps(structured, ensure_ascii=False)[:4000] + "\n" + page.content[:22000]).strip()
+            source_text = (json.dumps(structured, ensure_ascii=False)[:4000] + "\n" + page.content).strip()
+        if domestic:
+            source_text = "\n".join(line.strip() for line in source_text.splitlines() if line.strip())
+        source_text = source_text[:22000]
         if len(source_text) < 150:
             raise ValueError("event page has too little readable text")
         schedule = korea.notice_schedule(candidate, source_text)
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        domestic = candidate["source"] in korea.DOMESTIC_SOURCES | korean_feeds.NAMES or schedule
-        version = "v9" if domestic else "v6"
+        version = "v10" if domestic or schedule else "v6"
         digest = hashlib.sha256((self.model + "\0" + version + "\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
             return cache[url]["event"]

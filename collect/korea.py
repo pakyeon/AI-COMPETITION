@@ -2,7 +2,7 @@
 
 import re
 import shutil
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from socket import gaierror
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
@@ -28,6 +28,12 @@ OPENAI = "OpenAI 웹 검색 · 한국어"
 DOMESTIC_SOURCES = {*PLATFORMS, *ORGANIZERS, INDEX, OPENAI, "YAPP 공고"}
 RENDER_SLOTS = BoundedSemaphore(2)
 SEOUL = ZoneInfo("Asia/Seoul")
+NOTICE_STAMP = r"(?:['’‘]?(?P<{tag}year>20\d{{2}}|\d{{2}})\s*[.년/-]\s*)?(?P<{tag}month>\d{{1,2}})\s*[.월/-]\s*(?P<{tag}day>\d{{1,2}})\s*[.일]?(?:\s*\([^)]*\))?(?:\s*(?P<{tag}time>\d{{1,2}}:\d{{2}}))?"
+NOTICE_RANGE = re.compile(
+    r"(?:(?:접수|신청|응모|모집|등록)\s*기간\s*[:：]?|접수일\s*:|(?m:^신청\s*\n))\s*" + NOTICE_STAMP.format(tag="start_")
+    + r"\s*[~–∼-]\s*" + NOTICE_STAMP.format(tag="end_")
+)
+INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
 
 
 def public_page(url):
@@ -142,7 +148,7 @@ def rendered_detail(url):
     """Read the browser-visible public detail for known client-rendered providers."""
     parsed = urlsplit(url)
     if parsed.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], parsed.path.rstrip("/")):
-        ready = r"^상세 일정\s*\n20\d\d\."
+        ready = r"^상세 일정\s*\n20\d\d\.|" + INVITE_ONLY
         hosts = {"daker.ai"}
     elif parsed.hostname in {"www.yapp.co.kr", "yapp.co.kr"} and re.match(r"/(hackathon|events)(/|$)", parsed.path):
         ready = r"^행사 일시\s*\n20\d\d\."
@@ -153,6 +159,8 @@ def rendered_detail(url):
     else:
         return None
     content, _ = browser_page(url, hosts, ready)
+    if INVITE_ONLY in content:
+        raise ValueError("event is invitation-only")
     # An on-page countdown changes every second. Keep the official rules and schedule stable for the cache.
     if parsed.hostname == "daker.ai":
         content = re.sub(r"(?s)현재 시간\n.*?(?=주요 일정|참가 신청|대회 개요\n)", "", content, count=1)
@@ -160,7 +168,32 @@ def rendered_detail(url):
 
 
 def local_timestamp(day, clock):
-    return datetime.fromisoformat(f"{day.isoformat()}T{clock}").replace(tzinfo=SEOUL).isoformat()
+    if clock == "24:00":
+        day, clock = day + timedelta(days=1), "00:00"
+    return datetime.fromisoformat(f"{day.isoformat()}T{clock.zfill(5)}").replace(tzinfo=SEOUL).isoformat()
+
+
+def application_window(content):
+    for match in NOTICE_RANGE.finditer(content):
+        parts = match.groupdict()
+        if not parts["start_year"]:
+            continue
+        year = int(parts["start_year"])
+        year += 2000 if year < 100 else 0
+        start_month = int(parts["start_month"])
+        end_month = int(parts["end_month"])
+        end_year = int(parts["end_year"]) if parts["end_year"] else year + (end_month < start_month)
+        end_year += 2000 if end_year < 100 else 0
+        try:
+            opening = date(year, start_month, int(parts["start_day"]))
+            closing = date(end_year, end_month, int(parts["end_day"]))
+            if opening > closing:
+                continue
+            return {"application_start": local_timestamp(opening, parts["start_time"]) if parts["start_time"] else opening.isoformat(),
+                    "application_deadline": local_timestamp(closing, parts["end_time"]) if parts["end_time"] else closing.isoformat()}
+        except ValueError:
+            continue
+    return {}
 
 
 def daker_schedule(content):
@@ -220,15 +253,4 @@ def notice_schedule(candidate, content):
                 schedule["event_start"] = local_timestamp(opening, start_clock)
                 schedule["event_end"] = schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
-    if candidate["source"] in ORGANIZERS:
-        match = re.search(r"접수 기간:\s*(20\d\d)\.\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*~\s*(\d{1,2})\.\s*(\d{1,2})\.\([^)]*\)\s*(\d\d:\d\d)", content)
-        if match:
-            year, start_month, start_day, end_month, end_day = map(int, match.groups()[:5])
-            deadline = local_timestamp(date(year + (end_month < start_month), end_month, end_day), match[6])
-            return {"application_start": date(year, start_month, start_day).isoformat(), "application_deadline": deadline}
-    match = re.search(r"모집 기간\s+(20\d\d)\.(\d{1,2})\.(\d{1,2})\s*~\s*(\d{1,2})\.(\d{1,2})", content)
-    if match:
-        year, start_month, start_day, end_month, end_day = map(int, match.groups())
-        return {"application_start": date(year, start_month, start_day).isoformat(),
-                "application_deadline": date(year + (end_month < start_month), end_month, end_day).isoformat()}
-    return {}
+    return application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}
