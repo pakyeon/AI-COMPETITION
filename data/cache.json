@@ -3,31 +3,57 @@
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
   },
+  "https://aichallenge4all.or.kr/": {
+    "digest": "906417e1b146585af4ddb22c5d846f13501ca237e7a657d1c1fb4d3a083d7f5c",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Not specified.",
+      "eligible_regions": "",
+      "event_end": "2026-12-13",
+      "event_start": "2026-05-01",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://aichallenge4all.or.kr/",
+      "organizer": "전국민 AI 경진대회 운영사무국",
+      "participants": null,
+      "prize": "최대 5억원",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "title": "2026 전국민 AI 경진대회"
+    }
+  },
+  "https://aifactory.page/en/community": {
+    "digest": "cb5ef0f1725e12aa13a9f5d87c4a957f5598becb0bb8a2e43d99835bee3fa45f",
+    "event": {
+      "application_deadline": "2026-12-06",
+      "country": "",
+      "eligibility": "Not specified",
+      "eligible_regions": "",
+      "event_end": "2026-12-21T20:00:00+09:00",
+      "event_start": "2026-12-07T14:00:00+09:00",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "Online · Seoul (Korea Standard Time)",
+      "mode": "online",
+      "official_url": "https://aifactory.page/en/community",
+      "organizer": "AIFactory",
+      "participants": null,
+      "prize": "Grand Prize, First Prize and Excellence Award; prize money and credits to be announced once confirmed",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-21T20:00:00+09:00",
+      "title": "2026 LangChain Personal Agent Hackathon"
+    }
+  },
   "https://aifactory.space/en": {
     "digest": "19356813ff3f35727df2d97980eb8fa97c4250bddb5c138417e0ab9a3ea2dd27",
     "event": null
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "7787851245952b5258b24aff9d0968d24efaf4c30ffab28cff91ed88a11652b4",
-    "event": {
-      "application_deadline": "2026-12-07",
-      "country": "KR",
-      "eligibility": "서울 야간경제에 관심 있는 만 15세 이상 39세 이하 청년·대학생 등. 개인 또는 최대 5인 팀으로 참가 가능하며, 팀마다 개발 가능 인원 1명 이상 필요.",
-      "eligible_regions": "전국 공개모집",
-      "event_end": "2026-12-19",
-      "event_start": "2026-11-18",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "KT&G 상상플래닛(성수)",
-      "mode": "hybrid",
-      "official_url": "https://aifactory.space/ko/competitions/9320",
-      "organizer": "서울특별시; 서울창업허브; 서울경제진흥원(SBA)",
-      "participants": null,
-      "prize": "총 1,500만 원; 대상 500만 원. 서울시장상 및 SBA 대표이사상.",
-      "status": "open",
-      "submission_deadline": "2026-12-07",
-      "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
-    }
+    "digest": "d1af1ec2df6a5f3c69dcd59a34504c7a6290ab933f1e97342392e06b5aba743e",
+    "event": null
   },
   "https://aifactory.space/ko/competitions/9326": {
     "digest": "8249dc3f9fba3536a3082fd663a4a5c862ae99d9f6d39156ab5f8045789df224",
@@ -54,6 +80,28 @@
   "https://aihackathon.jp/special/1220": {
     "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
     "event": null
+  },
+  "https://aiicentre.com/hackathon": {
+    "digest": "ae65d28d2fb6a1c6cd34fdc41212dd873ee13efa639837fad62cfb5fa52ab449",
+    "event": {
+      "application_deadline": "2026-12-18T18:00:00-04:00",
+      "country": "TT",
+      "eligibility": "Tertiary-level students and young professionals aged 18+; teams of 3–5. Up to 100 eligible participants.",
+      "eligible_regions": "Trinidad and Tobago and eligible international participants",
+      "event_end": "2027-01-09",
+      "event_start": "2026-12-07",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "Launch at Hilton Hotel, Port of Spain; final in St. Augustine",
+      "mode": "hybrid",
+      "official_url": "https://aiicentre.com/hackathon",
+      "organizer": "Artificial Intelligence Innovation Centre (AIIC), convened with The University of the West Indies",
+      "participants": 100,
+      "prize": "TT$51,000 total team prize pool",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-01T18:00:00-04:00",
+      "title": "Open-Source AI Hackathon 2026–2027"
+    }
   },
   "https://aindergarten.com/board/news": {
     "digest": "b340988d98d128ed943ce629b2b9bad85b84695f9fbba599f49f535bae4cd43c",
@@ -211,11 +259,12 @@
     "event": null
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "508460ee7a3c977d9f37f9b9f64694548afd9474e36441c7e69b3f0c77441723",
+    "digest": "f75295ad9e39fc91eb89263cf9bfc6074addf878655a8d57fee8c8942403cc30",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
+      "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
+      "eligibility": "Anyone on DAKER may participate; single-person teams only. Applicants interested in DACON recruitment must meet its hiring eligibility requirements.",
       "eligible_regions": "",
       "event_end": "2027-01-29",
       "event_start": "2026-12-02",
@@ -224,10 +273,10 @@
       "location": "",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "DACON",
-      "participants": 87,
-      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
-      "status": "open",
+      "organizer": "데이콘(DACON)",
+      "participants": 116,
+      "prize": "총 상금 100만원 (1등 60만원, 2등 30만원, 3등 10만원); recruitment opportunity for outstanding participants",
+      "status": "upcoming",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
     }
@@ -272,6 +321,10 @@
   },
   "https://django.connpass.com/event/5307": {
     "digest": "c5316162f4ea2b67bc4e739476cb4cbc2e5df50eb8858fc397ca5b1af76dfe45",
+    "event": null
+  },
+  "https://dpa.mokpo.ac.kr/bbs/dpa/327/264966/download.do": {
+    "digest": "e0ebb5fcdd897c0bdd99f51af297ec0311a0e04a43e6670d8fa64694c6758b87",
     "event": null
   },
   "https://efficient-embodied-ai.github.io/challenge": {
@@ -501,6 +554,28 @@
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
+  "https://quantiphy.stanford.edu/competition": {
+    "digest": "38e928b6d976f3b0f5e4eb64ced67f26f691ae9a86a35d1716bf8bfbc8ccac88",
+    "event": {
+      "application_deadline": "2026-10-09T23:59:00-12:00",
+      "country": "AU",
+      "eligibility": "Teams of up to five; organizers and direct collaborators are not eligible for prizes.",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Online competition; workshop at ICC Sydney",
+      "mode": "hybrid",
+      "official_url": "https://quantiphy.stanford.edu/competition",
+      "organizer": "QuantiPhy Team, Stanford University",
+      "participants": null,
+      "prize": "$1,000, $500, and $250 for the top three teams in each track",
+      "status": "ended",
+      "submission_deadline": "2026-10-25T23:59:00-12:00",
+      "title": "QuantiPhy Challenge — NeurIPS 2026 Competition"
+    }
+  },
   "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v": {
     "digest": "2fb87a1a564f92af522f483a51180a8b225a0750a823e3abb343f90f8b70d6c1",
     "event": {
@@ -728,7 +803,7 @@
     }
   },
   "https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=232048709&mode=view": {
-    "digest": "aca4ed85e41114a9a173f2ab72ae1126a8f3166444a1b2e86a4dec5bf2855ec6",
+    "digest": "57ce1248be5114a14b2da6dcc2ecada219a2e9eb9783d473febf38e0481b8fc1",
     "event": {
       "application_deadline": "2026-10-30",
       "application_start": "2026-10-12",

@@ -62,5 +62,14 @@
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://bdai.co.kr/lectures/contest/18"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/"
+  },
+  {
+    "matched_url": "https://aifactory.space/ko/competitions/9326",
+    "message": "같은 이름의 대회가 다른 주소에 있습니다.",
+    "url": "https://aifactory.page/en/community"
   }
 ]

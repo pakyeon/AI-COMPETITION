@@ -1,17 +1,21 @@
 {
-  "confirmed": 93,
+  "confirmed": 98,
   "date": "2026-12-04",
   "detail_checks": 16,
   "failure_days": {
-    "BDAI": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
     "DACON": {
       "count": 1,
       "date": "2026-12-04"
     },
+    "Devpost": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
     "HACK:ON 주최사 링크": {
+      "count": 1,
+      "date": "2026-12-04"
+    },
+    "MLH": {
       "count": 1,
       "date": "2026-12-04"
     },
@@ -34,21 +38,25 @@
     "계명대 창업지원단": {
       "count": 1,
       "date": "2026-12-04"
+    },
+    "한국어 검색 · SearXNG": {
+      "count": 1,
+      "date": "2026-12-04"
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 11,
+  "openai_extraction_requests": 10,
   "openai_model": "gpt-6-luna",
-  "review_count": 16,
+  "review_count": 18,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
       "changed": 0,
       "errors": [],
       "found": 2,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "AIcrowd": {
       "changed": 0,
@@ -60,9 +68,7 @@
     },
     "BDAI": {
       "changed": 0,
-      "errors": [
-        "ValueError (official date evidence needs review)"
-      ],
+      "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
@@ -79,12 +85,12 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 0,
+      "changed": 1,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "DAKER 공지": {
       "changed": 0,
@@ -95,10 +101,12 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 8,
-      "errors": [],
+      "changed": 37,
+      "errors": [
+        "HTTP 403"
+      ],
       "found": 66,
-      "new": 1,
+      "new": 2,
       "successful_jobs": 1,
       "verified": 61
     },
@@ -130,28 +138,28 @@
       "changed": 0,
       "errors": [
         "ValueError (official date evidence needs review)",
-        "URLError"
+        "ValueError (official date evidence needs review)"
       ],
       "found": 8,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "Instagram · SearXNG": {
       "changed": 0,
       "errors": [],
-      "found": 0,
+      "found": 8,
       "new": 0,
       "queries": {
         "\"AI hackathon\" registration": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         },
         "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         }
@@ -177,7 +185,9 @@
     },
     "MLH": {
       "changed": 0,
-      "errors": [],
+      "errors": [
+        "ValueError (event page has too little readable text)"
+      ],
       "found": 24,
       "new": 0,
       "successful_jobs": 1,
@@ -194,50 +204,50 @@
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
       "errors": [],
-      "found": 5,
+      "found": 4,
       "new": 0,
       "queries": {
         "AI benchmark competition official test set leaderboard challenge submit predictions open": {
           "error": null,
-          "found": 5,
+          "found": 4,
           "new": 0,
-          "verified": 2
+          "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 1
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "errors": [],
       "found": 2,
-      "new": 2,
+      "new": 0,
       "queries": {
         "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
           "error": null,
           "found": 2,
-          "new": 2,
-          "verified": 2
-        }
-      },
-      "successful_jobs": 1,
-      "verified": 2
-    },
-    "OpenAI 웹 검색 · 해커톤": {
-      "changed": 0,
-      "errors": [],
-      "found": 5,
-      "new": 0,
-      "queries": {
-        "generative AI LLM agentic AI hackathon apply registration open": {
-          "error": null,
-          "found": 5,
           "new": 0,
           "verified": 0
         }
       },
       "successful_jobs": 1,
       "verified": 0
+    },
+    "OpenAI 웹 검색 · 해커톤": {
+      "changed": 0,
+      "errors": [],
+      "found": 4,
+      "new": 1,
+      "queries": {
+        "generative AI LLM agentic AI hackathon apply registration open": {
+          "error": null,
+          "found": 4,
+          "new": 1,
+          "verified": 1
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 1
     },
     "Threads": {
       "changed": 0,
@@ -314,12 +324,12 @@
     "X · SearXNG": {
       "changed": 0,
       "errors": [],
-      "found": 4,
+      "found": 8,
       "new": 0,
       "queries": {
         "\"AI agent hackathon\" registration": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         },
@@ -362,20 +372,20 @@
       "verified": 0
     },
     "국토안전관리원 공모": {
-      "changed": 1,
+      "changed": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "상지대 일반공지": {
       "changed": 0,
       "errors": [],
       "found": 1,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "서울대 ANCHOR": {
       "changed": 0,
@@ -395,15 +405,17 @@
     },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "errors": [],
-      "found": 8,
-      "new": 0,
+      "errors": [
+        "URLError"
+      ],
+      "found": 12,
+      "new": 1,
       "queries": {
         "AI 창업 아이디어 경진대회 참가 모집": {
           "error": null,
-          "found": 0,
-          "new": 0,
-          "verified": 0
+          "found": 4,
+          "new": 1,
+          "verified": 1
         },
         "site:ac.kr AI 경진대회 참가팀 모집": {
           "error": null,
@@ -419,16 +431,16 @@
         }
       },
       "successful_jobs": 3,
-      "verified": 0
+      "verified": 1
     },
     "한전KPS 공고": {
       "changed": 0,
       "errors": [],
       "found": 1,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     }
   },
-  "verified_today": 76
+  "verified_today": 71
 }
