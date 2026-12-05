@@ -1,4 +1,12 @@
 {
+  "https://acrt.com/": {
+    "digest": "58c477f1b1078129d5659ebdf36636d86487298be111d43dfc90a8f7321ed0b4",
+    "event": null
+  },
+  "https://acrt.com/about-acrt": {
+    "digest": "04deccbd6f41e8fa32e0544a1bbf8e0f3149ce281db7d50ca350bebd90bbc1ed",
+    "event": null
+  },
   "https://agentic.ai/what-is-agentic-ai": {
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
@@ -251,7 +259,7 @@
     "event": null
   },
   "https://connpass.com/event/7177": {
-    "digest": "8e504cd80465dd46c698b720abb2862f9669c889766d8ad5c8d47f386005b063",
+    "digest": "60d3ff97fb340cbef01b663121c344cbc592616d2aca4c26eeeed2896e6a7aab",
     "event": null
   },
   "https://cukai.catholic.ac.kr/ai/community/notice.do": {
@@ -353,7 +361,7 @@
     "event": null
   },
   "https://en.wikipedia.org/wiki/The": {
-    "digest": "aefe0082a1430ba3935097c155e6085fdfa10950f1929f5b4135698dbc71fbe5",
+    "digest": "124387ee3046b5f96dce49707e1ad1f0609e01d34b88763cb0c6694d31c3b0d5",
     "event": null
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
@@ -529,6 +537,28 @@
       "title": "Agent Stack 48: Online AI Agents & MCP Hackathon"
     }
   },
+  "https://luma.com/vc6rmvaz": {
+    "digest": "d59daf7a347f0a6d77b711e92fe2be2ea322e7535a88f116060b7147c86376b2",
+    "event": {
+      "application_deadline": null,
+      "country": "KR",
+      "eligibility": "Open to people with experience using Notion; participants are selected via application. No geographic eligibility criteria stated.",
+      "eligible_regions": "",
+      "event_end": "2026-11-21T19:00:00+09:00",
+      "event_start": "2026-11-21T10:00:00+09:00",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "서울AI허브, 141 Umyeon-dong, Seocho District, Seoul",
+      "mode": "onsite",
+      "official_url": "https://luma.com/vc6rmvaz",
+      "organizer": "Team.HUMAN (hosted with support from Notion Korea)",
+      "participants": 100,
+      "prize": "Notion AI credits for winning teams: 10,000 per person for 1st place, 6,000 for 2nd, and 3,000 for 3rd; other attendee benefits listed.",
+      "status": "ended",
+      "submission_deadline": null,
+      "title": "Notion AI Hackathon Seoul"
+    }
+  },
   "https://medvidu.github.io/": {
     "digest": "5dd44655d49b49ef96f933986d90728cd7c9be1b709063953dee6977905bc0a9",
     "event": {
@@ -682,6 +712,32 @@
     "digest": "c440376a6dfa119ce38a3b14e94ad3f7895efaf4159b1653f0f8643c259db1a6",
     "event": null
   },
+  "https://www.daejeon.go.kr/drh/board/boardNormalView.do": {
+    "digest": "dab2154f3417b8302e581ba160f276861e067c2fc3fadb774e43e895397a68d1",
+    "event": null
+  },
+  "https://www.drivendata.org/competitions": {
+    "digest": "8aac5468091b53a3202d21edd5487fd1045dec4937c5af6ebe0aec165eea01ac",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://www.drivendata.org/competitions",
+      "organizer": "MIT Gabrieli Lab",
+      "participants": null,
+      "prize": "$50,000",
+      "status": "open",
+      "submission_deadline": "2027-02-08",
+      "title": "Where the Wild Features Are"
+    }
+  },
   "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
     "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
     "event": null
@@ -733,6 +789,10 @@
   },
   "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do": {
     "digest": "20193d7b4a03e58341ebc06920594bcc48d0a1f0cddd6dd3030d7002ed08a798",
+    "event": null
+  },
+  "https://www.mokpo.ac.kr/bbs/www/148/135498/download.do": {
+    "digest": "48025c2f32095629480099603d0f7a3e3f78e2b8dd779af420c7bc64e7ae1cc6",
     "event": null
   },
   "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live": {

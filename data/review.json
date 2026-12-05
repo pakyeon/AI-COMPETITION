@@ -71,5 +71,18 @@
     "matched_url": "https://aifactory.space/ko/competitions/9326",
     "message": "같은 이름의 대회가 다른 주소에 있습니다.",
     "url": "https://aifactory.page/en/community"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4"
+  },
+  {
+    "matched_url": "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling",
+    "message": "같은 이름의 대회가 다른 주소에 있습니다.",
+    "url": "https://www.drivendata.org/competitions"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.aicrowd.com/challenges/the-neural-mmo-challenge?utm_source=openai"
   }
 ]

@@ -1,53 +1,53 @@
 {
   "confirmed": 98,
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "detail_checks": 16,
   "failure_days": {
     "DACON": {
-      "count": 1,
-      "date": "2026-12-04"
-    },
-    "Devpost": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "HACK:ON 주최사 링크": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
-    "MLH": {
+    "Instagram · SearXNG": {
       "count": 1,
-      "date": "2026-12-04"
+      "date": "2026-12-05"
+    },
+    "OpenAI 웹 검색 · 경진대회": {
+      "count": 1,
+      "date": "2026-12-05"
     },
     "Threads": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "Unstop": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "X": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "Zindi": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "계명대 창업지원단": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     },
     "한국어 검색 · SearXNG": {
-      "count": 1,
-      "date": "2026-12-04"
+      "count": 2,
+      "date": "2026-12-05"
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 10,
+  "openai_extraction_requests": 12,
   "openai_model": "gpt-6-luna",
-  "review_count": 18,
+  "review_count": 21,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
@@ -85,12 +85,12 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 1,
+      "changed": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "DAKER 공지": {
       "changed": 0,
@@ -101,14 +101,12 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 37,
-      "errors": [
-        "HTTP 403"
-      ],
-      "found": 66,
-      "new": 2,
+      "changed": 45,
+      "errors": [],
+      "found": 64,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 61
+      "verified": 59
     },
     "DrivenData": {
       "changed": 0,
@@ -147,7 +145,9 @@
     },
     "Instagram · SearXNG": {
       "changed": 0,
-      "errors": [],
+      "errors": [
+        "ValueError (event page has too little readable text)"
+      ],
       "found": 8,
       "new": 0,
       "queries": {
@@ -157,7 +157,7 @@
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+        "人工智能 黑客松 报名 数据科学竞赛 截止": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -185,9 +185,7 @@
     },
     "MLH": {
       "changed": 0,
-      "errors": [
-        "ValueError (event page has too little readable text)"
-      ],
+      "errors": [],
       "found": 24,
       "new": 0,
       "successful_jobs": 1,
@@ -203,29 +201,31 @@
     },
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
-      "errors": [],
-      "found": 4,
+      "errors": [
+        "ValueError (official date evidence needs review)"
+      ],
+      "found": 2,
       "new": 0,
       "queries": {
-        "AI benchmark competition official test set leaderboard challenge submit predictions open": {
+        "machine learning competition submission deadline active Kaggle DrivenData AIcrowd Zindi EvalAI CodaBench": {
           "error": null,
-          "found": 4,
+          "found": 2,
           "new": 0,
-          "verified": 1
+          "verified": 0
         }
       },
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "errors": [],
-      "found": 2,
+      "found": 1,
       "new": 0,
       "queries": {
-        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
+        "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정": {
           "error": null,
-          "found": 2,
+          "found": 1,
           "new": 0,
           "verified": 0
         }
@@ -236,18 +236,18 @@
     "OpenAI 웹 검색 · 해커톤": {
       "changed": 0,
       "errors": [],
-      "found": 4,
-      "new": 1,
+      "found": 5,
+      "new": 0,
       "queries": {
-        "generative AI LLM agentic AI hackathon apply registration open": {
+        "multimodal AI computer vision speech robotics hackathon register open": {
           "error": null,
-          "found": 4,
-          "new": 1,
-          "verified": 1
+          "found": 5,
+          "new": 0,
+          "verified": 0
         }
       },
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "Threads": {
       "changed": 0,
@@ -258,13 +258,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
+        "\"generative AI\" hackathon": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+        "人工智能 黑客松 报名 数据科学竞赛 截止": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
@@ -280,13 +280,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
+        "\"generative AI\" hackathon": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+        "人工智能 黑客松 报名 数据科学竞赛 截止": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -324,18 +324,18 @@
     "X · SearXNG": {
       "changed": 0,
       "errors": [],
-      "found": 8,
+      "found": 3,
       "new": 0,
       "queries": {
-        "\"AI agent hackathon\" registration": {
+        "\"machine learning\" shared task submission deadline": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+        "人工智能 黑客松 报名 数据科学竞赛 截止": {
           "error": null,
-          "found": 4,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -406,24 +406,24 @@
     "한국어 검색 · SearXNG": {
       "changed": 0,
       "errors": [
-        "URLError"
+        "ValueError (official date evidence needs review)"
       ],
       "found": 12,
-      "new": 1,
+      "new": 0,
       "queries": {
-        "AI 창업 아이디어 경진대회 참가 모집": {
-          "error": null,
-          "found": 4,
-          "new": 1,
-          "verified": 1
-        },
-        "site:ac.kr AI 경진대회 참가팀 모집": {
+        "site:luma.com Seoul AI hackathon registration": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "site:go.kr AI 활용 아이디어 공모전 접수": {
+        "국내 AI 에이전트 바이브코딩 챌린지 참가 모집": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "비전 AI 피지컬 AI 자율주행 경진대회 모집": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -431,7 +431,7 @@
         }
       },
       "successful_jobs": 3,
-      "verified": 1
+      "verified": 0
     },
     "한전KPS 공고": {
       "changed": 0,
@@ -442,5 +442,5 @@
       "verified": 0
     }
   },
-  "verified_today": 71
+  "verified_today": 65
 }
