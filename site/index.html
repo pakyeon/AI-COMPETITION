@@ -63,20 +63,20 @@
 
       <section class="explore" id="explore" aria-labelledby="month">
         <form id="filters" aria-label="대회 필터">
-          <div class="stage-filters" id="stage-filters" role="group" aria-label="일정 구분">
-            <button type="button" data-stage="" aria-pressed="false">전체 일정</button>
-            <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
-            <button type="button" data-stage="application" aria-pressed="false">접수 마감</button>
-            <button type="button" data-stage="submission" aria-pressed="false">제출 마감</button>
-          </div>
           <div class="facets">
+            <label class="facet"><span>일정 종류</span><select id="stage">
+              <option value="">전체 일정</option>
+              <option value="deadlines" selected>전체 마감</option>
+              <option value="application">접수 마감</option>
+              <option value="submission">제출 마감</option>
+            </select></label>
+            <label class="facet"><span>대회 상태</span><select id="status"><option value="">전체</option></select></label>
             <label class="facet"><span>개최 국가</span><select id="country"><option value="">전체</option></select></label>
             <label class="facet"><span>참가 지역</span><select id="eligibility"><option value="">전체</option></select></label>
             <label class="facet"><span>유형</span><select id="kind"><option value="">전체</option></select></label>
             <label class="facet"><span>주제</span><select id="topic"><option value="">전체</option></select></label>
             <label class="facet"><span>방식</span><select id="mode"><option value="">전체</option></select></label>
             <label class="facet"><span>규모</span><select id="scale"><option value="">전체</option></select></label>
-            <label class="facet"><span>대회 상태</span><select id="status"><option value="">전체</option></select></label>
           </div>
           <div class="active-filter-row" id="active-filter-row" hidden>
             <div id="active-filters" class="active-filters" aria-label="선택한 필터"></div>

@@ -1,10 +1,11 @@
 import {
-  zone, stages, milestones, kinds, modes, scales, statuses, eligibilityLabels, topics,
+  zone, milestones, kinds, modes, scales, statuses, eligibilityLabels, topics,
   dayKey, utcDay, utcKey, monthKey, countryName, moveDay, boundary, participation,
   eligibleRegion, eventTopics, eventMilestones, filterEvents, groupByDate, nextMilestone, milestoneTime, matchesStage,
 } from "./event-model.js";
 
 const $ = (id) => document.getElementById(id);
+const stageFilter = $("stage");
 const fields = {
   status: { ...statuses, closed: "접수 종료" },
   kind: kinds, topic: Object.fromEntries(Object.entries(topics).map(([key, [label]]) => [key, label])),
@@ -32,6 +33,9 @@ const selected = validDay(params.get("date")) ? params.get("date") : current;
 const initialStage = params.get("stage");
 const initialView = views.includes(params.get("view")) ? params.get("view") : "timeline";
 const defaultStage = (view) => view === "list" ? "" : "deadlines";
+const requestedStage = ["all", "event"].includes(initialStage) ? "" : initialStage;
+stageFilter.value = [...stageFilter.options].some((option) => option.value === requestedStage)
+  ? requestedStage : defaultStage(initialView);
 const compact = matchMedia("(max-width: 720px)");
 const state = {
   events: [],
@@ -40,8 +44,6 @@ const state = {
   current,
   selected,
   view: initialView,
-  stage: ["all", "event"].includes(initialStage) ? "" : initialStage === "deadlines" || Object.hasOwn(stages, initialStage)
-    ? initialStage : defaultStage(initialView),
 };
 let openTooltip;
 let tooltipNumber = 0;
@@ -94,7 +96,7 @@ function syncLocation() {
     view: state.view === "timeline" ? "" : state.view,
     date: state.selected === state.current ? "" : state.selected,
     from: "",
-    stage: state.stage === defaultStage(state.view) ? "" : state.stage || "all",
+    stage: stageFilter.value === defaultStage(state.view) ? "" : stageFilter.value || "all",
     q: $("search").value.trim(),
     sort: $("sort").value === "next" ? "" : $("sort").value,
   };
@@ -168,21 +170,21 @@ function eventButton(event, className) {
 }
 
 function renderActiveFilters() {
-  const active = Object.keys(fields).filter((name) => $(name).value);
-  const hasStageFilter = state.stage !== defaultStage(state.view);
-  $("active-filter-row").hidden = !active.length && !hasStageFilter && !$("search").value.trim();
-  $("active-filters").replaceChildren(...active.map((name) => {
-    const label = $(name).selectedOptions[0].textContent;
+  const active = Object.keys(fields).map($).filter((select) => select.value);
+  if (stageFilter.value !== defaultStage(state.view)) active.unshift(stageFilter);
+  $("active-filter-row").hidden = !active.length && !$("search").value.trim();
+  $("active-filters").replaceChildren(...active.map((select) => {
+    const label = select.selectedOptions[0].textContent;
     const chip = node("button", label + " ×", "filter-chip");
     chip.type = "button";
     chip.setAttribute("aria-label", label + " 필터 해제");
-    chip.addEventListener("click", () => { $(name).value = ""; render(); $(name).focus(); });
+    chip.addEventListener("click", () => {
+      select.value = select === stageFilter ? defaultStage(state.view) : "";
+      render();
+      select.focus();
+    });
     return chip;
   }));
-  for (const button of $("stage-filters").querySelectorAll("button")) {
-    const stage = button.dataset.stage;
-    button.setAttribute("aria-pressed", String(stage === state.stage));
-  }
 }
 
 function dayButton(day, count, className) {
@@ -266,7 +268,7 @@ function emptyDay() {
   return node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "empty-day");
 }
 
-function renderTimeline(groups) {
+function renderTimeline(groups, stage) {
   const byTime = (a, b) => milestoneTime(a) - milestoneTime(b);
   const rows = [...(groups.get(state.selected)?.values() || [])].map(({ event, items }) => ({
     event, items: [...items].sort(byTime),
@@ -279,7 +281,7 @@ function renderTimeline(groups) {
   const eventCount = items.length - deadlineCount - openingCount;
   const counts = [rows.length + "개 대회"];
   if (openingCount) counts.push("접수 시작 " + openingCount + "건");
-  if (deadlineCount || state.stage) counts.push("마감 " + deadlineCount + "건");
+  if (deadlineCount || stage) counts.push("마감 " + deadlineCount + "건");
   if (eventCount) counts.push("행사 일정 " + eventCount + "건");
   $("count").textContent = counts.join(" · ");
   $("timeline").replaceChildren(...(rows.length ? rows.map(timelineRow) : [emptyDay()]));
@@ -436,11 +438,11 @@ function renderCalendar(groups) {
   agenda.scrollTop = scroll;
 }
 
-function renderList(events) {
+function renderList(events, stage) {
   const now = Date.now();
   const rule = $("sort").value;
   const field = rule === "next" || rule === "name" ? "" : rule;
-  const rows = events.map((event) => ({ event, item: nextMilestone(event, now, field, state.stage) }));
+  const rows = events.map((event) => ({ event, item: nextMilestone(event, now, field, stage) }));
   const instant = (item) => item ? milestoneTime(item) : Infinity;
   rows.sort((a, b) => {
     if (rule !== "name") {
@@ -455,7 +457,7 @@ function renderList(events) {
   });
   $("list").replaceChildren(...(rows.length ? rows.map(({ event, item }) => {
     const otherItems = item ? eventMilestones(event).filter((entry) =>
-      entry.day === item.day && entry.field !== item.field && matchesStage(entry.stage, state.stage)) : [];
+      entry.day === item.day && entry.field !== item.field && matchesStage(entry.stage, stage)) : [];
     return rowCard(event, item ? [item, ...otherItems] : [], "list-row");
   }) : [node("p", "선택한 필터에 맞는 대회가 없습니다.", "message")]));
 }
@@ -499,13 +501,14 @@ function render(focusDay = "", calendarId = "mini-days") {
   }
 
   const selectedFilters = Object.fromEntries(Object.keys(fields).map((name) => [name, $(name).value]));
-  const events = filterEvents(state.events, selectedFilters, state.stage, $("search").value, Date.now());
-  const groups = state.view === "list" ? null : groupByDate(events, state.stage);
+  const stage = stageFilter.value;
+  const events = filterEvents(state.events, selectedFilters, stage, $("search").value, Date.now());
+  const groups = state.view === "list" ? null : groupByDate(events, stage);
   if (state.view === "timeline") renderMiniCalendar(groups);
   let count = events.length;
 
   if (state.view === "timeline") {
-    renderTimeline(groups);
+    renderTimeline(groups, stage);
   } else if (state.view === "calendar") {
     const start = monthKey(state.selected) + "-01";
     $("month").textContent = monthFormat.format(utcDay(start));
@@ -515,10 +518,10 @@ function render(focusDay = "", calendarId = "mini-days") {
     $("month").textContent = "전체 기간";
     for (const option of $("sort").options) {
       const milestone = milestones.find(([field]) => field === option.value);
-      option.disabled = Boolean(milestone && !matchesStage(milestone[2], state.stage));
+      option.disabled = Boolean(milestone && !matchesStage(milestone[2], stage));
     }
     if ($("sort").selectedOptions[0]?.disabled) $("sort").value = "next";
-    renderList(events);
+    renderList(events, stage);
   }
   if (state.view !== "timeline") $("count").textContent = count + "개 대회";
   if (focusDay) $(calendarId).querySelector('[data-day="' + focusDay + '"]')?.focus({ preventScroll: true });
@@ -539,7 +542,7 @@ function selectDay(day, calendarId = "") {
 }
 
 function changeView(view) {
-  if (state.stage === defaultStage(state.view)) state.stage = defaultStage(view);
+  if (stageFilter.value === defaultStage(state.view)) stageFilter.value = defaultStage(view);
   state.view = view;
   render();
 }
@@ -568,9 +571,6 @@ for (const prefix of ["", "calendar-"]) {
 for (const button of document.querySelectorAll("button[data-view]")) {
   button.addEventListener("click", () => changeView(button.dataset.view));
 }
-for (const button of $("stage-filters").querySelectorAll("button")) {
-  button.addEventListener("click", () => { state.stage = button.dataset.stage; render(); });
-}
 $("help").addEventListener("click", () => $("guide").showModal());
 $("search").addEventListener("input", () => render());
 $("sort").addEventListener("change", () => render());
@@ -579,7 +579,7 @@ $("filters").addEventListener("input", () => render());
 $("reset").addEventListener("click", () => {
   $("search").value = "";
   for (const name of Object.keys(fields)) $(name).value = "";
-  state.stage = defaultStage(state.view);
+  stageFilter.value = defaultStage(state.view);
   render();
   $("search").focus();
 });
