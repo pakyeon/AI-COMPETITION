@@ -84,5 +84,13 @@
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://www.aicrowd.com/challenges/the-neural-mmo-challenge?utm_source=openai"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.ai-union.kr/registration"
+  },
+  {
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1?utm_source=openai"
   }
 ]

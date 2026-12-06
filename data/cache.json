@@ -408,6 +408,10 @@
       "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
     }
   },
+  "https://event-us.kr/aifestival/event/140805": {
+    "digest": "18402e890ec29ed858b12984c9e1418d6681216823344f8ea0845e2aab977192",
+    "event": null
+  },
   "https://fib-2027.org/wp-content/uploads/2026/11/fib2027_AI-competition_Rules.pdf": {
     "digest": "56ac82534c05bc4ae1da9432913bf04c84258b20f2ca910caff2e4feac65fffb",
     "event": null
@@ -584,6 +588,10 @@
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
+  "https://openai.com/": {
+    "digest": "b592801f26494709296464e9752106ef94af9dcbb095ef28164669fd95c3c8ea",
+    "event": null
+  },
   "https://quantiphy.stanford.edu/competition": {
     "digest": "38e928b6d976f3b0f5e4eb64ced67f26f691ae9a86a35d1716bf8bfbc8ccac88",
     "event": {
@@ -700,6 +708,37 @@
       "title": "Agentic Search over Instruction Trajectories — WSDM Cup 2027"
     }
   },
+  "https://www.2026datacontest.co.kr/": {
+    "digest": "29726023863a3128275d24c07ca18d8c8d6915c639f88a9930587c46d08e039f",
+    "event": {
+      "application_deadline": "2026-05-14T16:00:00+09:00",
+      "application_start": "2026-03-16",
+      "country": "",
+      "eligibility": "Individuals and groups (teams or companies) able to use both employment and labor public data and AI technology; teams must have 2–4 members.",
+      "eligible_regions": "",
+      "event_end": "2026-07-21",
+      "event_start": "2026-03-16",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://www.2026datacontest.co.kr/",
+      "organizer": "고용노동부",
+      "participants": null,
+      "prize": "Awards include prizes of ₩500,000–₩4,000,000, depending on category and award.",
+      "status": "upcoming",
+      "submission_deadline": "2026-05-14T16:00:00+09:00",
+      "title": "제5회 고용노동 공공데이터·AI 활용 공모전"
+    }
+  },
+  "https://www.aclweb.org/portal/content/part-shared-task-parameterized-argumentative-reasoning-eacl2027": {
+    "digest": "88c9cb8057f434b6de1e7ea41cb680bc2c9a07708a83625ec09913b85233fc78",
+    "event": null
+  },
+  "https://www.aclweb.org/portal/taxonomy/term/80": {
+    "digest": "6608a198399329b7eab4a56809c66aff56002ad29fbb6975af5cfa571a181488",
+    "event": null
+  },
   "https://www.aicrowd.com/challenges/hackaprompt-2023": {
     "digest": "ccd22e90fb16a611ebcac27a2a8c77a572689d1f86ff3d28b7efe59372664881",
     "event": null
@@ -743,20 +782,20 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "digest": "50fe8cc3caadfa7f0896925abc26e895eaeaa03aa39a3076b1caf048bb38803b",
+    "digest": "50e4a7f9d6ee02f68760835463a7a36f23b5024273df2bac411a0224f6dbc0e8",
     "event": {
       "application_deadline": "2026-12-09",
       "country": "KR",
-      "eligibility": "인천대학교·울산대학교 재학생 총 40명(대학별 20명, 학과·학년 무관)",
+      "eligibility": "인천대·울산대 재학생 총 40명(대학별 20명, 학과·학년 무관)",
       "eligible_regions": "인천대학교 및 울산대학교 재학생",
       "event_end": "2026-12-24",
       "event_start": "2026-12-22",
       "kind": "hackathon",
       "korea_eligible": true,
-      "location": "머큐어 앰배서더 울산 호텔, 울산, 대한민국",
+      "location": "머큐어 앰배서더 울산 호텔, 울산",
       "mode": "onsite",
       "official_url": "https://www.inu.ac.kr/isis/3538/subview.do",
-      "organizer": "인천대학교·울산대학교",
+      "organizer": "인천대학교·울산대학교 (앵커(RISE)사업단)",
       "participants": 40,
       "prize": "팀당 최대 160만 원",
       "status": "open",
