@@ -261,7 +261,7 @@ select option { background: var(--surface); color: var(--ink); }
 .agenda-card .card-title { font-size: 1.125rem; line-height: 1.3; }
 .agenda-card .card-meta { line-height: 1.4; }
 .agenda-card .card-labels { margin-block-start: var(--space-1); }
-.agenda-card .card-labels :is(.meta-tag, .status-tag) {
+.agenda-card .card-labels .status-tag {
   padding: 0; border: 0; color: var(--quiet); background: none; font-size: 13px; font-weight: 550;
 }
 .agenda-card .status-tag::before {
