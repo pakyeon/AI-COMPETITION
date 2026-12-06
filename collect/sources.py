@@ -8,6 +8,7 @@ import subprocess
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from itertools import islice
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from .network import Page, canonical, request
@@ -102,23 +103,76 @@ def mlh():
             yield {"source": "MLH", "url": row["websiteUrl"], "kind": "hackathon", "discovery_url": official}
 
 
-def listing(feed):
-    raw, final = request(feed["url"])
+def listing_links(feed, final, links):
     host = urlsplit(final).hostname.removeprefix("www.")
     seen = set()
-    for url, text in Page(raw, final).links:
+    for url, text in links:
         parsed = urlsplit(url)
         domain = (parsed.hostname or "").removeprefix("www.")
         if domain != host and not (feed.get("subdomains") and domain.endswith("." + host)):
             continue
-        if not re.search(feed["path"], parsed.path):
+        if not re.search(feed["path"], parsed.path) or (feed.get("ai_title") and not AI.search(text)):
             continue
         url = canonical(url)
         if url not in seen:
             seen.add(url)
             yield {"source": feed["name"], "url": url, "kind": feed.get("kind"), "discovery_url": final}
-    if not seen:
+
+
+def listing(feed):
+    raw, final = request(feed["url"])
+    found = list(listing_links(feed, final, Page(raw, final).links))
+    if not found and feed.get("render"):
+        from .korea import browser_page
+        hosts = {urlsplit(final).hostname, urlsplit(feed["url"]).hostname}
+        _, links = browser_page(final, hosts, feed["render"], link_pattern=feed["path"])
+        found = list(listing_links(feed, final, links))
+    if not found:
         raise ValueError("no matching public event links")
+    yield from found
+
+
+def zindi():
+    # These are the public listing and detail payloads used by the competition pages.
+    index = "https://api.zindi.world/v1/competitions"
+    rows = json.loads(request(index)[0])["data"]
+    failed = []
+    for item in rows[:10]:
+        slug = item["id"]
+        if not re.fullmatch(r"[A-Za-z0-9-]{1,180}", slug) or not item.get("open") or item.get("kind") != "competition":
+            continue
+        if item.get("is_access_restricted") or item.get("secret_code_required"):
+            continue
+        try:
+            row = json.loads(request(f"{index}/{slug}")[0])["data"]
+            if row.get("entries_closed") or row.get("is_access_restricted") or row.get("secret_code_required"):
+                continue
+            deadline = iso(row.get("submissions_closed_at"))
+            if not deadline:
+                failed.append("missing structured submission deadline")
+                continue
+            organization = row.get("organization")
+            if isinstance(organization, dict):
+                organization = organization.get("name")
+            yield {
+                "source": "Zindi",
+                "url": "https://zindi.world/competitions/" + slug,
+                "event": {
+                    "title": row["title"],
+                    "organizer": organization or "",
+                    "kind": "competition",
+                    "mode": "online",
+                    "status": "open",
+                    "application_deadline": iso(row.get("entries_close_at")),
+                    "submission_deadline": deadline,
+                    "participants": row.get("participations_count"),
+                    "prize": re.sub(r"(?<=\d) (?=\d)", ",", row.get("reward") or ""),
+                },
+            }
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            failed.append(f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__)
+    if failed:
+        raise ValueError(f"{len(failed)} Zindi detail responses need review ({', '.join(sorted(set(failed)))})")
 
 
 def drivendata():
@@ -283,6 +337,12 @@ def x_posts(account):
         if row.get("id") and not row.get("url"):
             row["url"] = f"https://x.com/{account}/status/{row['id']}"
     yield from social_records("X", rows, f"https://x.com/{account}")
+
+
+def x_timelines(accounts):
+    # A rate limit applies to the shared anonymous access path. Let the index jobs continue independently.
+    for account in accounts:
+        yield from x_posts(account)
 
 
 def threads_posts(query):

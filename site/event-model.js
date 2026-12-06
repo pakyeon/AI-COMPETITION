@@ -88,8 +88,12 @@ export function eventMilestones(event) {
   return result;
 }
 
+function searchable(text) {
+  return text.normalize("NFKC").toLocaleLowerCase("ko").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
 export function filterEvents(events, filters, stage, query, now) {
-  const words = query.toLocaleLowerCase("ko").trim().split(/\s+/).filter(Boolean);
+  const words = searchable(query).split(" ").filter(Boolean);
   return events.filter((event) => {
     const tags = eventTopics(event);
     const region = eligibleRegion(event);
@@ -105,8 +109,8 @@ export function filterEvents(events, filters, stage, query, now) {
     if (Object.keys(fields).some((key) => filters[key] && filters[key] !== fields[key])) return false;
     if (filters.topic && !(filters.topic === "unknown" ? !tags.length : tags.includes(filters.topic))) return false;
     if (stage && !eventMilestones(event).some((item) => item.stage === stage)) return false;
-    const text = [event.title, event.organizer, event.location, event.source, event.country && countryName(event.country), ...tags.map((topic) => topics[topic][0])]
-      .filter(Boolean).join(" ").toLocaleLowerCase("ko");
+    const text = searchable([event.title, event.organizer, event.location, event.source,
+      event.country && countryName(event.country), ...tags.map((topic) => topics[topic][0])].filter(Boolean).join(" "));
     return words.every((word) => text.includes(word));
   });
 }

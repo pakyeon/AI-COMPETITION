@@ -119,7 +119,7 @@ def indexed(query, day):
         yield {"source": INDEX, "url": url}
 
 
-def browser_page(url, hosts, ready):
+def browser_page(url, hosts, ready, *, link_pattern=None):
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError as exc:
@@ -135,6 +135,11 @@ def browser_page(url, hosts, ready):
                 ) else route.abort())
                 page.goto(url, wait_until="domcontentloaded", timeout=18_000)
                 page.wait_for_function("pattern => new RegExp(pattern, 'm').test(document.body.innerText)", arg=ready, timeout=12_000)
+                if link_pattern:
+                    page.wait_for_function(
+                        """pattern => [...document.links].some(link => new RegExp(pattern).test(new URL(link.href).pathname))""",
+                        arg=link_pattern, timeout=8000,
+                    )
                 content = page.title() + "\n" + page.locator("body").inner_text()
                 links = page.locator("a[href]").evaluate_all("links => links.map(a => [a.href, a.innerText])")
             finally:

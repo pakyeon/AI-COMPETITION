@@ -24,7 +24,7 @@ DATE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "ev
 LABELS = {"hackathon", "competition", "challenge"}
 MODES = {"online", "onsite", "hybrid", "unknown"}
 STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
-DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES
+DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES | {"DACON"}
 
 
 def today():
@@ -198,13 +198,14 @@ def source_jobs(config, day, smoke):
             query = template.format(year=day.year, month=day.month)
             jobs.append((korea.INDEX, lambda query=query: korea.indexed(query, day), query))
     jobs.append(("EvalAI", lambda: sources.evalai(day), ""))
+    jobs.append(("Zindi", sources.zindi, ""))
     if os.getenv("KAGGLE_API_TOKEN"):
         jobs.append(("Kaggle", sources.kaggle, ""))
     for feed in config["feeds"]:
         if feed["name"] != "DrivenData":
             jobs.append((feed["name"], lambda feed=feed: sources.listing(feed), ""))
-    for account in config["x_accounts"]:
-        jobs.append(("X", lambda account=account: sources.x_posts(account), ""))
+    if config["x_accounts"]:
+        jobs.append(("X", lambda: sources.x_timelines(config["x_accounts"]), ""))
     for account in config["instagram_accounts"]:
         if os.getenv("ENABLE_INSTALOADER") == "1":
             jobs.append(("Instagram", lambda account=account: sources.instagram_posts(account), ""))
@@ -262,7 +263,8 @@ def collect_job(job):
 
 def collect_jobs(executor, jobs, stats, candidates):
     for name, found, error, query in executor.map(collect_job, jobs):
-        summary = stats.setdefault(name, {"found": 0, "new": 0, "changed": 0, "verified": 0, "errors": [], "successful_jobs": 0})
+        summary = stats.setdefault(name, {"found": 0, "new": 0, "changed": 0, "verified": 0, "errors": [], "successful_jobs": 0,
+                                          "detail_checks": 0, "detail_deferred": 0, "detail_no_event": 0, "date_review": 0})
         if query:
             summary.setdefault("queries", {})[query] = {"found": len(found), "verified": 0, "new": 0, "error": error}
             found = [{**candidate, "source": name, "keyword": query} for candidate in found]
@@ -278,6 +280,60 @@ def failure(exc):
     return f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__ + (
         f" ({exc})" if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else ""
     )
+
+
+def prioritize_details(discovered, events, day):
+    korean_searches = {korea.INDEX, korea.OPENAI}
+    global_competitions = "OpenAI 웹 검색 · 경진대회"
+    reserve = {korea.INDEX: 1, korea.OPENAI: 1, global_competitions: 2}
+    known_urls = {event["official_url"] for event in events.values()}
+    groups = {}
+    invalid = []
+    direct_urls = set()
+    for candidate in discovered:
+        try:
+            url = canonical(candidate["url"])
+        except ValueError:
+            invalid.append(candidate)
+            continue
+        name = candidate["source"]
+        if name in DOMESTIC_SOURCES - korean_searches:
+            direct_urls.add(url)
+        key = (name, candidate.get("keyword", ""))
+        groups.setdefault(key, []).append({**candidate, "url": url})
+    for key, group in groups.items():
+        if key[0] in reserve:
+            group.sort(key=lambda candidate: (
+                candidate["url"] in known_urls,
+                candidate["url"] in direct_urls,
+            ))
+        elif key[0] in DOMESTIC_SOURCES:
+            group.sort(key=lambda candidate: candidate["url"] in known_urls)
+        elif not key[1]:
+            offset = (day.toordinal() * 3) % len(group)
+            groups[key] = group[offset:] + group[:offset]
+
+    names = list(groups)
+    start = day.toordinal() % max(1, len(names))
+    names = names[start:] + names[:start]
+    ranked = [groups[name][index] for index in range(max(map(len, groups.values()), default=0))
+              for name in names if index < len(groups[name])]
+    priority, direct = [], []
+    selected = set()
+    for candidate in ranked:
+        name = candidate["source"]
+        url = candidate["url"]
+        if url in selected or url in known_urls:
+            continue
+        if reserve.get(name, 0) and url not in direct_urls:
+            priority.append(candidate)
+            reserve[name] -= 1
+        elif name in DOMESTIC_SOURCES - korean_searches and len(direct) < 8:
+            direct.append(candidate)
+        else:
+            continue
+        selected.add(url)
+    return priority + direct, ranked + invalid
 
 
 def work(state_dir, site_dir, smoke=False):
@@ -301,45 +357,7 @@ def work(state_dir, site_dir, smoke=False):
             collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
     structured = [candidate for candidate in candidates if "event" in candidate]
     discovered = [candidate for candidate in candidates if "event" not in candidate]
-    priority = []
-    if ai.key and not smoke:
-        # First cover each reporting channel, then work through their remaining links.
-        korean_searches = {korea.INDEX, korea.OPENAI}
-        direct_urls = {candidate["url"] for candidate in discovered
-                       if candidate["source"] in DOMESTIC_SOURCES - korean_searches}
-        known_urls = {event["official_url"] for event in events.values()}
-        groups = {}
-        for candidate in discovered:
-            key = (candidate["source"], candidate.get("keyword", ""))
-            groups.setdefault(key, []).append(candidate)
-        for key, group in groups.items():
-            if key[0] in DOMESTIC_SOURCES:
-                count = 2 if key[0] in {*korea.PLATFORMS, korea.OPENAI} else 1
-                if key[0] == korean_feeds.NAME_DIRECTORY:
-                    count = 3
-                fresh, known = [], []
-                for candidate in group:
-                    (known if candidate["url"] in known_urls else fresh).append(candidate)
-                if key[0] in korean_searches:
-                    fresh.sort(key=lambda candidate: candidate["url"].split("?", 1)[0].rstrip("/") in direct_urls)
-                priority.extend(fresh[:count])
-                groups[key] = fresh[count:] + known
-            elif key[0] == "OpenAI 웹 검색 · 경진대회":
-                priority.extend(group[:3])
-                groups[key] = group[3:]
-            elif key[0] == "EvalAI":
-                priority.extend(group[:2])
-                groups[key] = group[2:]
-            elif not key[1]:
-                offset = (day.toordinal() * 3) % len(group)
-                groups[key] = group[offset:] + group[:offset]
-        ranked = []
-        names = list(groups)
-        start = day.toordinal() % max(1, len(names))
-        names = names[start:] + names[:start]
-        for index in range(max(map(len, groups.values()), default=0)):
-            ranked.extend(groups[name][index] for name in names if index < len(groups[name]))
-        discovered = ranked
+    priority, discovered = prioritize_details(discovered, events, day) if ai.key and not smoke else ([], discovered)
     prior = [
         {"source": event["source"], "url": event["official_url"], "kind": event["kind"],
          "discovery_url": event.get("discovery_url")}
@@ -375,11 +393,19 @@ def work(state_dir, site_dir, smoke=False):
             if "event" in candidate:
                 event = {**candidate["event"], "official_url": url}
             else:
-                if not ai.key or consumed >= limit or smoke:
+                if not ai.key or smoke:
+                    continue
+                if consumed >= limit:
+                    stats[name]["detail_deferred"] += 1
                     continue
                 consumed += 1
-                event = ai.extract(candidate, cache)
+                stats[name]["detail_checks"] += 1
+                event, unverified = ai.extract(candidate, cache)
+                if unverified:
+                    stats[name]["date_review"] += 1
+                    review.append({"url": url, "fields": unverified, "message": "공고 일정의 근거를 확인해 주세요."})
                 if not event:
+                    stats[name]["detail_no_event"] += 1
                     continue
             event = {**event, "source": name, "discovery_url": candidate.get("discovery_url") or url}
             outcome = merge(events, event, review, day, overrides)
@@ -395,9 +421,7 @@ def work(state_dir, site_dir, smoke=False):
                     row["new"] += int(outcome == "new")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             stats[name]["errors"].append(failure(exc))
-            if isinstance(exc, ValueError) and str(exc) == "official date evidence needs review":
-                review.append({"url": candidate["url"], "message": "공고 일정의 근거를 확인해 주세요."})
-            elif candidate.get("korean_notice") and isinstance(exc, (URLError, TimeoutError)):
+            if candidate.get("korean_notice") and isinstance(exc, (URLError, TimeoutError)):
                 if not isinstance(exc, HTTPError) or exc.code >= 500:
                     if not any(event["official_url"] == url for event in events.values()):
                         review.append({"url": url, "message": "발견한 공식 공고에 접속할 수 없습니다. 원문과 일정을 확인해 주세요."})
@@ -407,9 +431,15 @@ def work(state_dir, site_dir, smoke=False):
         events[event_id]["status"] = event_status(events[event_id], day)
 
     # Hold pending discrepancies across source outages and clear only after a successful refresh or explicit acknowledgement.
-    resolved = set(overrides.get("resolved_review_urls", []))
-    accumulated = {item["url"]: item for item in review_state if item["url"] not in checked and item["url"] not in resolved}
-    accumulated.update({item["url"]: item for item in review if item["url"] not in resolved})
+    resolved = {canonical(url) for url in overrides.get("resolved_review_urls", [])}
+    accumulated = {}
+    for item in review_state + review:
+        url = canonical(item["url"])
+        if url in checked or url in resolved:
+            continue
+        accumulated[url] = {**item, "url": url}
+    # A successful partial extraction can still leave another field unresolved.
+    accumulated.update({item["url"]: item for item in review if "fields" in item and item["url"] not in resolved})
     failure_days = {}
     for name, summary in stats.items():
         if summary["errors"]:

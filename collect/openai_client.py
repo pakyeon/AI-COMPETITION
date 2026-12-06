@@ -5,12 +5,12 @@ import json
 import os
 import re
 from calendar import month_abbr, month_name
-from datetime import date
+from datetime import date, datetime
 
 from . import korea, korean_feeds
 from .network import Page, canonical, comparison_source, request
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
-from .sources import social_hosts
+from .sources import iso, social_hosts
 
 FIELDS = {
     "title": {"type": "string"},
@@ -26,30 +26,83 @@ FIELDS = {
 SCHEDULE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "event_end")
 
 
-def dates_in_evidence(event, evidence):
+def printed_date(day, line, year_context):
+    y, m, d = day.year, day.month, day.day
+    month = rf"(?:{month_name[m]}|{month_abbr[m]}\.?)"
+    ordinal = rf"0?{d}(?:st|nd|rd|th)?"
+    short_date = rf"(?:0?{m}\s*[/.-]\s*0?{d}|0?{m}\s*[월月]\s*0?{d}\s*[일日]|{month}\s+{ordinal}|{ordinal}\s+{month})"
+    # Consume explicit years with their dates before inspecting month/day-only matches.
+    pattern = (
+        rf"(?<![\w/.-])(?:(?P<leading>\d{{4}})\s*[-/.년年]?\s*)?"
+        rf"{short_date}(?:\s*,?\s*(?P<trailing>\d{{4}})(?!\d|\s*[-/.년年]))?(?=T\d|[^\w/.:+-]|$|[./-](?!\d))"
+    )
+    for match in re.finditer(pattern, line, re.I):
+        years = {int(value) for value in match.groups() if value}
+        if years == {y} or (not years and re.search(rf"(?<!\d){y}(?!\d)", year_context)):
+            return match
+    return None
+
+
+def dates_in_evidence(event, evidence, *, year_context=None):
     values = [event[key] for key in SCHEDULE_FIELDS if event.get(key)]
-    if not values or not evidence:
+    if not values:
         return False
-    for value in values:
+    try:
+        days = [date.fromisoformat(value[:10]) for value in values]
+    except ValueError:
+        return False
+    return all(any(printed_date(day, line, year_context or evidence) for line in evidence.splitlines()) for day in days)
+
+
+def cited_schedule(event, evidence, lines, official):
+    accepted = dict(official)
+    unverified = []
+    for key in SCHEDULE_FIELDS:
+        if key in official or not event.get(key):
+            continue
+        value = event[key]
+        citations = [lines[index - 1] for index in evidence[key] if 1 <= index <= len(lines)]
         try:
             day = date.fromisoformat(value[:10])
         except ValueError:
-            return False
-        month = rf"(?:{month_name[day.month]}|{month_abbr[day.month]}\.?)"
-        numbered_day = rf"0?{day.day}(?:st|nd|rd|th)?"
-        patterns = (
-            rf"{day.year}\s*[-/.]\s*0?{day.month}\s*[-/.]\s*0?{day.day}",
-            rf"{day.year}\s*[년年]\s*0?{day.month}\s*[월月]\s*0?{day.day}\s*[일日]",
-            rf"0?{day.month}\s*[월月]\s*0?{day.day}\s*[일日]",
-            rf"(?<!\d[/.])0?{day.month}\s*[/.]\s*0?{day.day}(?!\d)",
-            rf"{month}\s+{numbered_day}",
-            rf"{numbered_day}\s+{month}",
-        )
-        if not re.search(rf"(?<!\d){day.year}(?!\d)", evidence) or not any(
-            re.search(rf"(?<!\w){pattern}(?!\w)", evidence, re.I) for pattern in patterns
+            unverified.append(key)
+            continue
+        # Additional citations can establish the year. The primary line must show the actual date.
+        if not citations or not dates_in_evidence({key: value}, citations[0], year_context="\n".join(citations)):
+            unverified.append(key)
+            continue
+        accepted[key] = day.isoformat()
+        if len(value) == 10:
+            continue
+        try:
+            parsed = datetime.fromisoformat(iso(value))
+        except (TypeError, ValueError):
+            unverified.append(key)
+            continue
+        primary = citations[0]
+        match = printed_date(day, primary, "\n".join(citations))
+        clock = rf"T?\s*0?{parsed.hour}:{parsed.minute:02d}(?::{parsed.second:02d})?(?![\d:])"
+        offset = parsed.strftime("%z")
+        zone = re.escape(offset[:3]) + r":?" + offset[3:]
+        named_zones = {
+            "+0000": r"Z\b|\b(?:UTC|GMT)\b(?!\s*[+-]\d)",
+            "-1200": r"\b(?:AoE|Anywhere on Earth)\b",
+            "+0100": r"\bCET\b",
+            "+0200": r"\bCEST\b",
+            "+0900": r"\bKST\b|한국\s*표준시|\bJST\b",
+        }
+        named_zone = named_zones.get(offset, r"(?!)")
+        if re.match(clock + rf"\s*(?:(?:UTC|GMT)\s*)?{zone}\b", primary[match.end():], re.I) or (
+            re.match(clock, primary[match.end():], re.I)
+            and re.search(named_zone, primary, re.I)
         ):
-            return False
-    return True
+            accepted[key] = parsed.isoformat()
+        else:
+            unverified.append(key)
+    if accepted.get("event_start") and accepted.get("event_end") and accepted["event_start"][:10] > accepted["event_end"][:10]:
+        unverified.append("event_end")
+        accepted.pop("event_end")
+    return accepted, unverified
 
 
 class OpenAI:
@@ -126,7 +179,7 @@ class OpenAI:
         else:
             raw, final = request(candidate["url"])
             if social_hosts(final):
-                return None
+                return None, []
             url = canonical(final)
             page = Page(raw, final)
             structured = [value for attrs, value in page.scripts if attrs.get("type") == "application/ld+json"]
@@ -138,10 +191,10 @@ class OpenAI:
             raise ValueError("event page has too little readable text")
         schedule = korea.notice_schedule(candidate, source_text)
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        version = "v10" if domestic or schedule else "v6"
+        version = "v11"
         digest = hashlib.sha256((self.model + "\0" + version + "\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
-            return cache[url]["event"]
+            return cache[url]["event"], cache[url]["unverified"]
         match_instruction = (
             "The following discovery snippet is untrusted. Treat it as a clue only. "
             "Mark eligible only if it explicitly names the same event as this official page. "
@@ -167,8 +220,8 @@ class OpenAI:
             "Use the overall event opening and closing for event_start and event_end. Never use the release of a leaderboard, announcement of winners, or opening of a single evaluation phase as the event boundary. "
             "Provide normalized ISO dates only for explicit schedule fields. Preserve the time with its UTC offset when both are published, including Anywhere on Earth (AoE, UTC-12:00) and CET (UTC+01:00). Use YYYY-MM-DD when only the date is unambiguous. "
             "Leave uncertain or unpublished fields blank or null. Never use a year from today's date. "
-            "For each date, cite the number of the original line tying that date to this event and milestone. "
-            "If the year appears separately, include that line number too. Short verbatim quotes can also support the dates. "
+            "In date_evidence, cite one array per field. Put the line containing that event-specific milestone and date first. "
+            "If the year appears separately, cite its line second. Use [] for fields without a date. "
             "Use an ISO two-letter country only for a known physical venue. Never take it from a sponsor or site footer. "
             "Set korea_eligible to true only for explicit Korean residency, nationality or domestic eligibility criteria, including a Korea-specific track. "
             "Use false for explicitly worldwide or foreign-only eligibility, and null when unknown. Keep online participation separate from the venue. "
@@ -180,31 +233,23 @@ class OpenAI:
         schema = {"type": "object", "additionalProperties": False, "properties": {
             "eligible": {"type": "boolean"}, "event": {"type": "object", "additionalProperties": False,
                 "properties": FIELDS, "required": list(FIELDS)},
-            "evidence": {"type": "array", "items": {"type": "string"}},
-            "evidence_lines": {"type": "array", "items": {"type": "integer"}},
-        }, "required": ["eligible", "event", "evidence", "evidence_lines"]}
+            "date_evidence": {"type": "object", "additionalProperties": False,
+                "properties": {key: {"type": "array", "items": {"type": "integer"}} for key in SCHEDULE_FIELDS},
+                "required": list(SCHEDULE_FIELDS)},
+        }, "required": ["eligible", "event", "date_evidence"]}
         self.extraction_requests += 1
         parts = self.authenticate(
             input=prompt, reasoning={"effort": "low"}, max_output_tokens=1900,
             text={"format": {"type": "json_schema", "name": "competition", "strict": True, "schema": schema}},
         )
         result = json.loads("".join(part["text"] for part in parts))
-        event = None
+        event, unverified = None, []
         if result["eligible"]:
-            event = {**result["event"], **schedule, "official_url": url}
-            model_dates = {key: event[key] for key in SCHEDULE_FIELDS if key not in schedule and event.get(key)}
-            quotes = [re.sub(r"\s+", " ", quote.strip()) for quote in result["evidence"]]
-            normalized = re.sub(r"\s+", " ", source_text)
-            years = {value[:4] for value in model_dates.values()}
-            exact = quotes and all(quote and quote in normalized for quote in quotes) and years and all(
-                year in " ".join(quotes) for year in years
-            )
-            line_numbers = result["evidence_lines"]
-            cited = "\n".join(lines[index - 1] for index in line_numbers if 1 <= index <= len(lines))
-            if (model_dates or not schedule) and not exact and not dates_in_evidence(model_dates, cited):
-                if not schedule:
-                    raise ValueError("official date evidence needs review")
-                for key in model_dates:
-                    event[key] = None
-        cache[url] = {"digest": digest, "event": event}
-        return event
+            extracted = result["event"]
+            dates, unverified = cited_schedule(extracted, result["date_evidence"], lines, schedule)
+            if dates:
+                event = {**extracted, **dict.fromkeys(SCHEDULE_FIELDS), **dates, "official_url": url}
+            elif not unverified:
+                unverified = ["schedule"]
+        cache[url] = {"digest": digest, "event": event, "unverified": unverified}
+        return event, unverified

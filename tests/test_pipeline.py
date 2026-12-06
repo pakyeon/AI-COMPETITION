@@ -3,9 +3,9 @@ import json
 from datetime import date
 from unittest.mock import patch
 
-from collect import sources
-from collect.openai_client import dates_in_evidence
-from collect.pipeline import event_status, merge, normalize, rotating, scale
+from collect import korea, sources
+from collect.openai_client import SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
+from collect.pipeline import event_status, merge, normalize, prioritize_details, rotating, scale
 
 
 class PipelineTests(unittest.TestCase):
@@ -80,6 +80,44 @@ class PipelineTests(unittest.TestCase):
         event = {"application_deadline": "2026-12-14", "submission_deadline": "2027-01-15"}
         self.assertTrue(dates_in_evidence(event, "Registration: December 14th, 2026\n2027年1月15日 提出締切"))
         self.assertFalse(dates_in_evidence(event, "Registration: December 14th, 2026\nJanuary 16, 2027"))
+
+    def test_independent_dates_and_offset_from_primary_line(self):
+        event = {"application_deadline": "2026-12-14T18:00:00+09:00",
+                 "submission_deadline": "2027-01-15", "event_start": "2026-12-14T17:00:00+09:00"}
+        lines = ["접수 마감 2026.12.14 18:00 KST", "제출 마감 2027년 1월 16일",
+                 "행사: 2026-12-14T17:00:00+02:00", "자료 갱신: 2026년 12월"]
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_deadline=[1, 4], submission_deadline=[2], event_start=[3])
+        verified, review = cited_schedule(event, citations, lines, {})
+        self.assertEqual(verified, {"application_deadline": "2026-12-14T18:00:00+09:00",
+                                    "event_start": "2026-12-14"})
+        self.assertEqual(review, ["submission_deadline", "event_start"])
+
+    def test_search_lanes_reserve_distinct_fresh_urls(self):
+        direct = [{"source": "DACON", "url": f"https://dacon.io/competitions/official/{i}"} for i in range(12)]
+        discovery = [
+            {"source": korea.INDEX, "url": direct[0]["url"] + "?utm_source=search"},
+            {"source": korea.INDEX, "url": "https://example.ac.kr/ai-entry?utm_source=search"},
+            {"source": korea.OPENAI, "url": "https://example.ac.kr/ai-entry"},
+            {"source": korea.OPENAI, "url": "https://example.go.kr/contest"},
+            {"source": "OpenAI 웹 검색 · 경진대회", "url": "https://example.org/challenge"},
+        ]
+        priority, _ = prioritize_details(direct + discovery, {}, self.day)
+        self.assertEqual({item["url"] for item in priority[:3]}, {
+            "https://example.org/challenge", "https://example.go.kr/contest", "https://example.ac.kr/ai-entry",
+        })
+        self.assertEqual(sum(item["source"] == "DACON" for item in priority), 8)
+
+    def test_zindi_uses_submission_close_and_skips_restricted_competitions(self):
+        row = {"id": "public", "kind": "competition", "open": True,
+               "title": "Model Challenge", "organization": "Example University",
+               "submissions_closed_at": "2026-12-13T21:30:00Z", "end_time": "2026-12-13T22:00:00Z"}
+        index = {"data": [row, {**row, "id": "private", "is_access_restricted": True}]}
+        with patch.object(sources, "request", side_effect=[(json.dumps(index), ""), (json.dumps({"data": row}), "")]) as request:
+            items = list(sources.zindi())
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(items[0]["event"]["submission_deadline"], "2026-12-13T21:30:00+00:00")
+        self.assertEqual(items[0]["event"]["organizer"], "Example University")
 
 
 if __name__ == "__main__":

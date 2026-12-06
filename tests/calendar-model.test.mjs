@@ -40,3 +40,10 @@ test("a day counts an event once and keeps its different deadlines", () => {
   assert.deepEqual(day.get(event.id).items.map((item) => item.stage), ["application", "submission"]);
   assert.equal(groupByDate([event], "event").size, 0);
 });
+
+test("search handles full-width text and differences in punctuation", () => {
+  const event = { id: "example", title: "K-water AI·데이터 경진대회" };
+  assert.deepEqual(filterEvents([event], {}, "", "Ｋ water ＡＩ 데이터", now), [event]);
+  assert.deepEqual(filterEvents([event], {}, "", "K-WATER AI", now), [event]);
+  assert.deepEqual(filterEvents([event], {}, "", "K-water 로봇", now), []);
+});
