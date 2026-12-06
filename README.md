@@ -4,8 +4,6 @@
 
 **[캘린더 열기](https://pakyeon.github.io/AI-COMPETITION/)** · [공고 제보하기](https://github.com/pakyeon/AI-COMPETITION/issues/new)
 
-[![AI 대회 캘린더의 타임라인과 검색·필터 화면](docs/assets/calendar-preview.webp)](https://pakyeon.github.io/AI-COMPETITION/)
-
 ## 일정 찾기
 
 | 하고 싶은 일 | 보기 |
@@ -25,4 +23,3 @@
 
 - [공개 일정 데이터](site/events.json)
 - [최근 수집 결과](data/report.json) · [검토 중인 공고](data/review.json)
-- [수집·배포·복구 방법](docs/operations.md) · [개선 계획](docs/2026-12-06-improvement-plan.md) · [디자인 레퍼런스](docs/design-references.md)
