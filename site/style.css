@@ -246,12 +246,11 @@ select option { background: var(--surface); color: var(--ink); }
 #agenda-items:focus-visible { outline-offset: -3px; border-radius: 0 0 11px 11px; }
 .event-card { position: relative; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: start; }
 .event-card:hover { background: var(--section); border-color: var(--outline); }
-.event-card.agenda-card { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
-.agenda-card .card-text { align-self: start; padding-block-start: var(--space-1); }
+.event-card.agenda-card { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
 .agenda-card .meta-column, .agenda-card .info-group { flex-direction: column; flex-wrap: nowrap; }
-.agenda-card .meta-column { justify-content: center; gap: var(--space-1); }
-.agenda-card .info-group + .info-group { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: var(--space-1); }
-.agenda-card .info-button { width: 32px; height: 28px; }
+.agenda-card .meta-column { justify-content: center; gap: 0; }
+.agenda-card .info-group + .info-group { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); }
+.agenda-card .info-button { width: 28px; height: 24px; }
 .agenda-card .timeline-icon { width: 16px; height: 16px; stroke-width: 1.8; }
 .event-card .status-tag { background: var(--control); border: 0; padding: 2px 6px; font-size: 12px; }
 .card-labels, .detail-tags { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
@@ -292,6 +291,8 @@ footer { display: flex; justify-content: space-between; gap: var(--space-2); pad
 }
 
 @media (pointer: coarse) {
+  .agenda-card .meta-column { display: grid; grid-template-columns: repeat(2, auto); }
+  .agenda-card .info-group { display: contents; }
   .agenda-card .info-button { width: 44px; height: 44px; }
 }
 
