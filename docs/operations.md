@@ -23,6 +23,14 @@
 - `data/review.json`은 일정 근거가 부족하거나 공식 공고에 접속할 수 없는 새 후보의 주소를 유지합니다. `config/overrides.json`의 `aliases`에 `"공식 URL": "기존 이벤트 ID"`를 추가하면 동일 대회로 연결합니다. `events`에 `"이벤트 ID": {"submission_deadline": "2027-01-31"}`처럼 확인한 필드를 추가하면 이후 자동 갱신에도 적용됩니다. 확인을 마친 주소는 `resolved_review_urls` 배열에 기록합니다.
 - 대회 규모는 공개 참가 등록 수 또는 USD 상금을 기준으로 합니다. 1,000명 또는 $50,000 이상은 대규모, 100명 또는 $5,000 이상은 중규모입니다. 공개 기준이 그보다 낮으면 소규모이며, 사용할 수 있는 수치가 없으면 미공개입니다. 다른 통화로 공고된 상금은 원문으로 보여줍니다.
 
+## 대표 이미지
+
+- 매일 일정 수집 뒤 공식 공고 최대 24곳에서 대회별 이미지를 찾습니다. Devpost는 행사 상세 이미지, AI Factory와 Zindi는 대회명과 일치하는 공유 이미지를 확인합니다. 공고 본문과 포스터 첨부, 대회 전용 사이트로 연결되는 대학·공공기관 공고도 확인합니다.
+- 후보가 모호하면 GPT-6 Luna로 이미지·PDF 앞 3쪽을 비교합니다. 읽을 후보가 없으면 주최 측 공개 페이지에서 추가 근거를 찾습니다. 운영 한도는 KST 기준 하루 5회이며 한 공고에서 한 번만 호출합니다. 내용이 같으면 결과를 재사용합니다. 한도 이월과 API 오류는 재시도하고 공개 공고 접속이 일시적으로 실패하면 마지막으로 찾은 후보를 유지합니다.
+- 후보와 출처는 `data/posters.json`에 기록됩니다. 재게시를 허용한 파일은 [config/poster-permissions.json](../config/poster-permissions.json)에 대회 ID별로 `url`(공개 원본), `source`(공고), `rights`(재게시 근거 문서), `credit`(표시할 출처)을 등록합니다. PDF 포스터에는 `page`(1부터 시작)를 추가합니다. 변환을 허용하는 조건에서 WebP로 저장합니다. 등록을 삭제하면 다음 이미지 작업에서 공개 파일도 제거됩니다.
+- 오른쪽 상세 영역은 승인된 포스터를 클릭하면 확대해서 보여줍니다. 게시할 포스터가 없으면 대회의 기술 주제나 유형을 반영한 캘린더 표지를 표시합니다. 휴대폰에서는 대회 행을 눌러 같은 내용을 엽니다.
+- **Actions → AI competition calendar → Run workflow → posters**로 이미지 작업만 재실행할 수 있습니다. 작업 요약에 찾은 후보와 실제 AI 호출 및 게시 건수가 표시됩니다.
+
 ## 배포 실패 확인
 
 Actions에서 단계가 시작되기 전에 실패하면 실행 페이지의 **Annotations**를 먼저 확인합니다. GitHub 계정 결제 문제로 실행이 잠긴 경우 소유자 계정의 **Billing and licensing**에서 잠금을 해결한 다음, Pages 출처와 시크릿을 확인하고 `refresh`를 다시 실행합니다.
@@ -30,7 +38,9 @@ Actions에서 단계가 시작되기 전에 실패하면 실행 페이지의 **A
 ## 로컬 확인
 
 ```sh
+python -m pip install -r collect/poster-requirements.txt
 python -m collect.pipeline --smoke
+python -m collect.posters --budget 0
 python -m collect.verify site/events.json
 python -m unittest discover -s tests
 node --test tests/calendar-model.test.mjs

@@ -72,7 +72,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def request(url, *, payload=None, headers=None, timeout=12):
+def request(url, *, payload=None, headers=None, timeout=12, binary=False):
     public(url)
     request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json,text/html;q=0.9"}
     if headers:
@@ -93,6 +93,8 @@ def request(url, *, payload=None, headers=None, timeout=12):
             raise ValueError("response exceeds size limit")
         if not raw.strip():
             raise ValueError(f"empty response (HTTP {response.status})")
+        if binary:
+            return raw, response.url
         return raw.decode(response.headers.get_content_charset() or "utf-8", "replace"), response.url
 
 
@@ -104,6 +106,8 @@ class Page(HTMLParser):
         self.link_actions = []
         self.text = []
         self.scripts = []
+        self.metadata = {}
+        self.images = []
         self._link = None
         self._script = None
         self._ignored = None
@@ -111,6 +115,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta" and (key := attrs.get("property") or attrs.get("name")) and attrs.get("content"):
+            self.metadata.setdefault(key.lower(), []).append(attrs["content"])
+        if tag == "img" and (src := attrs.get("data-src") or attrs.get("src")):
+            self.images.append((urljoin(self.url, src), attrs.get("alt", "")))
         if tag == "a" and attrs.get("href"):
             self._link = [urljoin(self.url, attrs["href"]), [], attrs.get("onclick")]
         if tag in {"script", "style", "noscript"}:

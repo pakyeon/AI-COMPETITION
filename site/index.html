@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 마감, 제출 마감, 행사 일정을 한곳에서 확인하세요.">
-  <meta name="theme-color" content="#f6f7f1">
+  <meta name="theme-color" content="#f2f5fa">
   <title>AI 대회 캘린더</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./calendar.js" type="module"></script>
@@ -21,9 +21,8 @@
   <main class="frame">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <h1 id="page-title">AI 해커톤과<br><span>경진대회</span></h1>
+        <h1 id="page-title">AI 해커톤과 경진대회</h1>
         <p>전 세계 AI 대회의 접수·제출 마감과 행사 일정을 한곳에서 확인하세요.</p>
-        <a class="hero-link" href="#explore">일정 탐색 <span aria-hidden="true">↓</span></a>
       </div>
       <section id="deadline-board" class="deadline-board" aria-labelledby="deadline-title">
         <h2 id="deadline-title"><span class="signal" aria-hidden="true"></span>다가오는 접수 마감</h2>
@@ -35,7 +34,7 @@
       <header class="explore-head">
         <h2 id="explore-title">대회 일정</h2>
         <div class="segmented" aria-label="보기 방식">
-          <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">타임라인</button>
+          <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">일정표</button>
           <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false">달력</button>
           <button id="list-view" type="button" data-view="list" aria-pressed="false">목록</button>
         </div>
@@ -95,7 +94,19 @@
 
       <div id="loading" class="message state-message" role="status">일정을 불러오는 중입니다.</div>
       <div id="load-error" class="message state-message" role="alert" hidden>대회 일정을 불러오지 못했습니다. <button id="retry" class="text-button" type="button">다시 시도</button></div>
-      <div id="timeline" class="timeline" aria-label="날짜별 타임라인" hidden></div>
+      <div id="day-browser" class="day-browser" hidden>
+        <section class="day-program" aria-labelledby="program-title">
+          <header class="program-head">
+            <div><h3 id="program-title"></h3><p id="program-count" role="status"></p></div>
+            <div class="segmented program-order" aria-label="하루 일정 정렬">
+              <button type="button" data-order="kind" aria-pressed="true">유형별</button>
+              <button type="button" data-order="time" aria-pressed="false">시간순</button>
+            </div>
+          </header>
+          <div id="timeline" aria-label="선택일의 모든 대회"></div>
+        </section>
+        <aside id="preview-panel" class="preview-panel" aria-label="선택한 대회 상세"></aside>
+      </div>
       <div id="calendar-workspace" class="calendar-workspace" hidden>
         <section id="calendar" class="calendar" aria-label="월간 달력">
           <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -115,12 +126,17 @@
   </main>
 
   <dialog id="detail" aria-labelledby="detail-title">
-    <div class="detail-head"><div id="detail-type" class="detail-tags"></div><form method="dialog"><button class="icon close" aria-label="상세 닫기">×</button></form></div>
-    <h2 id="detail-title"></h2>
-    <p id="detail-host" class="detail-host"></p>
-    <section id="detail-schedule" class="detail-schedule" aria-label="주요 일정"></section>
-    <dl id="detail-fields"></dl>
-    <div id="detail-links" class="links"></div>
+    <div class="detail-head"><form method="dialog"><button class="icon close" aria-label="상세 닫기">×</button></form></div>
+    <div id="modal-content"></div>
   </dialog>
+  <template id="event-detail">
+    <div class="detail-tags" data-detail="type"></div>
+    <h2 data-detail="title"></h2>
+    <p class="detail-host" data-detail="host"></p>
+    <figure class="poster" data-detail="poster"></figure>
+    <section class="detail-schedule" data-detail="schedule" aria-label="주요 일정"></section>
+    <dl data-detail="fields"></dl>
+    <div class="links" data-detail="links"></div>
+  </template>
 </body>
 </html>

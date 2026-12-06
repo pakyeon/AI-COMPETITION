@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Run the full daily refresh or publish the current catalogue
+        description: Refresh all data, check posters, or publish the current catalogue
         type: choice
-        options: [refresh, deploy]
+        options: [refresh, posters, deploy]
         default: refresh
   push:
     branches: [main]
@@ -22,7 +22,7 @@ permissions: {}
 
 jobs:
   collect:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && github.ref_name == github.event.repository.default_branch)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'deploy' && github.ref_name == github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 24
     permissions:
@@ -36,11 +36,13 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/setup-go@v6
+        if: inputs.mode != 'posters'
         with:
           go-version: '1.26.5'
           cache: false
         continue-on-error: true
       - name: Install pinned public social search tools
+        if: inputs.mode != 'posters'
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/calendar-bin"
@@ -50,10 +52,11 @@ jobs:
           GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/threads-cli/cmd/th@cbf00eb0f68e49f95cc315c9379b4287697ea81d || status=1
           exit "$status"
       - name: Install optional Instagram profile reader
-        if: vars.ENABLE_INSTALOADER == '1'
+        if: inputs.mode != 'posters' && vars.ENABLE_INSTALOADER == '1'
         continue-on-error: true
         run: python -m pip install 'instaloader==4.15'
       - name: Install public Korean event page renderer
+        if: inputs.mode != 'posters'
         continue-on-error: true
         run: |
           python -m pip install 'playwright==1.62.0'
@@ -61,6 +64,7 @@ jobs:
             python -m playwright install --with-deps chromium
           fi
       - name: Start runner-local SearXNG
+        if: inputs.mode != 'posters'
         continue-on-error: true
         env:
           SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
@@ -87,8 +91,9 @@ jobs:
           done
           echo "::warning::SearXNG did not start. The run can use OpenAI discovery within its normal request limit."
           exit 1
-      - name: Refresh and validate catalogue
+      - name: Refresh catalogue
         id: refresh
+        if: inputs.mode != 'posters'
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -98,19 +103,34 @@ jobs:
           ENABLE_INSTALOADER: ${{ vars.ENABLE_INSTALOADER }}
         run: |
           python -m collect.pipeline
-          python -m collect.verify site/events.json
+      - name: Check official poster candidates and publish approved files
+        id: posters
+        if: inputs.mode == 'posters' || steps.refresh.outcome == 'success'
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: |
+          set -o pipefail
+          python -m pip install -r collect/poster-requirements.txt
+          echo '### 대회 대표 이미지' >> "$GITHUB_STEP_SUMMARY"
+          python -m collect.posters | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Verify catalogue and poster files
+        id: verify
+        if: (inputs.mode == 'posters' && steps.posters.outcome == 'success') || steps.refresh.outcome == 'success'
+        run: python -m collect.verify site/events.json
       - name: Append run summary
-        if: always()
+        if: always() && inputs.mode != 'posters'
         run: python -m collect.operations summary >> "$GITHUB_STEP_SUMMARY"
       - name: Persist catalogue and operations state
         id: commit
-        if: steps.refresh.outcome == 'success'
+        if: steps.verify.outcome == 'success'
         env:
           TARGET_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- site/events.json data/cache.json data/review.json data/report.json
+          git add -A -- site data
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh AI competition calendar'
             git push origin "HEAD:$TARGET_BRANCH"
@@ -118,12 +138,12 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Update operations issue
         continue-on-error: true
-        if: always() && hashFiles('data/report.json') != ''
+        if: always() && inputs.mode != 'posters' && hashFiles('data/report.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m collect.operations issue
       - name: Flag a failed refresh
-        if: steps.refresh.outcome != 'success'
+        if: steps.verify.outcome != 'success'
         run: exit 1
 
   deploy:
