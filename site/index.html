@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 및 제출 마감을 한국 시간으로 확인하세요.">
-  <meta name="theme-color" content="#101318">
+  <meta name="theme-color" content="#f5f5f7">
   <title>마감 시보 · AI 대회 캘린더</title>
   <link rel="icon" href="./art/brand.webp" type="image/webp">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="./style.css">
+  <script src="./theme.js"></script>
   <script src="./calendar.js" type="module"></script>
 </head>
 <body>
@@ -19,34 +20,35 @@
       <nav class="header-nav" aria-label="주 메뉴">
         <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">캘린더</button>
         <button id="list-view" type="button" data-view="list" aria-pressed="false">대회 탐색</button>
-        <button id="topic-nav" type="button">주제별</button>
-        <button id="country-nav" type="button">국가별</button>
         <button id="help" type="button" aria-haspopup="dialog">가이드</button>
       </nav>
-      <label class="header-search"><img src="./art/search.svg" width="19" height="19" alt=""><span class="visually-hidden">대회 검색</span><input id="search" type="search" placeholder="대회명, 주제, 키워드 검색" autocomplete="off"></label>
+      <label class="header-search"><span class="glyph glyph-search" aria-hidden="true"></span><span class="visually-hidden">대회 검색</span><input id="search" type="search" placeholder="대회명, 주제, 키워드 검색" autocomplete="off"></label>
+      <button id="theme-toggle" class="icon theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
+        <span class="glyph glyph-sun" aria-hidden="true"></span>
+        <span class="glyph glyph-moon" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="frame intro-copy">
-        <p class="hero-kicker">AI COMPETITION CALENDAR</p>
         <div class="hero-title">
           <h1 id="page-title">마감 시보</h1>
-          <p>AI 경진대회와 해커톤의<br>접수·제출 마감을 한눈에</p>
+          <p>AI 경진대회와 해커톤의<br> 접수·제출 마감을 한눈에</p>
         </div>
       </div>
     </section>
 
-    <div class="frame workspace">
-      <aside class="month-rail" aria-label="날짜 선택">
+    <div id="workspace" class="frame workspace" data-view="timeline">
+      <aside id="month-rail" class="month-rail" aria-label="날짜 선택">
         <details id="date-picker" open>
           <summary><span id="picker-label">날짜 선택</span></summary>
           <div class="rail-heading">
             <h2 id="mini-month" aria-live="polite"></h2>
             <div class="rail-controls">
-              <button id="prev" type="button" class="icon previous" aria-label="이전 달"><img src="./art/caret.svg" width="18" height="18" alt=""></button>
-              <button id="next" type="button" class="icon" aria-label="다음 달"><img src="./art/caret.svg" width="18" height="18" alt=""></button>
+              <button id="prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+              <button id="next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
             </div>
           </div>
           <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -63,6 +65,7 @@
         <form id="filters" aria-label="대회 필터">
           <div class="filter-toolbar">
             <div class="stage-filters" id="stage-filters" aria-label="일정 구분">
+              <button type="button" data-stage="" aria-pressed="false" hidden>전체 일정</button>
               <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
               <button type="button" data-stage="application" aria-pressed="false">접수</button>
               <button type="button" data-stage="submission" aria-pressed="false">제출</button>

@@ -26,6 +26,8 @@ function validDay(value) {
 const current = dayKey(Date.now());
 const selected = validDay(params.get("date")) ? params.get("date") : current;
 const initialStage = params.get("stage");
+const initialView = views.includes(params.get("view")) ? params.get("view") : "timeline";
+const defaultStage = (view) => view === "list" ? "" : "deadlines";
 const compact = matchMedia("(max-width: 720px)");
 const state = {
   events: [],
@@ -33,9 +35,13 @@ const state = {
   failed: false,
   current,
   selected,
-  view: views.includes(params.get("view")) ? params.get("view") : "timeline",
-  stage: initialStage === "all" ? "" : Object.hasOwn(stages, initialStage) ? initialStage : "deadlines",
+  view: initialView,
+  stage: initialStage === "all" ? "" : initialStage === "deadlines" || Object.hasOwn(stages, initialStage)
+    ? initialStage : defaultStage(initialView),
 };
+let openTooltip;
+const stageIcons = { application: "tray", submission: "upload-simple", event: "calendar-blank" };
+const modeIcons = { online: "monitor", onsite: "map-pin", hybrid: "devices" };
 
 function node(tag, text = "", className = "") {
   const element = document.createElement(tag);
@@ -81,7 +87,7 @@ function syncLocation() {
     view: state.view === "timeline" ? "" : state.view,
     date: state.selected === state.current ? "" : state.selected,
     from: "",
-    stage: state.stage === "deadlines" ? "" : state.stage || "all",
+    stage: state.stage === defaultStage(state.view) ? "" : state.stage || "all",
     q: $("search").value.trim(),
     sort: $("sort").value === "next" ? "" : $("sort").value,
   };
@@ -156,7 +162,7 @@ function eventButton(event, className) {
 
 function renderActiveFilters() {
   const active = Object.keys(fields).filter((name) => $(name).value);
-  $("active-filter-row").hidden = !active.length && state.stage === "deadlines" && !$("search").value.trim();
+  $("active-filter-row").hidden = !active.length && state.stage === defaultStage(state.view) && !$("search").value.trim();
   $("active-filters").replaceChildren(...active.map((name) => {
     const label = $(name).selectedOptions[0].textContent;
     const chip = node("button", label + " ×", "filter-chip");
@@ -166,7 +172,10 @@ function renderActiveFilters() {
     return chip;
   }));
   for (const button of $("stage-filters").querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.stage === state.stage));
+    const stage = button.dataset.stage;
+    button.setAttribute("aria-pressed", String(stage === state.stage));
+    if (stage === "") button.hidden = state.view !== "list" && state.stage !== "";
+    if (stage === "deadlines") button.hidden = state.view === "list" && state.stage !== "deadlines";
   }
 }
 
@@ -267,7 +276,7 @@ function renderTimeline(groups) {
 }
 
 function timelineRow({ event, items }) {
-  const row = eventButton(event, "timeline-row");
+  const row = node("article", "", "timeline-row");
   const start = items[0].value;
   const hour = node("span", "", "time-column");
   if (start.length === 10) {
@@ -277,24 +286,71 @@ function timelineRow({ event, items }) {
   }
   const kind = node("span", "", "kind-column");
   kind.append(node("span", event.kind === "competition" ? "경진대회" : kinds[event.kind], "meta-tag"));
-  const eventCell = node("span", "", "event-column");
-  const label = node("strong", event.title, "row-title");
-  const badges = node("span", "", "row-badges");
+  const title = eventButton(event, "row-title");
+  title.textContent = event.title;
+  title.setAttribute("aria-haspopup", "dialog");
+  const metadata = node("div", "", "meta-column");
+  const schedule = node("div", "", "info-group");
+  const facts = node("div", "", "info-group");
   for (const item of items) {
-    const type = item.stage === "application" ? "접수" : item.stage === "submission" ? "제출" : item.label;
-    const suffix = item.value === start ? "" : item.value.length === 10 ? " · 시각 미공개" : " " + clock.format(new Date(item.value));
-    const badge = stageTag(type + suffix, item.stage);
-    badge.setAttribute("aria-label", item.label + suffix);
-    badges.append(badge);
+    const time = item.value.length === 10 ? "시각 미공개" : clock.format(new Date(item.value)) + " KST";
+    schedule.append(infoIcon(event.id, item.field, stageIcons[item.stage], item.label, item.label + " · " + time, true));
   }
-  eventCell.append(label, badges);
-  const metadata = node("span", "", "meta-column");
-  metadata.append(node("span", "규모 " + (scales[event.scale] || "미공개")));
-  if (event.mode && event.mode !== "unknown") metadata.append(node("span", modes[event.mode]));
-  if (event.country) metadata.append(node("span", countryName(event.country)));
-  row.append(hour, kind, eventCell, metadata);
-  row.setAttribute("aria-haspopup", "dialog");
+  facts.append(
+    infoIcon(event.id, "scale", "chart-bar", "대회 규모", scales[event.scale] || "미공개"),
+    infoIcon(event.id, "mode", modeIcons[event.mode] || "question", "참가 방식", modes[event.mode] || "미공개"),
+    infoIcon(event.id, "country", "globe-hemisphere-east", "개최 국가", event.country ? countryName(event.country) : "미공개"),
+  );
+  metadata.append(schedule, facts);
+  row.append(hour, kind, title, metadata);
   return row;
+}
+
+function closeTooltip() {
+  if (!openTooltip) return;
+  openTooltip.hidden = true;
+  openTooltip = null;
+}
+
+function infoIcon(eventId, field, icon, label, text, schedule = false) {
+  const item = node("span", "", "info-item");
+  const trigger = node("button", "", "info-button" + (schedule ? " schedule-icon" : ""));
+  trigger.type = "button";
+  trigger.setAttribute("aria-label", label);
+  const glyph = node("span", "", "glyph glyph-" + icon);
+  glyph.setAttribute("aria-hidden", "true");
+  trigger.append(glyph);
+
+  const tooltip = node("span", text, "info-tooltip");
+  tooltip.id = "info-" + eventId + "-" + field;
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.hidden = true;
+  trigger.setAttribute("aria-describedby", tooltip.id);
+  item.append(trigger, tooltip);
+
+  function show() {
+    if (openTooltip === tooltip) return;
+    closeTooltip();
+    tooltip.style.removeProperty("--tooltip-shift");
+    tooltip.hidden = false;
+    const { left, right } = tooltip.getBoundingClientRect();
+    const edge = document.documentElement.clientWidth - 8;
+    const shift = left < 8 ? 8 - left : right > edge ? edge - right : 0;
+    tooltip.style.setProperty("--tooltip-shift", shift + "px");
+    openTooltip = tooltip;
+  }
+  const hide = () => { if (openTooltip === tooltip) closeTooltip(); };
+  item.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") show(); });
+  item.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse" && !trigger.matches(":focus-visible")) hide();
+  });
+  trigger.addEventListener("focus", () => { if (trigger.matches(":focus-visible")) show(); });
+  trigger.addEventListener("blur", hide);
+  trigger.addEventListener("click", (event) => {
+    if (event.pointerType === "touch" && openTooltip === tooltip) hide();
+    else show();
+  });
+  return item;
 }
 
 function renderCalendar(groups) {
@@ -372,10 +428,13 @@ function moveMonth(day, amount) {
 }
 
 function render(focusDay = "", calendarId = "mini-days") {
+  closeTooltip();
   renderActiveFilters();
-  for (const button of document.querySelectorAll("[data-view]")) {
+  for (const button of document.querySelectorAll("button[data-view]")) {
     button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
   }
+  $("workspace").dataset.view = state.view;
+  $("month-rail").hidden = state.view === "list";
   $("sort-control").hidden = state.view !== "list";
   $("month").textContent = fullDay.format(utcDay(state.selected));
 
@@ -387,14 +446,14 @@ function render(focusDay = "", calendarId = "mini-days") {
   $("list").hidden = !ready || state.view !== "list";
   $("range-hint").hidden = true;
   if (!ready) {
-    renderMiniCalendar(new Map());
+    if (state.view !== "list") renderMiniCalendar(new Map());
     return;
   }
 
   const selectedFilters = Object.fromEntries(Object.keys(fields).map((name) => [name, $(name).value]));
   const events = filterEvents(state.events, selectedFilters, state.stage, $("search").value, Date.now());
-  const groups = groupByDate(events, state.stage);
-  renderMiniCalendar(groups);
+  const groups = state.view === "list" ? null : groupByDate(events, state.stage);
+  if (groups) renderMiniCalendar(groups);
   let count = events.length;
 
   if (state.view === "timeline") {
@@ -405,7 +464,7 @@ function render(focusDay = "", calendarId = "mini-days") {
     count = distinctCount(groups, start, moveDay(moveMonth(start, 1), -1));
     renderCalendar(groups);
   } else {
-    $("month").textContent = "대회 탐색";
+    $("month").textContent = "전체 기간";
     for (const option of $("sort").options) {
       const milestone = milestones.find(([field]) => field === option.value);
       option.disabled = Boolean(milestone && !matchesStage(milestone[2], state.stage));
@@ -432,8 +491,13 @@ function distinctCount(groups, from, to) {
 
 function selectDay(day, calendarId = "") {
   state.selected = day;
-  if (state.view === "list") state.view = "timeline";
   render(calendarId ? day : "", calendarId);
+}
+
+function changeView(view) {
+  if (state.stage === defaultStage(state.view)) state.stage = defaultStage(view);
+  state.view = view;
+  render();
 }
 
 function movePeriod(offset) {
@@ -455,14 +519,11 @@ $("days").addEventListener("keydown", calendarKeys);
 $("prev").addEventListener("click", () => movePeriod(-1));
 $("next").addEventListener("click", () => movePeriod(1));
 $("today").addEventListener("click", () => selectDay(state.current));
-for (const button of document.querySelectorAll("[data-view]")) {
-  button.addEventListener("click", () => { state.view = button.dataset.view; render(); });
+for (const button of document.querySelectorAll("button[data-view]")) {
+  button.addEventListener("click", () => changeView(button.dataset.view));
 }
 for (const button of $("stage-filters").querySelectorAll("button")) {
   button.addEventListener("click", () => { state.stage = button.dataset.stage; render(); });
-}
-for (const name of ["topic", "country"]) {
-  $(name + "-nav").addEventListener("click", () => $(name).focus());
 }
 $("help").addEventListener("click", () => $("guide").showModal());
 $("search").addEventListener("input", () => render());
@@ -472,7 +533,7 @@ $("filters").addEventListener("input", () => render());
 $("reset").addEventListener("click", () => {
   $("search").value = "";
   for (const name of Object.keys(fields)) $(name).value = "";
-  state.stage = "deadlines";
+  state.stage = defaultStage(state.view);
   render();
   $("search").focus();
 });
@@ -482,7 +543,13 @@ $("detail").addEventListener("click", (event) => {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) $("detail").close();
 });
 $("retry").addEventListener("click", () => loadCatalogue());
-$("show-matches").addEventListener("click", () => { state.view = "list"; render(); $("list-view").focus(); });
+$("show-matches").addEventListener("click", () => { changeView("list"); $("list-view").focus(); });
+document.addEventListener("pointerdown", (event) => {
+  if (!event.target.closest(".info-item")) closeTooltip();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && openTooltip) closeTooltip();
+});
 
 async function loadCatalogue() {
   state.loading = true;
