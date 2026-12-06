@@ -13,7 +13,6 @@ fields.topic.unknown = "주제 미확인";
 const params = new URLSearchParams(location.search);
 const views = ["timeline", "calendar", "list"];
 const sorts = [...$("sort").options].map((option) => option.value);
-const wideLayout = matchMedia("(min-width: 900px)");
 const fullDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
 const shortDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", month: "numeric", day: "numeric" });
 const weekDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", weekday: "short" });
@@ -30,9 +29,6 @@ const selected = validDay(params.get("date")) ? params.get("date") : current;
 const from = params.get("from");
 const state = {
   events: [],
-  posters: {},
-  eventId: "",
-  order: params.get("order") === "time" ? "time" : "kind",
   loading: true,
   failed: false,
   current,
@@ -76,8 +72,6 @@ function fillSelect(select, options, value = "") {
 for (const [name, options] of Object.entries(fields)) fillSelect($(name), options, params.get(name));
 $("search").value = params.get("q") || "";
 if (sorts.includes(params.get("sort"))) $("sort").value = params.get("sort");
-$("advanced-filters").hidden = !wideLayout.matches;
-$("filter-toggle").setAttribute("aria-expanded", String(wideLayout.matches));
 
 function syncLocation() {
   const url = new URL(location.href);
@@ -85,7 +79,6 @@ function syncLocation() {
     view: state.view === "timeline" ? "" : state.view,
     date: state.selected === state.current ? "" : state.selected,
     from: state.view === "timeline" && state.from !== state.selected ? state.from : "",
-    order: state.order === "time" ? state.order : "",
     stage: state.stage,
     q: $("search").value.trim(),
     sort: $("sort").value === "next" ? "" : $("sort").value,
@@ -115,51 +108,12 @@ function stageTag(label, stage) {
   return node("span", label, "stage-tag " + stage);
 }
 
-function renderPoster(figure, event) {
-  const poster = Object.hasOwn(state.posters, event.id) ? state.posters[event.id] : null;
-  const image = node("img");
-  image.decoding = "async";
-  const caption = node("figcaption");
-  const fallback = () => {
-    const tags = eventTopics(event);
-    const cover = tags.includes("robotics") ? "robotics" : tags.some((tag) => ["agents", "vision", "audio"].includes(tag)) ? "computing" :
-      ({ hackathon: "hackathon", competition: "competition", challenge: "robotics" })[event.kind] || "computing";
-    image.alt = "";
-    figure.classList.remove("poster-official");
-    image.src = "./art/" + cover + ".webp";
-    const topic = tags.map((tag) => topics[tag][0]).join(" · ");
-    caption.replaceChildren(node("span", topic || kinds[event.kind]), node("span", "캘린더 제작", "poster-credit"));
-    figure.replaceChildren(image, caption);
-  };
-  if (!poster || !/^posters\/[a-f0-9]{24}\.webp$/.test(poster.file)) {
-    fallback();
-    return;
-  }
-  image.addEventListener("error", fallback, { once: true });
-  image.src = "./" + poster.file;
-  image.alt = event.title + " 공식 포스터";
-  const zoom = node("a", "", "poster-zoom");
-  zoom.href = image.src;
-  zoom.target = "_blank";
-  zoom.rel = "noopener";
-  zoom.setAttribute("aria-label", event.title + " 포스터 크게 보기");
-  zoom.append(image);
-  const source = safeLink(poster.source, poster.credit || "이미지 출처", "poster-credit");
-  caption.append(node("span", "공식 포스터"));
-  if (source) caption.append(source);
-  figure.classList.add("poster-official");
-  figure.replaceChildren(zoom, caption);
-}
-
-function renderDetails(event, container) {
-  const fragment = $("event-detail").content.cloneNode(true);
-  const field = (name) => fragment.querySelector('[data-detail="' + name + '"]');
+function showDetails(event) {
   const status = participation(event, Date.now());
-  field("title").textContent = event.title;
-  if (container === $("modal-content")) field("title").id = "detail-title";
-  field("host").textContent = event.organizer || "";
-  field("host").hidden = !event.organizer;
-  field("type").replaceChildren(
+  $("detail-title").textContent = event.title;
+  $("detail-host").textContent = event.organizer || "";
+  $("detail-host").hidden = !event.organizer;
+  $("detail-type").replaceChildren(
     node("span", kinds[event.kind], "meta-tag"),
     node("span", statuses[status], "status-tag " + status),
   );
@@ -168,8 +122,8 @@ function renderDetails(event, container) {
     row.append(stageTag(label, stage), timeNode(event[field]));
     return row;
   });
-  field("schedule").replaceChildren(...schedule);
-  field("schedule").hidden = !schedule.length;
+  $("detail-schedule").replaceChildren(...schedule);
+  $("detail-schedule").hidden = !schedule.length;
   const topic = eventTopics(event).map((name) => topics[name][0]).join(" · ");
   const facts = [
     ["참가 방식", modes[event.mode]],
@@ -183,17 +137,11 @@ function renderDetails(event, container) {
     ["공개 참가 등록 수", event.participants > 0 ? event.participants.toLocaleString("ko-KR") : ""],
     ["마지막 확인", event.last_verified],
   ];
-  field("fields").replaceChildren(...facts.filter(([, value]) => value).flatMap(([label, value]) => [node("dt", label), node("dd", value)]));
-  field("links").replaceChildren(...[
+  $("detail-fields").replaceChildren(...facts.filter(([, value]) => value).flatMap(([label, value]) => [node("dt", label), node("dd", value)]));
+  $("detail-links").replaceChildren(...[
     safeLink(event.official_url, "공식 공고 ↗", "primary-link"),
     event.discovery_url && event.discovery_url !== event.official_url ? safeLink(event.discovery_url, "발견 출처 ↗", "source-link") : null,
   ].filter(Boolean));
-  renderPoster(field("poster"), event);
-  container.replaceChildren(fragment);
-}
-
-function showDetails(event) {
-  renderDetails(event, $("modal-content"));
   $("detail").showModal();
 }
 
@@ -301,72 +249,27 @@ function rowCard(event, items, className = "event-card") {
   return row;
 }
 
-function programRow({ event, items }, current, preview) {
-  const button = node("button", "", "program-row");
-  button.type = "button";
-  button.dataset.event = event.id;
-  if (wideLayout.matches) button.setAttribute("aria-pressed", String(current));
-  else button.setAttribute("aria-haspopup", "dialog");
-  const first = items[0].value;
-  const time = first.length > 10 ? timeNode(first, clock.format(new Date(first))) : timeNode(first, "시각 미공개");
-  time.className = "program-hour";
-  const title = node("span", "", "program-event");
-  const events = node("span", "", "card-labels");
-  for (const item of items) {
-    const mark = item.value !== first && item.value.length > 10 ? " " + clock.format(new Date(item.value)) : "";
-    events.append(stageTag(item.label + mark, item.stage));
-  }
-  title.append(node("strong", event.title), events);
-  button.append(time, title, node("span", [modes[event.mode], event.country && countryName(event.country), scales[event.scale]]
-    .filter(Boolean).join(" · "), "program-meta"));
-  button.addEventListener("click", () => {
-    state.eventId = event.id;
-    if (!wideLayout.matches) {
-      showDetails(event);
-      return;
-    }
-    for (const row of $("timeline").querySelectorAll(".program-row")) row.setAttribute("aria-pressed", String(row === button));
-    renderDetails(event, preview);
-  });
-  return button;
-}
-
 function renderTimeline(groups) {
-  const byTime = (a, b) => boundary(a.value, true) - boundary(b.value, true);
-  const rows = [...(groups.get(state.selected)?.values() || [])].map(({ event, items }) => ({
-    event, items: [...items].sort(byTime),
-  })).sort((a, b) => byTime(a.items[0], b.items[0]) || a.event.title.localeCompare(b.event.title, "ko"));
-  $("program-title").textContent = fullDay.format(utcDay(state.selected));
-  const marks = rows.flatMap((row) => row.items);
-  const deadlines = marks.filter((item) => item.stage !== "event").length;
-  const count = [rows.length + "개 대회"];
-  if (deadlines) count.push("마감 " + deadlines + "건");
-  if (marks.length > deadlines) count.push("행사 일정 " + (marks.length - deadlines) + "건");
-  $("program-count").textContent = count.join(" · ");
-  const selected = rows.find(({ event }) => event.id === state.eventId) || rows[0];
-  state.eventId = selected?.event.id || "";
-  const preview = $("preview-panel");
-  preview.hidden = !selected;
-  for (const button of $("day-browser").querySelectorAll("[data-order]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.order === state.order));
+  const days = Array.from({ length: 7 }, (_, index) => moveDay(state.from, index));
+  const sections = [];
+  for (const day of days) {
+    const rows = dateRows(groups, day);
+    if (!rows.length && day !== state.selected) continue;
+    const date = utcDay(day);
+    const group = node("section", "", "timeline-group" + (day === state.selected ? " timeline-selected" : ""));
+    const stamp = node("header", "", "timeline-stamp");
+    stamp.id = "date-" + day;
+    const title = node("h4");
+    title.append(timeNode(day, String(date.getUTCDate())));
+    stamp.append(node("p", Number(day.slice(5, 7)) + "월 · " + weekDay.format(date)), title);
+    if (day === state.current) stamp.append(node("span", "오늘", "today-tag"));
+    group.setAttribute("aria-labelledby", stamp.id);
+    const cards = node("div", "", "timeline-cards");
+    cards.append(...(rows.length ? rows.map(({ event, items }) => rowCard(event, items)) : [node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "message")]));
+    group.append(stamp, cards);
+    sections.push(group);
   }
-  const row = (item) => programRow(item, item === selected, preview);
-  if (state.order === "kind" && rows.length) {
-    $("timeline").replaceChildren(...Object.entries(kinds).flatMap(([kind, label]) => {
-      const track = rows.filter(({ event }) => event.kind === kind);
-      if (!track.length) return [];
-      const section = node("section", "", "program-track " + kind);
-      section.dataset.kind = kind;
-      const heading = node("h4", label);
-      heading.append(node("span", String(track.length)));
-      section.append(heading, ...track.map(row));
-      return [section];
-    }));
-  } else {
-    $("timeline").replaceChildren(...(rows.length ? rows.map(row) : [node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "message")]));
-  }
-  if (selected && wideLayout.matches) renderDetails(selected.event, preview);
-  else preview.replaceChildren();
+  $("timeline").replaceChildren(...sections);
 }
 
 function renderCalendar(groups) {
@@ -468,7 +371,7 @@ function render(focusDay = "") {
   $("load-error").hidden = !state.failed;
   $("deadline-board").hidden = !ready || !$("deadline-items").children.length;
   $("date-strip").hidden = !ready || state.view !== "timeline";
-  $("day-browser").hidden = !ready || state.view !== "timeline";
+  $("timeline").hidden = !ready || state.view !== "timeline";
   $("calendar-workspace").hidden = !ready || state.view !== "calendar";
   $("list").hidden = !ready || state.view !== "list";
   $("range-hint").hidden = true;
@@ -519,6 +422,7 @@ function selectDay(day, focus = false, fromPointer = false) {
   state.selected = day;
   if (day < state.from || day > moveDay(state.from, 6)) state.from = day;
   render(focus ? day : "");
+  if (fromPointer && state.view === "timeline") $("date-" + day)?.scrollIntoView({ block: "nearest" });
   if (fromPointer && state.view === "calendar" && matchMedia("(max-width: 760px)").matches) {
     $("agenda-title").scrollIntoView({ block: "nearest" });
   }
@@ -549,10 +453,6 @@ $("today").addEventListener("click", () => { state.from = state.current; selectD
 for (const button of document.querySelectorAll("[data-view]")) {
   button.addEventListener("click", () => { state.view = button.dataset.view; render(); });
 }
-for (const button of document.querySelectorAll("[data-order]")) {
-  button.addEventListener("click", () => { state.order = button.dataset.order; render(); });
-}
-wideLayout.addEventListener("change", () => render());
 for (const button of $("stage-filters").querySelectorAll("button")) {
   button.addEventListener("click", () => { state.stage = button.dataset.stage; render(); });
 }
@@ -584,15 +484,11 @@ async function loadCatalogue() {
   state.failed = false;
   render();
   try {
-    const [response, posters] = await Promise.all([
-      fetch("./events.json"),
-      fetch("./posters.json").then((res) => res.ok ? res.json() : {}).catch(() => ({})),
-    ]);
+    const response = await fetch("./events.json");
     if (!response.ok) throw new Error("catalogue unavailable");
     const data = await response.json();
     if (!Array.isArray(data.events)) throw new Error("invalid catalogue");
     state.events = data.events;
-    state.posters = posters && typeof posters === "object" ? posters : {};
     const countries = [...new Set(data.events.map((event) => event.country).filter(Boolean))]
       .sort((a, b) => countryName(a).localeCompare(countryName(b), "ko"));
     fillSelect($("country"), Object.fromEntries([...countries.map((code) => [code, countryName(code)]), ["unknown", "개최 국가 미공개"]]), params.get("country"));
