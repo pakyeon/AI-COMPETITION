@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 마감, 제출 마감, 행사 일정을 한곳에서 확인하세요.">
-  <meta name="theme-color" content="#f6f7f1">
-  <title>AI 대회 캘린더</title>
+  <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 및 제출 마감을 한국 시간으로 확인하세요.">
+  <meta name="theme-color" content="#101318">
+  <title>마감 시보 · AI 대회 캘린더</title>
+  <link rel="icon" href="./art/brand.webp" type="image/webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="./style.css">
   <script src="./calendar.js" type="module"></script>
 </head>
@@ -13,70 +15,82 @@
   <a class="skip-link" href="#explore">일정으로 건너뛰기</a>
   <header class="masthead">
     <div class="frame header-row">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AI 대회 캘린더</a>
-      <p class="updated"><span id="updated">한국 표준시</span></p>
+      <a class="brand" href="./"><img src="./art/brand.webp" width="34" height="25" alt="">AI 대회 캘린더</a>
+      <nav class="header-nav" aria-label="주 메뉴">
+        <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">캘린더</button>
+        <button id="list-view" type="button" data-view="list" aria-pressed="false">대회 탐색</button>
+        <button id="topic-nav" type="button">주제별</button>
+        <button id="country-nav" type="button">국가별</button>
+        <button id="help" type="button" aria-haspopup="dialog">가이드</button>
+      </nav>
+      <label class="header-search"><img src="./art/search.svg" width="19" height="19" alt=""><span class="visually-hidden">대회 검색</span><input id="search" type="search" placeholder="대회명, 주제, 키워드 검색" autocomplete="off"></label>
     </div>
   </header>
 
-  <main class="frame">
+  <main>
     <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <h1 id="page-title">AI 해커톤과<br><span>경진대회</span></h1>
-        <p>전 세계 AI 대회의 접수·제출 마감과 행사 일정을 한곳에서 확인하세요.</p>
-        <a class="hero-link" href="#explore">일정 탐색 <span aria-hidden="true">↓</span></a>
+      <div class="frame intro-copy">
+        <p class="hero-kicker">AI COMPETITION CALENDAR</p>
+        <div class="hero-title">
+          <h1 id="page-title">마감 시보</h1>
+          <p>AI 경진대회와 해커톤의<br>접수·제출 마감을 한눈에</p>
+        </div>
       </div>
-      <section id="deadline-board" class="deadline-board" aria-labelledby="deadline-title">
-        <h2 id="deadline-title"><span class="signal" aria-hidden="true"></span>다가오는 접수 마감</h2>
-        <div id="deadline-items"></div>
-      </section>
     </section>
 
-    <section class="explore" id="explore" aria-labelledby="explore-title">
-      <header class="explore-head">
-        <h2 id="explore-title">대회 일정</h2>
-        <div class="segmented" aria-label="보기 방식">
-          <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">타임라인</button>
-          <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false">달력</button>
-          <button id="list-view" type="button" data-view="list" aria-pressed="false">목록</button>
-        </div>
-      </header>
-
-      <form id="filters" class="filters" aria-label="대회 검색 및 필터">
-        <div class="search-row">
-          <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">대회 검색</span><input id="search" type="search" placeholder="대회명, 주최사, 기술 주제 검색" autocomplete="off"></label>
-          <button id="filter-toggle" class="quiet filter-toggle" type="button" aria-controls="advanced-filters" aria-expanded="false"><span aria-hidden="true" class="filter-icon"></span>상세 필터 <span id="filter-count" hidden></span></button>
-        </div>
-        <div id="stage-filters" class="stage-filters" aria-label="일정 구분">
-          <button type="button" data-stage="" aria-pressed="true">전체 일정</button>
-          <button type="button" data-stage="application" aria-pressed="false"><i class="application"></i>접수 마감</button>
-          <button type="button" data-stage="submission" aria-pressed="false"><i class="submission"></i>제출 마감</button>
-          <button type="button" data-stage="event" aria-pressed="false"><i class="event"></i>행사 일정</button>
-        </div>
-        <div class="advanced-filters" id="advanced-filters" hidden>
-          <label><span>접수 상태</span><select id="status"><option value="">전체 상태</option></select></label>
-          <label><span>대회 형태</span><select id="kind"><option value="">전체 형태</option></select></label>
-          <label><span>기술 주제</span><select id="topic"><option value="">전체 주제</option></select></label>
-          <label><span>참가 방식</span><select id="mode"><option value="">전체 방식</option></select></label>
-          <label><span>개최 국가</span><select id="country"><option value="">전체 국가</option></select></label>
-          <label><span>참가 지역 조건</span><select id="eligibility"><option value="">전체 조건</option></select></label>
-          <label><span>대회 규모</span><select id="scale"><option value="">전체 규모</option></select></label>
-        </div>
-        <div class="active-filter-row" id="active-filter-row" hidden>
-          <div id="active-filters" class="active-filters" aria-label="선택한 상세 필터"></div>
-          <button id="reset" class="text-button" type="button">필터 초기화</button>
-        </div>
-      </form>
-
-      <div class="navigation" id="navigation">
-        <div class="period">
-          <div class="period-label">
-            <h3 id="month" aria-live="polite"></h3>
-            <p id="count" role="status"></p>
+    <div class="frame workspace">
+      <aside class="month-rail" aria-label="날짜 선택">
+        <details id="date-picker" open>
+          <summary><span id="picker-label">날짜 선택</span></summary>
+          <div class="rail-heading">
+            <h2 id="mini-month" aria-live="polite"></h2>
+            <div class="rail-controls">
+              <button id="prev" type="button" class="icon previous" aria-label="이전 달"><img src="./art/caret.svg" width="18" height="18" alt=""></button>
+              <button id="next" type="button" class="icon" aria-label="다음 달"><img src="./art/caret.svg" width="18" height="18" alt=""></button>
+            </div>
           </div>
-          <div id="period-controls" class="period-controls">
-            <button id="today" type="button" class="quiet">오늘</button>
-            <button id="prev" type="button" class="icon" aria-label="이전 주"><span class="chevron left" aria-hidden="true"></span></button>
-            <button id="next" type="button" class="icon" aria-label="다음 주"><span class="chevron" aria-hidden="true"></span></button>
+          <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div id="mini-days" class="mini-days" aria-label="월간 날짜"></div>
+          <div class="rail-legend">
+            <button id="today" class="legend-row" type="button"><i class="legend-dot" aria-hidden="true"></i><span>오늘</span><time id="today-date"></time></button>
+            <div class="legend-row"><i class="legend-dot selected-dot" aria-hidden="true"></i><span>선택</span><time id="selected-date"></time></div>
+          </div>
+        </details>
+        <button id="calendar-view" class="text-button month-view" type="button" data-view="calendar" aria-pressed="false">월간 달력 보기</button>
+      </aside>
+
+      <section class="explore" id="explore" aria-labelledby="month">
+        <form id="filters" aria-label="대회 필터">
+          <div class="filter-toolbar">
+            <div class="stage-filters" id="stage-filters" aria-label="일정 구분">
+              <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
+              <button type="button" data-stage="application" aria-pressed="false">접수</button>
+              <button type="button" data-stage="submission" aria-pressed="false">제출</button>
+              <button type="button" data-stage="event" class="stage-event" aria-pressed="false">행사 일정</button>
+            </div>
+            <details id="eligibility-picker" class="eligibility-options">
+              <summary>참가 지역 조건</summary>
+              <label class="facet"><span>참가 지역</span><select id="eligibility"><option value="">전체</option></select></label>
+            </details>
+          </div>
+          <div class="facets">
+            <label class="facet"><span>국가</span><select id="country"><option value="">전체</option></select></label>
+            <label class="facet"><span>유형</span><select id="kind"><option value="">전체</option></select></label>
+            <label class="facet"><span>주제</span><select id="topic"><option value="">전체</option></select></label>
+            <label class="facet"><span>방식</span><select id="mode"><option value="">전체</option></select></label>
+            <label class="facet"><span>규모</span><select id="scale"><option value="">전체</option></select></label>
+            <label class="facet"><span>상태</span><select id="status"><option value="">전체</option></select></label>
+          </div>
+          <div class="active-filter-row" id="active-filter-row" hidden>
+            <div id="active-filters" class="active-filters" aria-label="선택한 필터"></div>
+            <button id="reset" class="text-button" type="button">필터 초기화</button>
+          </div>
+        </form>
+
+        <header class="results-header">
+          <div class="period-label">
+            <h2 id="month"></h2>
+            <p id="count" role="status"></p>
           </div>
           <label id="sort-control" hidden>
             <span class="visually-hidden">목록 정렬</span>
@@ -88,30 +102,29 @@
               <option value="name">대회명순</option>
             </select>
           </label>
-        </div>
-        <div id="date-strip" class="date-strip" aria-label="주간 날짜 선택"></div>
-      </div>
-      <div id="range-hint" class="range-hint" hidden><span id="range-hint-text"></span><button id="show-matches" class="text-button" type="button">전체 기간에서 보기</button></div>
+        </header>
 
-      <div id="loading" class="message state-message" role="status">일정을 불러오는 중입니다.</div>
-      <div id="load-error" class="message state-message" role="alert" hidden>대회 일정을 불러오지 못했습니다. <button id="retry" class="text-button" type="button">다시 시도</button></div>
-      <div id="timeline" class="timeline" aria-label="날짜별 타임라인" hidden></div>
-      <div id="calendar-workspace" class="calendar-workspace" hidden>
-        <section id="calendar" class="calendar" aria-label="월간 달력">
-          <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-          <div id="days" class="days" aria-label="날짜 선택"></div>
-        </section>
-        <aside class="agenda" aria-labelledby="agenda-title">
-          <div class="agenda-head">
-            <h3 id="agenda-title" tabindex="-1">선택일 일정</h3>
-            <p id="agenda-date"></p>
-          </div>
-          <div id="agenda-items"></div>
-        </aside>
-      </div>
-      <div id="list" class="full-list" aria-label="대회 목록" hidden></div>
-    </section>
-    <footer>모든 시각은 한국 표준시(KST)입니다. 참여 전 주최사의 최신 공고를 확인하세요.</footer>
+        <div id="loading" class="message" role="status">일정을 불러오는 중입니다.</div>
+        <div id="load-error" class="message" role="alert" hidden>대회 일정을 불러오지 못했습니다. <button id="retry" class="text-button" type="button">다시 시도</button></div>
+        <div id="timeline" class="timeline" aria-label="선택일 시간표" hidden></div>
+        <div id="calendar-workspace" class="calendar-workspace" hidden>
+          <section id="calendar" class="calendar" aria-label="월간 달력">
+            <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div id="days" class="days" aria-label="날짜 선택"></div>
+          </section>
+          <aside class="agenda" aria-labelledby="agenda-title">
+            <div class="agenda-head">
+              <h3 id="agenda-title" tabindex="-1">선택일 일정</h3>
+              <p id="agenda-date"></p>
+            </div>
+            <div id="agenda-items"></div>
+          </aside>
+        </div>
+        <div id="list" class="full-list" aria-label="대회 목록" hidden></div>
+        <div id="range-hint" class="range-hint" hidden><span id="range-hint-text"></span><button id="show-matches" class="text-button" type="button">전체 기간에서 보기</button></div>
+      </section>
+    </div>
+    <footer class="frame"><span>모든 시각은 한국 표준시(KST)입니다. 참가 전 공식 공고를 확인하세요.</span><span id="updated"></span></footer>
   </main>
 
   <dialog id="detail" aria-labelledby="detail-title">
@@ -121,6 +134,11 @@
     <section id="detail-schedule" class="detail-schedule" aria-label="주요 일정"></section>
     <dl id="detail-fields"></dl>
     <div id="detail-links" class="links"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="detail-head"><h2 id="guide-title">일정표 사용 안내</h2><form method="dialog"><button class="icon close" aria-label="안내 닫기">×</button></form></div>
+    <p>달력에서 날짜를 고르면 해당 날짜의 모든 대회를 시각순으로 볼 수 있습니다. 접수와 제출이 같은 날이면 한 대회에 두 마감을 표시합니다.</p>
+    <p>마감 시각은 한국 표준시(KST)입니다. 날짜만 공개된 마감은 시간표 마지막에 표시합니다.</p>
   </dialog>
 </body>
 </html>

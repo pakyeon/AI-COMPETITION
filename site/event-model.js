@@ -88,6 +88,12 @@ export function eventMilestones(event) {
   return result;
 }
 
+export function matchesStage(itemStage, filter) {
+  if (!filter) return true;
+  if (filter === "deadlines") return itemStage === "application" || itemStage === "submission";
+  return itemStage === filter;
+}
+
 function searchable(text) {
   return text.normalize("NFKC").toLocaleLowerCase("ko").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -108,7 +114,7 @@ export function filterEvents(events, filters, stage, query, now) {
     };
     if (Object.keys(fields).some((key) => filters[key] && filters[key] !== fields[key])) return false;
     if (filters.topic && !(filters.topic === "unknown" ? !tags.length : tags.includes(filters.topic))) return false;
-    if (stage && !eventMilestones(event).some((item) => item.stage === stage)) return false;
+    if (stage && !eventMilestones(event).some((item) => matchesStage(item.stage, stage))) return false;
     const text = searchable([event.title, event.organizer, event.location, event.source,
       event.country && countryName(event.country), ...tags.map((topic) => topics[topic][0])].filter(Boolean).join(" "));
     return words.every((word) => text.includes(word));
@@ -119,7 +125,7 @@ export function groupByDate(events, stage) {
   const days = new Map();
   for (const event of events) {
     for (const item of eventMilestones(event)) {
-      if (stage && item.stage !== stage) continue;
+      if (!matchesStage(item.stage, stage)) continue;
       if (!days.has(item.day)) days.set(item.day, new Map());
       const rows = days.get(item.day);
       if (!rows.has(event.id)) rows.set(event.id, { event, items: [] });
@@ -130,7 +136,7 @@ export function groupByDate(events, stage) {
 }
 
 export function nextMilestone(event, now, field = "", stage = "") {
-  const items = eventMilestones(event).filter((item) => (!stage || item.stage === stage) && (!field || item.field === field));
+  const items = eventMilestones(event).filter((item) => matchesStage(item.stage, stage) && (!field || item.field === field));
   const valueOf = (item) => boundary(item.value, item.stage !== "event");
   items.sort((a, b) => valueOf(a) - valueOf(b));
   return items.find((item) => valueOf(item) >= now) || items.at(-1);
