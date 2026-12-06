@@ -13,7 +13,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 
 import pypdfium2 as pdfium
 from PIL import Image, ImageOps
@@ -28,6 +28,7 @@ IMAGE_EXT = re.compile(r"\.(?:jpe?g|png|webp|gif|avif|pdf)$", re.I)
 RETRY_ERRORS = (OSError, ValueError, pdfium.PdfiumError, Image.DecompressionBombError)
 MIN_SIDE = 200
 MAX_PIXELS = 32_000_000
+RULES_REVISION = 2
 
 
 @dataclass(frozen=True)
@@ -74,6 +75,14 @@ def text_key(value):
     return re.sub(r"[^\w]+", "", value.casefold())
 
 
+def generic_image(url):
+    parts = urlsplit(url)
+    paths = [parts.path]
+    if parts.path.endswith("/_next/image"):
+        paths.extend(urlsplit(value).path for value in parse_qs(parts.query).get("url", []))
+    return any(GENERIC.search(path) for path in paths)
+
+
 def read_candidates(page, event):
     provider = host(page.url)
     title = text_key(event["title"])
@@ -85,7 +94,7 @@ def read_candidates(page, event):
         except ValueError:
             return
         path = urlsplit(url).path
-        if GENERIC.search(path) or (provider == "daker.ai" and path == "/og/pages/landing.png"):
+        if generic_image(url) or (provider == "daker.ai" and path == "/og/pages/landing.png"):
             return
         if url not in candidates or candidates[url].rank > rank:
             candidates[url] = Candidate(url, page.url, label[:240], rank, attachment)
@@ -322,7 +331,8 @@ def update(data_dir, site_dir, *, current, ai, approvals, limit=24, budget=5):
         previous = cache.get(event["id"], {})
         return (
             event.get("status") not in {"ended", "cancelled"} and
-            (previous.get("url") != event["official_url"] or previous.get("retry", "") <= day)
+            (previous.get("url") != event["official_url"] or previous.get("revision") != RULES_REVISION
+             or previous.get("retry", "") <= day)
         )
 
     def checked(event):
@@ -344,7 +354,9 @@ def update(data_dir, site_dir, *, current, ai, approvals, limit=24, budget=5):
     for event, inspected in zip(batch, inspections):
         key = event["id"]
         previous = cache.get(key, {})
-        record = {"url": event["official_url"], "checked": day}
+        record = {"url": event["official_url"], "checked": day, "revision": RULES_REVISION}
+        if previous.get("ai_date"):
+            record["ai_date"] = previous["ai_date"]
         if isinstance(inspected, str):
             keep = {field: previous[field] for field in ("candidate", "digest", "result") if field in previous
                     and previous.get("url") == event["official_url"]}

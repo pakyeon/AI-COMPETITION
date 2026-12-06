@@ -10,7 +10,7 @@ from PIL import Image
 
 from collect.network import Page
 from collect.pipeline import save
-from collect.posters import Candidate, previews, read_candidates, research, update
+from collect.posters import Candidate, inspect, previews, read_candidates, research, update
 from collect.verify import validate
 
 
@@ -44,6 +44,20 @@ class PosterTests(unittest.TestCase):
         <img src="/logo.png" alt="공식 포스터">
         """, "https://daker.ai/public/hackathons/test")
         self.assertEqual(read_candidates(page, {"title": "Test"}), [])
+
+    def test_prefers_public_organizer_attachment_over_optimized_logo(self):
+        official = "https://contest.example/"
+        notice = "https://www.nipa.kr/home/2-1/17003"
+        event = {"title": "Test Contest", "official_url": official, "discovery_url": notice}
+        responses = [
+            ('<img src="/_next/image?url=%2Fassets%2FLOGO-01.png" alt="Test Contest">', official),
+            ('<h1>Test Contest</h1><a href="https://contest.example/">공식 사이트</a>'
+             '<a href="/comm/file?id=1">대회 포스터.png</a>', notice),
+        ]
+        with patch("collect.posters.request", side_effect=responses):
+            candidates, _ = inspect(event)
+        self.assertEqual([(item.rank, item.url) for item in candidates],
+                         [(0, "https://www.nipa.kr/comm/file?id=1")])
 
     def test_pdf_page_is_an_image_candidate(self):
         pdf = Candidate("https://contest.example/rules.pdf", "https://contest.example/", "포스터 PDF", 4, True)
