@@ -1,6 +1,6 @@
 # AI 대회 캘린더
 
-전 세계 AI 해커톤·경진대회의 **접수 시작과 마감, 제출 마감, 행사 일정**을 한국 시간 기준으로 확인할 수 있습니다. GitHub Actions가 매일 공개 공고를 확인하고 캘린더를 갱신합니다.
+전 세계 AI 해커톤·경진대회의 **접수·제출 시작과 마감, 행사 일정**을 한국 시간 기준으로 확인할 수 있습니다. GitHub Actions가 매일 공개 공고를 확인하고 캘린더를 갱신합니다.
 
 **[캘린더 열기](https://pakyeon.github.io/AI-COMPETITION/)** · [공고 제보하기](https://github.com/pakyeon/AI-COMPETITION/issues/new)
 

@@ -38,6 +38,10 @@
     <div id="workspace" class="frame workspace" data-view="timeline">
       <aside id="daily-sidebar" class="calendar-sidebar" aria-label="날짜 선택">
         <div id="month-rail" class="month-rail">
+          <nav id="view-switch" class="view-switch" aria-label="캘린더 보기 전환">
+            <button id="daily-view" type="button" data-view="timeline" aria-pressed="true" aria-controls="timeline">일간</button>
+            <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar-workspace">월간</button>
+          </nav>
           <details id="date-picker" open>
             <summary><span id="picker-label">날짜 선택</span></summary>
             <div class="rail-heading">
@@ -55,19 +59,18 @@
             </div>
           </details>
         </div>
-        <nav id="view-switch" class="view-switch" aria-label="캘린더 보기 전환">
-          <button id="daily-view" type="button" data-view="timeline" aria-pressed="true" aria-controls="timeline">일간 일정</button>
-          <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar-workspace">월간 달력</button>
-        </nav>
       </aside>
 
       <section class="explore" id="explore" aria-labelledby="month">
         <form id="filters" aria-label="대회 필터">
+          <h2 class="filter-title">필터</h2>
           <div class="facets">
             <label class="facet"><span>일정 종류</span><select id="stage">
               <option value="">전체 일정</option>
               <option value="deadlines" selected>전체 마감</option>
+              <option value="opening">접수 시작</option>
               <option value="application">접수 마감</option>
+              <option value="submission_opening">제출 시작</option>
               <option value="submission">제출 마감</option>
             </select></label>
             <label class="facet"><span>대회 상태</span><select id="status"><option value="">전체</option></select></label>
@@ -89,11 +92,6 @@
             <h1 id="month"></h1>
             <p id="count" role="status"></p>
           </div>
-          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
-            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-            <button id="calendar-today" type="button" class="today-button">오늘</button>
-            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-          </div>
           <label id="sort-control" hidden>
             <span class="visually-hidden">목록 정렬</span>
             <select id="sort">
@@ -111,6 +109,13 @@
         <div id="timeline" class="timeline" aria-label="선택일 일정" hidden></div>
         <div id="calendar-workspace" class="calendar-workspace" hidden>
           <section id="calendar" class="calendar" aria-label="월간 달력">
+            <div id="calendar-top" class="calendar-top">
+              <div class="calendar-period" role="group" aria-label="월간 날짜 이동">
+                <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+                <button id="calendar-today" type="button" class="today-button">오늘</button>
+                <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+              </div>
+            </div>
             <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
             <div id="days" class="days" aria-label="날짜 선택"></div>
           </section>
@@ -140,7 +145,7 @@
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="detail-head"><h2 id="guide-title">일정표 사용 안내</h2><form method="dialog"><button class="icon close" aria-label="안내 닫기">×</button></form></div>
-    <p>날짜를 고른 뒤 전체 일정에서 접수 시작, 접수·제출 마감, 행사 시작·종료를 확인할 수 있습니다.</p>
+    <p>날짜를 고른 뒤 전체 일정에서 접수·제출 시작과 마감, 행사 시작·종료를 확인할 수 있습니다.</p>
     <p>날짜는 한국 표준시(KST) 기준입니다.</p>
   </dialog>
 </body>

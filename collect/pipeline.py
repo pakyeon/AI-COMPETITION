@@ -124,6 +124,8 @@ def normalize(event):
         raise ValueError("event ends before it starts")
     if event["application_start"] and event["application_deadline"] and local_day(event["application_start"]) > local_day(event["application_deadline"]):
         raise ValueError("applications close before they open")
+    if event["submission_start"] and event["submission_deadline"] and local_day(event["submission_start"]) > local_day(event["submission_deadline"]):
+        raise ValueError("submissions close before they open")
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
     if event.get("source") in DOMESTIC_SOURCES and event["mode"] == "online":
@@ -169,8 +171,12 @@ def merge(events, incoming, review, current, overrides):
                 return None
             # Keep the canonical URL and known details while accepting additional confirmed fields.
             event = {**event, **{key: value for key, value in previous.items() if value not in ("", None)}}
-        # Keep richer fields if a lightweight refresh omits them.
-        for key in (*SCHEDULE_FIELDS, "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
+        # A date-only listing can confirm the day without repeating the official time.
+        for key in SCHEDULE_FIELDS:
+            value, previous_value = event[key], previous.get(key)
+            if previous_value and (not value or previous_value.startswith(value + "T")):
+                event[key] = previous_value
+        for key in ("organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
                 event[key] = previous[key]
         event["discovery_url"] = previous.get("discovery_url") or event.get("discovery_url")

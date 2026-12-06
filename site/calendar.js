@@ -51,6 +51,7 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 const milestoneIcons = {
   application_start: "application-start",
   application_deadline: "application-deadline",
+  submission_start: "submission-start",
   submission_deadline: "submission-deadline",
   event_start: "event-start",
   event_end: "event-end",
@@ -130,7 +131,7 @@ function showDetails(event) {
     node("span", kinds[event.kind], "meta-tag"),
     node("span", statuses[status], "status-tag " + status),
   );
-  const schedule = eventMilestones(event, { includeSameDayEnd: true })
+  const schedule = eventMilestones(event)
     .sort((a, b) => milestoneTime(a) - milestoneTime(b));
   const scheduleList = $("detail-schedule");
   const scheduleItems = schedule.map(({ label, value, day }) => {
@@ -278,10 +279,12 @@ function renderTimeline(groups, stage) {
   const items = rows.flatMap((row) => row.items);
   const deadlineCount = items.filter((item) => matchesStage(item.stage, "deadlines")).length;
   const openingCount = items.filter((item) => item.stage === "opening").length;
-  const eventCount = items.length - deadlineCount - openingCount;
+  const submissionOpeningCount = items.filter((item) => item.stage === "submission_opening").length;
+  const eventCount = items.filter((item) => item.stage === "event").length;
   const counts = [rows.length + "개 대회"];
-  if (openingCount) counts.push("접수 시작 " + openingCount + "건");
-  if (deadlineCount || stage) counts.push("마감 " + deadlineCount + "건");
+  if (openingCount || stage === "opening") counts.push("접수 시작 " + openingCount + "건");
+  if (submissionOpeningCount || stage === "submission_opening") counts.push("제출 시작 " + submissionOpeningCount + "건");
+  if (deadlineCount || ["deadlines", "application", "submission"].includes(stage)) counts.push("마감 " + deadlineCount + "건");
   if (eventCount) counts.push("행사 일정 " + eventCount + "건");
   $("count").textContent = counts.join(" · ");
   $("timeline").replaceChildren(...(rows.length ? rows.map(timelineRow) : [emptyDay()]));
@@ -480,7 +483,6 @@ function render(focusDay = "", calendarId = "mini-days") {
   }
   $("workspace").dataset.view = state.view;
   $("daily-sidebar").hidden = state.view !== "timeline";
-  $("calendar-period").hidden = state.view !== "calendar";
   $("sort-control").hidden = state.view !== "list";
   $("month").textContent = fullDay.format(utcDay(state.selected));
 
@@ -490,10 +492,17 @@ function render(focusDay = "", calendarId = "mini-days") {
   $("timeline").hidden = !ready || state.view !== "timeline";
   $("calendar-workspace").hidden = !ready || state.view !== "calendar";
   $("list").hidden = !ready || state.view !== "list";
-  const sidebar = $(state.view === "calendar" ? "monthly-sidebar" : "daily-sidebar");
-  if (viewSwitch.parentElement !== sidebar) {
-    sidebar.append(viewSwitch);
+  const calendarTop = $(state.view === "calendar" ? "calendar-top" : "month-rail");
+  if (state.view !== "list" && viewSwitch.parentElement !== calendarTop) {
+    calendarTop.prepend(viewSwitch);
     focusedSwitch?.focus({ preventScroll: true });
+  }
+  const filters = $("filters");
+  if (state.view === "list") {
+    if (filters.parentElement !== $("explore")) $("explore").prepend(filters);
+  } else {
+    const sidebar = $(state.view === "calendar" ? "monthly-sidebar" : "daily-sidebar");
+    if (filters.parentElement !== sidebar) sidebar.append(filters);
   }
   if (!ready) {
     if (state.view === "timeline") renderMiniCalendar(new Map());

@@ -233,13 +233,16 @@ def daker_schedule(content):
             schedule["application_start"] = stage_time(opening)
             schedule["application_deadline"] = deadline
         elif kind == "제출" and (deadline := stage_time(closing)):
-            submissions.append(deadline)
+            submissions.append((stage_time(opening), deadline))
         elif kind in ("평가", "최종") and re.search(r"발표\s*평가|오프라인\s*발표|본선\s*개최", label):
             begins, ends = stage_time(opening), stage_time(closing)
             if begins and ends:
                 sessions.append((begins, ends))
     if submissions:
-        schedule["submission_deadline"] = max(submissions)
+        openings = [opening for opening, _ in submissions if opening]
+        if openings:
+            schedule["submission_start"] = min(openings)
+        schedule["submission_deadline"] = max(deadline for _, deadline in submissions)
     if sessions:
         schedule["event_start"] = min(begins for begins, _ in sessions)
         schedule["event_end"] = max(ends for _, ends in sessions)
@@ -264,6 +267,7 @@ def notice_schedule(candidate, content):
                 schedule["application_start"] = local_timestamp(opening, start_clock)
                 schedule["application_deadline"] = local_timestamp(closing, end_clock)
             else:
+                schedule["submission_start"] = local_timestamp(opening, start_clock)
                 schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
     return application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}

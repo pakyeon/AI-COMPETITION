@@ -57,7 +57,8 @@ class KoreanSourcesTests(unittest.TestCase):
         self.assertEqual(korea.daker_schedule(content), {
             "event_start": "2027-01-29T10:00:00+09:00", "event_end": "2027-01-29T17:00:00+09:00",
             "application_start": "2026-12-02T10:00:00+09:00",
-            "application_deadline": "2027-01-04T10:00:00+09:00", "submission_deadline": "2027-01-23T10:00:00+09:00",
+            "application_deadline": "2027-01-04T10:00:00+09:00",
+            "submission_start": "2026-12-02T10:00:00+09:00", "submission_deadline": "2027-01-23T10:00:00+09:00",
         })
         results_only = korea.daker_schedule(content.replace("발표 평가", "최종 결과 발표"))
         self.assertNotIn("event_start", results_only)
@@ -70,6 +71,7 @@ class KoreanSourcesTests(unittest.TestCase):
         self.assertEqual(korea.notice_schedule(candidate, timetable), {
             "application_start": "2026-11-20T10:00:00+09:00",
             "application_deadline": "2026-12-06T23:59:00+09:00",
+            "submission_start": "2026-11-25T10:00:00+09:00",
             "submission_deadline": "2026-12-13T10:00:00+09:00",
         })
 

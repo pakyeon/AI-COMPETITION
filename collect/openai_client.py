@@ -12,7 +12,9 @@ from .network import Page, canonical, comparison_source, request
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
 from .sources import iso, social_hosts
 
-SCHEDULE_FIELDS = ("application_start", "application_deadline", "submission_deadline", "event_start", "event_end")
+SCHEDULE_FIELDS = (
+    "application_start", "application_deadline", "submission_start", "submission_deadline", "event_start", "event_end",
+)
 FIELDS = {
     "title": {"type": "string"},
     "organizer": {"type": "string"},
@@ -32,6 +34,11 @@ OTHER_STAGE = {
         r"\s*(?:on|at|by|[:：])?\s*$", re.I,
     ),
     "submission_deadline": re.compile(r"(?:본선(?:\s*일정)?|시상식|결과\s*발표|demo day|leaderboard release)\s*[:：]?\s*$", re.I),
+    "submission_start": re.compile(
+        r"(?:(?:접수|신청|등록)\s*(?:시작|마감|기간)?|제출\s*(?:마감|종료)|"
+        r"\b(?:registration\s+(?:opens?|closes?)|submissions?\s+(?:closes?|ends?|deadline))\b)\s*(?:on|at|by|[:：])?\s*$",
+        re.I,
+    ),
     "application_deadline": re.compile(r"\bafter\s+(?:the\s+)?(?:results?\s+)?submission deadline\s*(?:on)?\s*$", re.I),
 }
 ENTRY_OR_SUBMISSION = (
@@ -102,7 +109,7 @@ def cited_schedule(event, evidence, lines, official):
         if key in OTHER_STAGE and OTHER_STAGE[key].search(before):
             unverified.append(key)
             continue
-        if key == "application_start" and re.search(RANGE_JOIN + r"\s*$", before, re.I) and EVENT_OTHER_STAGE_BEFORE.search(before):
+        if key in ("application_start", "submission_start") and re.search(RANGE_JOIN + r"\s*$", before, re.I) and EVENT_OTHER_STAGE_BEFORE.search(before):
             unverified.append(key)
             continue
         if key in ("event_start", "event_end") and (
@@ -140,9 +147,11 @@ def cited_schedule(event, evidence, lines, official):
     if accepted.get("event_start") and accepted.get("event_end") and accepted["event_start"][:10] > accepted["event_end"][:10]:
         unverified.append("event_end")
         accepted.pop("event_end")
-    if accepted.get("application_start") and accepted.get("application_deadline") and accepted["application_start"][:10] > accepted["application_deadline"][:10]:
-        unverified.append("application_start")
-        accepted.pop("application_start")
+    for prefix in ("application", "submission"):
+        start, end = prefix + "_start", prefix + "_deadline"
+        if accepted.get(start) and accepted.get(end) and accepted[start][:10] > accepted[end][:10]:
+            unverified.append(start)
+            accepted.pop(start)
     return accepted, unverified
 
 
@@ -232,7 +241,7 @@ class OpenAI:
             raise ValueError("event page has too little readable text")
         schedule = korea.notice_schedule(candidate, source_text)
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        version = "v13"
+        version = "v14"
         digest = hashlib.sha256((self.model + "\0" + version + "\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
             return cache[url]["event"], cache[url]["unverified"]
@@ -258,7 +267,8 @@ class OpenAI:
             "A listing, third-party article, permanent practice leaderboard, or ambiguous date is insufficient. "
             "Classify ranked model, dataset, code or prediction submissions as competitions, including workshop shared tasks. "
             "Use application_start for the explicitly published opening of registration or entry (접수 시작, 참가 신청 시작). "
-            "Use application_deadline for registration closing and submission_deadline for the final competitive submission deadline. A paper deadline alone is insufficient. "
+            "Use application_deadline for registration closing, submission_start only for the explicit opening of competitive submissions, "
+            "and submission_deadline for the final competitive submission deadline. A paper deadline alone is insufficient. "
             "Use event_start and event_end for the actual competition or event, such as its kickoff, live hackathon, or explicitly scheduled in-person or online final. "
             "An overall schedule that starts with registration or ends with judging or an announcement is insufficient evidence for event dates. "
             "Never copy registration dates, submission windows, opening of a leaderboard or individual evaluation phase, or announcement of winners into event_start or event_end unless a separately stated event explicitly occurs at that time. "

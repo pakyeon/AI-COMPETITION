@@ -53,18 +53,21 @@ test("the deadline view omits event dates and retains both kinds of deadline", (
   assert.equal(groupByDate([contest, meetup], "event").get(day).size, 2);
 });
 
-test("opening registration and starting the event stay separate in the full schedule", () => {
+test("registration, submissions, and both same-day event dates stay separate", () => {
   const contest = {
     id: "contest", title: "Contest",
     application_start: "2026-12-04", application_deadline: "2026-12-08",
+    submission_start: "2026-12-09", submission_deadline: "2026-12-11",
     event_start: "2026-12-10T10:00:00+09:00", event_end: "2026-12-10T16:00:00+09:00",
   };
   const all = groupByDate([contest], "");
   assert.equal(all.get("2026-12-04").get(contest.id).items[0].label, "접수 시작");
-  assert.equal(all.get("2026-12-10").get(contest.id).items[0].label, "행사 시작");
-  assert.deepEqual([...groupByDate([contest], "deadlines").keys()], ["2026-12-08"]);
-  const detail = eventMilestones(contest, { includeSameDayEnd: true });
-  assert.deepEqual(detail.map(({ label }) => label), ["접수 시작", "접수 마감", "행사 시작", "행사 종료"]);
+  assert.equal(all.get("2026-12-09").get(contest.id).items[0].label, "제출 시작");
+  assert.equal(all.get("2026-12-10").size, 1);
+  assert.deepEqual(all.get("2026-12-10").get(contest.id).items.map(({ label }) => label), ["행사 시작", "행사 종료"]);
+  assert.deepEqual([...groupByDate([contest], "deadlines").keys()], ["2026-12-08", "2026-12-11"]);
+  assert.deepEqual([...groupByDate([contest], "submission_opening").keys()], ["2026-12-09"]);
+  assert.equal(eventMilestones(contest).length, 6);
 });
 
 test("search handles full-width text and differences in punctuation", () => {

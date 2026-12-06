@@ -1,11 +1,14 @@
 export const zone = "Asia/Seoul";
 export const stages = {
+  opening: "접수 시작",
   application: "접수 마감",
+  submission_opening: "제출 시작",
   submission: "제출 마감",
 };
 export const milestones = [
-  ["application_start", "접수 시작", "opening"],
+  ["application_start", stages.opening, "opening"],
   ["application_deadline", stages.application, "application"],
+  ["submission_start", stages.submission_opening, "submission_opening"],
   ["submission_deadline", stages.submission, "submission"],
   ["event_start", "행사 시작", "event"],
   ["event_end", "행사 종료", "event"],
@@ -76,13 +79,12 @@ export function eventTopics(event) {
   return Object.keys(topics).filter((topic) => topics[topic][1].test(event.title));
 }
 
-export function eventMilestones(event, { includeSameDayEnd = false } = {}) {
+export function eventMilestones(event) {
   const result = [];
   for (const [field, label, stage] of milestones) {
     const value = event[field];
     if (boundary(value) === null) continue;
     const day = dayKey(value);
-    if (!includeSameDayEnd && field === "event_end" && event.event_start && day === dayKey(event.event_start)) continue;
     result.push({ field, label, stage, value, day, event });
   }
   return result;
