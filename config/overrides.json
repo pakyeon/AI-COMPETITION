@@ -1,5 +1,7 @@
 {
-  "aliases": {},
+  "aliases": {
+    "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/": "event-e5db1eda0d88b0d6"
+  },
   "events": {
     "event-1f4d74692571bfec": {
       "event_end": "2026-12-13T18:00:00+01:00",

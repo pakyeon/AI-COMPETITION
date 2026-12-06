@@ -1777,8 +1777,8 @@
       "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
     },
     {
-      "application_deadline": "2026-12-25",
-      "country": "MO",
+      "application_deadline": null,
+      "country": "",
       "discovery_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
       "eligibility": "",
       "eligible_regions": "",
@@ -1789,7 +1789,7 @@
       "kind": "competition",
       "korea_eligible": null,
       "last_verified": "2026-12-06",
-      "location": "Macao, China",
+      "location": "",
       "mode": "unknown",
       "official_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
       "organizer": "AIGCTrustDetect workshop organizers",
@@ -1797,8 +1797,8 @@
       "prize": "First Place Awards for top-ranked teams in each of three shared tasks; possible Second and Third Place Awards",
       "scale": "unknown",
       "source": "OpenAI 웹 검색 · 경진대회",
-      "status": "upcoming",
-      "submission_deadline": null,
+      "status": "open",
+      "submission_deadline": "2026-12-25",
       "title": "AIGCTrustDetect@COLING 2027 Shared Tasks"
     },
     {
@@ -2090,31 +2090,6 @@
       "title": "HACK:ON AI Game Hackathon 2026"
     },
     {
-      "application_deadline": null,
-      "country": "KR",
-      "discovery_url": "https://hackon.kr/hackathons",
-      "eligibility": "강원특별자치도 소재 대학 재학생으로 구성된 창업팀(동아리)",
-      "eligible_regions": "강원특별자치도 소재 대학",
-      "event_end": "2026-12-16",
-      "event_start": "2026-12-16",
-      "first_seen": "2026-12-06",
-      "id": "event-be954b77934066f2",
-      "kind": "competition",
-      "korea_eligible": true,
-      "last_verified": "2026-12-06",
-      "location": "원주 시티호텔 기업도시점 애스톤포레홀, 강원특별자치도 원주시",
-      "mode": "hybrid",
-      "official_url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/",
-      "organizer": "상지대학교 앵커사업단",
-      "participants": null,
-      "prize": "총 상금 300만원",
-      "scale": "unknown",
-      "source": "HACK:ON 주최사 링크",
-      "status": "upcoming",
-      "submission_deadline": "2026-12-16",
-      "title": "강원 AI 창업아이디어 경진대회"
-    },
-    {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
@@ -2302,23 +2277,23 @@
     {
       "application_deadline": "2026-12-07",
       "application_start": "2026-11-18",
-      "country": "",
+      "country": "KR",
       "discovery_url": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q",
       "eligibility": "강원특별자치도 소재 대학 재학생",
       "eligible_regions": "강원특별자치도",
       "event_end": null,
-      "event_start": null,
+      "event_start": "2026-12-16",
       "first_seen": "2026-12-04",
       "id": "event-e5db1eda0d88b0d6",
       "kind": "competition",
       "korea_eligible": true,
-      "last_verified": "2026-12-04",
-      "location": "",
-      "mode": "unknown",
+      "last_verified": "2026-12-06",
+      "location": "원주 시티호텔 기업도시점 애스톤포레홀, 강원특별자치도 원주시",
+      "mode": "onsite",
       "official_url": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q",
       "organizer": "상지대학교 앵커사업단",
       "participants": null,
-      "prize": "",
+      "prize": "총 상금 300만원",
       "scale": "unknown",
       "source": "상지대 일반공지",
       "status": "open",
@@ -2486,5 +2461,5 @@
       "title": "TechNova"
     }
   ],
-  "updated_at": "2026-12-06T16:31:54+09:00"
+  "updated_at": "2026-12-06T16:35:00+09:00"
 }

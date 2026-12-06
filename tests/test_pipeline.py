@@ -4,6 +4,7 @@ from datetime import date
 from unittest.mock import patch
 
 from collect import korea, sources
+from collect.network import Page
 from collect.openai_client import SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
 from collect.pipeline import event_status, merge, normalize, prioritize_details, rotating, scale
 
@@ -118,6 +119,38 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(request.call_count, 2)
         self.assertEqual(items[0]["event"]["submission_deadline"], "2026-12-13T21:30:00+00:00")
         self.assertEqual(items[0]["event"]["organizer"], "Example University")
+
+    def test_submission_table_separates_labels_and_preserves_verified_milestone(self):
+        table = "<table><tr><th>Results submission deadline</th><td>December 25, 2026</td></tr></table>"
+        lines = Page(table, "https://example.org/").content.splitlines()
+        lines.append("Registration will close after the results submission deadline on December 25, 2026.")
+        self.assertEqual(lines[0], "Results submission deadline December 25, 2026")
+        event = {"application_deadline": "2026-12-25", "submission_deadline": "2026-12-25"}
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_deadline=[2], submission_deadline=[1])
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"submission_deadline": "2026-12-25"}, ["application_deadline"]))
+
+    def test_main_event_date_is_not_a_submission_and_title_variant_is_reviewed(self):
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(event_start=[1], submission_deadline=[1])
+        event = {"event_start": "2026-12-16", "submission_deadline": "2026-12-16"}
+        self.assertEqual(cited_schedule(event, citations, ["본선 2026.12.16.(수)"], {}),
+                         ({"event_start": "2026-12-16"}, ["submission_deadline"]))
+        first = {**self.event, "organizer": "동해대학교 연구단", "title": "2026 동해 AI 활용 창업 경진대회"}
+        second = {**first, "id": "new", "official_url": "https://example.org/event",
+                  "title": "2026 동해 AI 창업 경진대회"}
+        merge(self.catalogue, first, self.review, self.day, self.overrides)
+        self.assertIsNone(merge(self.catalogue, second, self.review, self.day, self.overrides))
+        self.assertEqual(len(self.catalogue), 1)
+        self.assertEqual(self.review[0]["matched_url"], "https://example.com/hack")
+
+    def test_list_with_only_unrelated_event_titles_is_successfully_empty(self):
+        html = '<a href="/competitions/unrelated-456">Singing contest</a>'
+        url = "https://unstop.com/hackathons"
+        feed = {"name": "Unstop", "url": url, "ai_title": True, "path": r"/competitions/[^/]+-\d+$"}
+        with patch.object(sources, "request", return_value=(html, url)):
+            self.assertEqual(list(sources.listing(feed)), [])
 
 
 if __name__ == "__main__":

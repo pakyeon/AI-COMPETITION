@@ -111,12 +111,12 @@ def listing_links(feed, final, links):
         domain = (parsed.hostname or "").removeprefix("www.")
         if domain != host and not (feed.get("subdomains") and domain.endswith("." + host)):
             continue
-        if not re.search(feed["path"], parsed.path) or (feed.get("ai_title") and not AI.search(text)):
+        if not re.search(feed["path"], parsed.path):
             continue
         url = canonical(url)
         if url not in seen:
             seen.add(url)
-            yield {"source": feed["name"], "url": url, "kind": feed.get("kind"), "discovery_url": final}
+            yield {"source": feed["name"], "url": url, "kind": feed.get("kind"), "discovery_url": final}, text
 
 
 def listing(feed):
@@ -129,7 +129,10 @@ def listing(feed):
         found = list(listing_links(feed, final, links))
     if not found:
         raise ValueError("no matching public event links")
-    yield from found
+    for candidate, title in found:
+        slug_words = urlsplit(candidate["url"]).path.replace("-", " ")
+        if not feed.get("ai_title") or AI.search(title + " " + slug_words):
+            yield candidate
 
 
 def zindi():

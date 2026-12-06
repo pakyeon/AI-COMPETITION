@@ -23,9 +23,11 @@ def summary():
         return
     print(f"## AI 대회 달력 · {report['date']} (KST)")
     print(f"\n확인한 대회 {report['verified_today']}건 · 전체 {report['confirmed']}건 · 검토 {report['review_count']}건")
-    print("\n| 출처 | 발견 | 신규 | 변경 | 오류 |\n|---|---:|---:|---:|---:|")
+    print("\n| 출처 | 발견 | 상세 확인 | 한도 이월 | 신규 | 변경 | 일정 검토 | 오류 |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|")
     for name, row in sorted(report["sources"].items()):
-        print(f"| {name} | {row['found']} | {row['new']} | {row['changed']} | {len(row['errors'])} |")
+        print(f"| {name} | {row['found']} | {row.get('detail_checks', 0)} | {row.get('detail_deferred', 0)} |"
+              f" {row['new']} | {row['changed']} | {row.get('date_review', 0)} | {len(row['errors'])} |")
     model = report.get("openai_model")
     print("\nOpenAI API " + ((model or "활성") if report["openai_enabled"] else "미설정"))
     print("\nSearXNG " + ("활성" if report["searxng_enabled"] else "미설정"))

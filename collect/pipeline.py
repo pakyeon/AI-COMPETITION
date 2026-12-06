@@ -49,9 +49,14 @@ def identifier(event):
     return event.get("id") or "event-" + hashlib.sha256(event["official_url"].encode()).hexdigest()[:16]
 
 
-def key_title(event):
-    normalized = unicodedata.normalize("NFKC", event["title"]).casefold()
+def key_name(value):
+    normalized = unicodedata.normalize("NFKC", value).casefold()
     return re.sub(r"[^\w]", "", normalized)
+
+
+def alternate_title(event):
+    title = unicodedata.normalize("NFKC", event["title"]).casefold()
+    return re.sub(r"[^\w]", "", re.sub(r"(ai|인공지능)\s*활용(?=\s|$)", r"\1 ", title))
 
 
 def local_day(value):
@@ -132,7 +137,7 @@ def normalize(event):
 def merge(events, incoming, review, current, overrides):
     event = normalize(incoming)
     aliases = overrides["aliases"]
-    names = {key_title(previous): previous for previous in events.values() if previous.get("official_url")}
+    names = {key_name(previous["title"]): previous for previous in events.values() if previous.get("official_url")}
     same_url = next((previous for previous in events.values() if previous["official_url"] == event["official_url"]), None)
     lookup = aliases.get(event["official_url"], event["id"])
     previous = events.get(lookup) or same_url
@@ -140,8 +145,15 @@ def merge(events, incoming, review, current, overrides):
     discovered = source in DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
     if not previous and discovered and event_status(event, current) == "ended":
         return None
-    if not previous and (same_name := names.get(key_title(event))):
-        if same_name["status"] != "ended":
+    if not previous:
+        same_name = names.get(key_name(event["title"]))
+        if not same_name and event.get("organizer"):
+            organizer = key_name(event["organizer"])
+            same_name = next((item for item in events.values()
+                              if item["status"] not in {"ended", "cancelled"}
+                              and key_name(item.get("organizer") or "") == organizer
+                              and alternate_title(item) == alternate_title(event)), None)
+        if same_name and same_name["status"] not in {"ended", "cancelled"}:
             review.append({"url": event["official_url"], "matched_url": same_name["official_url"], "message": "같은 이름의 대회가 다른 주소에 있습니다."})
             return None
     day = current.isoformat()
@@ -155,7 +167,8 @@ def merge(events, incoming, review, current, overrides):
             if dates_conflict and event["id"] not in overrides["events"]:
                 review.append({"url": event["official_url"], "matched_url": expected, "message": "공식 출처 간 일정이 다릅니다."})
                 return None
-            event = {**event, **previous}
+            # Keep the canonical URL and known details while accepting additional confirmed fields.
+            event = {**event, **{key: value for key, value in previous.items() if value not in ("", None)}}
         # Keep richer fields if a lightweight refresh omits them.
         for key in (*DATE_FIELDS, "application_start", "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
@@ -285,7 +298,7 @@ def failure(exc):
 def prioritize_details(discovered, events, day):
     korean_searches = {korea.INDEX, korea.OPENAI}
     global_competitions = "OpenAI 웹 검색 · 경진대회"
-    reserve = {korea.INDEX: 1, korea.OPENAI: 1, global_competitions: 2}
+    reserve = {korea.INDEX: 2, korea.OPENAI: 2, global_competitions: 2}
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
     invalid = []

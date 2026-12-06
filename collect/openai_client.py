@@ -24,6 +24,10 @@ FIELDS = {
     **{key: {"type": ["string", "null"]} for key in ("application_deadline", "submission_deadline", "event_start", "event_end")},
 }
 SCHEDULE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "event_end")
+OTHER_STAGE = {
+    "submission_deadline": re.compile(r"(?:본선(?:\s*일정)?|시상식|결과\s*발표|demo day|leaderboard release)\s*[:：]?\s*$", re.I),
+    "application_deadline": re.compile(r"\bafter\s+(?:the\s+)?(?:results?\s+)?submission deadline\s*(?:on)?\s*$", re.I),
+}
 
 
 def printed_date(day, line, year_context):
@@ -71,6 +75,11 @@ def cited_schedule(event, evidence, lines, official):
         if not citations or not dates_in_evidence({key: value}, citations[0], year_context="\n".join(citations)):
             unverified.append(key)
             continue
+        primary = citations[0]
+        match = printed_date(day, primary, "\n".join(citations))
+        if key in OTHER_STAGE and OTHER_STAGE[key].search(primary[:match.start()]):
+            unverified.append(key)
+            continue
         accepted[key] = day.isoformat()
         if len(value) == 10:
             continue
@@ -79,9 +88,7 @@ def cited_schedule(event, evidence, lines, official):
         except (TypeError, ValueError):
             unverified.append(key)
             continue
-        primary = citations[0]
-        match = printed_date(day, primary, "\n".join(citations))
-        clock = rf"T?\s*0?{parsed.hour}:{parsed.minute:02d}(?::{parsed.second:02d})?(?![\d:])"
+        clock = rf"T?\s*(?:\([^)]{{1,12}}\)\s*|,\s*)?0?{parsed.hour}:{parsed.minute:02d}(?::{parsed.second:02d})?(?![\d:])"
         offset = parsed.strftime("%z")
         zone = re.escape(offset[:3]) + r":?" + offset[3:]
         named_zones = {
@@ -191,7 +198,7 @@ class OpenAI:
             raise ValueError("event page has too little readable text")
         schedule = korea.notice_schedule(candidate, source_text)
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        version = "v11"
+        version = "v12"
         digest = hashlib.sha256((self.model + "\0" + version + "\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
             return cache[url]["event"], cache[url]["unverified"]

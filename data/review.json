@@ -120,14 +120,6 @@
   },
   {
     "fields": [
-      "application_deadline",
-      "submission_deadline"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks"
-  },
-  {
-    "fields": [
       "application_deadline"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",

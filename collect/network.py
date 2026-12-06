@@ -119,6 +119,8 @@ class Page(HTMLParser):
                 self._script = (attrs, [])
         if tag in {"p", "div", "h1", "h2", "h3", "li", "tr", "br", "section", "time"}:
             self.text.append("\n")
+        if tag in {"th", "td"}:
+            self.text.append(" ")
         if tag == "time" and attrs.get("datetime"):
             self.text.append(attrs["datetime"] + " ")
         if tag == "img" and attrs.get("alt"):
