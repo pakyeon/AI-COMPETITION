@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="전 세계 AI 해커톤과 경진대회의 접수 및 제출 마감을 한국 시간으로 확인하세요.">
   <meta name="theme-color" content="#f5f5f7">
-  <title>마감 시보 · AI 대회 캘린더</title>
+  <title>AI 대회 캘린더</title>
   <link rel="icon" href="./art/brand.webp" type="image/webp">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="./style.css">
@@ -16,30 +16,25 @@
   <a class="skip-link" href="#explore">일정으로 건너뛰기</a>
   <header class="masthead">
     <div class="frame header-row">
-      <a class="brand" href="./"><img src="./art/brand.webp" width="34" height="25" alt="">AI 대회 캘린더</a>
+      <a class="brand" href="./"><img src="./art/brand.webp" width="32" height="32" alt="">AI 대회 캘린더</a>
       <nav class="header-nav" aria-label="주 메뉴">
         <button id="timeline-view" type="button" data-view="timeline" aria-pressed="true">캘린더</button>
         <button id="list-view" type="button" data-view="list" aria-pressed="false">대회 탐색</button>
-        <button id="help" type="button" aria-haspopup="dialog">가이드</button>
       </nav>
       <label class="header-search"><span class="glyph glyph-search" aria-hidden="true"></span><span class="visually-hidden">대회 검색</span><input id="search" type="search" placeholder="대회명, 주제, 키워드 검색" autocomplete="off"></label>
-      <button id="theme-toggle" class="icon theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
-        <span class="glyph glyph-sun" aria-hidden="true"></span>
-        <span class="glyph glyph-moon" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button id="help" class="icon header-icon" type="button" aria-label="가이드" title="사용 가이드" aria-haspopup="dialog" aria-controls="guide">
+          <span class="glyph glyph-help" aria-hidden="true"></span>
+        </button>
+        <button id="theme-toggle" class="icon header-icon theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
+          <span class="glyph glyph-sun" aria-hidden="true"></span>
+          <span class="glyph glyph-moon" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div class="frame intro-copy">
-        <div class="hero-title">
-          <h1 id="page-title">마감 시보</h1>
-          <p>AI 경진대회와 해커톤의<br> 접수·제출 마감을 한눈에</p>
-        </div>
-      </div>
-    </section>
-
     <div id="workspace" class="frame workspace" data-view="timeline">
       <aside id="month-rail" class="month-rail" aria-label="날짜 선택">
         <details id="date-picker" open>
@@ -58,10 +53,20 @@
             <div class="legend-row"><i class="legend-dot selected-dot" aria-hidden="true"></i><span>선택</span><time id="selected-date"></time></div>
           </div>
         </details>
-        <button id="calendar-view" class="text-button month-view" type="button" data-view="calendar" aria-pressed="false">월간 달력 보기</button>
       </aside>
 
       <section class="explore" id="explore" aria-labelledby="month">
+        <div id="calendar-controls" class="calendar-controls">
+          <div class="view-switch" aria-label="캘린더 보기 전환">
+            <button id="daily-view" type="button" data-view="timeline" aria-pressed="true" aria-controls="timeline">일간 일정</button>
+            <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar-workspace">월간 달력</button>
+          </div>
+          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
+            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+            <button id="calendar-today" type="button" class="today-button">오늘</button>
+            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+          </div>
+        </div>
         <form id="filters" aria-label="대회 필터">
           <div class="filter-toolbar">
             <div class="stage-filters" id="stage-filters" aria-label="일정 구분">
@@ -92,7 +97,7 @@
 
         <header class="results-header">
           <div class="period-label">
-            <h2 id="month"></h2>
+            <h1 id="month"></h1>
             <p id="count" role="status"></p>
           </div>
           <label id="sort-control" hidden>
@@ -120,7 +125,7 @@
               <h3 id="agenda-title" tabindex="-1">선택일 일정</h3>
               <p id="agenda-date"></p>
             </div>
-            <div id="agenda-items"></div>
+            <div id="agenda-items" tabindex="0" aria-labelledby="agenda-title agenda-date"></div>
           </aside>
         </div>
         <div id="list" class="full-list" aria-label="대회 목록" hidden></div>

@@ -1,7 +1,7 @@
 import {
   zone, stages, milestones, kinds, modes, scales, statuses, eligibilityLabels, topics,
   dayKey, utcDay, utcKey, monthKey, countryName, moveDay, boundary, participation,
-  eligibleRegion, eventTopics, filterEvents, groupByDate, nextMilestone, matchesStage,
+  eligibleRegion, eventTopics, eventMilestones, filterEvents, groupByDate, nextMilestone, matchesStage,
 } from "./event-model.js";
 
 const $ = (id) => document.getElementById(id);
@@ -14,6 +14,7 @@ const params = new URLSearchParams(location.search);
 const views = ["timeline", "calendar", "list"];
 const sorts = [...$("sort").options].map((option) => option.value);
 const fullDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
+const monthFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", year: "numeric", month: "long" });
 const weekDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", weekday: "short" });
 const updatedFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, month: "long", day: "numeric" });
 const detailDate = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, dateStyle: "medium", timeStyle: "short" });
@@ -40,6 +41,7 @@ const state = {
     ? initialStage : defaultStage(initialView),
 };
 let openTooltip;
+let tooltipNumber = 0;
 const svgNamespace = "http://www.w3.org/2000/svg";
 const milestoneIcons = {
   application_deadline: "application-deadline",
@@ -214,8 +216,7 @@ function renderMiniCalendar(groups) {
     cells.push(button);
   }
   $("mini-days").replaceChildren(...cells);
-  const date = utcDay(first);
-  $("mini-month").textContent = date.getUTCFullYear() + "년 " + (date.getUTCMonth() + 1) + "월";
+  $("mini-month").textContent = monthFormat.format(utcDay(first));
   $("today-date").replaceWith(labelledDate(state.current, "today-date"));
   $("selected-date").replaceWith(labelledDate(state.selected, "selected-date"));
   $("picker-label").textContent = "날짜 선택 · " + fullDay.format(utcDay(state.selected));
@@ -240,23 +241,23 @@ function dateRows(groups, day) {
 }
 
 function rowCard(event, items, className) {
-  const row = eventButton(event, className);
-  const details = node("span", "", "card-text");
-  const labels = node("span", "", "card-labels");
+  const row = node("article", "", "event-card " + className);
+  const details = node("div", "", "card-text");
+  const context = node("div", "", "card-labels");
+  context.append(node("span", kinds[event.kind], "meta-tag"));
   const status = participation(event, Date.now());
-  for (const item of items) {
-    const time = item.value.length > 10 ? " " + clock.format(new Date(item.value)) : "";
-    labels.append(stageTag(item.label + time, item.stage));
+  if (["open", "cancelled", "ended"].includes(status)) context.append(node("span", statuses[status], "status-tag"));
+  if (items.length) {
+    const { value } = items[0];
+    const hour = value.length > 10 ? clock.format(new Date(value)) + " KST" : "시각 미공개";
+    context.append(timeNode(value, className === "list-row" ? dateStamp(value) + " · " + hour : hour));
   }
-  if (!items.length) labels.append(node("span", kinds[event.kind], "meta-tag"));
-  if (["open", "cancelled", "ended"].includes(status)) labels.append(node("span", statuses[status], "status-tag " + status));
-  const context = [kinds[event.kind], modes[event.mode], event.country && countryName(event.country), event.organizer || event.source]
-    .filter(Boolean).join(" · ");
-  details.append(labels, node("strong", event.title, "card-title"), node("span", context, "card-meta"));
-  row.append(details);
-  const arrow = node("span", "", "card-chevron");
-  arrow.setAttribute("aria-hidden", "true");
-  row.append(arrow);
+  const title = eventButton(event, "card-title");
+  title.textContent = event.title;
+  title.setAttribute("aria-haspopup", "dialog");
+  details.append(context, title);
+  if (event.organizer || event.source) details.append(node("span", event.organizer || event.source, "card-meta"));
+  row.append(details, eventIndicators(event, items));
   return row;
 }
 
@@ -294,36 +295,54 @@ function timelineRow({ event, items }) {
   const title = eventButton(event, "row-title");
   title.textContent = event.title;
   title.setAttribute("aria-haspopup", "dialog");
+  row.append(hour, kind, title, eventIndicators(event, items));
+  return row;
+}
+
+function eventIndicators(event, items) {
   const metadata = node("div", "", "meta-column");
   const schedule = node("div", "", "info-group");
   const facts = node("div", "", "info-group");
   for (const item of items) {
     const time = item.value.length === 10 ? "시각 미공개" : clock.format(new Date(item.value)) + " KST";
-    schedule.append(infoIcon(event.id, item.field, milestoneIcons[item.field], item.label, item.label + " · " + time, true));
+    schedule.append(infoIcon(milestoneIcons[item.field], item.label, item.label + " · " + time, true));
   }
   const scale = Object.hasOwn(scales, event.scale) ? event.scale : "unknown";
   const mode = Object.hasOwn(modes, event.mode) ? event.mode : "unknown";
   facts.append(
-    infoIcon(event.id, "scale", "scale-" + scale, "대회 규모", scales[scale]),
-    infoIcon(event.id, "mode", "mode-" + mode, "참가 방식", modes[mode]),
-    infoIcon(event.id, "country", event.country ? "country-confirmed" : "country-unknown", "개최 국가", countryName(event.country)),
+    infoIcon("scale-" + scale, "대회 규모", scales[scale]),
+    infoIcon("mode-" + mode, "참가 방식", modes[mode]),
+    infoIcon(event.country ? "country-confirmed" : "country-unknown", "개최 국가", countryName(event.country)),
   );
-  metadata.append(schedule, facts);
-  row.append(hour, kind, title, metadata);
-  return row;
+  if (items.length) metadata.append(schedule);
+  metadata.append(facts);
+  return metadata;
 }
 
 function closeTooltip() {
   if (!openTooltip) return;
+  if (openTooltip.hasAttribute("popover")) openTooltip.hidePopover();
   openTooltip.hidden = true;
   openTooltip = null;
 }
 
-function infoIcon(eventId, field, icon, label, text, schedule = false) {
-  const item = node("span", "", "info-item");
-  const trigger = node("button", "", "info-button" + (schedule ? " schedule-icon" : ""));
-  trigger.type = "button";
-  trigger.setAttribute("aria-label", label);
+function positionTooltip(tooltip, trigger) {
+  const viewportEdge = document.documentElement.clientWidth - 8;
+  if (tooltip.hasAttribute("popover")) {
+    const button = trigger.getBoundingClientRect();
+    const { width, height } = tooltip.getBoundingClientRect();
+    const left = button.left + (button.width - width) / 2;
+    tooltip.style.left = Math.max(8, Math.min(left, viewportEdge - width)) + "px";
+    tooltip.style.top = (button.top > height + 8 ? button.top - height : button.bottom) + "px";
+  } else {
+    tooltip.style.removeProperty("--tooltip-shift");
+    const { left, right } = tooltip.getBoundingClientRect();
+    const shift = left < 8 ? 8 - left : right > viewportEdge ? viewportEdge - right : 0;
+    tooltip.style.setProperty("--tooltip-shift", shift + "px");
+  }
+}
+
+function timelineGlyph(icon) {
   const glyph = document.createElementNS(svgNamespace, "svg");
   glyph.classList.add("timeline-icon");
   glyph.setAttribute("viewBox", "0 0 24 24");
@@ -332,11 +351,21 @@ function infoIcon(eventId, field, icon, label, text, schedule = false) {
   const use = document.createElementNS(svgNamespace, "use");
   use.setAttribute("href", "./art/timeline-icons.svg#" + icon);
   glyph.append(use);
-  trigger.append(glyph);
+  return glyph;
+}
+
+function infoIcon(icon, label, text, schedule = false) {
+  const item = node("span", "", "info-item");
+  const trigger = node("button", "", "info-button" + (schedule ? " schedule-icon" : ""));
+  trigger.type = "button";
+  trigger.setAttribute("aria-label", label);
+  trigger.append(timelineGlyph(icon));
 
   const tooltip = node("span", text, "info-tooltip");
-  tooltip.id = "info-" + eventId + "-" + field;
+  tooltip.id = "info-" + ++tooltipNumber;
   tooltip.setAttribute("role", "tooltip");
+  const topLayer = typeof tooltip.showPopover === "function";
+  if (topLayer) tooltip.setAttribute("popover", "manual");
   tooltip.hidden = true;
   trigger.setAttribute("aria-describedby", tooltip.id);
   item.append(trigger, tooltip);
@@ -344,12 +373,9 @@ function infoIcon(eventId, field, icon, label, text, schedule = false) {
   function show() {
     if (openTooltip === tooltip) return;
     closeTooltip();
-    tooltip.style.removeProperty("--tooltip-shift");
     tooltip.hidden = false;
-    const { left, right } = tooltip.getBoundingClientRect();
-    const edge = document.documentElement.clientWidth - 8;
-    const shift = left < 8 ? 8 - left : right > edge ? edge - right : 0;
-    tooltip.style.setProperty("--tooltip-shift", shift + "px");
+    if (topLayer) tooltip.showPopover();
+    positionTooltip(tooltip, trigger);
     openTooltip = tooltip;
   }
   const hide = () => { if (openTooltip === tooltip) closeTooltip(); };
@@ -381,15 +407,14 @@ function renderCalendar(groups) {
     const button = dayButton(day, rows.length, "day-button");
     button.textContent = date.getUTCDate();
     cell.append(button);
-    const marks = node("div", "", "calendar-marks");
-    marks.setAttribute("aria-hidden", "true");
-    const kindsForDay = new Set(rows.flatMap(({ items }) => items.map((item) => item.stage)));
-    for (const stage of kindsForDay) marks.append(node("i", "", stage));
-    if (rows.length > 2) marks.append(node("span", "+" + (rows.length - 2)));
-    if (rows.length) cell.append(marks);
+    if (rows.length) {
+      const marks = node("div", rows.length + "건", "calendar-marks");
+      marks.setAttribute("aria-hidden", "true");
+      cell.append(marks);
+    }
     for (const { event, items } of rows.slice(0, 2)) {
       const chip = eventButton(event, "chip " + items[0].stage);
-      chip.textContent = event.title;
+      chip.append(timelineGlyph(milestoneIcons[items[0].field]), node("span", event.title));
       chip.title = items.map((item) => item.label).join(" · ") + " | " + event.title;
       chip.setAttribute("aria-label", chip.title);
       cell.append(chip);
@@ -398,16 +423,20 @@ function renderCalendar(groups) {
       const more = node("button", "+" + (rows.length - 2) + "건", "more");
       more.type = "button";
       more.setAttribute("aria-label", fullDay.format(date) + " 일정 " + rows.length + "건 모두 보기");
-      more.addEventListener("click", () => { selectDay(day); $("agenda-title").focus({ preventScroll: true }); $("agenda-title").scrollIntoView({ block: "nearest" }); });
+      more.addEventListener("click", () => { selectDay(day); $("agenda-items").focus(); });
       cell.append(more);
     }
     return cell;
   });
   $("days").replaceChildren(...cells);
-  $("agenda-date").textContent = fullDay.format(utcDay(state.selected));
   const rows = dateRows(groups, state.selected);
-  $("agenda-items").replaceChildren(...(rows.length ? rows.map(({ event, items }) => rowCard(event, items, "agenda-card")) :
+  $("agenda-date").textContent = fullDay.format(utcDay(state.selected)) + " · " + rows.length + "개 대회";
+  const agenda = $("agenda-items");
+  const scroll = agenda.dataset.day === state.selected ? agenda.scrollTop : 0;
+  agenda.replaceChildren(...(rows.length ? rows.map(({ event, items }) => rowCard(event, items, "agenda-card")) :
     [node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "message")]));
+  agenda.dataset.day = state.selected;
+  agenda.scrollTop = scroll;
 }
 
 function renderList(events) {
@@ -428,8 +457,9 @@ function renderList(events) {
     return a.event.title.localeCompare(b.event.title, "ko");
   });
   $("list").replaceChildren(...(rows.length ? rows.map(({ event, item }) => {
-    const row = rowCard(event, item ? [{ ...item, label: dateStamp(item.value) + " · " + item.label }] : [], "list-row");
-    return row;
+    const otherItems = item ? eventMilestones(event).filter((entry) =>
+      entry.day === item.day && entry.field !== item.field && matchesStage(entry.stage, state.stage)) : [];
+    return rowCard(event, item ? [item, ...otherItems] : [], "list-row");
   }) : [node("p", "선택한 필터에 맞는 대회가 없습니다.", "message")]));
 }
 
@@ -444,10 +474,13 @@ function render(focusDay = "", calendarId = "mini-days") {
   closeTooltip();
   renderActiveFilters();
   for (const button of document.querySelectorAll("button[data-view]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
+    const selected = button.id === "timeline-view" ? state.view !== "list" : button.dataset.view === state.view;
+    button.setAttribute("aria-pressed", String(selected));
   }
   $("workspace").dataset.view = state.view;
-  $("month-rail").hidden = state.view === "list";
+  $("month-rail").hidden = state.view !== "timeline";
+  $("calendar-controls").hidden = state.view === "list";
+  $("calendar-period").hidden = state.view !== "calendar";
   $("sort-control").hidden = state.view !== "list";
   $("month").textContent = fullDay.format(utcDay(state.selected));
 
@@ -459,21 +492,21 @@ function render(focusDay = "", calendarId = "mini-days") {
   $("list").hidden = !ready || state.view !== "list";
   $("range-hint").hidden = true;
   if (!ready) {
-    if (state.view !== "list") renderMiniCalendar(new Map());
+    if (state.view === "timeline") renderMiniCalendar(new Map());
     return;
   }
 
   const selectedFilters = Object.fromEntries(Object.keys(fields).map((name) => [name, $(name).value]));
   const events = filterEvents(state.events, selectedFilters, state.stage, $("search").value, Date.now());
   const groups = state.view === "list" ? null : groupByDate(events, state.stage);
-  if (groups) renderMiniCalendar(groups);
+  if (state.view === "timeline") renderMiniCalendar(groups);
   let count = events.length;
 
   if (state.view === "timeline") {
     count = renderTimeline(groups);
   } else if (state.view === "calendar") {
     const start = monthKey(state.selected) + "-01";
-    $("month").textContent = $("mini-month").textContent;
+    $("month").textContent = monthFormat.format(utcDay(start));
     count = distinctCount(groups, start, moveDay(moveMonth(start, 1), -1));
     renderCalendar(groups);
   } else {
@@ -529,9 +562,11 @@ function calendarKeys(event) {
 
 $("mini-days").addEventListener("keydown", calendarKeys);
 $("days").addEventListener("keydown", calendarKeys);
-$("prev").addEventListener("click", () => movePeriod(-1));
-$("next").addEventListener("click", () => movePeriod(1));
-$("today").addEventListener("click", () => selectDay(state.current));
+for (const prefix of ["", "calendar-"]) {
+  $(prefix + "prev").addEventListener("click", () => movePeriod(-1));
+  $(prefix + "next").addEventListener("click", () => movePeriod(1));
+  $(prefix + "today").addEventListener("click", () => selectDay(state.current));
+}
 for (const button of document.querySelectorAll("button[data-view]")) {
   button.addEventListener("click", () => changeView(button.dataset.view));
 }
@@ -563,6 +598,17 @@ document.addEventListener("pointerdown", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && openTooltip) closeTooltip();
 });
+document.addEventListener("scroll", () => {
+  if (!openTooltip) return;
+  const trigger = openTooltip.previousElementSibling;
+  const panel = trigger.closest("#agenda-items")?.getBoundingClientRect();
+  const { top, bottom } = trigger.getBoundingClientRect();
+  if (bottom <= Math.max(0, panel?.top ?? 0) || top >= Math.min(window.innerHeight, panel?.bottom ?? window.innerHeight)) {
+    closeTooltip();
+  } else {
+    positionTooltip(openTooltip, trigger);
+  }
+}, { capture: true, passive: true });
 
 async function loadCatalogue() {
   state.loading = true;
