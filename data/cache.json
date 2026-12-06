@@ -7,6 +7,11 @@
     "digest": "04deccbd6f41e8fa32e0544a1bbf8e0f3149ce281db7d50ca350bebd90bbc1ed",
     "event": null
   },
+  "https://aerospace.snu.ac.kr/board/notice?bbsidx=31603": {
+    "digest": "c93ff34f56aa91a82c38bf66ed459e63996434b0248502861595914153d72014",
+    "event": null,
+    "unverified": []
+  },
   "https://agentic.ai/what-is-agentic-ai": {
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
@@ -115,6 +120,11 @@
     "digest": "b340988d98d128ed943ce629b2b9bad85b84695f9fbba599f49f535bae4cd43c",
     "event": null
   },
+  "https://aiwhatson.com/hackathons": {
+    "digest": "2353028ff98d44a5b1be9f22d775b57e7ddbbd32a1982f2b4ebc54b2dc68f1c7",
+    "event": null,
+    "unverified": []
+  },
   "https://api.unstop.com/hackathons/forge-26-indias-biggest-gen-ai-buildathon-nxtwave-launchpad-1783707": {
     "digest": "2dfd3ebd5ff8bd58b16d77d6b95180e3c30a55cfed4c879b14413fb3e79310c5",
     "event": null
@@ -141,26 +151,11 @@
     }
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "04d3ffbf29622a1c36986171c8eb3ab9137ba5c491979468e8f9184d7edf9f2c",
-    "event": {
-      "application_deadline": "2027-01-10",
-      "country": "",
-      "eligibility": "",
-      "eligible_regions": "",
-      "event_end": "2027-02-27",
-      "event_start": "2026-11-16",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "최종 발표 및 시상식 장소 미정",
-      "mode": "hybrid",
-      "official_url": "https://bdai.co.kr/lectures/contest/18",
-      "organizer": "Superb AI × BDAI",
-      "participants": null,
-      "prize": "100만원",
-      "status": "open",
-      "submission_deadline": "2027-02-14",
-      "title": "2027 제 2회 Superb AI X BDAI Vision AI Hackathon"
-    }
+    "digest": "af0c7388f0cb29c87c1aee9ca7cf83668548e0aec475186ffcb5bf7c3f400475",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://bigtori.kalis.or.kr/contest/ai-idea-contest": {
     "digest": "97ce88384a2fe85052966afcb51e99d9eb18acbf106bd10b4d55dfe560458f46",
@@ -311,6 +306,32 @@
       "title": "국부펀드 KIC, AI 에이전트 공모전"
     }
   },
+  "https://dev.meta.ai/events/global-hackathon": {
+    "digest": "844d7c9f740ea967948acbfd2425925d06895a0b210e5fd83ca532a392ef704f",
+    "event": {
+      "application_deadline": "2026-10-25",
+      "country": "",
+      "eligibility": "Open worldwide, subject to the exclusions stated in the official rules; participation is limited to selected applicants.",
+      "eligible_regions": "Worldwide, except prohibited or sanctioned countries and regions",
+      "event_end": "2026-11-08",
+      "event_start": "2026-10-26",
+      "kind": "hackathon",
+      "korea_eligible": false,
+      "location": "Virtual",
+      "mode": "online",
+      "official_url": "https://dev.meta.ai/events/global-hackathon",
+      "organizer": "Meta",
+      "participants": 20000,
+      "prize": "$1,000,000 total cash prize pool across two tracks",
+      "status": "upcoming",
+      "submission_deadline": "2026-11-04",
+      "title": "Meta Global AI Developer Hackathon"
+    },
+    "unverified": [
+      "application_deadline",
+      "submission_deadline"
+    ]
+  },
   "https://dictionary.cambridge.org/dictionary/english/agentic": {
     "digest": "8f932c3582a0efb62314724cc062d66cbeb91483b5131959f6e1fdaa4d9a971f",
     "event": null
@@ -320,8 +341,9 @@
     "event": null
   },
   "https://dictionary.cambridge.org/dictionary/english/the": {
-    "digest": "475f7523a32131ba65de18ce830bb888a548630fb5a6997d06e10b44e51881f2",
-    "event": null
+    "digest": "18c7601a504d8f8343d4c72cea3f851407a8822f209e712d8c3c35392847a916",
+    "event": null,
+    "unverified": []
   },
   "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/essay": {
     "digest": "0c5336673c76a9abc7f8eb3dddc01a8610618b8cd5268cedfe0e32d1335f6684",
@@ -361,8 +383,9 @@
     "event": null
   },
   "https://en.wikipedia.org/wiki/The": {
-    "digest": "124387ee3046b5f96dce49707e1ad1f0609e01d34b88763cb0c6694d31c3b0d5",
-    "event": null
+    "digest": "173cf62f7c15bd3c853dec26f0b16690e26da49e42ec7dedbf8ba20bc8727cda",
+    "event": null,
+    "unverified": []
   },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
     "digest": "ce23d1892e6a31af0d461b095928765c3735557d9600bc6d4b0dcbae2fa728bf",
@@ -465,8 +488,11 @@
     }
   },
   "https://hackernoon.com/about/decentralizeai": {
-    "digest": "f7da693a6913fd3edc86ebfec54b22e1b004fb20f49453a2efd0978555749da9",
-    "event": null
+    "digest": "b56b631c80365c636be60acf01ba19648c10a67567ffdc23722cbd5519b43238",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://hackon.kr/e/d0c8a7e5": {
     "digest": "3c85c1d39aedf6373147ee99e567915edb6796e93d6202ebbd3ded83b17f2908",
@@ -521,25 +547,13 @@
     "event": null
   },
   "https://luma.com/lablab-ckep": {
-    "digest": "953d46310a9e9a37e181b7b98589072cf3da4e26d965b1f8522ee03fab19630c",
-    "event": {
-      "application_deadline": null,
-      "country": "",
-      "eligibility": "Open to developers worldwide (online participation)",
-      "eligible_regions": "Worldwide",
-      "event_end": "2026-12-13",
-      "event_start": "2026-12-11",
-      "kind": "hackathon",
-      "location": "Online",
-      "mode": "online",
-      "official_url": "https://luma.com/lablab-ckep",
-      "organizer": "lablab",
-      "participants": 119,
-      "prize": "To be announced",
-      "status": "scheduled",
-      "submission_deadline": "2026-12-13",
-      "title": "Agent Stack 48: Online AI Agents & MCP Hackathon"
-    }
+    "digest": "13d0a580ba96655e9fb2f659176187872d6c9da64e778783f18f052167e42b89",
+    "event": null,
+    "unverified": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://luma.com/vc6rmvaz": {
     "digest": "d59daf7a347f0a6d77b711e92fe2be2ea322e7535a88f116060b7147c86376b2",
@@ -588,6 +602,32 @@
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
+  "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks": {
+    "digest": "d0d0fded9bc6adfad1a4ebd8fd8526d84c63e111be99ff4debe2b06d7d1ae9b4",
+    "event": {
+      "application_deadline": "2026-12-25",
+      "country": "MO",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Macao, China",
+      "mode": "unknown",
+      "official_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
+      "organizer": "AIGCTrustDetect workshop organizers",
+      "participants": null,
+      "prize": "First Place Awards for top-ranked teams in each of three shared tasks; possible Second and Third Place Awards",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "title": "AIGCTrustDetect@COLING 2027 Shared Tasks"
+    },
+    "unverified": [
+      "application_deadline",
+      "submission_deadline"
+    ]
+  },
   "https://openai.com/": {
     "digest": "b592801f26494709296464e9752106ef94af9dcbb095ef28164669fd95c3c8ea",
     "event": null
@@ -635,6 +675,38 @@
       "submission_deadline": "2027-01-11T18:00:00+09:00",
       "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
     }
+  },
+  "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/": {
+    "digest": "c9ee7cf1cf8eeaac1ce0330c19eca28d1f7a6f11e0ea0906b7d86778d9a7a54e",
+    "event": {
+      "application_deadline": null,
+      "country": "KR",
+      "eligibility": "강원특별자치도 소재 대학 재학생으로 구성된 창업팀(동아리)",
+      "eligible_regions": "강원특별자치도 소재 대학",
+      "event_end": "2026-12-16",
+      "event_start": "2026-12-16",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "원주 시티호텔 기업도시점 애스톤포레홀, 강원특별자치도 원주시",
+      "mode": "hybrid",
+      "official_url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/",
+      "organizer": "상지대학교 앵커사업단",
+      "participants": null,
+      "prize": "총 상금 300만원",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-16",
+      "title": "강원 AI 창업아이디어 경진대회"
+    },
+    "unverified": [
+      "application_deadline"
+    ]
+  },
+  "https://seonbom.com/apply": {
+    "digest": "bbe9ca4dfad5079aa9915577527db3dfb89f8a85c2afd8e49aa27ed956ea09c8",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://smartcity-ai.kr/": {
     "digest": "7715e01d37b258cdcba204d158b1df30b7e005f08b114c085a4d08b3396fc020",
@@ -735,9 +807,21 @@
     "digest": "88c9cb8057f434b6de1e7ea41cb680bc2c9a07708a83625ec09913b85233fc78",
     "event": null
   },
+  "https://www.aclweb.org/portal/content/semeval-2027-task-7-cross-lingual-alignment-and-steering-large-language-models": {
+    "digest": "fb00e070d6a443064c9485fc89c3c6c087a74b7d4dfb263e413586790ba75522",
+    "event": null,
+    "unverified": []
+  },
   "https://www.aclweb.org/portal/taxonomy/term/80": {
     "digest": "6608a198399329b7eab4a56809c66aff56002ad29fbb6975af5cfa571a181488",
     "event": null
+  },
+  "https://www.ai-union.kr/registration": {
+    "digest": "1854f5dc7191976d3e9da59cc7f4501810cbb6251a54ce4a58785f5271c6b619",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://www.aicrowd.com/challenges/hackaprompt-2023": {
     "digest": "ccd22e90fb16a611ebcac27a2a8c77a572689d1f86ff3d28b7efe59372664881",
@@ -825,6 +909,11 @@
       "submission_deadline": null,
       "title": "한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모"
     }
+  },
+  "https://www.meta.com/about": {
+    "digest": "2ece5e4bc6f222dbd98f3a16fe4c6a27dd22dac9941866863f0aad76cec4547a",
+    "event": null,
+    "unverified": []
   },
   "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do": {
     "digest": "20193d7b4a03e58341ebc06920594bcc48d0a1f0cddd6dd3030d7002ed08a798",

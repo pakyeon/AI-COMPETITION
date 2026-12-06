@@ -9,11 +9,11 @@
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx?utm_source=openai"
+    "url": "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://portal.omantel.om/ar/innovation-labs/events/muscat-ai-startup-hackathon-2026?utm_source=openai"
+    "url": "https://portal.omantel.om/ar/innovation-labs/events/muscat-ai-startup-hackathon-2026"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
@@ -21,27 +21,32 @@
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://cyber2a.github.io/challenge/index.html?utm_source=openai"
+    "url": "https://cyber2a.github.io/challenge/index.html"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://medvidu.github.io/?utm_source=openai"
+    "url": "https://medvidu.github.io/"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9yZXhyYW5rLmFpL1JlWEdyb3VuZGluZ0NUL2luZGV4Lmh0bWw&utm_source=openai"
+    "url": "https://rt.cindy.cat/index.php"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://luma.com/lablab-ckep"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://luma.com/lablab-ckep?utm_source=openai"
+    "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning/blob/main/README.md"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning/blob/main/README.md?utm_source=openai"
-  },
-  {
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon/"
+    "url": "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
@@ -49,23 +54,25 @@
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://competition.measurementdb.org/?utm_source=openai"
+    "url": "https://competition.measurementdb.org/"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://www.mk.co.kr/news/it/12221176"
   },
   {
+    "fields": [
+      "schedule"
+    ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://seonbom.com/apply"
   },
   {
+    "fields": [
+      "schedule"
+    ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://bdai.co.kr/lectures/contest/18"
-  },
-  {
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/"
   },
   {
     "matched_url": "https://aifactory.space/ko/competitions/9326",
@@ -83,14 +90,47 @@
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://www.aicrowd.com/challenges/the-neural-mmo-challenge?utm_source=openai"
+    "url": "https://www.aicrowd.com/challenges/the-neural-mmo-challenge"
   },
   {
+    "fields": [
+      "schedule"
+    ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://www.ai-union.kr/registration"
   },
   {
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1?utm_source=openai"
+    "url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://dev.meta.ai/events/global-hackathon"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://hackernoon.com/about/decentralizeai"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks"
+  },
+  {
+    "fields": [
+      "application_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/"
   }
 ]
