@@ -185,19 +185,16 @@ select option { background: var(--surface); color: var(--ink); }
 .period-label p { color: var(--quiet); font-size: 15px; }
 #sort { max-width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--section); padding: var(--space-2) var(--space-3); color: var(--ink); font-size: 15px; }
 .timeline-row {
-  --clock-column: clamp(108px, 10.2vw, 152px);
-  --kind-column: clamp(104px, 10.65vw, 159px);
-  position: relative; width: 100%; display: grid; grid-template-columns: var(--clock-column) var(--kind-column) minmax(0, 1fr) minmax(280px, 25%);
+  --kind-column: clamp(104px, 9.8vw, 144px);
+  position: relative; width: 100%; display: grid; grid-template-columns: var(--space-6) var(--kind-column) minmax(0, 1fr) minmax(280px, 25%);
   align-items: stretch; min-height: 57px; padding: 0; border: 0; border-bottom: 1px solid var(--line);
   text-align: start; color: var(--ink); background: none;
 }
 .timeline-row:hover { background: var(--section); }
 .timeline-row:has(.info-tooltip:not([hidden])), .event-card:has(.info-tooltip:not([hidden])) { z-index: 3; }
-.time-column { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 2px 8px; padding: 9px 12px; border-inline-end: 1px solid var(--outline); position: relative; }
-.time-column::after { content: ""; position: absolute; top: calc(50% - 4px); inset-inline-end: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
-.time-column time { font-size: clamp(17px, 1.64vw, 24px); line-height: 1.12; font-weight: 670; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.time-column small { font-size: 14px; color: var(--muted); }
-.kind-column { display: flex; align-items: center; padding-inline: clamp(14px, 2.6vw, 38px) 9px; }
+.day-marker { position: relative; border-inline-end: 1px solid var(--outline); }
+.day-marker::after { content: ""; position: absolute; top: calc(50% - 4px); inset-inline-end: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.kind-column { display: flex; align-items: center; padding-inline: var(--space-4) var(--space-2); }
 .meta-tag, .stage-tag, .status-tag { display: inline-flex; align-items: center; width: fit-content; border-radius: var(--pill); padding: 2px 10px; font-size: 14px; line-height: 1.37; font-weight: 640; white-space: nowrap; }
 .meta-tag { color: var(--ink); background: var(--hover); }
 .stage-tag { color: var(--link); border: 1px solid var(--line); }
@@ -249,14 +246,21 @@ select option { background: var(--surface); color: var(--ink); }
 #agenda-items:focus-visible { outline-offset: -3px; border-radius: 0 0 11px 11px; }
 .event-card { position: relative; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: start; }
 .event-card:hover { background: var(--section); border-color: var(--outline); }
-.agenda-card { grid-template-columns: minmax(0, 1fr); padding: var(--space-2) var(--space-3); gap: var(--space-1); }
+.event-card.agenda-card { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3); }
+.agenda-card .card-text { gap: var(--space-2); }
+.agenda-card .meta-column, .agenda-card .info-group { flex-direction: column; flex-wrap: nowrap; }
+.agenda-card .meta-column { justify-content: center; gap: var(--space-1); }
+.agenda-card .info-group + .info-group { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: var(--space-1); }
+.agenda-card .info-button { width: 32px; height: 28px; }
+.agenda-card .timeline-icon { width: 16px; height: 16px; stroke-width: 1.8; }
 .event-card .status-tag { background: var(--control); border: 0; padding: 2px 6px; font-size: 12px; }
 .card-labels, .detail-tags { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .card-labels time { color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
 .card-text { display: grid; justify-items: start; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
 .card-title { min-width: 0; padding: 0; border: 0; background: none; text-align: start; font-size: 1.05rem; line-height: 1.35; font-weight: 650; letter-spacing: -.017em; word-break: keep-all; overflow-wrap: anywhere; }
-.agenda-card .card-title { font-size: .94rem; }
+.agenda-card .card-title { font-size: 1.125rem; line-height: 1.3; }
 .card-meta { color: var(--quiet); font-size: 14px; }
+.agenda-card .card-meta { font-size: 15px; }
 
 dialog { width: min(570px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: var(--space-6); color: var(--ink); border: 1px solid var(--outline); border-radius: 18px; background: var(--surface); }
 dialog::backdrop { background: var(--scrim); }
@@ -280,10 +284,14 @@ footer { display: flex; justify-content: space-between; gap: var(--space-2); pad
   .stage-filters button:active, .view-switch button:active, .info-button:active, .header-icon:active { transform: scale(.95); }
 }
 
+@media (pointer: coarse) {
+  .agenda-card .info-button { width: 44px; height: 44px; }
+}
+
 @media (max-width: 1150px) {
   .facets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .timeline-row { grid-template-columns: 100px 98px minmax(0, 1fr); }
-  .timeline .time-column { grid-row: span 2; }
+  .timeline-row { grid-template-columns: var(--space-6) 98px minmax(0, 1fr); }
+  .timeline .day-marker { grid-row: span 2; }
   .timeline .meta-column { grid-column: 3; }
   .kind-column { padding-inline-start: var(--space-3); }
 }
@@ -334,10 +342,8 @@ footer { display: flex; justify-content: space-between; gap: var(--space-2); pad
   .period-label { display: grid; }
   .period-label h1 { font-size: 28px; }
   .period-label p { font-size: 14px; }
-  .timeline-row { grid-template-columns: 74px minmax(0, 1fr); min-height: 64px; }
-  .timeline .time-column { grid-row: span 3; padding: var(--space-2) var(--space-1); }
-  .time-column time { font-size: 17px; }
-  .time-column small { font-size: 10px; }
+  .timeline-row { grid-template-columns: var(--space-3) minmax(0, 1fr); min-height: 64px; }
+  .timeline .day-marker { grid-row: span 3; }
   .kind-column { grid-column: 2; padding: var(--space-2) var(--space-2) 0; }
   .row-title { grid-column: 2; padding: var(--space-1) var(--space-2); font-size: 17px; }
   .meta-tag, .stage-tag, .status-tag { font-size: 12px; padding: 1px 7px; }

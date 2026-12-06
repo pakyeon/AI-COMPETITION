@@ -17,8 +17,7 @@ const fullDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", month: "long
 const monthFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", year: "numeric", month: "long" });
 const weekDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", weekday: "short" });
 const updatedFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, month: "long", day: "numeric" });
-const detailDate = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, dateStyle: "medium", timeStyle: "short" });
-const clock = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const detailDate = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", dateStyle: "long" });
 
 function validDay(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value || "") && Number.isFinite(+utcDay(value)) && utcKey(utcDay(value)) === value;
@@ -62,17 +61,10 @@ function dateStamp(value) {
   return String(date.getUTCMonth() + 1).padStart(2, "0") + "." + String(date.getUTCDate()).padStart(2, "0");
 }
 
-function formatDate(value) {
-  return value.length === 10 ? fullDay.format(utcDay(value)) : detailDate.format(new Date(value));
-}
-
-function formatHour(value) {
-  return value.length > 10 ? clock.format(new Date(value)) : "";
-}
-
-function timeNode(value, label = formatDate(value)) {
-  const time = node("time", label);
-  time.dateTime = value;
+function timeNode(value, label) {
+  const day = dayKey(value);
+  const time = node("time", label ?? detailDate.format(utcDay(day)));
+  time.dateTime = day;
   return time;
 }
 
@@ -251,11 +243,9 @@ function rowCard(event, items, className) {
   context.append(node("span", kinds[event.kind], "meta-tag"));
   const status = participation(event, Date.now());
   if (["open", "cancelled", "ended"].includes(status)) context.append(node("span", statuses[status], "status-tag"));
-  if (items.length) {
+  if (items.length && className === "list-row") {
     const { value } = items[0];
-    const hour = formatHour(value);
-    const label = [className === "list-row" && dateStamp(value), hour && hour + " KST"].filter(Boolean).join(" · ");
-    if (label) context.append(timeNode(value, label));
+    context.append(timeNode(value, dateStamp(value)));
   }
   const title = eventButton(event, "card-title");
   title.textContent = event.title;
@@ -289,18 +279,14 @@ function renderTimeline(groups) {
 
 function timelineRow({ event, items }) {
   const row = node("article", "", "timeline-row");
-  const start = items[0].value;
-  const hour = node("span", "", "time-column");
-  const time = formatHour(start);
-  if (time) {
-    hour.append(timeNode(start, time), node("small", "KST"));
-  }
+  const marker = node("span", "", "day-marker");
+  marker.setAttribute("aria-hidden", "true");
   const kind = node("span", "", "kind-column");
   kind.append(node("span", event.kind === "competition" ? "경진대회" : kinds[event.kind], "meta-tag"));
   const title = eventButton(event, "row-title");
   title.textContent = event.title;
   title.setAttribute("aria-haspopup", "dialog");
-  row.append(hour, kind, title, eventIndicators(event, items));
+  row.append(marker, kind, title, eventIndicators(event, items));
   return row;
 }
 
@@ -309,9 +295,7 @@ function eventIndicators(event, items) {
   const schedule = node("div", "", "info-group");
   const facts = node("div", "", "info-group");
   for (const item of items) {
-    const hour = formatHour(item.value);
-    const label = hour ? item.label + " · " + hour + " KST" : item.label;
-    schedule.append(infoIcon(milestoneIcons[item.field], item.label, label, true));
+    schedule.append(infoIcon(milestoneIcons[item.field], item.label, item.label, true));
   }
   const scale = Object.hasOwn(scales, event.scale) ? event.scale : "unknown";
   const mode = Object.hasOwn(modes, event.mode) ? event.mode : "unknown";
@@ -630,7 +614,7 @@ async function loadCatalogue() {
     fillSelect($("country"), Object.fromEntries([...countries.map((code) => [code, countryName(code)]), ["unknown", "개최 국가 미공개"]]), params.get("country"));
     if (data.updated_at && boundary(data.updated_at) !== null) {
       $("updated").textContent = updatedFormat.format(new Date(data.updated_at)) + " 갱신";
-      $("updated").title = detailDate.format(new Date(data.updated_at)) + " 갱신 · 한국 표준시";
+      $("updated").title = detailDate.format(utcDay(dayKey(data.updated_at))) + " 갱신 · 한국 표준시";
     }
   } catch {
     state.failed = true;
