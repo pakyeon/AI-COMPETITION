@@ -237,21 +237,24 @@ function dateRows(groups, day) {
 }
 
 function rowCard(event, items, className) {
+  const isList = className === "list-row";
   const row = node("article", "", "event-card " + className);
   const details = node("div", "", "card-text");
   const context = node("div", "", "card-labels");
   context.append(node("span", kinds[event.kind], "meta-tag"));
   const status = participation(event, Date.now());
   if (["open", "cancelled", "ended"].includes(status)) context.append(node("span", statuses[status], "status-tag"));
-  if (items.length && className === "list-row") {
+  if (isList && items.length) {
     const { value } = items[0];
     context.append(timeNode(value, dateStamp(value)));
   }
   const title = eventButton(event, "card-title");
   title.textContent = event.title;
   title.setAttribute("aria-haspopup", "dialog");
-  details.append(context, title);
+  if (isList) details.append(context);
+  details.append(title);
   if (event.organizer || event.source) details.append(node("span", event.organizer || event.source, "card-meta"));
+  if (!isList) details.append(context);
   row.append(details, eventIndicators(event, items));
   return row;
 }
