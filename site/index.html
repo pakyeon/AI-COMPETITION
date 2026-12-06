@@ -63,26 +63,20 @@
 
       <section class="explore" id="explore" aria-labelledby="month">
         <form id="filters" aria-label="대회 필터">
-          <div class="filter-toolbar">
-            <div class="stage-filters" id="stage-filters" aria-label="일정 구분">
-              <button type="button" data-stage="" aria-pressed="false" hidden>전체 일정</button>
-              <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
-              <button type="button" data-stage="application" aria-pressed="false">접수</button>
-              <button type="button" data-stage="submission" aria-pressed="false">제출</button>
-              <button type="button" data-stage="event" class="stage-event" aria-pressed="false">행사 일정</button>
-            </div>
-            <details id="eligibility-picker" class="eligibility-options">
-              <summary>참가 지역 조건</summary>
-              <label class="facet"><span>참가 지역</span><select id="eligibility"><option value="">전체</option></select></label>
-            </details>
+          <div class="stage-filters" id="stage-filters" role="group" aria-label="일정 구분">
+            <button type="button" data-stage="" aria-pressed="false" hidden>전체 일정</button>
+            <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
+            <button type="button" data-stage="application" aria-pressed="false">접수 마감</button>
+            <button type="button" data-stage="submission" aria-pressed="false">제출 마감</button>
           </div>
           <div class="facets">
-            <label class="facet"><span>국가</span><select id="country"><option value="">전체</option></select></label>
+            <label class="facet"><span>개최 국가</span><select id="country"><option value="">전체</option></select></label>
+            <label class="facet"><span>참가 지역</span><select id="eligibility"><option value="">전체</option></select></label>
             <label class="facet"><span>유형</span><select id="kind"><option value="">전체</option></select></label>
             <label class="facet"><span>주제</span><select id="topic"><option value="">전체</option></select></label>
             <label class="facet"><span>방식</span><select id="mode"><option value="">전체</option></select></label>
             <label class="facet"><span>규모</span><select id="scale"><option value="">전체</option></select></label>
-            <label class="facet"><span>상태</span><select id="status"><option value="">전체</option></select></label>
+            <label class="facet"><span>대회 상태</span><select id="status"><option value="">전체</option></select></label>
           </div>
           <div class="active-filter-row" id="active-filter-row" hidden>
             <div id="active-filters" class="active-filters" aria-label="선택한 필터"></div>
@@ -95,21 +89,27 @@
             <h1 id="month"></h1>
             <p id="count" role="status"></p>
           </div>
-          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
-            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-            <button id="calendar-today" type="button" class="today-button">오늘</button>
-            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+          <div class="results-controls">
+            <button id="event-dates" type="button" aria-pressed="false">
+              <svg class="timeline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./art/timeline-icons.svg#event-start"></use></svg>
+              행사 일정만
+            </button>
+            <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
+              <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+              <button id="calendar-today" type="button" class="today-button">오늘</button>
+              <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+            </div>
+            <label id="sort-control" hidden>
+              <span class="visually-hidden">목록 정렬</span>
+              <select id="sort">
+                <option value="next">다가오는 일정순</option>
+                <option value="application_deadline">접수 마감순</option>
+                <option value="submission_deadline">제출 마감순</option>
+                <option value="event_start">행사 시작순</option>
+                <option value="name">대회명순</option>
+              </select>
+            </label>
           </div>
-          <label id="sort-control" hidden>
-            <span class="visually-hidden">목록 정렬</span>
-            <select id="sort">
-              <option value="next">다가오는 일정순</option>
-              <option value="application_deadline">접수 마감순</option>
-              <option value="submission_deadline">제출 마감순</option>
-              <option value="event_start">행사 시작순</option>
-              <option value="name">대회명순</option>
-            </select>
-          </label>
         </header>
 
         <div id="loading" class="message" role="status">일정을 불러오는 중입니다.</div>

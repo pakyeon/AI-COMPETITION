@@ -6,7 +6,8 @@ import {
 
 const $ = (id) => document.getElementById(id);
 const fields = {
-  status: statuses, kind: kinds, topic: Object.fromEntries(Object.entries(topics).map(([key, [label]]) => [key, label])),
+  status: { ...statuses, closed: "접수 종료" },
+  kind: kinds, topic: Object.fromEntries(Object.entries(topics).map(([key, [label]]) => [key, label])),
   mode: modes, country: {}, eligibility: eligibilityLabels, scale: scales,
 };
 fields.topic.unknown = "주제 미확인";
@@ -81,7 +82,6 @@ for (const [name, options] of Object.entries(fields)) fillSelect($(name), option
 $("search").value = params.get("q") || "";
 if (sorts.includes(params.get("sort"))) $("sort").value = params.get("sort");
 $("date-picker").open = !compact.matches;
-$("eligibility-picker").open = Boolean($("eligibility").value);
 compact.addEventListener("change", () => { $("date-picker").open = !compact.matches; });
 
 function syncLocation() {
@@ -165,7 +165,10 @@ function eventButton(event, className) {
 
 function renderActiveFilters() {
   const active = Object.keys(fields).filter((name) => $(name).value);
-  $("active-filter-row").hidden = !active.length && state.stage === defaultStage(state.view) && !$("search").value.trim();
+  const eventDatesOnly = state.stage === "event";
+  const hasStageFilter = !eventDatesOnly && state.stage !== defaultStage(state.view);
+  $("active-filter-row").hidden = !active.length && !hasStageFilter && !$("search").value.trim();
+  $("event-dates").setAttribute("aria-pressed", String(eventDatesOnly));
   $("active-filters").replaceChildren(...active.map((name) => {
     const label = $(name).selectedOptions[0].textContent;
     const chip = node("button", label + " ×", "filter-chip");
@@ -566,6 +569,10 @@ for (const button of document.querySelectorAll("button[data-view]")) {
 for (const button of $("stage-filters").querySelectorAll("button")) {
   button.addEventListener("click", () => { state.stage = button.dataset.stage; render(); });
 }
+$("event-dates").addEventListener("click", () => {
+  state.stage = state.stage === "event" ? defaultStage(state.view) : "event";
+  render();
+});
 $("help").addEventListener("click", () => $("guide").showModal());
 $("search").addEventListener("input", () => render());
 $("sort").addEventListener("change", () => render());
