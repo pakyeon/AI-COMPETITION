@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Each symbol uses the same canvas and inherits the surrounding theme color. -->
+  <symbol id="application-start" viewBox="0 0 24 24">
+    <path d="M10 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7M3 12h11m-4-4 4 4-4 4"/>
+  </symbol>
   <symbol id="application-deadline" viewBox="0 0 24 24">
     <path d="M10 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l5 5v2M10 3v5h5M6.5 11.5H10M6.5 15H9"/>
     <circle cx="16.5" cy="16.5" r="4.5"/>

@@ -1,7 +1,7 @@
 import {
   zone, stages, milestones, kinds, modes, scales, statuses, eligibilityLabels, topics,
   dayKey, utcDay, utcKey, monthKey, countryName, moveDay, boundary, participation,
-  eligibleRegion, eventTopics, eventMilestones, filterEvents, groupByDate, nextMilestone, matchesStage,
+  eligibleRegion, eventTopics, eventMilestones, filterEvents, groupByDate, nextMilestone, milestoneTime, matchesStage,
 } from "./event-model.js";
 
 const $ = (id) => document.getElementById(id);
@@ -19,6 +19,9 @@ const monthFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", year: "n
 const weekDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", weekday: "short" });
 const updatedFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: zone, month: "long", day: "numeric" });
 const detailDate = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", dateStyle: "long" });
+const compactDate = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "UTC", year: "numeric", month: "2-digit", day: "2-digit",
+});
 
 function validDay(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value || "") && Number.isFinite(+utcDay(value)) && utcKey(utcDay(value)) === value;
@@ -37,13 +40,14 @@ const state = {
   current,
   selected,
   view: initialView,
-  stage: initialStage === "all" ? "" : initialStage === "deadlines" || Object.hasOwn(stages, initialStage)
+  stage: ["all", "event"].includes(initialStage) ? "" : initialStage === "deadlines" || Object.hasOwn(stages, initialStage)
     ? initialStage : defaultStage(initialView),
 };
 let openTooltip;
 let tooltipNumber = 0;
 const svgNamespace = "http://www.w3.org/2000/svg";
 const milestoneIcons = {
+  application_start: "application-start",
   application_deadline: "application-deadline",
   submission_deadline: "submission-deadline",
   event_start: "event-start",
@@ -115,10 +119,6 @@ function safeLink(url, label, className) {
   }
 }
 
-function stageTag(label, stage) {
-  return node("span", label, "stage-tag " + stage);
-}
-
 function showDetails(event) {
   const status = participation(event, Date.now());
   $("detail-title").textContent = event.title;
@@ -128,13 +128,16 @@ function showDetails(event) {
     node("span", kinds[event.kind], "meta-tag"),
     node("span", statuses[status], "status-tag " + status),
   );
-  const schedule = milestones.filter(([field]) => event[field]).map(([field, label, stage]) => {
-    const row = node("div", "", "detail-date");
-    row.append(stageTag(label, stage), timeNode(event[field]));
-    return row;
+  const schedule = eventMilestones(event, { includeSameDayEnd: true })
+    .sort((a, b) => milestoneTime(a) - milestoneTime(b));
+  const scheduleList = $("detail-schedule");
+  const scheduleItems = schedule.map(({ label, value, day }) => {
+    const item = node("li", "", "detail-milestone");
+    item.append(node("span", label, "detail-milestone-label"), timeNode(value, compactDate.format(utcDay(day))));
+    return item;
   });
-  $("detail-schedule").replaceChildren(...schedule);
-  $("detail-schedule").hidden = !schedule.length;
+  scheduleList.replaceChildren(...scheduleItems);
+  scheduleList.hidden = !scheduleItems.length;
   const topic = eventTopics(event).map((name) => topics[name][0]).join(" · ");
   const facts = [
     ["참가 방식", modes[event.mode]],
@@ -154,6 +157,7 @@ function showDetails(event) {
     event.discovery_url && event.discovery_url !== event.official_url ? safeLink(event.discovery_url, "발견 출처 ↗", "source-link") : null,
   ].filter(Boolean));
   $("detail").showModal();
+  scheduleList.scrollLeft = 0;
 }
 
 function eventButton(event, className) {
@@ -165,10 +169,8 @@ function eventButton(event, className) {
 
 function renderActiveFilters() {
   const active = Object.keys(fields).filter((name) => $(name).value);
-  const eventDatesOnly = state.stage === "event";
-  const hasStageFilter = !eventDatesOnly && state.stage !== defaultStage(state.view);
+  const hasStageFilter = state.stage !== defaultStage(state.view);
   $("active-filter-row").hidden = !active.length && !hasStageFilter && !$("search").value.trim();
-  $("event-dates").setAttribute("aria-pressed", String(eventDatesOnly));
   $("active-filters").replaceChildren(...active.map((name) => {
     const label = $(name).selectedOptions[0].textContent;
     const chip = node("button", label + " ×", "filter-chip");
@@ -180,8 +182,6 @@ function renderActiveFilters() {
   for (const button of $("stage-filters").querySelectorAll("button")) {
     const stage = button.dataset.stage;
     button.setAttribute("aria-pressed", String(stage === state.stage));
-    if (stage === "") button.hidden = state.view !== "list" && state.stage !== "";
-    if (stage === "deadlines") button.hidden = state.view === "list" && state.stage !== "deadlines";
   }
 }
 
@@ -230,7 +230,7 @@ function labelledDate(day, id) {
 function dateRows(groups, day) {
   const now = Date.now();
   const rank = ({ event, items }) => {
-    const times = items.map((item) => boundary(item.value, true));
+    const times = items.map(milestoneTime);
     const next = times.filter((time) => time >= now);
     const active = next.length && !["ended", "cancelled"].includes(participation(event, now));
     return [active ? 0 : 1, Math.min(...(active ? next : times))];
@@ -267,18 +267,20 @@ function emptyDay() {
 }
 
 function renderTimeline(groups) {
-  const byTime = (a, b) => boundary(a.value, true) - boundary(b.value, true);
+  const byTime = (a, b) => milestoneTime(a) - milestoneTime(b);
   const rows = [...(groups.get(state.selected)?.values() || [])].map(({ event, items }) => ({
     event, items: [...items].sort(byTime),
   })).sort((a, b) => byTime(a.items[0], b.items[0]) || a.event.title.localeCompare(b.event.title, "ko"));
 
   $("month").textContent = fullDay.format(utcDay(state.selected));
   const items = rows.flatMap((row) => row.items);
-  const deadlineCount = items.filter((item) => item.stage !== "event").length;
-  const eventCount = items.length - deadlineCount;
+  const deadlineCount = items.filter((item) => matchesStage(item.stage, "deadlines")).length;
+  const openingCount = items.filter((item) => item.stage === "opening").length;
+  const eventCount = items.length - deadlineCount - openingCount;
   const counts = [rows.length + "개 대회"];
-  if (state.stage !== "event") counts.push("마감 " + deadlineCount + "건");
-  if (eventCount || state.stage === "event") counts.push("행사 일정 " + eventCount + "건");
+  if (openingCount) counts.push("접수 시작 " + openingCount + "건");
+  if (deadlineCount || state.stage) counts.push("마감 " + deadlineCount + "건");
+  if (eventCount) counts.push("행사 일정 " + eventCount + "건");
   $("count").textContent = counts.join(" · ");
   $("timeline").replaceChildren(...(rows.length ? rows.map(timelineRow) : [emptyDay()]));
 }
@@ -439,7 +441,7 @@ function renderList(events) {
   const rule = $("sort").value;
   const field = rule === "next" || rule === "name" ? "" : rule;
   const rows = events.map((event) => ({ event, item: nextMilestone(event, now, field, state.stage) }));
-  const instant = (item) => item ? boundary(item.value, item.stage !== "event") : Infinity;
+  const instant = (item) => item ? milestoneTime(item) : Infinity;
   rows.sort((a, b) => {
     if (rule !== "name") {
       const aTime = instant(a.item);
@@ -569,10 +571,6 @@ for (const button of document.querySelectorAll("button[data-view]")) {
 for (const button of $("stage-filters").querySelectorAll("button")) {
   button.addEventListener("click", () => { state.stage = button.dataset.stage; render(); });
 }
-$("event-dates").addEventListener("click", () => {
-  state.stage = state.stage === "event" ? defaultStage(state.view) : "event";
-  render();
-});
 $("help").addEventListener("click", () => $("guide").showModal());
 $("search").addEventListener("input", () => render());
 $("sort").addEventListener("change", () => render());

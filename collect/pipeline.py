@@ -15,12 +15,11 @@ from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
 from .network import canonical, comparison_source
-from .openai_client import OpenAI
+from .openai_client import SCHEDULE_FIELDS, OpenAI
 from . import korea, korean_feeds, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 SEOUL = ZoneInfo("Asia/Seoul")
-DATE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "event_end")
 LABELS = {"hackathon", "competition", "challenge"}
 MODES = {"online", "onsite", "hybrid", "unknown"}
 STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
@@ -68,6 +67,9 @@ def local_day(value):
 def event_status(event, current):
     if event["status"] in {"cancelled", "ended"}:
         return event["status"]
+    opening = event.get("application_start")
+    if opening and current < local_day(opening):
+        return "upcoming"
     deadlines = [event[key] for key in ("application_deadline", "submission_deadline") if event.get(key)]
     if event.get("event_end"):
         deadlines.append(event["event_end"])
@@ -77,9 +79,7 @@ def event_status(event, current):
     if local_days and max(local_days) < current:
         return "ended"
     if deadline := event.get("application_deadline"):
-        if opening := event.get("application_start"):
-            if current < local_day(opening):
-                return "upcoming"
+        if opening:
             return "open" if current <= local_day(deadline) else "scheduled"
         if event["status"] == "open" and local_day(deadline) < current:
             return "scheduled"
@@ -116,14 +116,14 @@ def normalize(event):
     event.setdefault("status", "scheduled")
     if event["kind"] not in LABELS or event["mode"] not in MODES or event["status"] not in STATUSES:
         raise ValueError("invalid classification")
-    for field in DATE_FIELDS:
+    for field in SCHEDULE_FIELDS:
         event[field] = sources.iso(event.get(field))
-    if not any(event[key] for key in DATE_FIELDS):
+    if not any(event[key] for key in SCHEDULE_FIELDS):
         raise ValueError("missing verifiable schedule")
     if event["event_start"] and event["event_end"] and event["event_start"][:10] > event["event_end"][:10]:
         raise ValueError("event ends before it starts")
-    if event.get("application_start"):
-        event["application_start"] = sources.iso(event["application_start"])
+    if event["application_start"] and event["application_deadline"] and local_day(event["application_start"]) > local_day(event["application_deadline"]):
+        raise ValueError("applications close before they open")
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
     if event.get("source") in DOMESTIC_SOURCES and event["mode"] == "online":
@@ -162,7 +162,7 @@ def merge(events, incoming, review, current, overrides):
         expected = previous["official_url"]
         if expected != event["official_url"]:
             dates_conflict = any(
-                previous.get(k) and event.get(k) and previous[k] != event[k] for k in DATE_FIELDS
+                previous.get(k) and event.get(k) and previous[k] != event[k] for k in SCHEDULE_FIELDS
             )
             if dates_conflict and event["id"] not in overrides["events"]:
                 review.append({"url": event["official_url"], "matched_url": expected, "message": "공식 출처 간 일정이 다릅니다."})
@@ -170,7 +170,7 @@ def merge(events, incoming, review, current, overrides):
             # Keep the canonical URL and known details while accepting additional confirmed fields.
             event = {**event, **{key: value for key, value in previous.items() if value not in ("", None)}}
         # Keep richer fields if a lightweight refresh omits them.
-        for key in (*DATE_FIELDS, "application_start", "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
+        for key in (*SCHEDULE_FIELDS, "organizer", "country", "location", "eligible_regions", "eligibility", "prize", "participants", "korea_eligible"):
             if event.get(key) in ("", None) and previous.get(key) not in ("", None):
                 event[key] = previous[key]
         event["discovery_url"] = previous.get("discovery_url") or event.get("discovery_url")

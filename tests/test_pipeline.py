@@ -82,6 +82,32 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(dates_in_evidence(event, "Registration: December 14th, 2026\n2027年1月15日 提出締切"))
         self.assertFalse(dates_in_evidence(event, "Registration: December 14th, 2026\nJanuary 16, 2027"))
 
+    def test_registration_and_submission_evidence_do_not_supply_event_boundaries(self):
+        event = {"application_start": "2026-12-01", "event_start": "2026-12-01", "event_end": "2026-12-09"}
+        lines = ["Registration opens on Dec 1, 2026", "리더보드 제출 기간", "2026.12.05 ~ 2026.12.09"]
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_start=[1], event_start=[1], event_end=[3])
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"application_start": "2026-12-01"}, ["event_start", "event_end"]))
+        lines[2] = "리더보드 제출 2026.12.05 10:00 ~ 2026.12.09 10:00"
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"application_start": "2026-12-01"}, ["event_start", "event_end"]))
+
+    def test_same_day_registration_and_event_require_independent_evidence(self):
+        event = {"application_start": "2026-12-01", "event_start": "2026-12-01"}
+        lines = ["접수 시작 2026.12.01", "해커톤 개회 2026.12.01"]
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_start=[1], event_start=[2])
+        self.assertEqual(cited_schedule(event, citations, lines, {}), (event, []))
+        citations["application_start"] = [2]
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"event_start": "2026-12-01"}, ["application_start"]))
+
+    def test_verified_registration_opening_is_a_valid_schedule(self):
+        event = normalize({**self.event, "submission_deadline": None, "application_start": "2026-12-04"})
+        self.assertEqual(event_status(event, self.day), "upcoming")
+        self.assertIsNone(event["event_start"])
+
     def test_independent_dates_and_offset_from_primary_line(self):
         event = {"application_deadline": "2026-12-14T18:00:00+09:00",
                  "submission_deadline": "2027-01-15", "event_start": "2026-12-14T17:00:00+09:00"}

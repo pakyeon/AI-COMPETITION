@@ -2,9 +2,9 @@ export const zone = "Asia/Seoul";
 export const stages = {
   application: "접수 마감",
   submission: "제출 마감",
-  event: "행사 일정",
 };
 export const milestones = [
+  ["application_start", "접수 시작", "opening"],
   ["application_deadline", stages.application, "application"],
   ["submission_deadline", stages.submission, "submission"],
   ["event_start", "행사 시작", "event"],
@@ -76,16 +76,20 @@ export function eventTopics(event) {
   return Object.keys(topics).filter((topic) => topics[topic][1].test(event.title));
 }
 
-export function eventMilestones(event) {
+export function eventMilestones(event, { includeSameDayEnd = false } = {}) {
   const result = [];
   for (const [field, label, stage] of milestones) {
     const value = event[field];
     if (boundary(value) === null) continue;
     const day = dayKey(value);
-    if (field === "event_end" && event.event_start && day === dayKey(event.event_start)) continue;
+    if (!includeSameDayEnd && field === "event_end" && event.event_start && day === dayKey(event.event_start)) continue;
     result.push({ field, label, stage, value, day, event });
   }
   return result;
+}
+
+export function milestoneTime(item) {
+  return boundary(item.value, item.field.endsWith("_deadline") || item.field === "event_end");
 }
 
 export function matchesStage(itemStage, filter) {
@@ -137,7 +141,6 @@ export function groupByDate(events, stage) {
 
 export function nextMilestone(event, now, field = "", stage = "") {
   const items = eventMilestones(event).filter((item) => matchesStage(item.stage, stage) && (!field || item.field === field));
-  const valueOf = (item) => boundary(item.value, item.stage !== "event");
-  items.sort((a, b) => valueOf(a) - valueOf(b));
-  return items.find((item) => valueOf(item) >= now) || items.at(-1);
+  items.sort((a, b) => milestoneTime(a) - milestoneTime(b));
+  return items.find((item) => milestoneTime(item) >= now) || items.at(-1);
 }

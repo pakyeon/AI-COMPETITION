@@ -12,6 +12,7 @@ from .network import Page, canonical, comparison_source, request
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
 from .sources import iso, social_hosts
 
+SCHEDULE_FIELDS = ("application_start", "application_deadline", "submission_deadline", "event_start", "event_end")
 FIELDS = {
     "title": {"type": "string"},
     "organizer": {"type": "string"},
@@ -21,13 +22,31 @@ FIELDS = {
     **{key: {"type": "string"} for key in ("country", "location", "eligible_regions", "eligibility", "prize")},
     "participants": {"type": ["integer", "null"]},
     "korea_eligible": {"type": ["boolean", "null"]},
-    **{key: {"type": ["string", "null"]} for key in ("application_deadline", "submission_deadline", "event_start", "event_end")},
+    **{key: {"type": ["string", "null"]} for key in SCHEDULE_FIELDS},
 }
-SCHEDULE_FIELDS = ("application_deadline", "submission_deadline", "event_start", "event_end")
 OTHER_STAGE = {
+    "application_start": re.compile(
+        r"(?:(?:접수|신청|등록)\s*(?:마감|종료)|(?:행사|해커톤|본선)\s*(?:시작|개회|일시|개최)|"
+        r"(?:리더보드\s*)?제출\s*(?:시작|기간|마감)?|\b(?:registration|applications?)\s+(?:closes?|deadline|ends?)\b|"
+        r"\b(?:kick[ -]?off|submissions?\s+(?:opens?|opening|starts?|closes?|deadline))\b)"
+        r"\s*(?:on|at|by|[:：])?\s*$", re.I,
+    ),
     "submission_deadline": re.compile(r"(?:본선(?:\s*일정)?|시상식|결과\s*발표|demo day|leaderboard release)\s*[:：]?\s*$", re.I),
     "application_deadline": re.compile(r"\bafter\s+(?:the\s+)?(?:results?\s+)?submission deadline\s*(?:on)?\s*$", re.I),
 }
+ENTRY_OR_SUBMISSION = (
+    r"(?:접수|신청|등록|응모|(?:리더보드\s*)?제출|리더보드|\b(?:registration|applications?|submissions?|sign[ -]?ups?|leaderboard)\b)"
+    r"(?:\s*(?:기간|개시|시작|마감|종료|opens?|opening|starts?|begins?|closes?|ends?|deadline|period|on|at|by|from))*"
+)
+RANGE_JOIN = r"(?:[~∼–—]|\s-\s|\b(?:to|through)\b)"
+EVENT_OTHER_STAGE_BEFORE = re.compile(
+    ENTRY_OR_SUBMISSION + r"\s*[)）:：]?\s*(?:(?:\d|[a-z]{3,9}\s+\d)[^!?;]{0,60}?"
+    + RANGE_JOIN + r"\s*)?$", re.I,
+)
+EVENT_OTHER_STAGE_AFTER = re.compile(r"^[\s:：–-]*(?:" + ENTRY_OR_SUBMISSION + r")", re.I)
+NON_EVENT_DATE_HEADING = re.compile(
+    r"(?:(?:공모|참가)\s+)?" + ENTRY_OR_SUBMISSION + r"\s*[:：]?|상세\s*일정", re.I,
+)
 
 
 def printed_date(day, line, year_context):
@@ -65,7 +84,8 @@ def cited_schedule(event, evidence, lines, official):
         if key in official or not event.get(key):
             continue
         value = event[key]
-        citations = [lines[index - 1] for index in evidence[key] if 1 <= index <= len(lines)]
+        citation_indices = [index for index in evidence[key] if 1 <= index <= len(lines)]
+        citations = [lines[index - 1] for index in citation_indices]
         try:
             day = date.fromisoformat(value[:10])
         except ValueError:
@@ -77,7 +97,18 @@ def cited_schedule(event, evidence, lines, official):
             continue
         primary = citations[0]
         match = printed_date(day, primary, "\n".join(citations))
-        if key in OTHER_STAGE and OTHER_STAGE[key].search(primary[:match.start()]):
+        before, after = primary[:match.start()], primary[match.end():]
+        previous_line = lines[citation_indices[0] - 2] if citation_indices[0] > 1 else ""
+        if key in OTHER_STAGE and OTHER_STAGE[key].search(before):
+            unverified.append(key)
+            continue
+        if key == "application_start" and re.search(RANGE_JOIN + r"\s*$", before, re.I) and EVENT_OTHER_STAGE_BEFORE.search(before):
+            unverified.append(key)
+            continue
+        if key in ("event_start", "event_end") and (
+            EVENT_OTHER_STAGE_BEFORE.search(before) or EVENT_OTHER_STAGE_AFTER.match(after)
+            or (re.match(r"^\d", primary) and NON_EVENT_DATE_HEADING.fullmatch(previous_line.strip()))
+        ):
             unverified.append(key)
             continue
         accepted[key] = day.isoformat()
@@ -109,6 +140,9 @@ def cited_schedule(event, evidence, lines, official):
     if accepted.get("event_start") and accepted.get("event_end") and accepted["event_start"][:10] > accepted["event_end"][:10]:
         unverified.append("event_end")
         accepted.pop("event_end")
+    if accepted.get("application_start") and accepted.get("application_deadline") and accepted["application_start"][:10] > accepted["application_deadline"][:10]:
+        unverified.append("application_start")
+        accepted.pop("application_start")
     return accepted, unverified
 
 
@@ -198,7 +232,7 @@ class OpenAI:
             raise ValueError("event page has too little readable text")
         schedule = korea.notice_schedule(candidate, source_text)
         context = candidate.get("social_context", "") if candidate.get("match_social_context") else ""
-        version = "v12"
+        version = "v13"
         digest = hashlib.sha256((self.model + "\0" + version + "\0" + source_text + ("\0" + context if context else "")).encode()).hexdigest()
         if cache.get(url, {}).get("digest") == digest:
             return cache[url]["event"], cache[url]["unverified"]
@@ -223,8 +257,11 @@ class OpenAI:
             "Never mix dates from adjacent sessions, sibling challenges, conference registration or optional paper calls. "
             "A listing, third-party article, permanent practice leaderboard, or ambiguous date is insufficient. "
             "Classify ranked model, dataset, code or prediction submissions as competitions, including workshop shared tasks. "
-            "Use the actual entry deadline and final competitive submission deadline. A paper deadline alone is insufficient. "
-            "Use the overall event opening and closing for event_start and event_end. Never use the release of a leaderboard, announcement of winners, or opening of a single evaluation phase as the event boundary. "
+            "Use application_start for the explicitly published opening of registration or entry (접수 시작, 참가 신청 시작). "
+            "Use application_deadline for registration closing and submission_deadline for the final competitive submission deadline. A paper deadline alone is insufficient. "
+            "Use event_start and event_end for the actual competition or event, such as its kickoff, live hackathon, or explicitly scheduled in-person or online final. "
+            "An overall schedule that starts with registration or ends with judging or an announcement is insufficient evidence for event dates. "
+            "Never copy registration dates, submission windows, opening of a leaderboard or individual evaluation phase, or announcement of winners into event_start or event_end unless a separately stated event explicitly occurs at that time. "
             "Provide normalized ISO dates only for explicit schedule fields. Preserve the time with its UTC offset when both are published, including Anywhere on Earth (AoE, UTC-12:00) and CET (UTC+01:00). Use YYYY-MM-DD when only the date is unambiguous. "
             "Leave uncertain or unpublished fields blank or null. Never use a year from today's date. "
             "In date_evidence, cite one array per field. Put the line containing that event-specific milestone and date first. "

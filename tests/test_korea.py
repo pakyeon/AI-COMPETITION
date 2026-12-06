@@ -55,9 +55,22 @@ class KoreanSourcesTests(unittest.TestCase):
             "예정\n최종\n#4\n발표 평가\n\n1/29 10:00 ~ 1/29 17:00\n\n상금 및 혜택\n"
         )
         self.assertEqual(korea.daker_schedule(content), {
-            "event_start": "2026-12-02", "event_end": "2027-01-29",
+            "event_start": "2027-01-29T10:00:00+09:00", "event_end": "2027-01-29T17:00:00+09:00",
             "application_start": "2026-12-02T10:00:00+09:00",
             "application_deadline": "2027-01-04T10:00:00+09:00", "submission_deadline": "2027-01-23T10:00:00+09:00",
+        })
+        results_only = korea.daker_schedule(content.replace("발표 평가", "최종 결과 발표"))
+        self.assertNotIn("event_start", results_only)
+        self.assertNotIn("event_end", results_only)
+
+    def test_kwater_submission_window_is_not_an_event(self):
+        candidate = {"source": "K-water 공고", "url": "https://hackathon.imaginationgroup.co.kr/kwater"}
+        timetable = ("참가 신청 2026년 11월 20일(금) 10:00 ~ 12월 6일(일) 23:59\n"
+                     "리더보드 제출 2026년 11월 25일(수) 10:00 ~ 12월 13일(일) 10:00")
+        self.assertEqual(korea.notice_schedule(candidate, timetable), {
+            "application_start": "2026-11-20T10:00:00+09:00",
+            "application_deadline": "2026-12-06T23:59:00+09:00",
+            "submission_deadline": "2026-12-13T10:00:00+09:00",
         })
 
     def test_korean_index_ignores_the_comparison_catalogue_and_recaps(self):

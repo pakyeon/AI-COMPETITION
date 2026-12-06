@@ -64,7 +64,7 @@
       <section class="explore" id="explore" aria-labelledby="month">
         <form id="filters" aria-label="대회 필터">
           <div class="stage-filters" id="stage-filters" role="group" aria-label="일정 구분">
-            <button type="button" data-stage="" aria-pressed="false" hidden>전체 일정</button>
+            <button type="button" data-stage="" aria-pressed="false">전체 일정</button>
             <button type="button" data-stage="deadlines" aria-pressed="true">전체 마감</button>
             <button type="button" data-stage="application" aria-pressed="false">접수 마감</button>
             <button type="button" data-stage="submission" aria-pressed="false">제출 마감</button>
@@ -89,27 +89,21 @@
             <h1 id="month"></h1>
             <p id="count" role="status"></p>
           </div>
-          <div class="results-controls">
-            <button id="event-dates" type="button" aria-pressed="false">
-              <svg class="timeline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./art/timeline-icons.svg#event-start"></use></svg>
-              행사 일정만
-            </button>
-            <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
-              <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-              <button id="calendar-today" type="button" class="today-button">오늘</button>
-              <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-            </div>
-            <label id="sort-control" hidden>
-              <span class="visually-hidden">목록 정렬</span>
-              <select id="sort">
-                <option value="next">다가오는 일정순</option>
-                <option value="application_deadline">접수 마감순</option>
-                <option value="submission_deadline">제출 마감순</option>
-                <option value="event_start">행사 시작순</option>
-                <option value="name">대회명순</option>
-              </select>
-            </label>
+          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
+            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+            <button id="calendar-today" type="button" class="today-button">오늘</button>
+            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
           </div>
+          <label id="sort-control" hidden>
+            <span class="visually-hidden">목록 정렬</span>
+            <select id="sort">
+              <option value="next">다가오는 일정순</option>
+              <option value="application_deadline">접수 마감순</option>
+              <option value="submission_deadline">제출 마감순</option>
+              <option value="event_start">행사 시작순</option>
+              <option value="name">대회명순</option>
+            </select>
+          </label>
         </header>
 
         <div id="loading" class="message" role="status">일정을 불러오는 중입니다.</div>
@@ -140,13 +134,13 @@
     <div class="detail-head"><div id="detail-type" class="detail-tags"></div><form method="dialog"><button class="icon close" aria-label="상세 닫기">×</button></form></div>
     <h2 id="detail-title"></h2>
     <p id="detail-host" class="detail-host"></p>
-    <section id="detail-schedule" class="detail-schedule" aria-label="주요 일정"></section>
+    <ol id="detail-schedule" class="detail-schedule" role="list" aria-label="주요 일정" tabindex="0" hidden></ol>
     <dl id="detail-fields"></dl>
     <div id="detail-links" class="links"></div>
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="detail-head"><h2 id="guide-title">일정표 사용 안내</h2><form method="dialog"><button class="icon close" aria-label="안내 닫기">×</button></form></div>
-    <p>달력에서 날짜를 고르면 해당 날짜의 일정을 볼 수 있습니다. 접수와 제출이 같은 날이면 한 대회에 두 마감을 표시합니다.</p>
+    <p>날짜를 고른 뒤 전체 일정에서 접수 시작, 접수·제출 마감, 행사 시작·종료를 확인할 수 있습니다.</p>
     <p>날짜는 한국 표준시(KST) 기준입니다.</p>
   </dialog>
 </body>
