@@ -266,6 +266,10 @@ function rowCard(event, items, className) {
   return row;
 }
 
+function emptyDay() {
+  return node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "empty-day");
+}
+
 function renderTimeline(groups) {
   const byTime = (a, b) => boundary(a.value, true) - boundary(b.value, true);
   const rows = [...(groups.get(state.selected)?.values() || [])].map(({ event, items }) => ({
@@ -280,10 +284,7 @@ function renderTimeline(groups) {
   if (state.stage !== "event") counts.push("마감 " + deadlineCount + "건");
   if (eventCount || state.stage === "event") counts.push("행사 일정 " + eventCount + "건");
   $("count").textContent = counts.join(" · ");
-  $("timeline").replaceChildren(...(rows.length ? rows.map(timelineRow) : [
-    node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "message"),
-  ]));
-  return rows.length;
+  $("timeline").replaceChildren(...(rows.length ? rows.map(timelineRow) : [emptyDay()]));
 }
 
 function timelineRow({ event, items }) {
@@ -438,8 +439,7 @@ function renderCalendar(groups) {
   $("agenda-date").textContent = fullDay.format(utcDay(state.selected)) + " · " + rows.length + "개 대회";
   const agenda = $("agenda-items");
   const scroll = agenda.dataset.day === state.selected ? agenda.scrollTop : 0;
-  agenda.replaceChildren(...(rows.length ? rows.map(({ event, items }) => rowCard(event, items, "agenda-card")) :
-    [node("p", "선택한 날짜에 해당하는 일정이 없습니다.", "message")]));
+  agenda.replaceChildren(...(rows.length ? rows.map(({ event, items }) => rowCard(event, items, "agenda-card")) : [emptyDay()]));
   agenda.dataset.day = state.selected;
   agenda.scrollTop = scroll;
 }
@@ -496,7 +496,6 @@ function render(focusDay = "", calendarId = "mini-days") {
   $("timeline").hidden = !ready || state.view !== "timeline";
   $("calendar-workspace").hidden = !ready || state.view !== "calendar";
   $("list").hidden = !ready || state.view !== "list";
-  $("range-hint").hidden = true;
   const sidebar = $(state.view === "calendar" ? "monthly-sidebar" : "daily-sidebar");
   if (viewSwitch.parentElement !== sidebar) {
     sidebar.append(viewSwitch);
@@ -514,7 +513,7 @@ function render(focusDay = "", calendarId = "mini-days") {
   let count = events.length;
 
   if (state.view === "timeline") {
-    count = renderTimeline(groups);
+    renderTimeline(groups);
   } else if (state.view === "calendar") {
     const start = monthKey(state.selected) + "-01";
     $("month").textContent = monthFormat.format(utcDay(start));
@@ -530,10 +529,6 @@ function render(focusDay = "", calendarId = "mini-days") {
     renderList(events);
   }
   if (state.view !== "timeline") $("count").textContent = count + "개 대회";
-  if (!count && events.length) {
-    $("range-hint-text").textContent = "다른 날짜에 조건에 맞는 대회가 " + events.length + "개 있습니다.";
-    $("range-hint").hidden = false;
-  }
   if (focusDay) $(calendarId).querySelector('[data-day="' + focusDay + '"]')?.focus({ preventScroll: true });
   syncLocation();
 }
@@ -602,7 +597,6 @@ $("detail").addEventListener("click", (event) => {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) $("detail").close();
 });
 $("retry").addEventListener("click", () => loadCatalogue());
-$("show-matches").addEventListener("click", () => { changeView("list"); $("list-view").focus(); });
 document.addEventListener("pointerdown", (event) => {
   if (!event.target.closest(".info-item")) closeTooltip();
 });
