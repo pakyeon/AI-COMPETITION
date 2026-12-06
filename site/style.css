@@ -63,15 +63,6 @@ a { color: var(--link); text-underline-offset: .2em; }
 .glyph-caret { --glyph: url("./art/caret.svg"); }
 .glyph-sun { --glyph: url("./art/sun.svg"); }
 .glyph-moon { --glyph: url("./art/moon.svg"); }
-.glyph-tray { --glyph: url("./art/tray.svg"); }
-.glyph-upload-simple { --glyph: url("./art/upload-simple.svg"); }
-.glyph-calendar-blank { --glyph: url("./art/calendar-blank.svg"); }
-.glyph-chart-bar { --glyph: url("./art/chart-bar.svg"); }
-.glyph-monitor { --glyph: url("./art/monitor.svg"); }
-.glyph-map-pin { --glyph: url("./art/map-pin.svg"); }
-.glyph-devices { --glyph: url("./art/devices.svg"); }
-.glyph-globe-hemisphere-east { --glyph: url("./art/globe-hemisphere-east.svg"); }
-.glyph-question { --glyph: url("./art/question.svg"); }
 
 .masthead { background: var(--bar); border-bottom: 1px solid var(--line); }
 .header-row {
@@ -197,6 +188,7 @@ select option { background: var(--control); color: var(--ink); }
 .info-button, .theme-toggle { -webkit-tap-highlight-color: transparent; }
 .info-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
 .info-button:hover, .info-button:focus-visible { color: var(--link); background: var(--hover); }
+.timeline-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .schedule-icon { color: var(--link); }
 .info-tooltip {
   position: absolute; inset-block-end: 100%; inset-inline-start: 50%; z-index: 1;

@@ -40,8 +40,13 @@ const state = {
     ? initialStage : defaultStage(initialView),
 };
 let openTooltip;
-const stageIcons = { application: "tray", submission: "upload-simple", event: "calendar-blank" };
-const modeIcons = { online: "monitor", onsite: "map-pin", hybrid: "devices" };
+const svgNamespace = "http://www.w3.org/2000/svg";
+const milestoneIcons = {
+  application_deadline: "application-deadline",
+  submission_deadline: "submission-deadline",
+  event_start: "event-start",
+  event_end: "event-end",
+};
 
 function node(tag, text = "", className = "") {
   const element = document.createElement(tag);
@@ -294,12 +299,14 @@ function timelineRow({ event, items }) {
   const facts = node("div", "", "info-group");
   for (const item of items) {
     const time = item.value.length === 10 ? "시각 미공개" : clock.format(new Date(item.value)) + " KST";
-    schedule.append(infoIcon(event.id, item.field, stageIcons[item.stage], item.label, item.label + " · " + time, true));
+    schedule.append(infoIcon(event.id, item.field, milestoneIcons[item.field], item.label, item.label + " · " + time, true));
   }
+  const scale = Object.hasOwn(scales, event.scale) ? event.scale : "unknown";
+  const mode = Object.hasOwn(modes, event.mode) ? event.mode : "unknown";
   facts.append(
-    infoIcon(event.id, "scale", "chart-bar", "대회 규모", scales[event.scale] || "미공개"),
-    infoIcon(event.id, "mode", modeIcons[event.mode] || "question", "참가 방식", modes[event.mode] || "미공개"),
-    infoIcon(event.id, "country", "globe-hemisphere-east", "개최 국가", event.country ? countryName(event.country) : "미공개"),
+    infoIcon(event.id, "scale", "scale-" + scale, "대회 규모", scales[scale]),
+    infoIcon(event.id, "mode", "mode-" + mode, "참가 방식", modes[mode]),
+    infoIcon(event.id, "country", event.country ? "country-confirmed" : "country-unknown", "개최 국가", countryName(event.country)),
   );
   metadata.append(schedule, facts);
   row.append(hour, kind, title, metadata);
@@ -317,8 +324,14 @@ function infoIcon(eventId, field, icon, label, text, schedule = false) {
   const trigger = node("button", "", "info-button" + (schedule ? " schedule-icon" : ""));
   trigger.type = "button";
   trigger.setAttribute("aria-label", label);
-  const glyph = node("span", "", "glyph glyph-" + icon);
+  const glyph = document.createElementNS(svgNamespace, "svg");
+  glyph.classList.add("timeline-icon");
+  glyph.setAttribute("viewBox", "0 0 24 24");
   glyph.setAttribute("aria-hidden", "true");
+  glyph.setAttribute("focusable", "false");
+  const use = document.createElementNS(svgNamespace, "use");
+  use.setAttribute("href", "./art/timeline-icons.svg#" + icon);
+  glyph.append(use);
   trigger.append(glyph);
 
   const tooltip = node("span", text, "info-tooltip");
