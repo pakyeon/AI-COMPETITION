@@ -473,13 +473,14 @@ function moveMonth(day, amount) {
 function render(focusDay = "", calendarId = "mini-days") {
   closeTooltip();
   renderActiveFilters();
+  const viewSwitch = $("view-switch");
+  const focusedSwitch = viewSwitch.contains(document.activeElement) ? document.activeElement : null;
   for (const button of document.querySelectorAll("button[data-view]")) {
     const selected = button.id === "timeline-view" ? state.view !== "list" : button.dataset.view === state.view;
     button.setAttribute("aria-pressed", String(selected));
   }
   $("workspace").dataset.view = state.view;
-  $("month-rail").hidden = state.view !== "timeline";
-  $("calendar-controls").hidden = state.view === "list";
+  $("daily-sidebar").hidden = state.view !== "timeline";
   $("calendar-period").hidden = state.view !== "calendar";
   $("sort-control").hidden = state.view !== "list";
   $("month").textContent = fullDay.format(utcDay(state.selected));
@@ -491,6 +492,11 @@ function render(focusDay = "", calendarId = "mini-days") {
   $("calendar-workspace").hidden = !ready || state.view !== "calendar";
   $("list").hidden = !ready || state.view !== "list";
   $("range-hint").hidden = true;
+  const sidebar = $(state.view === "calendar" ? "monthly-sidebar" : "daily-sidebar");
+  if (viewSwitch.parentElement !== sidebar) {
+    sidebar.append(viewSwitch);
+    focusedSwitch?.focus({ preventScroll: true });
+  }
   if (!ready) {
     if (state.view === "timeline") renderMiniCalendar(new Map());
     return;

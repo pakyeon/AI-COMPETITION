@@ -95,6 +95,7 @@ a { color: var(--link); text-underline-offset: .2em; }
 .workspace { display: grid; grid-template-columns: clamp(234px, 20vw, 278px) minmax(0, 1fr); align-items: start; gap: var(--space-6); min-height: calc(100svh - 121px); padding: var(--space-6) var(--gutter) var(--space-8); }
 .workspace[data-view="calendar"], .workspace[data-view="list"] { display: block; }
 .workspace[data-view="list"] { width: min(1240px, 100%); }
+.calendar-sidebar { display: grid; min-width: 0; gap: var(--space-3); }
 .month-rail { min-width: 0; border: 1px solid var(--line); border-radius: 18px; padding: var(--space-4); background: var(--section); }
 #date-picker > summary { display: none; }
 .rail-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); margin: 0 0 var(--space-3); padding-inline: var(--space-1) 0; }
@@ -124,8 +125,7 @@ button.legend-row:hover { background: var(--control); }
 .selected-dot { background: var(--link); border-color: var(--link); }
 .explore { min-width: 0; padding: var(--space-6); scroll-margin-top: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
 .workspace[data-view="list"] .explore { padding: 0; border: 0; background: transparent; }
-.calendar-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
-.view-switch { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--line); border-radius: var(--pill); background: var(--control); }
+.view-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--line); border-radius: 11px; background: var(--control); }
 .view-switch button, .today-button { min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid transparent; border-radius: var(--pill); color: var(--muted); background: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
 .view-switch button:hover, .today-button:hover { color: var(--link); background: var(--hover); }
 .view-switch button[aria-pressed="true"] { color: var(--link); background: var(--surface); border-color: var(--line); }
@@ -226,6 +226,7 @@ select option { background: var(--surface); color: var(--ink); }
 .range-hint { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: 15px; }
 
 .calendar-workspace { display: grid; grid-template-columns: minmax(268px, 29%) minmax(0, 1fr); grid-template-areas: "agenda month"; gap: var(--space-4); padding-top: var(--space-4); }
+.monthly-sidebar { grid-area: agenda; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
 .calendar { grid-area: month; min-width: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
 .calendar .weekdays { padding: var(--space-2) 0; background: var(--section); }
 .day { min-width: 0; min-height: 88px; border-top: 1px solid var(--line); border-inline-end: 1px solid var(--line); padding: var(--space-1); }
@@ -240,7 +241,7 @@ select option { background: var(--surface); color: var(--ink); }
 .chip > span { overflow: hidden; text-overflow: ellipsis; }
 .chip .timeline-icon { width: 13px; height: 13px; flex: none; }
 .chip:hover, .more:hover { text-decoration: underline; }
-.agenda { grid-area: agenda; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); border: 1px solid var(--line); border-radius: 11px; background: var(--section); }
+.agenda { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); border: 1px solid var(--line); border-radius: 11px; background: var(--section); }
 .agenda-head { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
 .agenda-head p { color: var(--muted); font-size: 14px; }
 .full-list, #agenda-items { display: grid; grid-auto-rows: max-content; align-content: start; gap: var(--space-2); min-width: 0; padding-top: var(--space-3); }
@@ -315,7 +316,6 @@ footer { display: flex; justify-content: space-between; gap: var(--space-2); pad
   .mini-day { width: 35px; }
   .rail-legend { margin-top: var(--space-1); padding-top: var(--space-1); }
   .explore { padding: var(--space-3); }
-  .calendar-controls { gap: var(--space-1); margin-bottom: var(--space-3); }
   .view-switch button { padding-inline: var(--space-3); font-size: 14px; }
   .calendar-period { gap: 0; }
   .today-button { padding-inline: var(--space-2); font-size: 14px; }

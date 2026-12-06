@@ -36,37 +36,32 @@
 
   <main>
     <div id="workspace" class="frame workspace" data-view="timeline">
-      <aside id="month-rail" class="month-rail" aria-label="날짜 선택">
-        <details id="date-picker" open>
-          <summary><span id="picker-label">날짜 선택</span></summary>
-          <div class="rail-heading">
-            <h2 id="mini-month" aria-live="polite"></h2>
-            <div class="rail-controls">
-              <button id="prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-              <button id="next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+      <aside id="daily-sidebar" class="calendar-sidebar" aria-label="날짜 선택">
+        <div id="month-rail" class="month-rail">
+          <details id="date-picker" open>
+            <summary><span id="picker-label">날짜 선택</span></summary>
+            <div class="rail-heading">
+              <h2 id="mini-month" aria-live="polite"></h2>
+              <div class="rail-controls">
+                <button id="prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+                <button id="next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+              </div>
             </div>
-          </div>
-          <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-          <div id="mini-days" class="mini-days" aria-label="월간 날짜"></div>
-          <div class="rail-legend">
-            <button id="today" class="legend-row" type="button"><i class="legend-dot" aria-hidden="true"></i><span>오늘</span><time id="today-date"></time></button>
-            <div class="legend-row"><i class="legend-dot selected-dot" aria-hidden="true"></i><span>선택</span><time id="selected-date"></time></div>
-          </div>
-        </details>
+            <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div id="mini-days" class="mini-days" aria-label="월간 날짜"></div>
+            <div class="rail-legend">
+              <button id="today" class="legend-row" type="button"><i class="legend-dot" aria-hidden="true"></i><span>오늘</span><time id="today-date"></time></button>
+              <div class="legend-row"><i class="legend-dot selected-dot" aria-hidden="true"></i><span>선택</span><time id="selected-date"></time></div>
+            </div>
+          </details>
+        </div>
+        <nav id="view-switch" class="view-switch" aria-label="캘린더 보기 전환">
+          <button id="daily-view" type="button" data-view="timeline" aria-pressed="true" aria-controls="timeline">일간 일정</button>
+          <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar-workspace">월간 달력</button>
+        </nav>
       </aside>
 
       <section class="explore" id="explore" aria-labelledby="month">
-        <div id="calendar-controls" class="calendar-controls">
-          <div class="view-switch" aria-label="캘린더 보기 전환">
-            <button id="daily-view" type="button" data-view="timeline" aria-pressed="true" aria-controls="timeline">일간 일정</button>
-            <button id="calendar-view" type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar-workspace">월간 달력</button>
-          </div>
-          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
-            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-            <button id="calendar-today" type="button" class="today-button">오늘</button>
-            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
-          </div>
-        </div>
         <form id="filters" aria-label="대회 필터">
           <div class="filter-toolbar">
             <div class="stage-filters" id="stage-filters" aria-label="일정 구분">
@@ -100,6 +95,11 @@
             <h1 id="month"></h1>
             <p id="count" role="status"></p>
           </div>
+          <div id="calendar-period" class="calendar-period" aria-label="월간 날짜 이동" hidden>
+            <button id="calendar-prev" type="button" class="icon previous" aria-label="이전 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+            <button id="calendar-today" type="button" class="today-button">오늘</button>
+            <button id="calendar-next" type="button" class="icon" aria-label="다음 달"><span class="glyph glyph-caret" aria-hidden="true"></span></button>
+          </div>
           <label id="sort-control" hidden>
             <span class="visually-hidden">목록 정렬</span>
             <select id="sort">
@@ -120,13 +120,15 @@
             <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
             <div id="days" class="days" aria-label="날짜 선택"></div>
           </section>
-          <aside class="agenda" aria-labelledby="agenda-title">
-            <div class="agenda-head">
-              <h3 id="agenda-title" tabindex="-1">선택일 일정</h3>
-              <p id="agenda-date"></p>
-            </div>
-            <div id="agenda-items" tabindex="0" aria-labelledby="agenda-title agenda-date"></div>
-          </aside>
+          <div id="monthly-sidebar" class="calendar-sidebar monthly-sidebar">
+            <aside class="agenda" aria-labelledby="agenda-title">
+              <div class="agenda-head">
+                <h3 id="agenda-title" tabindex="-1">선택일 일정</h3>
+                <p id="agenda-date"></p>
+              </div>
+              <div id="agenda-items" tabindex="0" aria-labelledby="agenda-title agenda-date"></div>
+            </aside>
+          </div>
         </div>
         <div id="list" class="full-list" aria-label="대회 목록" hidden></div>
         <div id="range-hint" class="range-hint" hidden><span id="range-hint-text"></span><button id="show-matches" class="text-button" type="button">전체 기간에서 보기</button></div>
