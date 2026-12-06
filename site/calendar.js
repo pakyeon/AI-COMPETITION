@@ -66,6 +66,10 @@ function formatDate(value) {
   return value.length === 10 ? fullDay.format(utcDay(value)) : detailDate.format(new Date(value));
 }
 
+function formatHour(value) {
+  return value.length > 10 ? clock.format(new Date(value)) : "";
+}
+
 function timeNode(value, label = formatDate(value)) {
   const time = node("time", label);
   time.dateTime = value;
@@ -249,8 +253,9 @@ function rowCard(event, items, className) {
   if (["open", "cancelled", "ended"].includes(status)) context.append(node("span", statuses[status], "status-tag"));
   if (items.length) {
     const { value } = items[0];
-    const hour = value.length > 10 ? clock.format(new Date(value)) + " KST" : "시각 미공개";
-    context.append(timeNode(value, className === "list-row" ? dateStamp(value) + " · " + hour : hour));
+    const hour = formatHour(value);
+    const label = [className === "list-row" && dateStamp(value), hour && hour + " KST"].filter(Boolean).join(" · ");
+    if (label) context.append(timeNode(value, label));
   }
   const title = eventButton(event, "card-title");
   title.textContent = event.title;
@@ -285,10 +290,9 @@ function timelineRow({ event, items }) {
   const row = node("article", "", "timeline-row");
   const start = items[0].value;
   const hour = node("span", "", "time-column");
-  if (start.length === 10) {
-    hour.append(timeNode(start, "시각 미공개"));
-  } else {
-    hour.append(timeNode(start, clock.format(new Date(start))), node("small", "KST"));
+  const time = formatHour(start);
+  if (time) {
+    hour.append(timeNode(start, time), node("small", "KST"));
   }
   const kind = node("span", "", "kind-column");
   kind.append(node("span", event.kind === "competition" ? "경진대회" : kinds[event.kind], "meta-tag"));
@@ -304,8 +308,9 @@ function eventIndicators(event, items) {
   const schedule = node("div", "", "info-group");
   const facts = node("div", "", "info-group");
   for (const item of items) {
-    const time = item.value.length === 10 ? "시각 미공개" : clock.format(new Date(item.value)) + " KST";
-    schedule.append(infoIcon(milestoneIcons[item.field], item.label, item.label + " · " + time, true));
+    const hour = formatHour(item.value);
+    const label = hour ? item.label + " · " + hour + " KST" : item.label;
+    schedule.append(infoIcon(milestoneIcons[item.field], item.label, label, true));
   }
   const scale = Object.hasOwn(scales, event.scale) ? event.scale : "unknown";
   const mode = Object.hasOwn(modes, event.mode) ? event.mode : "unknown";

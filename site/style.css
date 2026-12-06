@@ -196,7 +196,6 @@ select option { background: var(--surface); color: var(--ink); }
 .time-column { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 2px 8px; padding: 9px 12px; border-inline-end: 1px solid var(--outline); position: relative; }
 .time-column::after { content: ""; position: absolute; top: calc(50% - 4px); inset-inline-end: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 .time-column time { font-size: clamp(17px, 1.64vw, 24px); line-height: 1.12; font-weight: 670; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.time-column time[datetime]:not([datetime*="T"]) { font-size: clamp(14px, 1.39vw, 20px); }
 .time-column small { font-size: 14px; color: var(--muted); }
 .kind-column { display: flex; align-items: center; padding-inline: clamp(14px, 2.6vw, 38px) 9px; }
 .meta-tag, .stage-tag, .status-tag { display: inline-flex; align-items: center; width: fit-content; border-radius: var(--pill); padding: 2px 10px; font-size: 14px; line-height: 1.37; font-weight: 640; white-space: nowrap; }
@@ -337,7 +336,6 @@ footer { display: flex; justify-content: space-between; gap: var(--space-2); pad
   .timeline-row { grid-template-columns: 74px minmax(0, 1fr); min-height: 64px; }
   .timeline .time-column { grid-row: span 3; padding: var(--space-2) var(--space-1); }
   .time-column time { font-size: 17px; }
-  .time-column time[datetime]:not([datetime*="T"]) { font-size: 13px; }
   .time-column small { font-size: 10px; }
   .kind-column { grid-column: 2; padding: var(--space-2) var(--space-2) 0; }
   .row-title { grid-column: 2; padding: var(--space-1) var(--space-2); font-size: 17px; }
