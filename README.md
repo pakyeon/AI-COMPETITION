@@ -17,6 +17,14 @@
 
 개최 국가에는 공고에서 확인한 개최지가 표시됩니다. 국적과 거주 요건은 참가 지역 조건에서 확인하세요. 일정은 한국 표준시 기준 날짜로 표시합니다. 접수 전 공식 공고에서 정확한 시각을 확인하세요.
 
+## 수집 출처
+
+- **국내 대회 플랫폼** [DACON](https://dacon.io/competitions) · [DAKER](https://deck.daker.ai/) · [AI Factory](https://aifactory.space/ko/competition) · [BDAI](https://bdai.co.kr/lectures/contest/) · [HACK:ON](https://hackon.kr/hackathons)
+- **해외 대회 플랫폼** [Devpost](https://devpost.com/hackathons) · [MLH](https://www.mlh.com/) · [DrivenData](https://www.drivendata.org/competitions/) · [EvalAI](https://eval.ai/) · [Zindi](https://zindi.world/competitions) · [AIcrowd](https://www.aicrowd.com/challenges) · [Unstop](https://unstop.com/hackathons)
+- **대학·공공기관 공고** [서울대 ANCHOR](https://rise.snu.ac.kr/boards/notice) · [계명대 창업지원단](https://kubic.kmu.ac.kr/kubic2025/35015/subview.do) · [세종사이버대 AI학과](https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do) · [상지대](https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/list.do) · [NIPA](https://www.nipa.kr/home/2-1) · [K-water](https://m.kwater.or.kr/kiwe/news/notiList.do?brdId=KW17&s_mid=2034) · [한전KPS](https://www.kps.co.kr/web/communication/kpsnews/notice.do) · [국토안전관리원](https://bigtori.kalis.or.kr/contest/list)
+- **행사 플랫폼** [Luma 서울](https://luma.com/seoul) · [connpass](https://connpass.com/search/?q=AI)
+- **공개 웹·소셜** OpenAI 웹 검색 · SearXNG · X · Threads · Instagram
+
 ## 데이터와 제보
 
 일정은 주최사가 공개한 날짜를 기준으로 게시합니다. 정정이나 새 대회 제보에는 **대회명, 공식 공고 주소, 확인할 일정**을 함께 남겨주세요. [제보와 수정 요청](https://github.com/pakyeon/AI-COMPETITION/issues/new)
