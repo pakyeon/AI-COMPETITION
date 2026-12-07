@@ -19,6 +19,11 @@ ENGLISH_DATE = r"(?:January|February|March|April|May|June|July|August|September|
 DEVPOST_RANGE = re.compile(
     rf"({MONTH})\s+(\d{{1,2}})(?:,\s*(\d{{4}}))?\s*[–-]\s*(?:({MONTH})\s+)?(\d{{1,2}}),\s*(\d{{4}})"
 )
+EVALAI_SUBMISSION_START = re.compile(
+    rf"({ENGLISH_DATE})\s*[:–—-]\s*(?:submissions?\s+(?:open|start|begin)\b|"
+    r"evaluation phase opens?\s*:[^.\n]{0,120}\b(?:can|may)\s+(?:start|begin)\s+submitting\b)",
+    re.I,
+)
 
 
 def clean(text):
@@ -36,6 +41,24 @@ def iso(value):
     return parsed.isoformat()
 
 
+def devpost_submission_dates(value):
+    value = (value or "").strip()
+    try:
+        if match := DEVPOST_RANGE.fullmatch(value):
+            start_month, start_day, start_year, end_month, end_day, end_year = match.groups()
+            deadline = datetime.strptime(f"{end_month or start_month} {end_day} {end_year}", "%b %d %Y").date()
+            month = datetime.strptime(start_month, "%b").month
+            year = int(start_year) if start_year else deadline.year - (month > deadline.month)
+            opening = date(year, month, int(start_day))
+            if opening <= deadline:
+                return {"submission_start": opening.isoformat(), "submission_deadline": deadline.isoformat()}
+            return {}
+        deadline = datetime.strptime(value, "%b %d, %Y").date()
+        return {"submission_deadline": deadline.isoformat()}
+    except ValueError:
+        return {}
+
+
 def devpost():
     for status in ("open", "upcoming"):
         for page in range(1, 5):
@@ -45,12 +68,10 @@ def devpost():
             for row in rows:
                 if not AI.search(row["title"] + " " + " ".join(theme["name"] for theme in row["themes"])):
                     continue
-                match = DEVPOST_RANGE.fullmatch(row.get("submission_period_dates") or "")
-                if not match:
+                dates = devpost_submission_dates(row.get("submission_period_dates"))
+                if not dates:
                     yield {"source": "Devpost", "url": row["url"], "kind": "hackathon"}
                     continue
-                _, _, _, month, day, year = match.groups()
-                deadline = datetime.strptime(f"{month or match[1]} {day} {year}", "%b %d %Y").date()
                 location = row.get("displayed_location") or {}
                 yield {
                     "source": "Devpost",
@@ -63,12 +84,12 @@ def devpost():
                         "mode": "online" if location.get("icon") == "globe" else "onsite" if location.get("location") else "unknown",
                         "location": location.get("location") or "",
                         "status": "upcoming" if status == "upcoming" else "open",
-                        "submission_deadline": deadline.isoformat(),
+                        **dates,
                         "prize": clean(row.get("prize_amount")),
                         "participants": row.get("registrations_count"),
                     },
                 }
-            if not rows or page >= payload["meta"]["total_count"] / len(rows):
+            if not rows or page * payload["meta"]["per_page"] >= payload["meta"]["total_count"]:
                 break
 
 
@@ -253,6 +274,8 @@ def evalai(day):
                 final = re.search(rf"({ENGLISH_DATE})\s*[:–—-]\s*final submission deadline\b", description, re.I)
                 if final:
                     entry = re.search(rf"\bregister\b[^.\n]{{0,120}}?\bby (?:the end of )?({ENGLISH_DATE})", description, re.I)
+                    opening = EVALAI_SUBMISSION_START.search(description)
+                    start_day = english_date(opening[1]) if opening else None
                     submission_day = english_date(final[1])
                     if submission_day:
                         if submission_day >= day:
@@ -261,6 +284,7 @@ def evalai(day):
                                 "title": row["title"], "kind": "competition", "mode": "online",
                                 "status": "upcoming" if stage == "future" else "open" if row.get("is_registration_open") else "scheduled",
                                 "application_deadline": entry_day.isoformat() if entry_day else None,
+                                "submission_start": start_day.isoformat() if start_day and start_day <= submission_day else None,
                                 "submission_deadline": submission_day.isoformat(),
                             }}
                         continue

@@ -1,6 +1,6 @@
 # AI 대회 캘린더
 
-전 세계 AI 해커톤·경진대회의 **접수 마감, 제출 마감, 행사 일정**을 한국 시간으로 확인할 수 있습니다. GitHub Actions가 매일 공개 공고를 확인하고 캘린더를 갱신합니다.
+전 세계 AI 해커톤·경진대회의 **접수·제출 시작과 마감, 행사 일정**을 한국 시간 기준으로 확인할 수 있습니다. GitHub Actions가 매일 공개 공고를 확인하고 캘린더를 갱신합니다.
 
 **[캘린더 열기](https://pakyeon.github.io/AI-COMPETITION/)** · [공고 제보하기](https://github.com/pakyeon/AI-COMPETITION/issues/new)
 
@@ -9,13 +9,13 @@
 | 하고 싶은 일 | 보기 |
 | --- | --- |
 | 오늘부터 이어지는 일정을 날짜순으로 확인 | [타임라인](https://pakyeon.github.io/AI-COMPETITION/) |
-| 특정 날짜의 접수·제출·행사 일정 확인 | [달력](https://pakyeon.github.io/AI-COMPETITION/?view=calendar) |
+| 특정 날짜의 접수·제출·행사 일정 확인 | [달력](https://pakyeon.github.io/AI-COMPETITION/?view=calendar&stage=all) |
 | 대회별 접수 마감을 비교 | [접수 마감 목록](https://pakyeon.github.io/AI-COMPETITION/?view=list&stage=application) |
 | 대회별 제출 마감을 비교 | [제출 마감 목록](https://pakyeon.github.io/AI-COMPETITION/?view=list&stage=submission) |
 
 대회명이나 주최사를 검색하고 상세 필터에서 **개최 국가, 참가 지역 조건, 대회 유형, 기술 주제, 참가 방식, 규모**를 조합할 수 있습니다. 검색과 필터를 적용한 화면은 페이지 주소로 공유할 수 있습니다.
 
-개최 국가에는 공고에서 확인한 개최지가 표시됩니다. 국적과 거주 요건은 참가 지역 조건에서 확인하세요. 공고가 시각까지 공개한 경우 한국 표준시로 표시하므로, 접수 전 공식 공고에서 최신 일정을 확인하세요.
+개최 국가에는 공고에서 확인한 개최지가 표시됩니다. 국적과 거주 요건은 참가 지역 조건에서 확인하세요. 일정은 한국 표준시 기준 날짜로 표시합니다. 접수 전 공식 공고에서 정확한 시각을 확인하세요.
 
 ## 데이터와 제보
 
