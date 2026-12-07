@@ -16,14 +16,14 @@ from zoneinfo import ZoneInfo
 
 from .network import canonical, comparison_source
 from .openai_client import SCHEDULE_FIELDS, OpenAI
-from . import korea, korean_feeds, social_search, sources
+from . import korea, korean_feeds, public_events, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 SEOUL = ZoneInfo("Asia/Seoul")
 LABELS = {"hackathon", "competition", "challenge"}
 MODES = {"online", "onsite", "hybrid", "unknown"}
 STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
-DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES | {"DACON"}
+DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES | {"DACON", public_events.OKKY}
 
 
 def today():
@@ -212,6 +212,8 @@ def source_jobs(config, day, smoke):
         jobs.append((name, lambda name=name: korea.listing(name), ""))
     jobs.extend(korea.organizer_jobs())
     jobs.extend(korean_feeds.jobs(day))
+    jobs.append((public_events.OKKY, public_events.okky_announcements, ""))
+    jobs.append((public_events.CEREBRAL, lambda: public_events.cerebral_valley(day), ""))
     if social_search.available():
         for template in rotating(searches.get("korean_index", []), 3, day):
             query = template.format(year=day.year, month=day.month)
@@ -304,7 +306,7 @@ def failure(exc):
 def prioritize_details(discovered, events, day):
     korean_searches = {korea.INDEX, korea.OPENAI}
     global_competitions = "OpenAI 웹 검색 · 경진대회"
-    reserve = {korea.INDEX: 2, korea.OPENAI: 2, global_competitions: 2}
+    reserve = {korea.INDEX: 2, korea.OPENAI: 2, global_competitions: 2, public_events.CEREBRAL: 1}
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
     invalid = []
@@ -375,7 +377,12 @@ def work(state_dir, site_dir, smoke=False):
         if not smoke:
             collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
     structured = [candidate for candidate in candidates if "event" in candidate]
-    discovered = [candidate for candidate in candidates if "event" not in candidate]
+    known_lead_urls = {event["official_url"] for event in events.values()}
+    known_lead_urls.update(url for url, item_id in overrides["aliases"].items() if item_id in events)
+    discovered = [
+        candidate for candidate in candidates if "event" not in candidate
+        and (not candidate.get("discovery_only") or candidate["url"] not in known_lead_urls)
+    ]
     priority, discovered = prioritize_details(discovered, events, day) if ai.key and not smoke else ([], discovered)
     prior = [
         {"source": event["source"], "url": event["official_url"], "kind": event["kind"],

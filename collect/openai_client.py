@@ -222,7 +222,7 @@ class OpenAI:
                     yield {"source": "OpenAI 웹 검색", "url": url, "kind": kind}
 
     def extract(self, candidate, cache):
-        domestic = candidate["source"] in korea.DOMESTIC_SOURCES | korean_feeds.NAMES
+        domestic = candidate.get("korean_notice") or candidate["source"] in korea.DOMESTIC_SOURCES | korean_feeds.NAMES
         if text := candidate.get("official_text") or korea.rendered_detail(candidate["url"]):
             url = canonical(candidate["url"])
             source_text = text.strip()
