@@ -30,7 +30,8 @@ RENDER_SLOTS = BoundedSemaphore(2)
 SEOUL = ZoneInfo("Asia/Seoul")
 NOTICE_STAMP = r"(?:['’‘]?(?P<{tag}year>20\d{{2}}|\d{{2}})\s*[.년/-]\s*)?(?P<{tag}month>\d{{1,2}})\s*[.월/-]\s*(?P<{tag}day>\d{{1,2}})\s*[.일]?(?:\s*\([^)]*\))?(?:\s*(?P<{tag}time>\d{{1,2}}:\d{{2}}))?"
 NOTICE_RANGE = re.compile(
-    r"(?:(?:접수|신청|응모|모집|등록)\s*기간\s*[:：]?|접수일\s*:|(?m:^신청\s*\n))\s*" + NOTICE_STAMP.format(tag="start_")
+    r"(?:(?:접수|신청|응모|모집|등록)\s*기간\s*[:：]?|접수일\s*:|[（(](?:공모|참가)\s*접수[）)]|(?m:^신청\s*\n))\s*"
+    + NOTICE_STAMP.format(tag="start_")
     + r"\s*[~–∼-]\s*" + NOTICE_STAMP.format(tag="end_")
 )
 INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
@@ -202,13 +203,14 @@ def application_window(content):
 
 
 def daker_schedule(content):
-    """Use the public stage table, including the event's published year range."""
+    """Use labelled stages. The overall range supplies the years for the rows."""
     table = re.search(r"^상세 일정\s*\n(20\d\d\.\d\d\.\d\d)\s*~\s*(20\d\d\.\d\d\.\d\d)([\s\S]*?)^상금 및 혜택", content, re.M)
     if not table:
         return {}
     start, end = (date.fromisoformat(value.replace(".", "-")) for value in table.groups()[:2])
-    schedule = {"event_start": start.isoformat(), "event_end": end.isoformat()}
+    schedule = {}
     submissions = []
+    sessions = []
 
     def stage_time(value):
         month_day, clock = value.split()
@@ -223,7 +225,7 @@ def daker_schedule(content):
         return None
 
     rows = re.findall(
-        r"^(기타|제출)\n#\d+\n([^\n]+)\s*\n\s*(\d{1,2}/\d{1,2} \d\d:\d\d)\s*~\s*(\d{1,2}/\d{1,2} \d\d:\d\d)",
+        r"^(기타|제출|평가|최종)\n#\d+\n([^\n]+)\s*\n\s*(\d{1,2}/\d{1,2} \d\d:\d\d)\s*~\s*(\d{1,2}/\d{1,2} \d\d:\d\d)",
         table[3], re.M,
     )
     for kind, label, opening, closing in rows:
@@ -231,9 +233,19 @@ def daker_schedule(content):
             schedule["application_start"] = stage_time(opening)
             schedule["application_deadline"] = deadline
         elif kind == "제출" and (deadline := stage_time(closing)):
-            submissions.append(deadline)
+            submissions.append((stage_time(opening), deadline))
+        elif kind in ("평가", "최종") and re.search(r"발표\s*평가|오프라인\s*발표|본선\s*개최", label):
+            begins, ends = stage_time(opening), stage_time(closing)
+            if begins and ends:
+                sessions.append((begins, ends))
     if submissions:
-        schedule["submission_deadline"] = max(submissions)
+        openings = [opening for opening, _ in submissions if opening]
+        if openings:
+            schedule["submission_start"] = min(openings)
+        schedule["submission_deadline"] = max(deadline for _, deadline in submissions)
+    if sessions:
+        schedule["event_start"] = min(begins for begins, _ in sessions)
+        schedule["event_end"] = max(ends for _, ends in sessions)
     return schedule if schedule.get("application_deadline") and submissions else {}
 
 
@@ -255,7 +267,7 @@ def notice_schedule(candidate, content):
                 schedule["application_start"] = local_timestamp(opening, start_clock)
                 schedule["application_deadline"] = local_timestamp(closing, end_clock)
             else:
-                schedule["event_start"] = local_timestamp(opening, start_clock)
-                schedule["event_end"] = schedule["submission_deadline"] = local_timestamp(closing, end_clock)
+                schedule["submission_start"] = local_timestamp(opening, start_clock)
+                schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
     return application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}

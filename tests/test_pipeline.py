@@ -52,6 +52,15 @@ class PipelineTests(unittest.TestCase):
         event["status"] = "cancelled"
         self.assertEqual(event_status(event, date(2026, 12, 4)), "cancelled")
 
+    def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
+        args = (self.review, self.day, self.overrides)
+        timed = {**self.event, "submission_deadline": "2026-12-09T14:30:00+05:30"}
+        merge(self.catalogue, timed, *args)
+        merge(self.catalogue, self.event, *args)
+        self.assertEqual(self.catalogue["first"]["submission_deadline"], timed["submission_deadline"])
+        merge(self.catalogue, {**self.event, "submission_deadline": "2026-12-10"}, *args)
+        self.assertEqual(self.catalogue["first"]["submission_deadline"], "2026-12-10")
+
     def test_scale_and_search_rotation(self):
         self.assertEqual(scale({"prize": "₩10,000,000"}), "unknown")
         self.assertEqual(scale({"prize": "$50,000", "participants": None}), "large")
@@ -64,9 +73,31 @@ class PipelineTests(unittest.TestCase):
             events = list(sources.drivendata())
         self.assertEqual(events[0]["event"]["submission_deadline"], "2026-12-03T22:00:00+00:00")
 
+    def test_devpost_classifies_published_period_as_submissions(self):
+        row = {
+            "id": 42, "url": "https://example.devpost.com/", "title": "AI Challenge",
+            "themes": [], "submission_period_dates": "Dec 07, 2026 - Jan 03, 2027",
+        }
+        payload = {"hackathons": [row], "meta": {"per_page": 9, "total_count": 1}}
+        with patch.object(sources, "request", return_value=(json.dumps(payload), "")) as request:
+            candidate = next(sources.devpost())
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(candidate["event"]["submission_start"], "2026-12-07")
+        self.assertEqual(candidate["event"]["submission_deadline"], "2027-01-03")
+        self.assertNotIn("event_start", candidate["event"])
+        self.assertNotIn("application_start", candidate["event"])
+        self.assertEqual(sources.devpost_submission_dates("Dec 07 - Jan 03, 2027"), {
+            "submission_start": "2026-12-07", "submission_deadline": "2027-01-03",
+        })
+        self.assertEqual(sources.devpost_submission_dates("Jan 08 - 10, 2027"), {
+            "submission_start": "2027-01-08", "submission_deadline": "2027-01-10",
+        })
+        self.assertEqual(sources.devpost_submission_dates("Dec 09, 2026"), {"submission_deadline": "2026-12-09"})
+
     def test_evalai_uses_deadlines_in_the_announcement(self):
         current = {"id": 2742, "title": "Model Competition", "end_date": "2027-01-30T21:00:00Z",
                    "description": "<p>Each member must register on this form by the end of December 14th, 2026.</p>"
+                   "<p>December 15, 2026: Evaluation phase opens: Competitors can start submitting their predictions.</p>"
                    "<p>January 15, 2027: Final Submission deadline.</p>"}
         evergreen = {**current, "id": 2743, "end_date": "2099-01-01T00:00:00Z"}
         ongoing = (json.dumps({"results": [current, evergreen]}), "https://eval.ai/api")
@@ -75,12 +106,39 @@ class PipelineTests(unittest.TestCase):
             events = list(sources.evalai(self.day))
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["event"]["application_deadline"], "2026-12-14")
+        self.assertEqual(events[0]["event"]["submission_start"], "2026-12-15")
         self.assertEqual(events[0]["event"]["submission_deadline"], "2027-01-15")
 
     def test_numbered_evidence_has_to_support_each_claimed_day(self):
         event = {"application_deadline": "2026-12-14", "submission_deadline": "2027-01-15"}
         self.assertTrue(dates_in_evidence(event, "Registration: December 14th, 2026\n2027年1月15日 提出締切"))
         self.assertFalse(dates_in_evidence(event, "Registration: December 14th, 2026\nJanuary 16, 2027"))
+
+    def test_registration_and_submission_evidence_do_not_supply_event_boundaries(self):
+        event = {"application_start": "2026-12-01", "event_start": "2026-12-01", "event_end": "2026-12-09"}
+        lines = ["Registration opens on Dec 1, 2026", "리더보드 제출 기간", "2026.12.05 ~ 2026.12.09"]
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_start=[1], event_start=[1], event_end=[3])
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"application_start": "2026-12-01"}, ["event_start", "event_end"]))
+        lines[2] = "리더보드 제출 2026.12.05 10:00 ~ 2026.12.09 10:00"
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"application_start": "2026-12-01"}, ["event_start", "event_end"]))
+
+    def test_same_day_registration_and_event_require_independent_evidence(self):
+        event = {"application_start": "2026-12-01", "event_start": "2026-12-01"}
+        lines = ["접수 시작 2026.12.01", "해커톤 개회 2026.12.01"]
+        citations = dict.fromkeys(SCHEDULE_FIELDS, [])
+        citations.update(application_start=[1], event_start=[2])
+        self.assertEqual(cited_schedule(event, citations, lines, {}), (event, []))
+        citations["application_start"] = [2]
+        self.assertEqual(cited_schedule(event, citations, lines, {}),
+                         ({"event_start": "2026-12-01"}, ["application_start"]))
+
+    def test_verified_registration_opening_is_a_valid_schedule(self):
+        event = normalize({**self.event, "submission_deadline": None, "application_start": "2026-12-04"})
+        self.assertEqual(event_status(event, self.day), "upcoming")
+        self.assertIsNone(event["event_start"])
 
     def test_independent_dates_and_offset_from_primary_line(self):
         event = {"application_deadline": "2026-12-14T18:00:00+09:00",

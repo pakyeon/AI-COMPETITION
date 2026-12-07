@@ -1,11 +1,14 @@
 export const zone = "Asia/Seoul";
 export const stages = {
+  opening: "접수 시작",
   application: "접수 마감",
+  submission_opening: "제출 시작",
   submission: "제출 마감",
-  event: "행사 일정",
 };
 export const milestones = [
+  ["application_start", stages.opening, "opening"],
   ["application_deadline", stages.application, "application"],
+  ["submission_start", stages.submission_opening, "submission_opening"],
   ["submission_deadline", stages.submission, "submission"],
   ["event_start", "행사 시작", "event"],
   ["event_end", "행사 종료", "event"],
@@ -82,10 +85,19 @@ export function eventMilestones(event) {
     const value = event[field];
     if (boundary(value) === null) continue;
     const day = dayKey(value);
-    if (field === "event_end" && event.event_start && day === dayKey(event.event_start)) continue;
     result.push({ field, label, stage, value, day, event });
   }
   return result;
+}
+
+export function milestoneTime(item) {
+  return boundary(item.value, item.field.endsWith("_deadline") || item.field === "event_end");
+}
+
+export function matchesStage(itemStage, filter) {
+  if (!filter) return true;
+  if (filter === "deadlines") return itemStage === "application" || itemStage === "submission";
+  return itemStage === filter;
 }
 
 function searchable(text) {
@@ -108,7 +120,7 @@ export function filterEvents(events, filters, stage, query, now) {
     };
     if (Object.keys(fields).some((key) => filters[key] && filters[key] !== fields[key])) return false;
     if (filters.topic && !(filters.topic === "unknown" ? !tags.length : tags.includes(filters.topic))) return false;
-    if (stage && !eventMilestones(event).some((item) => item.stage === stage)) return false;
+    if (stage && !eventMilestones(event).some((item) => matchesStage(item.stage, stage))) return false;
     const text = searchable([event.title, event.organizer, event.location, event.source,
       event.country && countryName(event.country), ...tags.map((topic) => topics[topic][0])].filter(Boolean).join(" "));
     return words.every((word) => text.includes(word));
@@ -119,7 +131,7 @@ export function groupByDate(events, stage) {
   const days = new Map();
   for (const event of events) {
     for (const item of eventMilestones(event)) {
-      if (stage && item.stage !== stage) continue;
+      if (!matchesStage(item.stage, stage)) continue;
       if (!days.has(item.day)) days.set(item.day, new Map());
       const rows = days.get(item.day);
       if (!rows.has(event.id)) rows.set(event.id, { event, items: [] });
@@ -130,8 +142,7 @@ export function groupByDate(events, stage) {
 }
 
 export function nextMilestone(event, now, field = "", stage = "") {
-  const items = eventMilestones(event).filter((item) => (!stage || item.stage === stage) && (!field || item.field === field));
-  const valueOf = (item) => boundary(item.value, item.stage !== "event");
-  items.sort((a, b) => valueOf(a) - valueOf(b));
-  return items.find((item) => valueOf(item) >= now) || items.at(-1);
+  const items = eventMilestones(event).filter((item) => matchesStage(item.stage, stage) && (!field || item.field === field));
+  items.sort((a, b) => milestoneTime(a) - milestoneTime(b));
+  return items.find((item) => milestoneTime(item) >= now) || items.at(-1);
 }

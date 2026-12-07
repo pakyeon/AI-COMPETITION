@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import {
-  boundary, dayKey, eventTopics, filterEvents, groupByDate, participation,
+  boundary, dayKey, eventMilestones, eventTopics, filterEvents, groupByDate, nextMilestone, participation,
 } from "../site/event-model.js";
 
 const now = Date.parse("2026-12-04T09:00:00Z");
@@ -39,6 +39,35 @@ test("a day counts an event once and keeps its different deadlines", () => {
   assert.equal(day.size, 1);
   assert.deepEqual(day.get(event.id).items.map((item) => item.stage), ["application", "submission"]);
   assert.equal(groupByDate([event], "event").size, 0);
+});
+
+test("the deadline view omits event dates and retains both kinds of deadline", () => {
+  const day = "2026-12-04";
+  const contest = { id: "contest", title: "Contest", application_deadline: day, submission_deadline: day, event_start: day };
+  const meetup = { id: "meetup", title: "Meetup", event_start: day };
+  assert.deepEqual(filterEvents([contest, meetup], {}, "deadlines", "", now), [contest]);
+  const rows = groupByDate([contest, meetup], "deadlines").get(day);
+  assert.equal(rows.size, 1);
+  assert.deepEqual(rows.get(contest.id).items.map((item) => item.stage), ["application", "submission"]);
+  assert.equal(nextMilestone(meetup, now, "", "deadlines"), undefined);
+  assert.equal(groupByDate([contest, meetup], "event").get(day).size, 2);
+});
+
+test("registration, submissions, and both same-day event dates stay separate", () => {
+  const contest = {
+    id: "contest", title: "Contest",
+    application_start: "2026-12-04", application_deadline: "2026-12-08",
+    submission_start: "2026-12-09", submission_deadline: "2026-12-11",
+    event_start: "2026-12-10T10:00:00+09:00", event_end: "2026-12-10T16:00:00+09:00",
+  };
+  const all = groupByDate([contest], "");
+  assert.equal(all.get("2026-12-04").get(contest.id).items[0].label, "접수 시작");
+  assert.equal(all.get("2026-12-09").get(contest.id).items[0].label, "제출 시작");
+  assert.equal(all.get("2026-12-10").size, 1);
+  assert.deepEqual(all.get("2026-12-10").get(contest.id).items.map(({ label }) => label), ["행사 시작", "행사 종료"]);
+  assert.deepEqual([...groupByDate([contest], "deadlines").keys()], ["2026-12-08", "2026-12-11"]);
+  assert.deepEqual([...groupByDate([contest], "submission_opening").keys()], ["2026-12-09"]);
+  assert.equal(eventMilestones(contest).length, 6);
 });
 
 test("search handles full-width text and differences in punctuation", () => {
