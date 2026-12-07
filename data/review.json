@@ -32,15 +32,6 @@
     "url": "https://rt.cindy.cat/index.php"
   },
   {
-    "fields": [
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://luma.com/lablab-ckep"
-  },
-  {
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning/blob/main/README.md"
   },
@@ -120,9 +111,41 @@
   },
   {
     "fields": [
-      "application_deadline"
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.2026datacontest.co.kr/"
+  },
+  {
+    "fields": [
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://sbhacks.com/"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_deadline"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://luma.com/lablab-ckep"
+  },
+  {
+    "fields": [
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://smartcity-ai.kr/"
   }
 ]

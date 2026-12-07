@@ -1,4 +1,27 @@
 {
+  "https://2027.ieeeicassp.org/sp-grand-challenges": {
+    "digest": "454a5861a4a6f6a2bd7033c10413bc7d5879170ccc9455db07e26cb09decc26d",
+    "event": {
+      "application_deadline": "2026-11-30",
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-12-15",
+      "event_start": "2026-10-15",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://2027.ieeeicassp.org/sp-grand-challenges",
+      "organizer": "IEEE Signal Processing Society / ICASSP 2027",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-15",
+      "title": "CONVERGE Challenge 2027: Multimodal Learning for 6G Wireless Communications"
+    },
+    "unverified": []
+  },
   "https://acrt.com/": {
     "digest": "58c477f1b1078129d5659ebdf36636d86487298be111d43dfc90a8f7321ed0b4",
     "event": null
@@ -64,9 +87,15 @@
     "digest": "19356813ff3f35727df2d97980eb8fa97c4250bddb5c138417e0ab9a3ea2dd27",
     "event": null
   },
+  "https://aifactory.space/en/competition": {
+    "digest": "bd1b165a8ece48fd1e22c04bcda37baa5815f7306f9f2b55394d77065ad24b91",
+    "event": null,
+    "unverified": []
+  },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "d1af1ec2df6a5f3c69dcd59a34504c7a6290ab933f1e97342392e06b5aba743e",
-    "event": null
+    "digest": "e367ace431e5d433af98d23f91a6a51bcfbab5835417bac6e04781e47da61a53",
+    "event": null,
+    "unverified": []
   },
   "https://aifactory.space/ko/competitions/9326": {
     "digest": "8249dc3f9fba3536a3082fd663a4a5c862ae99d9f6d39156ab5f8045789df224",
@@ -151,7 +180,7 @@
     }
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "af0c7388f0cb29c87c1aee9ca7cf83668548e0aec475186ffcb5bf7c3f400475",
+    "digest": "03a137c99241ae43bfc3c3ec9c851fedcd1a6b3738e3460aabf1eb87a374e8cd",
     "event": null,
     "unverified": [
       "schedule"
@@ -262,27 +291,28 @@
     "event": null
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "f75295ad9e39fc91eb89263cf9bfc6074addf878655a8d57fee8c8942403cc30",
+    "digest": "ccbf00080d1152a7c012019add29af2b8e93366436afa4943c14268213168c10",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "Anyone on DAKER may participate; single-person teams only. Applicants interested in DACON recruitment must meet its hiring eligibility requirements.",
+      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 함.",
       "eligible_regions": "",
       "event_end": "2027-01-29",
       "event_start": "2026-12-02",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "",
+      "location": "온라인 진행, 최종 발표·시연 오프라인",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘(DACON)",
-      "participants": 116,
-      "prize": "총 상금 100만원 (1등 60만원, 2등 30만원, 3등 10만원); recruitment opportunity for outstanding participants",
-      "status": "upcoming",
+      "organizer": "데이콘 (DACON)",
+      "participants": 171,
+      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
+      "status": "open",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
-    }
+    },
+    "unverified": []
   },
   "https://daker.ai/public/hackathons/kic-ai-agent-competition": {
     "digest": "46e2cccf85563e93e82125089ab30e72cb08fc7316141cb1ed6ed46df117a232",
@@ -387,6 +417,29 @@
     "event": null,
     "unverified": []
   },
+  "https://envisionbox.org/gesture_challenge_2026.html": {
+    "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-11-30",
+      "event_start": "2026-09-08",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://envisionbox.org/gesture_challenge_2026.html",
+      "organizer": "EnvisionBox team",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2026-11-30",
+      "title": "Gesture Challenge 2026"
+    },
+    "unverified": []
+  },
   "https://eval.ai/web/challenges/challenge-page/2099/overview": {
     "digest": "ce23d1892e6a31af0d461b095928765c3735557d9600bc6d4b0dcbae2fa728bf",
     "event": {
@@ -466,12 +519,13 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "f5804607370756c4b8e3afc892de348d97068ea2238f4340d6481ac546c9c434",
+    "digest": "52dec3dde446ba348ec109f78f7891487770b57c219ad1045e852f965a93c69f",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
+      "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
-      "eligibility": "대한민국 국민 누구나 참가 가능; 개인 또는 최대 5인 팀",
-      "eligible_regions": "대한민국",
+      "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
+      "eligible_regions": "대한민국 국민",
       "event_end": "2026-12-13T10:00:00+09:00",
       "event_start": "2026-11-25T10:00:00+09:00",
       "kind": "competition",
@@ -485,7 +539,8 @@
       "status": "upcoming",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
       "title": "2026 제5회 대국민 K-water AI 경진대회"
-    }
+    },
+    "unverified": []
   },
   "https://hackernoon.com/about/decentralizeai": {
     "digest": "b56b631c80365c636be60acf01ba19648c10a67567ffdc23722cbd5519b43238",
@@ -542,13 +597,36 @@
       "title": "HEARTBEAT Challenge 2027 | Human-Centered Audio Agents"
     }
   },
+  "https://info.korea.ac.kr/info/board/course_competition.do?articleNo=1577841&mode=view": {
+    "digest": "42913c5d302a28c54ac67c0db8acb8bc4ca9614c94a9d7859894d106d10cae61",
+    "event": null,
+    "unverified": []
+  },
   "https://leedshack.com/": {
     "digest": "cf9bbb89cd5e52b6e9d2acd046b47450ceb324cce2c872b4832d07114b75c1b4",
     "event": null
   },
   "https://luma.com/lablab-ckep": {
-    "digest": "13d0a580ba96655e9fb2f659176187872d6c9da64e778783f18f052167e42b89",
-    "event": null,
+    "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
+    "event": {
+      "application_deadline": null,
+      "country": "",
+      "eligibility": "Open to developers and builders worldwide; no specific eligibility criteria stated.",
+      "eligible_regions": "Worldwide",
+      "event_end": "2026-12-13",
+      "event_start": "2026-12-11",
+      "kind": "hackathon",
+      "korea_eligible": false,
+      "location": "Online",
+      "mode": "online",
+      "official_url": "https://luma.com/lablab-ckep",
+      "organizer": "lablab",
+      "participants": 155,
+      "prize": "To be announced",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "title": "Agent Stack 48: Online AI Agents & MCP Hackathon by lablab"
+    },
     "unverified": [
       "submission_deadline",
       "event_start",
@@ -677,44 +755,54 @@
     }
   },
   "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/": {
-    "digest": "c9ee7cf1cf8eeaac1ce0330c19eca28d1f7a6f11e0ea0906b7d86778d9a7a54e",
+    "digest": "97d9c47177e2118c40210613b93afa02e0cefaf9548def75c59368ebaa3ffbf0",
     "event": {
       "application_deadline": null,
       "country": "KR",
       "eligibility": "강원특별자치도 소재 대학 재학생으로 구성된 창업팀(동아리)",
-      "eligible_regions": "강원특별자치도 소재 대학",
+      "eligible_regions": "강원특별자치도 소재 대학 재학생",
       "event_end": "2026-12-16",
       "event_start": "2026-12-16",
       "kind": "competition",
       "korea_eligible": true,
-      "location": "원주 시티호텔 기업도시점 애스톤포레홀, 강원특별자치도 원주시",
+      "location": "원주 시티호텔 기업도시점, 애스톤포레홀, 강원특별자치도 원주시",
       "mode": "hybrid",
       "official_url": "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/",
       "organizer": "상지대학교 앵커사업단",
-      "participants": null,
+      "participants": 12,
       "prize": "총 상금 300만원",
-      "status": "upcoming",
-      "submission_deadline": "2026-12-16",
+      "status": "open",
+      "submission_deadline": null,
       "title": "강원 AI 창업아이디어 경진대회"
     },
     "unverified": [
-      "application_deadline"
+      "application_deadline",
+      "submission_deadline"
+    ]
+  },
+  "https://sbhacks.com/": {
+    "digest": "f7c2dd1f642770a0ff2252e7be2c523d37f98bcfcac06eecd0fa9c3e9ab591b6",
+    "event": null,
+    "unverified": [
+      "event_start",
+      "event_end"
     ]
   },
   "https://seonbom.com/apply": {
-    "digest": "bbe9ca4dfad5079aa9915577527db3dfb89f8a85c2afd8e49aa27ed956ea09c8",
+    "digest": "ecb7b15a2608258929a8e55fd18e750c4bf8edfb65729b0af7c2e1da3cf2369a",
     "event": null,
     "unverified": [
       "schedule"
     ]
   },
   "https://smartcity-ai.kr/": {
-    "digest": "7715e01d37b258cdcba204d158b1df30b7e005f08b114c085a4d08b3396fc020",
+    "digest": "15358bb823468c0254f4c44e9957711d1c13a9ba2ecba34976e770b280d6fae0",
     "event": {
       "application_deadline": "2026-12-14T18:00:00+09:00",
+      "application_start": "2026-11-16",
       "country": "",
-      "eligibility": "Track 01 is open to citizens (parent or guardian consent required for applicants under 14); Track 02 is for organizations with AI technology or services.",
-      "eligible_regions": "Track 01: citizens; Track 02: companies, universities, research institutions, and startups developing or holding AI technology or services",
+      "eligibility": "Track 01: 국민 누구나 (만 14세 미만은 법정대리인 동의서 첨부). Track 02: AI 기술·서비스를 개발·보유한 기업·대학·연구기관·스타트업.",
+      "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -722,13 +810,16 @@
       "location": "",
       "mode": "unknown",
       "official_url": "https://smartcity-ai.kr/",
-      "organizer": "Smart City Association",
+      "organizer": "스마트도시협회",
       "participants": null,
-      "prize": "Track 01: prizes of KRW 100,000–1,000,000; Track 02: prizes of KRW 300,000–3,000,000.",
-      "status": "upcoming",
-      "submission_deadline": "2026-12-14T18:00:00+09:00",
-      "title": "2026 National Pilot City AI Idea & Technology Competition"
-    }
+      "prize": "Track 01: 대상 100만 원, 최우수상 60만 원, 우수상 각 30만 원, 장려상 각 10만 원. Track 02: 대상 300만 원, 최우수상 200만 원, 우수상 각 100만 원, 장려상 각 30만 원.",
+      "status": "open",
+      "submission_deadline": "2026-12-14",
+      "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://theamse.org/hackathon/AgenticAIHackathon2026": {
     "digest": "6e904a216187e3145e33a3eeb18d41c5697aeb8910bf13bcbc6981ce972da8d9",
@@ -781,12 +872,12 @@
     }
   },
   "https://www.2026datacontest.co.kr/": {
-    "digest": "29726023863a3128275d24c07ca18d8c8d6915c639f88a9930587c46d08e039f",
+    "digest": "4122402e96969105be64aca4b64a6dfd637535d05301ca355be1d958b08ceb27",
     "event": {
       "application_deadline": "2026-05-14T16:00:00+09:00",
       "application_start": "2026-03-16",
       "country": "",
-      "eligibility": "Individuals and groups (teams or companies) able to use both employment and labor public data and AI technology; teams must have 2–4 members.",
+      "eligibility": "Individuals or groups (teams or companies) able to use both Ministry of Employment and Labor public data and AI technology; teams must have 2–4 members.",
       "eligible_regions": "",
       "event_end": "2026-07-21",
       "event_start": "2026-03-16",
@@ -797,11 +888,14 @@
       "official_url": "https://www.2026datacontest.co.kr/",
       "organizer": "고용노동부",
       "participants": null,
-      "prize": "Awards include prizes of ₩500,000–₩4,000,000, depending on category and award.",
+      "prize": "Idea planning: up to KRW 2,000,000; product/service development: up to KRW 4,000,000.",
       "status": "upcoming",
-      "submission_deadline": "2026-05-14T16:00:00+09:00",
+      "submission_deadline": "2026-05-14",
       "title": "제5회 고용노동 공공데이터·AI 활용 공모전"
-    }
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://www.aclweb.org/portal/content/part-shared-task-parameterized-argumentative-reasoning-eacl2027": {
     "digest": "88c9cb8057f434b6de1e7ea41cb680bc2c9a07708a83625ec09913b85233fc78",
