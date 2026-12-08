@@ -39,6 +39,31 @@
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
   },
+  "https://ai-startup-competition.kr/": {
+    "digest": "abf07bd7593e6472e46d5ce9e9eee2aa10222c89988f62d1d711e8ad5bde2562",
+    "event": {
+      "application_deadline": "2026-09-30",
+      "application_start": "2026-09-07",
+      "country": "",
+      "eligibility": "Teams of 2–4 consisting of eligible prospective entrepreneurs or startups established within the previous two years; all team members must meet the eligibility requirements.",
+      "eligible_regions": "Not specified",
+      "event_end": "2026-10-31",
+      "event_start": "2026-10-31",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "부산",
+      "mode": "unknown",
+      "official_url": "https://ai-startup-competition.kr/",
+      "organizer": "부산광역시, 부산정보산업진흥원",
+      "participants": null,
+      "prize": "Awards with a total value of 7 million KRW in generative AI credits; additional commercialization support is available to qualifying winners.",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026 AI 창업 경진대회"
+    },
+    "unverified": []
+  },
   "https://aichallenge4all.or.kr/": {
     "digest": "906417e1b146585af4ddb22c5d846f13501ca237e7a657d1c1fb4d3a083d7f5c",
     "event": {
@@ -98,52 +123,66 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9326": {
-    "digest": "8249dc3f9fba3536a3082fd663a4a5c862ae99d9f6d39156ab5f8045789df224",
+    "digest": "00271306c63b74aa5280733a64f96aa7b22c49b79aef356dbb80ffb87ae99a87",
     "event": {
-      "application_deadline": "2026-12-21T20:00:00+09:00",
-      "country": "KR",
+      "application_deadline": "2026-12-21",
+      "application_start": "2026-12-01",
+      "country": "",
       "eligibility": "",
       "eligible_regions": "",
-      "event_end": "2026-12-21T20:00:00+09:00",
-      "event_start": "2026-12-07T20:00:00+09:00",
+      "event_end": null,
+      "event_start": null,
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "Seoul (online participation)",
+      "location": "온라인 · 서울 (한국 시간 기준)",
       "mode": "online",
       "official_url": "https://aifactory.space/ko/competitions/9326",
-      "organizer": "LangChain KR, organized by AIFactory",
-      "participants": 23,
-      "prize": "Grand Prize, Excellence Award, and Merit Award, one team each; cash prizes and credits TBD",
+      "organizer": "LangChain KR (랭체인코리아)",
+      "participants": 267,
+      "prize": "대상·최우수상·우수상 각 1팀; 상금·크레딧은 미정",
       "status": "open",
-      "submission_deadline": "2026-12-21T20:00:00+09:00",
+      "submission_deadline": null,
+      "submission_start": "2026-12-07",
       "title": "2026 LangChain Personal Agent Hackathon"
-    }
+    },
+    "unverified": [
+      "submission_start",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://aihackathon.jp/special/1220": {
     "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
     "event": null
   },
   "https://aiicentre.com/hackathon": {
-    "digest": "ae65d28d2fb6a1c6cd34fdc41212dd873ee13efa639837fad62cfb5fa52ab449",
+    "digest": "6570f06d7f448318831fdef1730b3de244f9befe73b80b07a6902725045ac8cb",
     "event": {
-      "application_deadline": "2026-12-18T18:00:00-04:00",
+      "application_deadline": null,
+      "application_start": null,
       "country": "TT",
-      "eligibility": "Tertiary-level students and young professionals aged 18+; teams of 3–5. Up to 100 eligible participants.",
+      "eligibility": "Tertiary-level students and young professionals aged 18+; teams of 3–5. Up to 100 participants.",
       "eligible_regions": "Trinidad and Tobago and eligible international participants",
       "event_end": "2027-01-09",
       "event_start": "2026-12-07",
       "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "Launch at Hilton Hotel, Port of Spain; final in St. Augustine",
+      "korea_eligible": false,
+      "location": "Launch: Hilton Trinidad, Port of Spain; final: St. Augustine, Trinidad and Tobago",
       "mode": "hybrid",
       "official_url": "https://aiicentre.com/hackathon",
       "organizer": "Artificial Intelligence Innovation Centre (AIIC), convened with The University of the West Indies",
       "participants": 100,
       "prize": "TT$51,000 total team prize pool",
       "status": "upcoming",
-      "submission_deadline": "2027-01-01T18:00:00-04:00",
+      "submission_deadline": "2027-01-01",
+      "submission_start": null,
       "title": "Open-Source AI Hackathon 2026–2027"
-    }
+    },
+    "unverified": [
+      "application_start",
+      "submission_deadline"
+    ]
   },
   "https://aindergarten.com/board/news": {
     "digest": "b340988d98d128ed943ce629b2b9bad85b84695f9fbba599f49f535bae4cd43c",
@@ -180,7 +219,7 @@
     }
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "03a137c99241ae43bfc3c3ec9c851fedcd1a6b3738e3460aabf1eb87a374e8cd",
+    "digest": "679ed6d7f5d380846da30801d853fae57272f1047884112680a508893cbd2dd5",
     "event": null,
     "unverified": [
       "schedule"
@@ -232,14 +271,15 @@
     }
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
-    "digest": "16320fe24651e0a1beec27b6f1b81183150da5ea44b5caa284787f193e51d364",
+    "digest": "caf90514ae4a9d8f6a5f7c9f4b4606f591565224ec8b0abc8b3f7fa752cb2931",
     "event": {
       "application_deadline": "2026-12-11",
+      "application_start": "2026-10-06",
       "country": "",
-      "eligibility": "Anyone; individuals or teams of up to 3 people.",
+      "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
       "eligible_regions": "",
-      "event_end": "2026-12-22",
-      "event_start": "2026-10-06",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
       "location": "",
@@ -247,11 +287,13 @@
       "official_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
       "organizer": "세종사이버대학교 AI학과",
       "participants": null,
-      "prize": "Grand prize: KRW 300,000 (1 team); Excellence prize: KRW 200,000 (1 team).",
+      "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
       "status": "open",
-      "submission_deadline": "2026-12-11",
+      "submission_deadline": null,
+      "submission_start": null,
       "title": "일상의 편리를 위한 AI서비스개발 공모전"
-    }
+    },
+    "unverified": []
   },
   "https://competition.phail.ai/": {
     "digest": "6ef10bf2c3305239cae6f9f01127e07779e0a5da127e2d9dc7912c7cd1411f83",
@@ -291,25 +333,26 @@
     "event": null
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "ccbf00080d1152a7c012019add29af2b8e93366436afa4943c14268213168c10",
+    "digest": "46ae8c0be50b7106359e654735757c5ab3da7532b58502780bb8222b29235a97",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 함.",
+      "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
       "eligible_regions": "",
-      "event_end": "2027-01-29",
-      "event_start": "2026-12-02",
+      "event_end": "2027-01-29T17:00:00+09:00",
+      "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "온라인 진행, 최종 발표·시연 오프라인",
+      "location": "온라인 진행, 최종 발표·시연 오프라인 (장소 미공개)",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘 (DACON)",
-      "participants": 171,
-      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
-      "status": "open",
+      "organizer": "데이콘(DACON)",
+      "participants": 208,
+      "prize": "총 상금 1,000,000원",
+      "status": "upcoming",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
+      "submission_start": "2026-12-02T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
     },
     "unverified": []
@@ -519,15 +562,15 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "52dec3dde446ba348ec109f78f7891487770b57c219ad1045e852f965a93c69f",
+    "digest": "390c1b6803b0ba661d1032ca44cf2bb8f6d1d8aff2185d83e060d1656f3f5ccd",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
       "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
-      "eligible_regions": "대한민국 국민",
-      "event_end": "2026-12-13T10:00:00+09:00",
-      "event_start": "2026-11-25T10:00:00+09:00",
+      "eligible_regions": "대한민국",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
       "korea_eligible": true,
       "location": "",
@@ -535,9 +578,10 @@
       "official_url": "https://hackathon.imaginationgroup.co.kr/kwater",
       "organizer": "한국수자원공사(K-water)",
       "participants": null,
-      "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
-      "status": "upcoming",
+      "prize": "총상금 500만 원",
+      "status": "open",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
+      "submission_start": "2026-11-25T10:00:00+09:00",
       "title": "2026 제5회 대국민 K-water AI 경진대회"
     },
     "unverified": []
@@ -680,6 +724,11 @@
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
+  "https://nipa.korea.ac.kr/bbs/koreaSejong/664/184108/download.do": {
+    "digest": "9e64952fcd7373ce94033dc8e9420b85f76b46c13e94998c61a73cd954d610b8",
+    "event": null,
+    "unverified": []
+  },
   "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks": {
     "digest": "d0d0fded9bc6adfad1a4ebd8fd8526d84c63e111be99ff4debe2b06d7d1ae9b4",
     "event": {
@@ -733,26 +782,33 @@
     }
   },
   "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v": {
-    "digest": "2fb87a1a564f92af522f483a51180a8b225a0750a823e3abb343f90f8b70d6c1",
+    "digest": "fb195bfc62787bab956029881d52ed9d6f522f7266a56a2b2ca44e1c7d4303e6",
     "event": {
       "application_deadline": "2026-12-14T23:59:00+09:00",
+      "application_start": "2026-11-30",
       "country": "KR",
-      "eligibility": "대학(원)생 및 박사후연구원으로 구성된 팀; 팀당 2~4명, 지도교수 확인서 제출 필수",
+      "eligibility": "대학(원)생 및 박사후연구원으로 구성된 팀(팀당 2~4명, 지도교수 확인서 필수)",
       "eligible_regions": "전국",
       "event_end": "2027-01-29",
-      "event_start": "2026-11-30",
-      "kind": "challenge",
-      "korea_eligible": null,
+      "event_start": "2027-01-29",
+      "kind": "competition",
+      "korea_eligible": true,
       "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
-      "mode": "hybrid",
+      "mode": "onsite",
       "official_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
       "organizer": "서울대학교 ANCHOR 사업단",
       "participants": null,
       "prize": "1등: 상금 100만원 및 서울대학교 명의 상장; 2~3등: 서울대학교 명의 상장",
-      "status": "open",
-      "submission_deadline": "2027-01-11T18:00:00+09:00",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-11",
+      "submission_start": "2026-12-22",
       "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
-    }
+    },
+    "unverified": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/": {
     "digest": "97d9c47177e2118c40210613b93afa02e0cefaf9548def75c59368ebaa3ffbf0",
@@ -789,20 +845,20 @@
     ]
   },
   "https://seonbom.com/apply": {
-    "digest": "ecb7b15a2608258929a8e55fd18e750c4bf8edfb65729b0af7c2e1da3cf2369a",
+    "digest": "559777ab06525981c9192eccd043d2c29ef357697f48147a1caa1993164bbe05",
     "event": null,
     "unverified": [
       "schedule"
     ]
   },
   "https://smartcity-ai.kr/": {
-    "digest": "15358bb823468c0254f4c44e9957711d1c13a9ba2ecba34976e770b280d6fae0",
+    "digest": "b5be2e7d4820226a117fa953162c3dc95b47374d94b56ecef1da2bea29aaaea8",
     "event": {
       "application_deadline": "2026-12-14T18:00:00+09:00",
       "application_start": "2026-11-16",
       "country": "",
-      "eligibility": "Track 01: 국민 누구나 (만 14세 미만은 법정대리인 동의서 첨부). Track 02: AI 기술·서비스를 개발·보유한 기업·대학·연구기관·스타트업.",
-      "eligible_regions": "대한민국",
+      "eligibility": "Track 01: 국민 누구나 (만 14세 미만은 법정대리인 동의서 첨부); Track 02: AI 기술·서비스를 개발·보유한 기업·대학·연구기관·스타트업",
+      "eligible_regions": "",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -812,14 +868,13 @@
       "official_url": "https://smartcity-ai.kr/",
       "organizer": "스마트도시협회",
       "participants": null,
-      "prize": "Track 01: 대상 100만 원, 최우수상 60만 원, 우수상 각 30만 원, 장려상 각 10만 원. Track 02: 대상 300만 원, 최우수상 200만 원, 우수상 각 100만 원, 장려상 각 30만 원.",
+      "prize": "Track 01: 대상 100만 원, 최우수상 60만 원, 우수상 각 30만 원, 장려상 각 10만 원; Track 02: 대상 300만 원, 최우수상 200만 원, 우수상 각 100만 원, 장려상 각 30만 원",
       "status": "open",
-      "submission_deadline": "2026-12-14",
+      "submission_deadline": null,
+      "submission_start": null,
       "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
     },
-    "unverified": [
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://theamse.org/hackathon/AgenticAIHackathon2026": {
     "digest": "6e904a216187e3145e33a3eeb18d41c5697aeb8910bf13bcbc6981ce972da8d9",
@@ -851,25 +906,29 @@
     "event": null
   },
   "https://wsdm2027-cup.github.io/agenticsearch": {
-    "digest": "3b218439fcc678d2882488cf4e3d99d21ffc69ff7ee491652b3a500a84132334",
+    "digest": "d7c3a72c6a716c9a778ad168db6c4fab769b5f5281e998df65f983fb97fcae09",
     "event": {
       "application_deadline": "2026-12-27",
-      "country": "HK",
-      "eligibility": "No restrictions based on country or region, participant status, institutional affiliation, or team size. Each person may be a member of one team only. In-person attendance is not required.",
-      "eligible_regions": "All countries and regions",
-      "event_end": "2027-02-05",
-      "event_start": "2026-11-18",
+      "application_start": "2026-11-18",
+      "country": "",
+      "eligibility": "No country or region restrictions; each person may belong to one team only. In-person attendance is not required.",
+      "eligible_regions": "Worldwide",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
-      "location": "Hong Kong (conference); online participation",
+      "korea_eligible": false,
+      "location": "Online; winning-team presentations at ACM WSDM 2027 in Hong Kong",
       "mode": "online",
       "official_url": "https://wsdm2027-cup.github.io/agenticsearch",
-      "organizer": "openJiuwen; Huawei Technologies, Co., Ltd.",
+      "organizer": "Huawei Technologies, Co., Ltd.; openJiuwen",
       "participants": null,
-      "prize": "$10,000 total: Gold $3,000, Silver $2,000 each for two teams, Bronze $1,000 each for three teams.",
-      "status": "scheduled",
+      "prize": "$10,000 total: one Gold team ($3,000), two Silver teams ($2,000 each), and three Bronze teams ($1,000 each).",
+      "status": "upcoming",
       "submission_deadline": "2027-02-05",
+      "submission_start": "2026-12-04",
       "title": "Agentic Search over Instruction Trajectories — WSDM Cup 2027"
-    }
+    },
+    "unverified": []
   },
   "https://www.2026datacontest.co.kr/": {
     "digest": "4122402e96969105be64aca4b64a6dfd637535d05301ca355be1d958b08ceb27",
@@ -898,8 +957,9 @@
     ]
   },
   "https://www.aclweb.org/portal/content/part-shared-task-parameterized-argumentative-reasoning-eacl2027": {
-    "digest": "88c9cb8057f434b6de1e7ea41cb680bc2c9a07708a83625ec09913b85233fc78",
-    "event": null
+    "digest": "cb74b0e4e7d2e88bd08528bacdad957220df1a70f3864d6a3412050db1d68ca0",
+    "event": null,
+    "unverified": []
   },
   "https://www.aclweb.org/portal/content/semeval-2027-task-7-cross-lingual-alignment-and-steering-large-language-models": {
     "digest": "fb00e070d6a443064c9485fc89c3c6c087a74b7d4dfb263e413586790ba75522",
@@ -982,27 +1042,29 @@
     }
   },
   "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
-    "digest": "ed8a0bbba83a80ee78e43cc1abbcf26664a46cb0b95ca3f05ecb6752dca53268",
+    "digest": "7ee1e55b6ab6cdc09270f5023e28af68623a533f9e6234469eefa659af1e26ff",
     "event": {
       "application_deadline": "2026-12-06",
       "application_start": "2026-11-23",
       "country": "",
-      "eligibility": "Individuals or teams from the public; SMEs, partner companies, and KEPCO KPS employees are included.",
+      "eligibility": "Individuals or teams from the general public, including SMEs, partner companies, and KEPCO KPS employees.",
       "eligible_regions": "",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
       "location": "",
-      "mode": "online",
+      "mode": "unknown",
       "official_url": "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467",
       "organizer": "한전KPS",
       "participants": null,
-      "prize": "KRW 3,000,000 total: 1 team receives KRW 1,000,000; 2 teams receive KRW 500,000 each; 5 teams receive KRW 200,000 each. KEPCO KPS employees are subject to internal rules.",
-      "status": "open",
+      "prize": "KRW 3,000,000 total: 1 grand prize team (KRW 1,000,000), 2 excellence prize teams (KRW 500,000 each), and 5 encouragement prize teams (KRW 200,000 each).",
+      "status": "ended",
       "submission_deadline": null,
+      "submission_start": null,
       "title": "한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모"
-    }
+    },
+    "unverified": []
   },
   "https://www.meta.com/about": {
     "digest": "2ece5e4bc6f222dbd98f3a16fe4c6a27dd22dac9941866863f0aad76cec4547a",

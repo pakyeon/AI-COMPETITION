@@ -143,9 +143,29 @@
   },
   {
     "fields": [
+      "application_start",
       "submission_deadline"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://smartcity-ai.kr/"
+    "url": "https://aiicentre.com/hackathon"
+  },
+  {
+    "fields": [
+      "submission_start",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aifactory.space/ko/competitions/9326"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v"
   }
 ]
