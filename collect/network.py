@@ -16,7 +16,7 @@ def comparison_source(url):
     parsed = urlsplit(url)
     host = (parsed.hostname or "").lower().rstrip(".")
     repo = r"/(?:brave-people|chanyeong-dev)/dev-event(?:/|\.git$|$)"
-    return host == "devevent.app" or host.endswith(".devevent.app") or (
+    return host in {"devevent.app", "dev-event.vercel.app"} or host.endswith(".devevent.app") or (
         host in {"github.com", "raw.githubusercontent.com", "codeload.github.com", "api.github.com"}
         and re.match(repo, parsed.path.lower().removeprefix("/repos")) is not None
     )

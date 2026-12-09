@@ -90,7 +90,11 @@ def organizer_jobs():
 
 
 def indexed(query, day):
-    results = social_search.search(query + " -site:devevent.app -site:github.com/brave-people/Dev-Event", language="ko-KR")
+    exclusions = (
+        " -site:devevent.app -site:dev-event.vercel.app"
+        " -site:github.com/brave-people/Dev-Event -site:github.com/chanyeong-dev/Dev-Event"
+    )
+    results = social_search.search(query + exclusions, language="ko-KR")
     rows = results.get("results", [])
     if not rows and results.get("unresponsive_engines"):
         raise ValueError("SearXNG upstream engines were unavailable")

@@ -80,12 +80,15 @@ class KoreanSourcesTests(unittest.TestCase):
         official = "https://events.example.org/ai-hackathon"
         results = {"results": [
             {"title": query, "url": "https://devevent.app/events/example"},
+            {"title": query, "url": "https://dev-event.vercel.app/events/example"},
+            {"title": query, "url": "https://github.com/chanyeong-dev/Dev-Event/blob/master/README.md"},
             {"title": "AI 해커톤 수상작 발표", "url": "https://events.example.org/past"},
             {"title": query, "url": official},
         ]}
         with patch.object(korea.social_search, "search", return_value=results) as search:
             records = list(korea.indexed(query, date(2026, 12, 4)))
         self.assertIn("-site:devevent.app", search.call_args.args[0])
+        self.assertIn("-site:dev-event.vercel.app", search.call_args.args[0])
         self.assertEqual(search.call_args.kwargs, {"language": "ko-KR"})
         self.assertEqual([record["url"] for record in records], [official])
 
