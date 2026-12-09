@@ -71,6 +71,11 @@
     "url": "https://aifactory.page/en/community"
   },
   {
+    "fields": [
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4"
   },
@@ -151,6 +156,31 @@
   },
   {
     "fields": [
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://luma.com/vc6rmvaz"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://roboheard.github.io/"
+  },
+  {
+    "fields": [
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.qwerhacks.com/"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
       "submission_start",
       "submission_deadline",
       "event_start",
