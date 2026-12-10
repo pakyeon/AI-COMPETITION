@@ -40,6 +40,10 @@
     "url": "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon"
   },
   {
+    "fields": [
+      "submission_deadline",
+      "event_start"
+    ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://www.aicrowd.com/challenges/meltingpot-challenge-2023"
   },
@@ -197,5 +201,45 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://ainnov.co.kr/pac2026"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://m.blog.naver.com/with_msip/224103514960"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://smartcity-ai.kr/apply"
+  },
+  {
+    "fields": [
+      "application_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest"
+  },
+  {
+    "fields": [
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://hackon.kr/e/d0c8a7e5"
   }
 ]

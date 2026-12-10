@@ -113,7 +113,7 @@
     "event": null
   },
   "https://aifactory.space/en/competition": {
-    "digest": "bd1b165a8ece48fd1e22c04bcda37baa5815f7306f9f2b55394d77065ad24b91",
+    "digest": "ce965695a77cf997c8d461e58359b1c49b8a56ad136bb4ca479ea4fd29f515af",
     "event": null,
     "unverified": []
   },
@@ -123,7 +123,7 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "f1c0f48d0aafb0832389dff2e592267e7fdce7afcc79763f48464936c6c788d6",
+    "digest": "0b085ffabc006c2bfc8a277f4d66dae262bfd915b6b36f181fd86d8802fc4afe",
     "event": null,
     "unverified": []
   },
@@ -158,6 +158,11 @@
       "event_start",
       "event_end"
     ]
+  },
+  "https://aihackathon.com/": {
+    "digest": "1afd3e1cbc650a779b37aeed96462efb00914a04cd8fb06092f12ab9be830786",
+    "event": null,
+    "unverified": []
   },
   "https://aihackathon.jp/special/1220": {
     "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
@@ -195,8 +200,42 @@
     "digest": "b340988d98d128ed943ce629b2b9bad85b84695f9fbba599f49f535bae4cd43c",
     "event": null
   },
+  "https://ainnov.co.kr/pac2026": {
+    "digest": "9b3b9f9c27aaf02755b9c75ca358131e19ac7cde2cf2cbe1d5a08b9a3c36f2f9",
+    "event": {
+      "application_deadline": "2026-09-27",
+      "application_start": "2026-08-17",
+      "country": "KR",
+      "eligibility": "고등학생·대학원생·일반인; 팀당 최대 5명",
+      "eligible_regions": "",
+      "event_end": "2026-10-10",
+      "event_start": "2026-10-09",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "경북대학교 크리에이티브파크, 대구광역시",
+      "mode": "hybrid",
+      "official_url": "https://ainnov.co.kr/pac2026",
+      "organizer": "대구광역시, 스마트크리에이터",
+      "participants": null,
+      "prize": "총 상금 3,000만원",
+      "status": "ended",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "PAC 2026 피지컬 AI 챌린지"
+    },
+    "unverified": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
+  },
   "https://aiwhatson.com/hackathons": {
     "digest": "2353028ff98d44a5b1be9f22d775b57e7ddbbd32a1982f2b4ebc54b2dc68f1c7",
+    "event": null,
+    "unverified": []
+  },
+  "https://alexchilton.github.io/ml-competitions/board.html": {
+    "digest": "dd7616f3503da55522700e364b0d8993ec2c488aff17e3a40422d5baeecba7a1",
     "event": null,
     "unverified": []
   },
@@ -226,21 +265,22 @@
     }
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "a0ba8b5ae6ec397b80547191c756abcdc910cfcabd807024a0a8de621c0fc777",
+    "digest": "7cf1bdb3c7bbc4fcd2f7622da0c2cfbb3654c9f6ddf08b4c9fcde260490adde4",
     "event": null,
     "unverified": [
       "schedule"
     ]
   },
   "https://bigtori.kalis.or.kr/contest/ai-idea-contest": {
-    "digest": "97ce88384a2fe85052966afcb51e99d9eb18acbf106bd10b4d55dfe560458f46",
+    "digest": "b52f15e6126deeca2ef78406a27ce62a7ea0c9b050a95faf79f53936c2829443",
     "event": {
-      "application_deadline": "2026-12-10",
+      "application_deadline": null,
+      "application_start": "2026-11-23",
       "country": "",
       "eligibility": "대한민국 국민 누구나(국토안전원 임직원 제외)",
       "eligible_regions": "대한민국",
-      "event_end": "2026-12-10",
-      "event_start": "2026-11-23",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
       "korea_eligible": true,
       "location": "",
@@ -248,11 +288,20 @@
       "official_url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
       "organizer": "국토안전관리원",
       "participants": null,
-      "prize": "AI 부문: 최우수 20만원, 우수 10만원",
-      "status": "scheduled",
-      "submission_deadline": "2026-12-10",
+      "prize": "총 상금 90만원 상당",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
       "title": "대국민 혁신 아이디어 공모전"
-    }
+    },
+    "unverified": [
+      "application_deadline"
+    ]
+  },
+  "https://borowiecki.dev/pdf/2611.26171": {
+    "digest": "11ed8811579daed79c4a1819ab86df2eca00fa56facbd2c31a6b8e457b9747bf",
+    "event": null,
+    "unverified": []
   },
   "https://challenge.vibe-x.app/": {
     "digest": "830203d97282f8c715755b3c8233943e2e87da31824ddded965f94ff60c1f86b",
@@ -331,6 +380,11 @@
       "event_start",
       "event_end"
     ]
+  },
+  "https://connpass.com/event/175300": {
+    "digest": "a1798302e9faa34ed64b1ede7941761d564bcd065250fa9ae20821052b76c60d",
+    "event": null,
+    "unverified": []
   },
   "https://connpass.com/event/3052": {
     "digest": "f9eda8661db8c3e7ca8e85bdcc9e5b746e0d1d3e7b0e92458eb74e439ea1d1fe",
@@ -525,26 +579,29 @@
     }
   },
   "https://eval.ai/web/challenges/challenge-page/2703/overview": {
-    "digest": "d5738d9515df2555314bfceebdfae6768afd20e5b334491acb138a1210b6699f",
+    "digest": "005f6282ba1dee38779efe71b9717af8f19985511f8f87c2e80b5a279e3c0bf0",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "",
       "eligibility": "",
       "eligible_regions": "",
       "event_end": null,
       "event_start": null,
-      "kind": "competition",
+      "kind": "challenge",
       "korea_eligible": null,
       "location": "",
-      "mode": "online",
+      "mode": "unknown",
       "official_url": "https://eval.ai/web/challenges/challenge-page/2703/overview",
-      "organizer": "Cadenza challenge organizers",
+      "organizer": "Cadenza",
       "participants": null,
       "prize": "",
-      "status": "scheduled",
+      "status": "upcoming",
       "submission_deadline": "2026-11-01",
+      "submission_start": null,
       "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
-    }
+    },
+    "unverified": []
   },
   "https://event-us.kr/aifestival/event/140805": {
     "digest": "18402e890ec29ed858b12984c9e1418d6681216823344f8ea0845e2aab977192",
@@ -613,9 +670,10 @@
     ]
   },
   "https://hackon.kr/e/d0c8a7e5": {
-    "digest": "3c85c1d39aedf6373147ee99e567915edb6796e93d6202ebbd3ded83b17f2908",
+    "digest": "9ca4dac1f72c1be80e036f5caf9a260cb174d08b4a5db267b2f7bcb7594b507c",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "",
       "eligibility": "",
       "eligible_regions": "",
@@ -623,16 +681,20 @@
       "event_start": "2026-10-26",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "",
+      "location": "Online",
       "mode": "online",
       "official_url": "https://hackon.kr/e/d0c8a7e5",
       "organizer": "HACK:ON",
       "participants": null,
-      "prize": "ElevenLabs Pro subscription and Tripo credits",
-      "status": "upcoming",
+      "prize": "ElevenLabs Pro 3개월 (종합 1위); Tripo 크레딧",
+      "status": "scheduled",
       "submission_deadline": "2026-12-12",
+      "submission_start": null,
       "title": "HACK:ON AI Game Hackathon 2026"
-    }
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://hackon.kr/hackathons": {
     "digest": "49bd4cecc1b118c102920cc79dfbc4b3cf244acd8088da0b6842271ac92ade82",
@@ -724,6 +786,16 @@
       "event_end"
     ]
   },
+  "https://m.blog.naver.com/with_msip/224103514960": {
+    "digest": "e7048535c24c47462abfca6207813f0afeb566863d99aa522589e7cbab6b9b22",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "submission_start",
+      "submission_deadline"
+    ]
+  },
   "https://medvidu.github.io/": {
     "digest": "5dd44655d49b49ef96f933986d90728cd7c9be1b709063953dee6977905bc0a9",
     "event": {
@@ -781,8 +853,9 @@
     ]
   },
   "https://openai.com/": {
-    "digest": "b592801f26494709296464e9752106ef94af9dcbb095ef28164669fd95c3c8ea",
-    "event": null
+    "digest": "5d2bfc46dbc1c8c1b944613c42846e729851f2e2668840215a582138383ae65a",
+    "event": null,
+    "unverified": []
   },
   "https://quantiphy.stanford.edu/competition": {
     "digest": "38e928b6d976f3b0f5e4eb64ced67f26f691ae9a86a35d1716bf8bfbc8ccac88",
@@ -914,6 +987,13 @@
     },
     "unverified": []
   },
+  "https://smartcity-ai.kr/apply": {
+    "digest": "5fc1536d403eb9c2e0269e8ebf7fb48280dad1c137aaec6f852a9a6efa9c2920",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
   "https://theamse.org/hackathon/AgenticAIHackathon2026": {
     "digest": "6e904a216187e3145e33a3eeb18d41c5697aeb8910bf13bcbc6981ce972da8d9",
     "event": {
@@ -1020,8 +1100,12 @@
     "event": null
   },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
-    "digest": "0584b7616c0407492170e272bcc4382bf5878a280bca442f1dd52a9573afa029",
-    "event": null
+    "digest": "5ea5a41d7c92662b326917b9ade869be97cbb8f8ba7885ace536bbd2f4eae803",
+    "event": null,
+    "unverified": [
+      "submission_deadline",
+      "event_start"
+    ]
   },
   "https://www.aicrowd.com/challenges/neurips-2023-citylearn-challenge": {
     "digest": "c440376a6dfa119ce38a3b14e94ad3f7895efaf4159b1653f0f8643c259db1a6",

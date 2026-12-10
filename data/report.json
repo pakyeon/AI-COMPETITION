@@ -1,49 +1,49 @@
 {
-  "confirmed": 127,
-  "date": "2026-12-09",
+  "confirmed": 130,
+  "date": "2026-12-10",
   "detail_checks": 16,
   "failure_days": {
     "DACON": {
-      "count": 6,
-      "date": "2026-12-09"
+      "count": 7,
+      "date": "2026-12-10"
     },
     "Threads": {
-      "count": 6,
-      "date": "2026-12-09"
+      "count": 7,
+      "date": "2026-12-10"
     },
     "X": {
-      "count": 6,
-      "date": "2026-12-09"
+      "count": 7,
+      "date": "2026-12-10"
     },
     "계명대 창업지원단": {
-      "count": 6,
-      "date": "2026-12-09"
+      "count": 7,
+      "date": "2026-12-10"
     }
   },
   "openai_enabled": true,
   "openai_extraction_requests": 15,
   "openai_model": "gpt-6-luna",
-  "review_count": 33,
+  "review_count": 38,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
-      "changed": 1,
-      "date_review": 1,
-      "detail_checks": 2,
-      "detail_deferred": 0,
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 1,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "AIcrowd": {
       "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 18,
-      "detail_no_event": 0,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 17,
+      "detail_no_event": 1,
       "errors": [],
       "found": 18,
       "new": 0,
@@ -77,16 +77,16 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 2,
+      "changed": 0,
       "date_review": 0,
-      "detail_checks": 2,
-      "detail_deferred": 0,
+      "detail_checks": 0,
+      "detail_deferred": 2,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 0
     },
     "DAKER 공지": {
       "changed": 0,
@@ -107,28 +107,28 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 67,
+      "found": 65,
       "new": 3,
       "successful_jobs": 1,
-      "verified": 67
+      "verified": 65
     },
     "DrivenData": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 2
     },
     "EvalAI": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 3,
@@ -137,16 +137,16 @@
       "verified": 1
     },
     "HACK:ON": {
-      "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "HACK:ON 주최사 링크": {
       "changed": 0,
@@ -155,7 +155,7 @@
       "detail_deferred": 2,
       "detail_no_event": 1,
       "errors": [],
-      "found": 6,
+      "found": 5,
       "new": 0,
       "successful_jobs": 1,
       "verified": 0
@@ -176,7 +176,7 @@
           "new": 0,
           "verified": 0
         },
-        "هاكاثون الذكاء الاصطناعي التسجيل موعد مسابقة تعلم الآلة": {
+        "AI hackathon registration India Unstop or machine learning competition apply India": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -187,16 +187,16 @@
       "verified": 0
     },
     "K-water 공고": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "Luma 서울": {
       "changed": 0,
@@ -212,41 +212,41 @@
     },
     "MLH": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 1,
-      "detail_deferred": 20,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 21,
       "detail_no_event": 0,
       "errors": [],
       "found": 24,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 4
+      "verified": 3
     },
     "NIPA 공고": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
+      "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 1,
+      "found": 0,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
-      "date_review": 1,
+      "date_review": 0,
       "detail_checks": 2,
       "detail_deferred": 3,
       "detail_no_event": 2,
       "errors": [],
-      "found": 6,
+      "found": 5,
       "new": 0,
       "queries": {
-        "AI benchmark competition official test set leaderboard challenge submit predictions open": {
+        "machine learning competition submission deadline active Kaggle DrivenData AIcrowd Zindi EvalAI CodaBench": {
           "error": null,
-          "found": 6,
+          "found": 5,
           "new": 0,
           "verified": 0
         }
@@ -264,7 +264,7 @@
       "found": 1,
       "new": 0,
       "queries": {
-        "한국 대학 사업단·공공기관의 AI 경진대회 참가팀 모집 공식 공고": {
+        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
           "error": null,
           "found": 1,
           "new": 0,
@@ -278,15 +278,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 5,
+      "detail_deferred": 3,
       "detail_no_event": 0,
       "errors": [],
-      "found": 5,
+      "found": 3,
       "new": 0,
       "queries": {
-        "AI hackathon official registration open apply now registration deadline": {
+        "generative AI LLM agentic AI hackathon apply registration open": {
           "error": null,
-          "found": 5,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -307,13 +307,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"AI hackathon\"": {
+        "\"machine learning competition\"": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "هاكاثون الذكاء الاصطناعي التسجيل موعد مسابقة تعلم الآلة": {
+        "AI hackathon registration India Unstop or machine learning competition apply India": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
@@ -330,16 +330,16 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 2,
+      "found": 0,
       "new": 0,
       "queries": {
-        "\"AI hackathon\"": {
+        "\"machine learning competition\"": {
           "error": null,
-          "found": 2,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "هاكاثون الذكاء الاصطناعي التسجيل موعد مسابقة تعلم الآلة": {
+        "AI hackathon registration India Unstop or machine learning competition apply India": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -378,20 +378,20 @@
     "X · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 0,
-      "detail_no_event": 0,
+      "detail_checks": 2,
+      "detail_deferred": 1,
+      "detail_no_event": 2,
       "errors": [],
-      "found": 4,
+      "found": 8,
       "new": 0,
       "queries": {
-        "\"machine learning\" shared task submission deadline": {
+        "\"AI hackathon\" registration": {
           "error": null,
-          "found": 0,
+          "found": 4,
           "new": 0,
           "verified": 0
         },
-        "هاكاثون الذكاء الاصطناعي التسجيل موعد مسابقة تعلم الآلة": {
+        "AI hackathon registration India Unstop or machine learning competition apply India": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -416,9 +416,9 @@
     "connpass": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 20,
-      "detail_no_event": 0,
+      "detail_checks": 1,
+      "detail_deferred": 19,
+      "detail_no_event": 1,
       "errors": [],
       "found": 20,
       "new": 0,
@@ -440,16 +440,16 @@
       "verified": 0
     },
     "국토안전관리원 공모": {
-      "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "상지대 일반공지": {
       "changed": 0,
@@ -464,52 +464,52 @@
       "verified": 0
     },
     "서울대 ANCHOR": {
-      "changed": 1,
-      "date_review": 1,
-      "detail_checks": 1,
-      "detail_deferred": 0,
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "세종사이버대 AI학과": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "date_review": 2,
-      "detail_checks": 2,
-      "detail_deferred": 10,
-      "detail_no_event": 1,
+      "date_review": 3,
+      "detail_checks": 3,
+      "detail_deferred": 8,
+      "detail_no_event": 2,
       "errors": [],
       "found": 12,
       "new": 0,
       "queries": {
-        "site:dacon.io/competitions AI 인공지능 데이터 분석 경진대회 참가 접수": {
+        "AI 서비스 개발 공모전 접수": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "site:luma.com Seoul AI hackathon registration": {
+        "AI 해커톤 참가 신청 국내": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "비전 AI 피지컬 AI 자율주행 경진대회 모집": {
+        "인공지능 경진대회 참가자 모집 공고": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -532,5 +532,5 @@
       "verified": 0
     }
   },
-  "verified_today": 91
+  "verified_today": 83
 }
