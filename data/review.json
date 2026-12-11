@@ -241,5 +241,56 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://hackon.kr/e/d0c8a7e5"
+  },
+  {
+    "fields": [
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://clas-semeval2027.github.io/clas.semeval2027/dates"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://hackon.kr/e/629ff289"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aifactory.space/ko/competitions/9332"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aifactory.space/ko/competitions/9333"
+  },
+  {
+    "fields": [
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.aicrowd.com/challenges/hackaprompt-2023"
   }
 ]

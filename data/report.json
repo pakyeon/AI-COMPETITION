@@ -1,54 +1,62 @@
 {
-  "confirmed": 130,
-  "date": "2026-12-10",
+  "confirmed": 137,
+  "date": "2026-12-11",
   "detail_checks": 16,
   "failure_days": {
     "DACON": {
-      "count": 7,
-      "date": "2026-12-10"
+      "count": 8,
+      "date": "2026-12-11"
     },
     "Threads": {
-      "count": 7,
-      "date": "2026-12-10"
+      "count": 8,
+      "date": "2026-12-11"
     },
     "X": {
-      "count": 7,
-      "date": "2026-12-10"
+      "count": 8,
+      "date": "2026-12-11"
     },
     "계명대 창업지원단": {
-      "count": 7,
-      "date": "2026-12-10"
+      "count": 8,
+      "date": "2026-12-11"
+    },
+    "서울대 ANCHOR": {
+      "count": 1,
+      "date": "2026-12-11"
+    },
+    "한국어 검색 · SearXNG": {
+      "count": 1,
+      "date": "2026-12-11"
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 15,
+  "openai_extraction_requests": 14,
   "openai_model": "gpt-6-luna",
-  "review_count": 38,
+  "review_count": 44,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
       "changed": 0,
-      "date_review": 0,
-      "detail_checks": 1,
+      "date_review": 2,
+      "detail_checks": 4,
       "detail_deferred": 1,
-      "detail_no_event": 1,
+      "detail_no_event": 2,
       "errors": [],
-      "found": 1,
-      "new": 0,
+      "found": 4,
+      "new": 2,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 2
     },
     "AIcrowd": {
       "changed": 0,
       "date_review": 1,
       "detail_checks": 1,
       "detail_deferred": 17,
-      "detail_no_event": 1,
+      "detail_no_event": 0,
       "errors": [],
       "found": 18,
-      "new": 0,
+      "new": 1,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "BDAI": {
       "changed": 0,
@@ -101,28 +109,28 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 51,
+      "changed": 47,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 65,
-      "new": 3,
+      "found": 63,
+      "new": 1,
       "successful_jobs": 1,
-      "verified": 65
+      "verified": 63
     },
     "DrivenData": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 2,
-      "new": 0,
+      "found": 3,
+      "new": 1,
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 3
     },
     "EvalAI": {
       "changed": 0,
@@ -137,14 +145,14 @@
       "verified": 1
     },
     "HACK:ON": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 1,
       "detail_checks": 1,
-      "detail_deferred": 0,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
-      "found": 1,
-      "new": 0,
+      "found": 2,
+      "new": 1,
       "successful_jobs": 1,
       "verified": 1
     },
@@ -167,18 +175,18 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 8,
+      "found": 0,
       "new": 0,
       "queries": {
         "\"AI hackathon\" registration": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "AI hackathon registration India Unstop or machine learning competition apply India": {
+        "Africa AI hackathon registration or data science competition deadline Zindi": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
@@ -235,24 +243,24 @@
       "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "changed": 0,
-      "date_review": 0,
-      "detail_checks": 2,
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 3,
       "detail_deferred": 3,
-      "detail_no_event": 2,
+      "detail_no_event": 1,
       "errors": [],
       "found": 5,
-      "new": 0,
+      "new": 1,
       "queries": {
-        "machine learning competition submission deadline active Kaggle DrivenData AIcrowd Zindi EvalAI CodaBench": {
+        "AI shared task leaderboard final prediction submission deadline workshop SemEval WSDM NLP": {
           "error": null,
           "found": 5,
-          "new": 0,
-          "verified": 0
+          "new": 1,
+          "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 2
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
@@ -264,7 +272,7 @@
       "found": 1,
       "new": 0,
       "queries": {
-        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
+        "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정": {
           "error": null,
           "found": 1,
           "new": 0,
@@ -278,15 +286,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 3,
+      "detail_deferred": 4,
       "detail_no_event": 0,
       "errors": [],
-      "found": 3,
+      "found": 5,
       "new": 0,
       "queries": {
-        "generative AI LLM agentic AI hackathon apply registration open": {
+        "multimodal AI computer vision speech robotics hackathon register open": {
           "error": null,
-          "found": 3,
+          "found": 5,
           "new": 0,
           "verified": 0
         }
@@ -307,13 +315,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
+        "\"generative AI\" hackathon": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "AI hackathon registration India Unstop or machine learning competition apply India": {
+        "Africa AI hackathon registration or data science competition deadline Zindi": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
@@ -333,13 +341,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
+        "\"generative AI\" hackathon": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "AI hackathon registration India Unstop or machine learning competition apply India": {
+        "Africa AI hackathon registration or data science competition deadline Zindi": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -365,12 +373,12 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 0,
+      "detail_deferred": 4,
       "detail_no_event": 0,
       "errors": [
-        "ValueError (X public timeline rate-limited)"
+        "ValueError (x exited with status 6)"
       ],
-      "found": 0,
+      "found": 4,
       "new": 0,
       "successful_jobs": 0,
       "verified": 0
@@ -378,22 +386,22 @@
     "X · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 2,
-      "detail_deferred": 1,
-      "detail_no_event": 2,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
       "errors": [],
-      "found": 8,
+      "found": 0,
       "new": 0,
       "queries": {
-        "\"AI hackathon\" registration": {
+        "(\"machine learning competition\" OR \"AI competition\") deadline": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "AI hackathon registration India Unstop or machine learning competition apply India": {
+        "Africa AI hackathon registration or data science competition deadline Zindi": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
@@ -416,9 +424,9 @@
     "connpass": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 19,
-      "detail_no_event": 1,
+      "detail_checks": 0,
+      "detail_deferred": 20,
+      "detail_no_event": 0,
       "errors": [],
       "found": 20,
       "new": 0,
@@ -440,16 +448,16 @@
       "verified": 0
     },
     "국토안전관리원 공모": {
-      "changed": 1,
-      "date_review": 1,
-      "detail_checks": 1,
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 1,
+      "found": 0,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "상지대 일반공지": {
       "changed": 0,
@@ -467,12 +475,14 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [],
-      "found": 1,
+      "errors": [
+        "gaierror"
+      ],
+      "found": 0,
       "new": 0,
-      "successful_jobs": 1,
+      "successful_jobs": 0,
       "verified": 0
     },
     "세종사이버대 AI학과": {
@@ -489,29 +499,31 @@
     },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "date_review": 3,
-      "detail_checks": 3,
-      "detail_deferred": 8,
-      "detail_no_event": 2,
-      "errors": [],
-      "found": 12,
+      "date_review": 1,
+      "detail_checks": 2,
+      "detail_deferred": 6,
+      "detail_no_event": 0,
+      "errors": [
+        "ValueError (event page has too little readable text)"
+      ],
+      "found": 8,
       "new": 0,
       "queries": {
-        "AI 서비스 개발 공모전 접수": {
+        "AI 창업 아이디어 경진대회 참가 모집": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "AI 해커톤 참가 신청 국내": {
+        "site:ac.kr AI 경진대회 참가팀 모집": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "인공지능 경진대회 참가자 모집 공고": {
+        "site:go.kr AI 활용 아이디어 공모전 접수": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
@@ -520,17 +532,17 @@
       "verified": 0
     },
     "한전KPS 공고": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     }
   },
-  "verified_today": 83
+  "verified_today": 87
 }
