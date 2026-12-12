@@ -31,7 +31,7 @@
     "event": null
   },
   "https://aerospace.snu.ac.kr/board/notice?bbsidx=31603": {
-    "digest": "c93ff34f56aa91a82c38bf66ed459e63996434b0248502861595914153d72014",
+    "digest": "c6a443f5fd4e77d47cb7e677ff9659503b1f3b2f1b00c5ac6471b1c64fafcafe",
     "event": null,
     "unverified": []
   },
@@ -92,26 +92,11 @@
     ]
   },
   "https://aichallenge4all.or.kr/": {
-    "digest": "906417e1b146585af4ddb22c5d846f13501ca237e7a657d1c1fb4d3a083d7f5c",
-    "event": {
-      "application_deadline": null,
-      "country": "",
-      "eligibility": "Not specified.",
-      "eligible_regions": "",
-      "event_end": "2026-12-13",
-      "event_start": "2026-05-01",
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "online",
-      "official_url": "https://aichallenge4all.or.kr/",
-      "organizer": "전국민 AI 경진대회 운영사무국",
-      "participants": null,
-      "prize": "최대 5억원",
-      "status": "upcoming",
-      "submission_deadline": null,
-      "title": "2026 전국민 AI 경진대회"
-    }
+    "digest": "502b47cebaf1a92f94062b556ef1a029432edd3c07bbf35b17e73d9c74eae208",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://aifactory.page/en/community": {
     "digest": "cb5ef0f1725e12aa13a9f5d87c4a957f5598becb0bb8a2e43d99835bee3fa45f",
@@ -150,12 +135,12 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "c122226e0d14ee87e6b22e2dfe2776a7f0f41c8694539506833ace5b85ad9b95",
+    "digest": "852f9601bc276676c9cad4b2a8c9614d20257d9f52c632404374b608ee91f6d3",
     "event": null,
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "digest": "dfe0a29d08a86401bd2b73725b23bd2eafb554856611c20a4002182120acec84",
+    "digest": "1cb8b541936f9d4203cab998cdf4007687db4454c2ac0ff20a03dce56e4db607",
     "event": null,
     "unverified": []
   },
@@ -356,8 +341,20 @@
       "title": "BanglaKnight (BLP-2027 Task 1)"
     }
   },
+  "https://bce.pusan.ac.kr/bbs/bce/220/1543408/download.do": {
+    "digest": "0d957b0a14733e152450d55d63228fb341097292f86fa46094313bb7616f11fd",
+    "event": null,
+    "unverified": []
+  },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "317d2d63459842e62927efe57ce1d05335f16f5c81e4f5b03f9d5f73a1fd8b6b",
+    "digest": "511268fabf55586d24e852efe553a76446929ffe6ebbd30d0561e68956a04c01",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
+  "https://behavior.stanford.edu/challenge/index.html": {
+    "digest": "fc7532d15558e7f81e096bdfb635ed8930272c031585641656efce544b5e6975",
     "event": null,
     "unverified": [
       "schedule"
@@ -497,28 +494,33 @@
     "digest": "60d3ff97fb340cbef01b663121c344cbc592616d2aca4c26eeeed2896e6a7aab",
     "event": null
   },
+  "https://connpass.com/event/8652": {
+    "digest": "3feec2796a71ba6546f57794a66742bb44e1fad97f80f5397b6f5dc14935c94e",
+    "event": null,
+    "unverified": []
+  },
   "https://cukai.catholic.ac.kr/ai/community/notice.do": {
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "515ba182e245b3ac3a7bdb0bb214702f9835137eb3d27223b9b5285ad6160db2",
+    "digest": "5587e4dece205a290b0794d7dbc9d4c11064c96a76f79d69adde4e77d079ea72",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
+      "eligibility": "서비스 기획과 사용자 경험 개선에 관심 있는 사람 등; 참가 자격은 ‘데이커라면 누구나’로 안내됨. 1인 팀 참가.",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "온라인 진행, 오프라인 최종 발표·시연",
+      "location": "오프라인 최종 발표·시연 장소 미공개",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘(주)",
-      "participants": 244,
-      "prize": "총 1,000,000원",
+      "organizer": "데이콘(DACON)",
+      "participants": 348,
+      "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
       "status": "open",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
@@ -593,6 +595,11 @@
   "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/essay": {
     "digest": "0c5336673c76a9abc7f8eb3dddc01a8610618b8cd5268cedfe0e32d1335f6684",
     "event": null
+  },
+  "https://dilab.hufs.ac.kr/deadlines": {
+    "digest": "5ba67ed22c7ed5518d21b2a99b1bdd5c0c3e26c8efb361ce258a05ba398471bc",
+    "event": null,
+    "unverified": []
   },
   "https://django.connpass.com/event/5307": {
     "digest": "c5316162f4ea2b67bc4e739476cb4cbc2e5df50eb8858fc397ca5b1af76dfe45",
@@ -745,12 +752,12 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "4dde661648b10f00e8f228e5a64229968b81392ae5daf02691af46cfceda0ca4",
+    "digest": "64cc74c4fe30a7226f4ecf6a0b1c934cbd9bf92e85bf1399dd26de672c25a4b8",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
-      "eligibility": "대한민국 국민 누구나; 개인 또는 최대 5인 팀",
+      "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
       "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
@@ -761,8 +768,8 @@
       "official_url": "https://hackathon.imaginationgroup.co.kr/kwater",
       "organizer": "한국수자원공사(K-water)",
       "participants": null,
-      "prize": "총상금 500만 원 · 총 3팀 시상",
-      "status": "upcoming",
+      "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
+      "status": "open",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
       "submission_start": "2026-11-25T10:00:00+09:00",
       "title": "2026 제5회 대국민 K-water AI 경진대회"
@@ -866,9 +873,57 @@
     "event": null,
     "unverified": []
   },
+  "https://isl.kaust.edu.sa/events/by-type/competition/2027/01/09/edge-ai-smart-cities-hackathon": {
+    "digest": "e4a3bc9500db901434007f15eac05b454673044475e8bde87d9f311662f0376d",
+    "event": {
+      "application_deadline": "2026-12-15",
+      "application_start": null,
+      "country": "SA",
+      "eligibility": "University students from KAUST and neighboring universities in Jeddah, Makkah, and Madinah; teams of up to 4 members.",
+      "eligible_regions": "KAUST students and students from neighboring universities in Jeddah, Makkah, and Madinah",
+      "event_end": "2027-01-10",
+      "event_start": "2027-01-09",
+      "kind": "hackathon",
+      "korea_eligible": false,
+      "location": "KAUST Campus, Building 9",
+      "mode": "onsite",
+      "official_url": "https://isl.kaust.edu.sa/events/by-type/competition/2027/01/09/edge-ai-smart-cities-hackathon",
+      "organizer": "Information Science Lab, King Abdullah University of Science and Technology (KAUST), in collaboration with Arduino and Qualcomm",
+      "participants": null,
+      "prize": "Arduino UNO Q hardware kits for top teams; global showcase opportunity for a winning team; certificates and promo codes for all participants.",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-10",
+      "submission_start": null,
+      "title": "Edge AI for Smart Cities Hackathon 2027"
+    },
+    "unverified": []
+  },
   "https://leedshack.com/": {
-    "digest": "cf9bbb89cd5e52b6e9d2acd046b47450ceb324cce2c872b4832d07114b75c1b4",
-    "event": null
+    "digest": "8f8037d67721efec4d417ed51ae3f5cb52d5764192084005d600b471a9484453",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": "2027-01-30",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://leedshack.com/",
+      "organizer": "Leeds Computing Society",
+      "participants": null,
+      "prize": "",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "LeedsHack 2027"
+    },
+    "unverified": [
+      "event_end"
+    ]
   },
   "https://luma.com/lablab-ckep": {
     "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
@@ -1254,6 +1309,13 @@
   },
   "https://www.ai-union.kr/registration": {
     "digest": "1854f5dc7191976d3e9da59cc7f4501810cbb6251a54ce4a58785f5271c6b619",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
+  "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026": {
+    "digest": "c0487197017323a2ba608dcdd7457371085d691e11edb0d9ec633fe8bd907eca",
     "event": null,
     "unverified": [
       "schedule"

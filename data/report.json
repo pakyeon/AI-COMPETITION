@@ -1,62 +1,58 @@
 {
-  "confirmed": 137,
-  "date": "2026-12-11",
+  "confirmed": 142,
+  "date": "2026-12-12",
   "detail_checks": 16,
   "failure_days": {
     "DACON": {
-      "count": 8,
-      "date": "2026-12-11"
+      "count": 9,
+      "date": "2026-12-12"
     },
     "Threads": {
-      "count": 8,
-      "date": "2026-12-11"
+      "count": 9,
+      "date": "2026-12-12"
     },
     "X": {
-      "count": 8,
-      "date": "2026-12-11"
+      "count": 9,
+      "date": "2026-12-12"
     },
     "계명대 창업지원단": {
-      "count": 8,
-      "date": "2026-12-11"
+      "count": 9,
+      "date": "2026-12-12"
     },
     "서울대 ANCHOR": {
-      "count": 1,
-      "date": "2026-12-11"
-    },
-    "한국어 검색 · SearXNG": {
-      "count": 1,
-      "date": "2026-12-11"
+      "count": 2,
+      "date": "2026-12-12"
     }
   },
   "openai_enabled": true,
   "openai_extraction_requests": 14,
   "openai_model": "gpt-6-luna",
-  "review_count": 44,
+  "review_count": 48,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
       "changed": 0,
-      "date_review": 2,
-      "detail_checks": 4,
-      "detail_deferred": 1,
+      "date_review": 0,
+      "detail_checks": 2,
+      "detail_deferred": 3,
       "detail_no_event": 2,
       "errors": [],
       "found": 4,
-      "new": 2,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 0
     },
     "AIcrowd": {
       "changed": 0,
       "date_review": 1,
       "detail_checks": 1,
       "detail_deferred": 17,
-      "detail_no_event": 0,
+      "detail_no_event": 1,
       "errors": [],
       "found": 18,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "BDAI": {
       "changed": 0,
@@ -85,16 +81,16 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "DAKER 공지": {
       "changed": 0,
@@ -109,16 +105,16 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 47,
+      "changed": 48,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 63,
-      "new": 1,
+      "found": 62,
+      "new": 3,
       "successful_jobs": 1,
-      "verified": 63
+      "verified": 62
     },
     "DrivenData": {
       "changed": 0,
@@ -128,7 +124,7 @@
       "detail_no_event": 0,
       "errors": [],
       "found": 3,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 3
     },
@@ -146,15 +142,15 @@
     },
     "HACK:ON": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 1,
-      "detail_deferred": 1,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 2,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
-      "new": 1,
+      "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "HACK:ON 주최사 링크": {
       "changed": 0,
@@ -163,7 +159,7 @@
       "detail_deferred": 2,
       "detail_no_event": 1,
       "errors": [],
-      "found": 5,
+      "found": 4,
       "new": 0,
       "successful_jobs": 1,
       "verified": 0
@@ -184,7 +180,7 @@
           "new": 0,
           "verified": 0
         },
-        "Africa AI hackathon registration or data science competition deadline Zindi": {
+        "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -195,16 +191,16 @@
       "verified": 0
     },
     "K-water 공고": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Luma 서울": {
       "changed": 0,
@@ -220,15 +216,15 @@
     },
     "MLH": {
       "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 21,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 20,
       "detail_no_event": 0,
       "errors": [],
       "found": 24,
-      "new": 0,
+      "new": 1,
       "successful_jobs": 1,
-      "verified": 3
+      "verified": 4
     },
     "NIPA 공고": {
       "changed": 0,
@@ -243,38 +239,38 @@
       "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 1,
-      "detail_checks": 3,
-      "detail_deferred": 3,
-      "detail_no_event": 1,
+      "detail_checks": 2,
+      "detail_deferred": 0,
+      "detail_no_event": 2,
       "errors": [],
-      "found": 5,
-      "new": 1,
+      "found": 2,
+      "new": 0,
       "queries": {
-        "AI shared task leaderboard final prediction submission deadline workshop SemEval WSDM NLP": {
+        "model evaluation challenge dataset leaderboard open submission multimodal computer vision speech": {
           "error": null,
-          "found": 5,
-          "new": 1,
-          "verified": 1
+          "found": 2,
+          "new": 0,
+          "verified": 0
         }
       },
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 0
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
+      "detail_checks": 2,
       "detail_deferred": 0,
-      "detail_no_event": 1,
+      "detail_no_event": 2,
       "errors": [],
-      "found": 1,
+      "found": 2,
       "new": 0,
       "queries": {
-        "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정": {
+        "한국 대학 사업단·공공기관의 AI 경진대회 참가팀 모집 공식 공고": {
           "error": null,
-          "found": 1,
+          "found": 2,
           "new": 0,
           "verified": 0
         }
@@ -285,22 +281,22 @@
     "OpenAI 웹 검색 · 해커톤": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 4,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
-      "found": 5,
-      "new": 0,
+      "found": 2,
+      "new": 1,
       "queries": {
-        "multimodal AI computer vision speech robotics hackathon register open": {
+        "AI hackathon official registration open apply now registration deadline": {
           "error": null,
-          "found": 5,
-          "new": 0,
-          "verified": 0
+          "found": 2,
+          "new": 1,
+          "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Threads": {
       "changed": 0,
@@ -315,13 +311,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"generative AI\" hackathon": {
+        "\"AI hackathon\"": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "Africa AI hackathon registration or data science competition deadline Zindi": {
+        "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감": {
           "error": "ValueError (Threads public search returned no available posts)",
           "found": 0,
           "new": 0,
@@ -341,13 +337,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "\"generative AI\" hackathon": {
+        "\"AI hackathon\"": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "Africa AI hackathon registration or data science competition deadline Zindi": {
+        "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -373,12 +369,12 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 4,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
-        "ValueError (x exited with status 6)"
+        "ValueError (X public timeline rate-limited)"
       ],
-      "found": 4,
+      "found": 0,
       "new": 0,
       "successful_jobs": 0,
       "verified": 0
@@ -393,13 +389,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "(\"machine learning competition\" OR \"AI competition\") deadline": {
+        "\"AI agent hackathon\" registration": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "Africa AI hackathon registration or data science competition deadline Zindi": {
+        "인공지능 AI 해커톤 참가 모집 경진대회 공모전 접수 마감": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -424,9 +420,9 @@
     "connpass": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 20,
-      "detail_no_event": 0,
+      "detail_checks": 1,
+      "detail_deferred": 19,
+      "detail_no_event": 1,
       "errors": [],
       "found": 20,
       "new": 0,
@@ -500,28 +496,26 @@
     "한국어 검색 · SearXNG": {
       "changed": 0,
       "date_review": 1,
-      "detail_checks": 2,
-      "detail_deferred": 6,
-      "detail_no_event": 0,
-      "errors": [
-        "ValueError (event page has too little readable text)"
-      ],
-      "found": 8,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 1,
+      "errors": [],
+      "found": 0,
       "new": 0,
       "queries": {
-        "AI 창업 아이디어 경진대회 참가 모집": {
+        "site:luma.com Seoul AI hackathon registration": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "site:ac.kr AI 경진대회 참가팀 모집": {
+        "국내 AI 에이전트 바이브코딩 챌린지 참가 모집": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "site:go.kr AI 활용 아이디어 공모전 접수": {
+        "비전 AI 피지컬 AI 자율주행 경진대회 모집": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -532,17 +526,17 @@
       "verified": 0
     },
     "한전KPS 공고": {
-      "changed": 1,
+      "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     }
   },
-  "verified_today": 87
+  "verified_today": 83
 }

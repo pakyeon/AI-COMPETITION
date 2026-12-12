@@ -292,5 +292,33 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://www.aicrowd.com/challenges/hackaprompt-2023"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://behavior.stanford.edu/challenge/index.html"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aichallenge4all.or.kr/"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026"
+  },
+  {
+    "fields": [
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://leedshack.com/"
   }
 ]
