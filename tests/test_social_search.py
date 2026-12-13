@@ -16,17 +16,16 @@ class SocialSearchTests(unittest.TestCase):
         self.assertEqual(sum(bool(post.get("social_page")) for post in priority), 1)
 
     def test_indexed_fallback_preserves_failures_and_avoids_double_counting(self):
-        stats = {name: dict(source_stats(), errors=["unavailable"]) for name in ["X", "Threads"]}
-        stats["X · SearXNG"] = dict(source_stats(), found=2)
+        stats = {"Threads": dict(source_stats(), errors=["unavailable"])}
         url = "https://www.threads.net/@account/post/abc"
         leads = []
         with patch.object(social_search, "available", return_value=True), patch.object(
             social_search, "search", side_effect=[TimeoutError(), {"results": [{"url": url, "title": "AI 해커톤"}]}]
         ) as search:
-            recover_discovery(stats, leads, {"x_accounts": []}, date(2026, 12, 13))
+            recover_discovery(stats, leads, date(2026, 12, 13))
         self.assertEqual(search.call_count, 2)
-        self.assertEqual(stats["X"]["fallback"]["found"], 2)
-        self.assertEqual(stats["X"]["found"], 0)
+        self.assertEqual(stats["Threads"]["fallback"]["found"], 1)
+        self.assertEqual(stats["Threads"]["found"], 0)
         self.assertEqual(stats["Threads"]["errors"], ["unavailable"])
         self.assertEqual([item["url"] for item in leads], [url])
         self.assertEqual(stats["Threads · SearXNG"]["found"], 1)
@@ -36,7 +35,7 @@ class SocialSearchTests(unittest.TestCase):
         with patch.object(social_search, "available", return_value=True), patch.object(
             social_search, "search", return_value={"results": []}
         ):
-            recover_discovery(stats, [], {"x_accounts": []}, date(2026, 12, 13))
+            recover_discovery(stats, [], date(2026, 12, 13))
         self.assertNotIn("fallback", stats["Threads"])
 
     def test_indexed_search_keeps_individual_posts_from_the_requested_platform(self):
@@ -71,7 +70,7 @@ class SocialSearchTests(unittest.TestCase):
             "competition": ["ML competition"], "hackathon": ["AI hackathon"], "regional": ["AI 공모전"]
         }}
         day = date(2026, 12, 4)
-        stats = {"X · SearXNG": {"found": 2}, "Threads": {"found": 1}}
+        stats = {"Threads": {"found": 1}}
         jobs = discovery_jobs(config, api, day, stats)
         for _, job, _ in jobs:
             job()

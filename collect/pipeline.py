@@ -112,7 +112,7 @@ def rotating(items, count, day):
     return [items[(offset + index) % len(items)] for index in range(min(count, len(items)))]
 
 
-def source_jobs(config, day, smoke, previous=None):
+def source_jobs(config, day, smoke):
     jobs = [("Devpost", sources.devpost, ""), ("MLH", sources.mlh, ""), ("DrivenData", sources.drivendata, "")]
     if smoke:
         return jobs
@@ -132,12 +132,6 @@ def source_jobs(config, day, smoke, previous=None):
     for feed in config["feeds"]:
         if feed["name"] != "DrivenData":
             jobs.append((feed["name"], lambda feed=feed: sources.listing(feed), ""))
-    accounts = config["x_accounts"]
-    if accounts:
-        previous_x = (previous or {}).get("sources", {}).get("X", {})
-        offset = previous_x.get("next_account", day.toordinal()) % len(accounts)
-        for account in (accounts[offset:] + accounts[:offset])[:config.get("x_daily_accounts", 2)]:
-            jobs.append(("X", lambda account=account: sources.public_posts("X", account), account))
     for account in config["instagram_accounts"]:
         if os.getenv("ENABLE_INSTALOADER") == "1":
             jobs.append(("Instagram", lambda account=account: sources.instagram_posts(account), ""))
@@ -148,13 +142,13 @@ def source_jobs(config, day, smoke, previous=None):
         queries.extend(rotating(languages, limit - len(queries), day))
         for i, query in enumerate(queries):
             if platform == "Threads":
-                jobs.append(("Threads", lambda query=query: sources.public_posts("Threads", query), query))
+                jobs.append(("Threads", lambda query=query: sources.public_posts(query), query))
             if social_search.available():
                 domain = "threads.com" if platform == "Threads" and i == 0 else None
                 job = (social_search.indexed_name(platform),
                        lambda platform=platform, query=query, domain=domain: social_search.indexed_posts(
                            platform, query, day, domain=domain), query)
-                if platform in {"Threads", "X"} and i == 0:
+                if domain:
                     jobs.insert(0, job)
                 else:
                     jobs.append(job)
@@ -170,13 +164,11 @@ def discovery_jobs(config, ai, day, stats):
     ))
     searches = config["searches"]
     jobs = []
+    threads = stats.get("Threads", {})
     for label, kind in (("경진대회", "competition"), ("해커톤", "hackathon")):
         for query in rotating(searches[kind], int(len(jobs) < limit), day):
-            gaps = [p for p in missing if p in {"X", "Threads"} and (
-                stats.get(p, {}).get("errors") or stats.get(p, {}).get("paused")
-            )]
-            if kind == "hackathon" and gaps:
-                query += (f". Include events announced on {', '.join(gaps)} where possible. "
+            if kind == "hackathon" and "Threads" in missing and (threads.get("errors") or threads.get("paused")):
+                query += (". Include events announced on Threads where possible. "
                           "Follow leads to the organizer and cite the official event page only.")
             name = "OpenAI 웹 검색 · " + label
             jobs.append((name, lambda query=query, kind=kind: ai.discover(query, kind=kind, day=day), query))
@@ -211,21 +203,19 @@ def source_stats():
             "detail_checks": 0, "detail_deferred": 0, "detail_no_event": 0, "date_review": 0}
 
 
-def collect_direct(jobs, stats, candidates, day, previous, accounts):
-    """Isolate account errors but respect platform-wide anonymous limits."""
+def collect_direct(jobs, stats, candidates, day, previous):
+    """Isolate query errors but respect platform-wide anonymous limits."""
     for name, run, term in jobs:
         row = stats.setdefault(name, source_stats())
         last = previous.get("sources", {}).get(name, {})
         if last.get("retry_on", "") > day.isoformat():
-            for key in ("retry_on", "limit_streak", "next_account"):
+            for key in ("retry_on", "limit_streak"):
                 if key in last:
                     row[key] = last[key]
             row["paused"] = True
         if "retry_on" in row:
             row.setdefault("skipped", []).append(term)
             continue
-        if name == "X":
-            row["next_account"] = (accounts.index(term) + 1) % len(accounts)
         query = {"found": 0, "new": 0, "verified": 0, "error": None}
         row.setdefault("queries", {})[term] = query
         try:
@@ -270,13 +260,13 @@ def failure(exc):
     )
 
 
-def recover_discovery(stats, candidates, config, day):
+def recover_discovery(stats, candidates, day):
     """Keep direct errors visible and record the alternative that actually supplied coverage."""
-    for name in ("DACON", "X", "Threads"):
+    for name in ("DACON", "Threads"):
         summary = stats.get(name)
         if not summary:
             continue
-        if name in {"X", "Threads"}:
+        if name == "Threads":
             if summary["found"] and not summary["errors"]:
                 continue
         elif not summary["errors"] or summary["successful_jobs"]:
@@ -294,7 +284,7 @@ def recover_discovery(stats, candidates, config, day):
                 route = social_search.indexed_name(name)
                 index = stats.setdefault(route, source_stats())
                 if not index["found"]:
-                    posts = social_search.fallback_posts(name, day, config["x_accounts"])
+                    posts = social_search.fallback_posts(day)
                     candidates.extend(posts)
                     index["found"] += len(posts)
                     index["successful_jobs"] += 1
@@ -327,7 +317,7 @@ def prioritize_details(discovered, events, day):
     # Follow one result from each public social index before the detail
     # budget fills up with ordinary listing pages.
     reserve.update({social_search.indexed_name(platform): 1 for platform in social_search.PLATFORMS})
-    reserve.update({"X": 1, "Threads": 1, "OpenAI 소셜 검색": 1})
+    reserve.update({"Threads": 1, "OpenAI 소셜 검색": 1})
     reserve.update({signed_social.name(p): 1 for p in signed_social.PLATFORMS})
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
@@ -441,12 +431,12 @@ def work(state_dir, site_dir, smoke=False):
     stats = {}
     candidates = []
     with ThreadPoolExecutor(max_workers=8) as executor:
-        jobs = source_jobs(config, day, smoke, previous_report)
-        direct = [job for job in jobs if job[0] in {"X", "Threads"}]
-        collect_jobs(executor, [job for job in jobs if job[0] not in {"X", "Threads"}], stats, candidates)
+        jobs = source_jobs(config, day, smoke)
+        direct = [job for job in jobs if job[0] == "Threads"]
+        collect_jobs(executor, [job for job in jobs if job[0] != "Threads"], stats, candidates)
         if not smoke:
-            collect_direct(direct, stats, candidates, day, previous_report, config["x_accounts"])
-            recover_discovery(stats, candidates, config, day)
+            collect_direct(direct, stats, candidates, day, previous_report)
+            recover_discovery(stats, candidates, day)
             if directory := os.getenv("SOCIAL_RESULTS_DIR"):
                 for platform in signed_social.PLATFORMS:
                     row, signed = signed_social.results(Path(directory), platform)

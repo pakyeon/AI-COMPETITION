@@ -24,7 +24,7 @@
 - **대학 공고** [서울대 공과대학](https://eng.snu.ac.kr/communication/notice/notice) · [서울대 창업지원단](https://startup.snu.ac.kr/bbs/board.php?bo_table=sub5_1) · [세종사이버대 AI학과](https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do) · [상지대](https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/list.do)
 - **공공기관·창업 공고** [K-Startup](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do) · [기업마당](https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do) · [NIPA](https://www.nipa.kr/home/2-1) · [K-water](https://m.kwater.or.kr/kiwe/news/notiList.do?brdId=KW17&s_mid=2034) · [한전KPS](https://www.kps.co.kr/web/communication/kpsnews/notice.do) · [국토안전관리원](https://bigtori.kalis.or.kr/contest/list)
 - **행사 플랫폼** [Luma 서울](https://luma.com/seoul) · [connpass](https://connpass.com/search/?q=AI)
-- **공개 웹·소셜** OpenAI 웹 검색 · SearXNG · X · Threads · Instagram
+- **공개 웹·소셜** OpenAI 웹 검색 · SearXNG · Threads · Instagram
 
 ## 데이터와 제보
 

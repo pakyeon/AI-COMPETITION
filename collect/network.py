@@ -10,10 +10,12 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 USER_AGENT = "AICompetitionCalendar/1.0 (public event discovery)"
 MAX_BYTES = 4_000_000
+RETIRED_SOCIAL = {"x.com": "X", "twitter.com": "X", "t.co": "X"}
 RETIRED_BOARDS = {
     "rise.snu.ac.kr": "서울대 ANCHOR",
     "kubic.kmu.ac.kr": "계명대 창업지원단",
 }
+RETIRED_HOSTS = (*RETIRED_BOARDS, *RETIRED_SOCIAL)
 
 
 def comparison_source(url):
@@ -27,9 +29,9 @@ def comparison_source(url):
 
 
 def excluded_source(url):
-    """Exclude retired boards from new requests without invalidating historical records."""
+    """Exclude retired sources from new requests without invalidating historical records."""
     host = (urlsplit(url).hostname or "").lower().rstrip(".")
-    return any(host == board or host.endswith("." + board) for board in RETIRED_BOARDS) or comparison_source(url)
+    return any(host == domain or host.endswith("." + domain) for domain in RETIRED_HOSTS) or comparison_source(url)
 
 
 def canonical(url):

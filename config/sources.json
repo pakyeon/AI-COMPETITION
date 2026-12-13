@@ -41,24 +41,6 @@
       "Africa AI hackathon registration or data science competition deadline Zindi"
     ],
     "social": {
-      "X": [
-        "\"AI hackathon\" registration",
-        "(\"machine learning competition\" OR \"AI competition\") deadline",
-        "\"AI agent hackathon\" registration",
-        "\"machine learning\" shared task submission deadline"
-      ],
-      "X_ko": [
-        "(AI OR 인공지능 OR LLM) (해커톤 OR 경진대회 OR 공모전) lang:ko",
-        "(생성형AI OR 바이브코딩 OR AI) (해커톤 OR 챌린지 OR 데이터톤) lang:ko",
-        "(인공지능 OR AI) (공모전 OR 아이디어톤 OR 경진대회) (모집 OR 접수) lang:ko"
-      ],
-      "X_signed_global": [
-        "(\"AI hackathon\" OR \"LLM hackathon\" OR \"AI competition\") (apply OR registration OR deadline) lang:en",
-        "(AI OR 生成AI OR 機械学習) (ハッカソン OR コンペ) lang:ja",
-        "(\"AI agents\" OR \"machine learning\") (hackathon OR competition OR datathon) lang:en",
-        "(AI OR 人工智能) (黑客松 OR 竞赛 OR 挑战赛) lang:zh",
-        "(\"AI hackathon\" OR \"data challenge\" OR \"AI challenge\") (submission OR apply OR register)"
-      ],
       "Threads": [
         "AI 해커톤",
         "인공지능 공모전",
@@ -87,8 +69,6 @@
     {"name": "Unstop", "url": "https://unstop.com/hackathons", "path": "^/(hackathons|competitions)/[^/]+-[0-9]+/?$", "render": "Hackathons", "ai_title": true},
     {"name": "connpass", "url": "https://connpass.com/search/?q=AI", "path": "^/event/[0-9]+/?$", "subdomains": true}
   ],
-  "x_accounts": ["devpost", "kaggle", "MLHacks", "DrivenDataOrg", "ZindiAfrica", "aicrowdHQ"],
-  "x_daily_accounts": 2,
   "instagram_accounts": ["devpost", "mlhacks"],
   "social_daily_queries": 2,
   "discovery_daily_queries": 3,
