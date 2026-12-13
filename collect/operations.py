@@ -31,6 +31,11 @@ def summary():
     for name, row in sorted(report["sources"].items()):
         print(f"| {name} | {row['found']} | {row.get('detail_checks', 0)} | {row.get('detail_deferred', 0)} |"
               f" {row['new']} | {row['changed']} | {row.get('date_review', 0)} | {len(row['errors'])} |")
+    for name, row in sorted(report["sources"].items()):
+        if backup := row.get("fallback"):
+            print(f"\n- {name} 직접 조회 실패 · {backup['route']}에서 후보 {backup['found']}건 확인")
+        if row.get("closed"):
+            print(f"\n- {name} 마감·연습 대회 {row['closed']}건 제외")
     model = report.get("openai_model")
     print("\nOpenAI API " + ((model or "활성") if report["openai_enabled"] else "미설정"))
     print("\nSearXNG " + ("활성" if report["searxng_enabled"] else "미설정"))
@@ -45,22 +50,41 @@ def issue():
     if not report:
         return
     review = read(REVIEW, [])
-    repeated = [name for name, failure in report.get("failure_days", {}).items() if failure["count"] >= 3]
+    repeated = []
+    recovered = []
+    for name, failure in report.get("failure_days", {}).items():
+        if failure["count"] < 3:
+            continue
+        row = report["sources"][name]
+        detail = f"- {name} · {failure['count']}일 · " + ", ".join(dict.fromkeys(row["errors"]))
+        backup = row.get("fallback")
+        if backup:
+            detail += f" · {backup['route']} 후보 {backup['found']}건"
+        if backup and backup["found"] and not row.get("detail_checks"):
+            recovered.append(detail)
+        else:
+            repeated.append(detail)
     body = [f"최근 확인일 {report['date']} (KST)", ""]
     if review:
         body.extend(["### 공고 검토", ""])
         for row in review[:30]:
             url = row["url"].replace("<", "%3C").replace(">", "%3E").replace("\n", "").replace("\r", "")
-            body.append(f"- {row['message']} <{url}>")
+            reason = f" · {row['last_error']}" if row.get("last_error") else ""
+            fields = ", ".join(row.get("fields", []))
+            if fields:
+                reason += f" · {fields}"
+            body.append(f"- {row['message']}{reason} <{url}>")
         if len(review) > 30:
             body.append(f"- 나머지 {len(review) - 30}건은 `data/review.json`에서 확인할 수 있습니다.")
         body.append("")
     if repeated:
-        body.extend(["### 3회 이상 연속으로 일부 요청이 실패한 출처", *[f"- {name}" for name in repeated], ""])
+        body.extend(["### 3일 이상 일부 요청이 실패한 출처", *repeated, ""])
+    if recovered:
+        body.extend(["### 직접 조회 실패 후 대체 경로에서 공고 후보를 찾은 출처", *recovered, ""])
     repo = os.environ["GITHUB_REPOSITORY"]
     issues = json.loads(gh("issue", "list", "--repo", repo, "--state", "open", "--search", f'"{TITLE}" in:title', "--json", "number,title,author"))
     previous = next((str(item["number"]) for item in issues if item["title"] == TITLE and item["author"].get("is_bot")), None)
-    if not (review or repeated):
+    if not (review or repeated or recovered):
         if previous:
             gh("issue", "close", previous, "--repo", repo)
         return

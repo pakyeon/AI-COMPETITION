@@ -339,6 +339,10 @@
     "participants": null,
     "status": "upcoming"
   },
+  "event-061594c6ff44423d": {
+    "participants": null,
+    "status": "scheduled"
+  },
   "event-0a666d17011d2990": {
     "participants": 1000,
     "status": "open"
@@ -390,6 +394,10 @@
     "status": "ended"
   },
   "event-469da1c3e2e0a0f0": {
+    "status": "open"
+  },
+  "event-5a1f72f316464a4e": {
+    "participants": null,
     "status": "open"
   },
   "event-6130603f8a0cad3c": {
@@ -504,11 +512,19 @@
     "participants": null,
     "status": "open"
   },
+  "event-ce3d61cc2f2c9c32": {
+    "participants": null,
+    "status": "scheduled"
+  },
   "event-cf06351cc1942d30": {
     "participants": null,
     "status": "upcoming"
   },
   "event-d10b4866106c5573": {
+    "participants": null,
+    "status": "scheduled"
+  },
+  "event-d4d4b63bf2b522b2": {
     "participants": null,
     "status": "scheduled"
   },

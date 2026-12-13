@@ -35,6 +35,9 @@ NOTICE_RANGE = re.compile(
     + r"\s*[~–∼-]\s*" + NOTICE_STAMP.format(tag="end_")
 )
 INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
+DACON_PATH = re.compile(r"^/((?:competitions/(?:official|open)|competition)/\d+)(?:/|$)")
+DACON_HOSTS = {"dacon.io", "www.dacon.io", "app.dacon.io", "newapi.dacon.io",
+               "r2-library.dacon.co.kr", "dacon.s3.ap-northeast-2.amazonaws.com"}
 
 
 def public_page(url):
@@ -134,12 +137,22 @@ def browser_page(url, hosts, ready, *, link_pattern=None):
             browser = playwright.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"))
             try:
                 page = browser.new_page(locale="ko-KR", timezone_id="Asia/Seoul", service_workers="block")
-                page.route("**/*", lambda route: route.continue_() if (
-                    urlsplit(route.request.url).hostname in hosts
-                    and route.request.resource_type not in {"image", "font", "media"}
-                ) else route.abort())
+                def route_resource(route):
+                    target = urlsplit(route.request.url)
+                    host = target.hostname or ""
+                    allowed = host in hosts or (
+                        hosts == DACON_HOSTS and host.endswith(".token.awswaf.com")
+                        and route.request.resource_type in {"script", "xhr", "fetch"}
+                    )
+                    if allowed and target.scheme == "https" and route.request.resource_type not in {"image", "font", "media"}:
+                        route.continue_()
+                    else:
+                        route.abort()
+
+                page.route("**/*", route_resource)
                 page.goto(url, wait_until="domcontentloaded", timeout=18_000)
-                page.wait_for_function("pattern => new RegExp(pattern, 'm').test(document.body.innerText)", arg=ready, timeout=12_000)
+                page.wait_for_function("pattern => document.body && new RegExp(pattern, 'm').test(document.body.innerText)", arg=ready,
+                                       timeout=25_000 if hosts == DACON_HOSTS else 12_000)
                 if link_pattern:
                     page.wait_for_function(
                         """pattern => [...document.links].some(link => new RegExp(pattern).test(new URL(link.href).pathname))""",
@@ -154,9 +167,37 @@ def browser_page(url, hosts, ready, *, link_pattern=None):
     return content, links
 
 
+def dacon_listing(index):
+    _, links = browser_page(index, DACON_HOSTS, r"대회", link_pattern=DACON_PATH.pattern)
+    results = list(dacon_links(links, index))
+    if not results:
+        raise ValueError("no public DACON competition links")
+    yield from results
+
+
+def dacon_links(links, index):
+    seen = set()
+    for url, label in links:
+        parsed = urlsplit(url)
+        match = DACON_PATH.match(parsed.path)
+        if parsed.hostname not in {"dacon.io", "www.dacon.io"} or not match or match[1] in seen:
+            continue
+        seen.add(match[1])
+        yield {
+            "source": "DACON", "url": f"https://dacon.io/{match[1]}/overview", "kind": "competition",
+            "discovery_url": index, "listing_title": label.splitlines()[0] if label else "",
+            "closed": bool(re.search(r"^\s*(?:마감|종료|연습)\s*$", label, re.M)),
+        }
+
+
 def rendered_detail(url):
     """Read the browser-visible public detail for known client-rendered providers."""
     parsed = urlsplit(url)
+    if parsed.hostname in {"dacon.io", "www.dacon.io"} and (match := DACON_PATH.match(parsed.path)):
+        schedule = f"https://dacon.io/{match[1]}/overview/schedule"
+        content, _ = browser_page(schedule, DACON_HOSTS, r"상세\s*일정|대회 주요 일정")
+        # Exclude the site's login and policy dialogs, which also contain dates.
+        return content.rsplit("확인\n", 1)[-1].split("AI 해커톤 플랫폼")[0].strip()
     if parsed.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], parsed.path.rstrip("/")):
         ready = r"^상세 일정\s*\n20\d\d\.|" + INVITE_ONLY
         hosts = {"daker.ai"}
@@ -253,9 +294,67 @@ def daker_schedule(content):
     return schedule if schedule.get("application_deadline") and submissions else {}
 
 
+def aifactory_schedule(content):
+    """Read registration and submission rows separately from the event's overall dates."""
+    stamp = r"20\d\d\.\d{2}\.\d{2} \d{2}:\d{2}"
+    rows = re.findall(rf"^([^\n]+)\n({stamp})\s*~\s*({stamp})(?=\n([^\n]+)|$)", content, re.M)
+    schedule = {}
+    submissions = []
+    for label, start, end, detail in rows:
+        opening, closing = [datetime.strptime(value, "%Y.%m.%d %H:%M").replace(tzinfo=SEOUL).isoformat()
+                            for value in (start, end)]
+        if label == "참가 접수":
+            schedule.update(application_start=opening, application_deadline=closing)
+        elif "제출" in label or (label == "대회 기간" and "제출 가능" in detail):
+            submissions.append((opening, closing))
+    if submissions:
+        schedule["submission_start"] = min(start for start, _ in submissions)
+        schedule["submission_deadline"] = max(end for _, end in submissions)
+    return schedule
+
+
+def bdai_schedule(content):
+    """Resolve the schedule tab's month/day rows within the dated listing range."""
+    span = re.search(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)", content)
+    if not span:
+        return {}
+    start, end = (date.fromisoformat(value.replace(".", "-")) for value in span.groups())
+    if not 0 <= (end - start).days < 365:
+        return {}
+    labels = {
+        "참가 신청 및 팀 빌딩 시작": "application_start",
+        "참가 신청 및 팀 빌딩 마감": "application_deadline",
+        "해커톤 시작": "event_start",
+        "과제 수행 및 최종 산출물 제출 마감": "submission_deadline",
+        "최종 발표 및 시상식": "event_end",
+    }
+    schedule = {}
+    for month, day, label in re.findall(r"^(\d\d)\.(\d\d)\n([^\n]+)", content, re.M):
+        field = next((key for prefix, key in labels.items() if label.startswith(prefix)), None)
+        if field:
+            year = start.year + int((int(month), int(day)) < (start.month, start.day))
+            stamp = date(year, int(month), int(day))
+            if start <= stamp <= end:
+                schedule[field] = stamp.isoformat()
+    return schedule
+
+
 def notice_schedule(candidate, content):
     """Read separately labelled published deadlines on official Korean pages."""
     url = urlsplit(candidate["url"])
+    if url.hostname == "bdai.co.kr" and re.fullmatch(r"/lectures/contest/\d+/?", url.path):
+        return bdai_schedule(content)
+    if url.hostname in {"dacon.io", "www.dacon.io"} and DACON_PATH.match(url.path):
+        schedule = application_window(content.replace("참가 기간", "접수 기간"))
+        deadline = re.search(
+            r"리더보드 제출 마감\s*[:：]\s*(20\d\d)년\s*(\d{1,2})월\s*(\d{1,2})일(?:\([^)]*\))?\s*(\d{1,2}:\d\d)", content,
+        )
+        if deadline:
+            closing = date(*map(int, deadline.groups()[:3]))
+            schedule["submission_deadline"] = local_timestamp(closing, deadline[4])
+        return schedule
+    if url.hostname == "aifactory.space" and re.fullmatch(PLATFORMS["AI Factory"][2], url.path):
+        return aifactory_schedule(content)
     if url.hostname == "daker.ai" and re.fullmatch(PLATFORMS["DAKER"][2], url.path.rstrip("/")):
         return daker_schedule(content)
     if candidate["source"] == "K-water 공고":

@@ -1,5 +1,5 @@
 {
-  "application_deadline": "2026-12-07",
+  "application_deadline": "2026-12-07T23:59:00+09:00",
   "application_start": "2026-11-18T16:00:00+09:00",
   "country": "KR",
   "discovery_url": "https://aifactory.space/ko/competitions/9320",
@@ -16,7 +16,7 @@
   "organizer": "서울특별시; 서울창업허브; 서울경제진흥원(SBA)",
   "prize": "총 1,500만 원",
   "source": "AI Factory",
-  "submission_deadline": "2026-12-07",
-  "submission_start": "2026-11-18",
+  "submission_deadline": "2026-12-07T23:59:00+09:00",
+  "submission_start": "2026-11-18T16:00:00+09:00",
   "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
 }

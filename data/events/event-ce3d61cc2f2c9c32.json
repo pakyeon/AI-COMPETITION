@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://cyber2a.github.io/challenge/index.html",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": "2026-07-01",
+  "id": "event-ce3d61cc2f2c9c32",
+  "kind": "challenge",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://cyber2a.github.io/challenge/index.html",
+  "organizer": "Cyber2A",
+  "prize": "$1,700",
+  "source": "공식 공고 확인",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2026-08-15",
+  "title": "2026 GeoAI Arctic Challenge"
+}

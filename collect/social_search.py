@@ -83,8 +83,12 @@ def publication_date(row, snippet):
     return None
 
 
-def indexed_posts(platform, query, day):
+def indexed_posts(platform, query, day, *, domain=None):
     domains, _ = PLATFORMS[platform]
+    if domain:
+        if domain not in domains:
+            raise ValueError("unexpected social search domain")
+        domains = (domain,)
     site_query = " OR ".join(f"site:{domain}" for domain in domains)
     found = set()
     restriction = f"({site_query})" if len(domains) > 1 else site_query
@@ -112,6 +116,31 @@ def indexed_posts(platform, query, day):
                                   "discovery_url": url, "social_title": title[:250], "social_context": text[:600]}))
     for _, candidate in sorted(candidates, key=lambda pair: pair[0])[:4]:
         yield candidate
+
+
+def fallback_posts(platform, day, accounts):
+    """Use one-domain queries when a search engine ignores compound site filters."""
+    if platform == "X":
+        queries = [("AI hackathon registration", "x.com")]
+        if accounts:
+            account = accounts[day.toordinal() % len(accounts)]
+            queries.insert(0, (f'"{account}" "AI" competition', "x.com"))
+    elif platform == "Threads":
+        queries = [("AI hackathon", "threads.com"), ("AI 해커톤", "threads.net")]
+    else:
+        raise ValueError("unsupported social fallback")
+    error = None
+    for query, domain in queries:
+        try:
+            posts = list(indexed_posts(platform, query, day, domain=domain))
+        except (OSError, ValueError) as exc:
+            error = exc
+            continue
+        if posts:
+            return posts
+    if error:
+        raise error
+    return []
 
 
 def official_links(candidate):

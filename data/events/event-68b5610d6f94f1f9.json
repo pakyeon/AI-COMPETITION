@@ -1,6 +1,6 @@
 {
-  "application_deadline": "2027-01-07",
-  "application_start": "2026-12-11",
+  "application_deadline": "2027-01-07T18:00:00+09:00",
+  "application_start": "2026-12-11T13:00:00+09:00",
   "country": "",
   "discovery_url": "https://aifactory.space/ko/competitions/9333",
   "eligibility": "개인 또는 팀으로 참가 가능. Track 2는 도메인 연구자와 AI 전문가 간 팀 구성이 원칙이며, 도메인 연구자 본인이 AI 전문성을 갖춘 경우 개인 참가 가능.",
@@ -16,7 +16,7 @@
   "organizer": "과학기술정보통신부",
   "prize": "총 상금 2,000만원 및 크레딧 $1,000",
   "source": "AI Factory",
-  "submission_deadline": null,
-  "submission_start": "2026-12-11",
+  "submission_deadline": "2027-03-05T18:00:00+09:00",
+  "submission_start": "2026-12-11T13:00:00+09:00",
   "title": "[Track 2] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
 }

@@ -124,3 +124,38 @@ class StorageTests(unittest.TestCase):
             work(self.data, self.site, smoke=True)
         self.assertEqual(read(self.data / "report.json", None), self.report)
         self.assertEqual(load_catalogue(self.data), self.catalogue)
+
+    def test_two_failed_links_retry_within_budget_and_skip_directories(self):
+        urls = ["https://example.org/removed", "https://example.org/offline"]
+        save(self.data / "review.json", [
+            {"url": url, "last_error": "HTTP 503", "review_after": "2026-12-01"} for url in urls
+        ])
+        leads = [{"source": "Test", "url": url} for url in (
+            "https://www.drivendata.org/competitions/", "https://aifactory.page/en/community"
+        )]
+        leads.append({"source": "Test", "url": "https://example.org/closed", "closed": True})
+
+        def extract(candidate, cache):
+            if candidate["url"] == urls[1]:
+                raise TimeoutError()
+            cache[candidate["url"]] = {"event": None, "unverified": [], "digest": "checked"}
+            return None, []
+
+        with (
+            patch("collect.pipeline.OpenAI") as api,
+            patch("collect.pipeline.today", return_value=date(2026, 12, 2)),
+            patch("collect.pipeline.source_jobs", return_value=[("Test", lambda: leads, "")]),
+            patch("collect.pipeline.discovery_jobs", return_value=[]),
+            redirect_stdout(StringIO()),
+        ):
+            client = api.return_value
+            client.key, client.model, client.extraction_requests = "test", "test", 1
+            client.extract.side_effect = extract
+            work(self.data, self.site)
+        self.assertEqual(client.extract.call_count, 2)
+        self.assertEqual(read(self.data / "review.json", []), [
+            {"url": urls[1], "last_error": "TimeoutError", "review_after": "2026-12-03"}
+        ])
+        report = read(self.data / "report.json", {})
+        self.assertEqual(report["detail_checks"], 2)
+        self.assertEqual(report["sources"]["Test"]["closed"], 1)

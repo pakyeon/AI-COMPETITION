@@ -9,8 +9,8 @@ from unittest.mock import patch
 
 from collect import korea, sources
 from collect.network import Page
-from collect.openai_client import SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
-from collect.pipeline import event_status, merge, normalize, prioritize_details, read, rotating, save, scale, work
+from collect.openai_client import OpenAI, SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
+from collect.pipeline import event_status, merge, normalize, prioritize_details, read, rotating, save, scale, unresolved_fields, work
 from collect.schedule import in_window, retention_window
 
 
@@ -38,6 +38,31 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(list(self.catalogue), ["first"])
         self.assertEqual(self.catalogue["first"]["submission_deadline"], "2026-12-22")
         self.assertEqual(self.catalogue["first"]["discovery_url"], event["discovery_url"])
+
+    def test_review_keeps_missing_days_but_not_unsupported_clock_or_reviewed_fields(self):
+        self.overrides["events"]["first"] = {"event_start": None}
+        fields = ["submission_deadline", "application_deadline", "event_start"]
+        self.assertEqual(unresolved_fields(self.event["official_url"], self.event, fields, self.overrides),
+                         ["application_deadline"])
+        self.assertEqual(unresolved_fields("https://example.org/", None, ["schedule"], self.overrides), ["schedule"])
+
+    def test_cached_event_uses_new_official_schedule_without_another_model_call(self):
+        url = "https://aifactory.space/ko/competitions/12"
+        candidate = {"source": "AI Factory", "url": url, "official_text": (
+            "공식 대회 안내\n" * 25 + "본선(결과물 제출)\n2027.02.01 09:00 ~ 2027.03.05 18:00\n본선 진출팀"
+        )}
+        cache = {}
+        client = OpenAI()
+        answer = {"eligible": True, "event": {"title": "AI", "event_start": "2026-12-30"},
+                  "date_evidence": {"event_start": []}}
+        with patch.object(client, "authenticate", return_value=[{"text": json.dumps(answer)}]) as call:
+            client.extract(candidate, cache)
+            cache[url]["event"]["submission_deadline"] = None
+            cache[url]["unverified"].append("submission_deadline")
+            event, missing = client.extract(candidate, cache)
+        self.assertEqual(call.call_count, 1)
+        self.assertEqual(event["submission_deadline"], "2027-03-05T18:00:00+09:00")
+        self.assertEqual(missing, ["event_start"])
 
     def test_conflict_is_held_until_override(self):
         merge(self.catalogue, self.event, self.review, self.day, self.overrides)

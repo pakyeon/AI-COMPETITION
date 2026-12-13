@@ -1,6 +1,6 @@
 {
   "application_deadline": "2026-12-21T20:00:00+09:00",
-  "application_start": "2026-12-01",
+  "application_start": "2026-12-01T23:17:00+09:00",
   "country": "",
   "discovery_url": "https://aifactory.space/ko/competitions/9326",
   "eligibility": "",
@@ -17,6 +17,6 @@
   "prize": "대상·최우수상·우수상 각 1팀; 상금 및 크레딧 미정",
   "source": "AI Factory",
   "submission_deadline": "2026-12-21T20:00:00+09:00",
-  "submission_start": "2026-12-07",
+  "submission_start": "2026-12-07T20:00:00+09:00",
   "title": "2026 LangChain Personal Agent Hackathon"
 }
