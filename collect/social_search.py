@@ -59,6 +59,11 @@ def post_id(url):
     return platform, path.rsplit("/", 1)[-1]
 
 
+def is_recap(item):
+    context = item.get("social_context", "")
+    return bool(RECAP.search(context) and not SIGNUP.search(context))
+
+
 class PostProgress:
     """Each post contributes at most once per stage, even if it has several links."""
     stages = ("found", "relevant", "checked", "linked", "detailed", "dated", "verified", "new",
@@ -79,8 +84,7 @@ class PostProgress:
             platform, ref = key
             row = self.posts[platform]
             row["found"].add(ref)
-            context = item.get("social_context", "")
-            if RECAP.search(context) and not SIGNUP.search(context):
+            if is_recap(item):
                 continue
             if key in selected:
                 if item.get("social_links"):
@@ -139,6 +143,16 @@ def publication_date(row, snippet):
     return None
 
 
+def query_language(query):
+    if re.search(r"[가-힣]", query):
+        return "ko-KR"
+    if re.search(r"[\u3040-\u30ff]", query):
+        return "ja-JP"
+    if re.search(r"[\u4e00-\u9fff]", query):
+        return "zh-CN"
+    return "en-US" if query.isascii() else "auto"
+
+
 def indexed_posts(platform, query, day, *, domain=None):
     domains, _ = PLATFORMS[platform]
     if domain:
@@ -148,7 +162,7 @@ def indexed_posts(platform, query, day, *, domain=None):
     site_query = " OR ".join(f"site:{domain}" for domain in domains)
     found = set()
     restriction = f"({site_query})" if len(domains) > 1 else site_query
-    result = search(f"{restriction} {query}")
+    result = search(f"{restriction} {query}", language=query_language(query))
     rows = result.get("results", [])
     if not rows and result.get("unresponsive_engines"):
         raise ValueError("SearXNG upstream engines were unavailable")
@@ -177,35 +191,37 @@ def indexed_posts(platform, query, day, *, domain=None):
 def fallback_posts(platform, day, accounts):
     """Use one-domain queries when a search engine ignores compound site filters."""
     if platform == "X":
-        queries = [("AI hackathon registration", "x.com")]
+        queries = [("AI hackathon", "x.com")]
         if accounts:
             account = accounts[day.toordinal() % len(accounts)]
-            queries.insert(0, (f'"{account}" "AI" competition', "x.com"))
+            queries.append((f'"{account}" "AI" competition', "x.com"))
     elif platform == "Threads":
-        queries = [("AI hackathon", "threads.com"), ("AI 해커톤", "threads.net")]
+        queries = [("AI 해커톤", "threads.com"), ("AI hackathon", "threads.com")]
     else:
         raise ValueError("unsupported social fallback")
     error = None
+    found = []
     for query, domain in queries:
         try:
             posts = list(indexed_posts(platform, query, day, domain=domain))
         except (OSError, ValueError) as exc:
             error = exc
             continue
-        if posts:
-            return posts
-    if error:
+        found.extend(posts)
+        if any(not is_recap(item) for item in posts):
+            break
+    if error and not found:
         raise error
-    return []
+    return found
 
 
-def official_links(candidate):
+def official_links(candidate, *, allow_direct=True):
     links = dict.fromkeys(candidate.get("social_links", []))
     context = candidate.get("social_context") or ""
     for link in EXTERNAL_LINK.findall(context):
         if not social_hosts(link) and not comparison_source(link):
             links[link.rstrip(".,;")] = None
-    if not links:
+    if not links and allow_direct:
         try:
             raw, final = request(candidate["url"])
         except (OSError, ValueError):
@@ -239,7 +255,7 @@ def official_links(candidate):
     if not specific and len(words) < 4 and not (len(words) >= 2 and re.search(r"[가-힣]", lead)):
         return
     query = f'"{specific}"' if specific else " ".join(words[:14])
-    results = search(query).get("results", [])
+    results = search(query, language=query_language(query)).get("results", [])
     for row in results[:3]:
         url = row.get("url") or ""
         if url.startswith("https://") and not social_hosts(url) and not comparison_source(url):

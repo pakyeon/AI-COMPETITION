@@ -146,12 +146,18 @@ def source_jobs(config, day, smoke, previous=None):
         queries = rotating(searches["social"][platform], min(1, limit), day)
         languages = searches["social"].get(platform + "_global", searches["regional"])
         queries.extend(rotating(languages, limit - len(queries), day))
-        for query in queries:
+        for i, query in enumerate(queries):
             if platform == "Threads":
                 jobs.append(("Threads", lambda query=query: sources.public_posts("Threads", query), query))
             if social_search.available():
-                jobs.append((social_search.indexed_name(platform),
-                             lambda platform=platform, query=query: social_search.indexed_posts(platform, query, day), query))
+                domain = "threads.com" if platform == "Threads" and i == 0 else None
+                job = (social_search.indexed_name(platform),
+                       lambda platform=platform, query=query, domain=domain: social_search.indexed_posts(
+                           platform, query, day, domain=domain), query)
+                if platform in {"Threads", "X"} and i == 0:
+                    jobs.insert(0, job)
+                else:
+                    jobs.append(job)
     return jobs
 
 
@@ -493,7 +499,8 @@ def work(state_dir, site_dir, smoke=False):
                     social_checks[platform] = social_checks.get(platform, 0) + 1
                     stats[name]["posts_checked"] = stats[name].get("posts_checked", 0) + 1
                     progress.mark(candidate, "checked")
-                    discovered_links = list(social_search.official_links(candidate))
+                    direct_paused = bool(stats.get(platform, {}).get("retry_on"))
+                    discovered_links = list(social_search.official_links(candidate, allow_direct=not direct_paused))
                     if discovered_links:
                         progress.mark(candidate, "linked")
                     if platform:

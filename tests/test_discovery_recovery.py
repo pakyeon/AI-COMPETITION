@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 from collect import korea, korean_feeds, operations, pipeline, social_search, sources
 from collect.network import Page, canonical
+from collect.openai_client import cited_schedule
 from collect.storage import load_catalogue, read, save
 
 DAY = date(2026, 12, 13)
@@ -17,6 +18,33 @@ CONFIG = read(pipeline.ROOT / "config/sources.json", {})
 
 
 class PublicBoardTests(unittest.TestCase):
+    def test_competition_period_excludes_separate_awards_and_resolves_short_end_date(self):
+        candidate = {"url": "https://example.ac.kr/notice", "source": korea.INDEX}
+        schedule = korea.notice_schedule(candidate, (
+            "신청 기간 : 2026. 11. 30. ~ 12. 17.\n"
+            "◦ 대회 진행 : 2026. 12. 22.(화) ~ 2027. 1. 25.(월)\n"
+            "◦ 발표 및 시상 : 2027. 2. 4.(목)"
+        ))
+        self.assertEqual(schedule, {
+            "application_start": "2026-11-30", "application_deadline": "2026-12-17",
+            "event_start": "2026-12-22", "event_end": "2027-01-25",
+        })
+        self.assertEqual(korea.notice_schedule(candidate, "가. 대회기간 및 장소 : 2026. 11. 19.(목) ~ 20.(금)"), {
+            "event_start": "2026-11-19", "event_end": "2026-11-20",
+        })
+        self.assertEqual(korea.notice_schedule(candidate, "대회 진행 : 2026. 11. 19. ~ 18."), {})
+
+    def test_awards_alone_are_not_a_competition_but_combined_finals_are(self):
+        for label, accepted in (("수상자 발표회 및 시상식", False), ("발표 및 시상", False),
+                                ("Awards ceremony", False), ("본선 및 시상식", True)):
+            for field in ("event_start", "event_end"):
+                for separator in (" : ", "\n"):
+                    lines = (label + separator + "2026. 12. 22.").splitlines()
+                    values = {field: "2026-12-22"}
+                    result, flagged = cited_schedule(values, {field: [len(lines)]}, lines, {})
+                    self.assertEqual(result, values if accepted else {}, label)
+                    self.assertEqual(flagged, [] if accepted else [field])
+
     def test_public_program_ids_survive_search_parameters(self):
         start = korean_feeds.BOARDS["K-Startup"]
         biz = "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do"
@@ -76,6 +104,34 @@ class PublicBoardTests(unittest.TestCase):
 
 
 class SocialRecoveryTests(unittest.TestCase):
+    def test_public_search_does_not_fetch_posts_during_platform_backoff(self):
+        candidate = {"url": "https://x.com/user/status/123", "social_context": "City AI Hackathon registration open"}
+        with patch.object(social_search, "request") as direct, patch.object(social_search, "available", return_value=True), \
+                patch.object(social_search, "search", return_value={"results": [{"url": "https://example.org/city"}]}):
+            links = list(social_search.official_links(candidate, allow_direct=False))
+        direct.assert_not_called()
+        self.assertTrue(links[0]["match_social_context"])
+
+    def test_fallback_tries_second_language_when_first_has_only_recaps(self):
+        pages = [{"results": [{"url": "https://threads.com/@org/post/1", "title": "AI 해커톤 수상자 발표"}]},
+                 {"results": [{"url": "https://threads.com/@org/post/2", "title": "AI Hackathon apply now"}]}]
+        with patch.object(social_search, "search", side_effect=pages):
+            candidates = social_search.fallback_posts("Threads", DAY, [])
+        progress = social_search.PostProgress()
+        chosen = list(progress.select(candidates))
+        self.assertEqual(progress.counts()["Threads"]["found"], 2)
+        self.assertEqual([post["url"] for post in chosen], ["https://threads.com/@org/post/2"])
+
+    def test_localized_index_requests_and_single_domain_fallback(self):
+        with patch.object(social_search, "search", return_value={"results": []}) as search:
+            social_search.fallback_posts("Threads", DAY, [])
+            self.assertEqual([(call.args[0], call.kwargs["language"]) for call in search.call_args_list],
+                             [("site:threads.com AI 해커톤", "ko-KR"), ("site:threads.com AI hackathon", "en-US")])
+            social_search.fallback_posts("X", DAY, [])
+            search.assert_called_with("site:x.com AI hackathon", language="en-US")
+        self.assertEqual(social_search.query_language("AI ハッカソン"), "ja-JP")
+        self.assertEqual(social_search.query_language("AI 黑客松"), "zh-CN")
+
     def test_account_failure_does_not_cancel_next_and_cursor_rotates(self):
         with patch.object(social_search, "available", return_value=False):
             jobs = [j for j in pipeline.source_jobs(CONFIG, DAY, False) if j[0] == "X"]
