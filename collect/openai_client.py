@@ -52,6 +52,9 @@ EVENT_OTHER_STAGE_AFTER = re.compile(r"^[\s:：–-]*(?:" + ENTRY_OR_SUBMISSION 
 NON_EVENT_DATE_HEADING = re.compile(
     r"(?:(?:공모|참가)\s+)?" + ENTRY_OR_SUBMISSION + r"\s*[:：]?|상세\s*일정", re.I,
 )
+AWARD_HEADING = re.compile(
+    r"(?:수상자\s*발표회\s*및\s*시상식|발표\s*및\s*시상|결과\s*발표|시상식|awards?\s+ceremony)\s*[:：]?\s*$", re.I
+)
 
 
 def printed_date(day, line, year_context):
@@ -104,6 +107,7 @@ def cited_schedule(event, evidence, lines, official):
         match = printed_date(day, primary, "\n".join(citations))
         before, after = primary[:match.start()], primary[match.end():]
         previous_line = lines[citation_indices[0] - 2] if citation_indices[0] > 1 else ""
+        heading = before.strip() or previous_line
         if key in OTHER_STAGE and OTHER_STAGE[key].search(before):
             unverified.append(key)
             continue
@@ -112,6 +116,9 @@ def cited_schedule(event, evidence, lines, official):
             continue
         if key in ("event_start", "event_end") and (
             EVENT_OTHER_STAGE_BEFORE.search(before) or EVENT_OTHER_STAGE_AFTER.match(after)
+            or (AWARD_HEADING.search(heading) and not re.search(
+                r"본선|결선|최종\s*발표|파이널|\bfinals?\b", heading, re.I
+            ))
             or (re.match(r"^\d", primary) and NON_EVENT_DATE_HEADING.fullmatch(previous_line.strip()))
         ):
             unverified.append(key)
@@ -286,6 +293,7 @@ class OpenAI:
             "Use event_start and event_end for the actual competition or event, such as its kickoff, live hackathon, or explicitly scheduled in-person or online final. "
             "An overall schedule that starts with registration or ends with judging or an announcement is insufficient evidence for event dates. "
             "Never copy registration dates, submission windows, opening of a leaderboard or individual evaluation phase, or announcement of winners into event_start or event_end unless a separately stated event explicitly occurs at that time. "
+            "A separate awards ceremony after the competition is not an event date. Do not infer submission_start from the first day of development, or a registration date from 'closes after' a separate submission deadline. "
             "Provide normalized ISO dates only for explicit schedule fields. Preserve the time with its UTC offset when both are published, including Anywhere on Earth (AoE, UTC-12:00) and CET (UTC+01:00). Use YYYY-MM-DD when only the date is unambiguous. "
             "Leave uncertain or unpublished fields blank or null. Never use a year from today's date. "
             "In date_evidence, cite one array per field. Put the line containing that event-specific milestone and date first. "

@@ -34,6 +34,12 @@ NOTICE_RANGE = re.compile(
     + NOTICE_STAMP.format(tag="start_")
     + r"\s*[~–∼-]\s*" + NOTICE_STAMP.format(tag="end_")
 )
+COMPETITION_RANGE = re.compile(
+    r"^[^\w\n]*(?:[가-하\d][.)]\s*)?대회\s*(?:진행(?:\s*기간)?|기간\s*및\s*장소)\s*[:：]\s*"
+    + NOTICE_STAMP.format(tag="start_")
+    + r"\s*[~–∼-]\s*(?:" + NOTICE_STAMP.format(tag="end_")
+    + r"|(?P<same_month_day>\d{1,2})[일.])", re.M
+)
 INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
 DACON_PATH = re.compile(r"^/((?:competitions/(?:official|open)|competition)/\d+)(?:/|$)")
 DACON_CLOSED = re.compile(r"^\s*(?:마감|종료|연습)\s*$", re.M)
@@ -236,27 +242,31 @@ def local_timestamp(day, clock):
     return datetime.fromisoformat(f"{day.isoformat()}T{clock.zfill(5)}").replace(tzinfo=SEOUL).isoformat()
 
 
-def application_window(content):
-    for match in NOTICE_RANGE.finditer(content):
+def labelled_window(content, pattern, start_field, end_field):
+    for match in pattern.finditer(content):
         parts = match.groupdict()
         if not parts["start_year"]:
             continue
         year = int(parts["start_year"])
         year += 2000 if year < 100 else 0
         start_month = int(parts["start_month"])
-        end_month = int(parts["end_month"])
+        end_month = int(parts["end_month"] or start_month)
         end_year = int(parts["end_year"]) if parts["end_year"] else year + (end_month < start_month)
         end_year += 2000 if end_year < 100 else 0
         try:
             opening = date(year, start_month, int(parts["start_day"]))
-            closing = date(end_year, end_month, int(parts["end_day"]))
+            closing = date(end_year, end_month, int(parts["end_day"] or parts["same_month_day"]))
             if opening > closing:
                 continue
-            return {"application_start": local_timestamp(opening, parts["start_time"]) if parts["start_time"] else opening.isoformat(),
-                    "application_deadline": local_timestamp(closing, parts["end_time"]) if parts["end_time"] else closing.isoformat()}
+            return {start_field: local_timestamp(opening, parts["start_time"]) if parts["start_time"] else opening.isoformat(),
+                    end_field: local_timestamp(closing, parts["end_time"]) if parts["end_time"] else closing.isoformat()}
         except ValueError:
             continue
     return {}
+
+
+def application_window(content):
+    return labelled_window(content, NOTICE_RANGE, "application_start", "application_deadline")
 
 
 def daker_schedule(content):
@@ -385,4 +395,7 @@ def notice_schedule(candidate, content):
                 schedule["submission_start"] = local_timestamp(opening, start_clock)
                 schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
-    return application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}
+    schedule = application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}
+    if (url.hostname or "").endswith(".ac.kr"):
+        schedule.update(labelled_window(content, COMPETITION_RANGE, "event_start", "event_end"))
+    return schedule
