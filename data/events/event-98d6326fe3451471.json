@@ -1,5 +1,6 @@
 {
   "application_deadline": "2026-11-30",
+  "application_start": null,
   "country": "",
   "discovery_url": "https://2027.ieeeicassp.org/sp-grand-challenges",
   "eligibility": "",
@@ -7,7 +8,7 @@
   "event_end": "2026-12-15",
   "event_start": "2026-10-15",
   "id": "event-98d6326fe3451471",
-  "kind": "competition",
+  "kind": "challenge",
   "korea_eligible": null,
   "location": "",
   "mode": "unknown",
@@ -16,5 +17,6 @@
   "prize": "",
   "source": "OpenAI 웹 검색 · 경진대회",
   "submission_deadline": "2026-12-15",
+  "submission_start": null,
   "title": "CONVERGE Challenge 2027: Multimodal Learning for 6G Wireless Communications"
 }

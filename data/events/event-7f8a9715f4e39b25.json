@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-15",
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://aclsigvar.org/vardial2027/shared-task",
+  "eligibility": "Teams may submit systems in the listed dialectal Arabic tracks; systems for additional varieties require organizer approval.",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-7f8a9715f4e39b25",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://aclsigvar.org/vardial2027/shared-task",
+  "organizer": "SIGVAR – ACL Special Interest Group on Similar Languages, Varieties, and Dialects",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-08",
+  "submission_start": null,
+  "title": "AMIYA (Arabic Modeling In Your Accent) Shared Task"
+}

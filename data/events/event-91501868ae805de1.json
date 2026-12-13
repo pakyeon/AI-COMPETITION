@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-05",
+  "application_start": "2026-11-26",
+  "country": "BD",
+  "discovery_url": "https://csefest.ruet.ac.bd/events/datathon",
+  "eligibility": "Teams of 2–4 currently enrolled undergraduate or polytechnic/diploma students from recognized higher-education institutions or polytechnic institutes in Bangladesh; cross-institutional teams are allowed.",
+  "eligible_regions": "Bangladesh",
+  "event_end": null,
+  "event_start": "2027-01-01",
+  "id": "event-91501868ae805de1",
+  "kind": "competition",
+  "korea_eligible": false,
+  "location": "Department of CSE, RUET, Rajshahi, Bangladesh",
+  "mode": "onsite",
+  "official_url": "https://csefest.ruet.ac.bd/events/datathon",
+  "organizer": "Department of Computer Science & Engineering, Rajshahi University of Engineering & Technology",
+  "prize": "Prize pool to be announced; participation certificates for all participants.",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "RUET Datathon — RUET CSE FEST 2K27"
+}

@@ -8,5 +8,23 @@
     "review_after": "2026-12-20",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://sigturk.github.io/workshops/2027/shared-task"
+  },
+  {
+    "matched_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
+    "message": "같은 이름의 대회가 다른 주소에 있습니다.",
+    "review_after": "2027-01-12",
+    "url": "https://www.snu.ac.kr/snunow/events?bbsidx=180620&md=v"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-12",
+    "source": "상지대 일반공지",
+    "url": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q"
   }
 ]

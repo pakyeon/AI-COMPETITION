@@ -138,7 +138,7 @@
     },
     "devpost-32000": {
       "first_seen": "2026-12-03",
-      "last_verified": "2026-12-11"
+      "last_verified": "2026-12-13"
     },
     "devpost-32009": {
       "first_seen": "2026-12-03",
@@ -448,6 +448,10 @@
       "first_seen": "2026-12-09",
       "last_verified": "2026-12-13"
     },
+    "event-7f8a9715f4e39b25": {
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13"
+    },
     "event-8751eb0e4269020c": {
       "first_seen": "2026-12-08",
       "last_verified": "2026-12-13"
@@ -464,13 +468,17 @@
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-04"
     },
+    "event-91501868ae805de1": {
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13"
+    },
     "event-93bb30f5bde9825e": {
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-13"
     },
     "event-98d6326fe3451471": {
       "first_seen": "2026-12-07",
-      "last_verified": "2026-12-07"
+      "last_verified": "2026-12-13"
     },
     "event-9a665fa6b36acb09": {
       "first_seen": "2026-12-04",
@@ -585,5 +593,5 @@
       "last_verified": "2026-12-13"
     }
   },
-  "updated_at": "2026-12-13T17:36:58+09:00"
+  "updated_at": "2026-12-13T19:03:18+09:00"
 }
