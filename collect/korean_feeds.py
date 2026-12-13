@@ -2,7 +2,7 @@
 
 import re
 from datetime import date, timedelta
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from xml.etree import ElementTree
 
 from . import korea, social_search, sources
@@ -26,7 +26,13 @@ UNIVERSITY_INDEXES = {
     "계명대 창업지원단": ("kmu.ac.kr", "계명대학교 창업지원단 AI 경진대회", r"창업지원단|KUBIC"),
 }
 DIRECTORY = "https://hackon.kr/hackathons"
-NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY}
+BOARDS = {
+    "서울대 공과대학": "https://eng.snu.ac.kr/communication/notice/notice",
+    "서울대 창업지원단": "https://startup.snu.ac.kr/bbs/board.php?bo_table=sub5_1",
+    "K-Startup": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+    "기업마당": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
+}
+NAMES = {*FEEDS, *BOARDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY}
 DATE_RANGE = re.compile(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)")
 DAKER_COMMUNITY = re.compile(r"(?:^|[-/])(?:apply|application|registration|signup|proposal-submission)(?:-|$)", re.I)
 
@@ -44,14 +50,16 @@ def listing(name, day):
             if name == "상지대 일반공지" and (match := re.search(r"fn_search_detail\('(\w+)'\)", action)):
                 links.append((index.replace("/list.do", "/view.do") + "?nttId=" + match[1], label))
     seen = set()
+    has_board_links = False
     for link, label in links:
-        if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
-            continue
         if not link.startswith("https://") or urlsplit(link).hostname != urlsplit(index).hostname:
             continue
         url = canonical(link)
         key = urlsplit(url).path + ("?" + urlsplit(url).query if urlsplit(url).query else "")
         if not re.fullmatch(path, key) or url in seen:
+            continue
+        has_board_links = True
+        if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
             continue
         if span := DATE_RANGE.search(label):
             if date.fromisoformat(span[2].replace(".", "-")) < day:
@@ -66,6 +74,80 @@ def listing(name, day):
             candidate["official_text"] = label + "\n" + schedule
         yield candidate
         if len(seen) >= 3:
+            break
+    if name in UNIVERSITY_INDEXES and not has_board_links:
+        raise ValueError("university notice list unavailable")
+
+
+def board_url(name, day):
+    index = BOARDS[name]
+    if name == "서울대 창업지원단":
+        return index
+    terms = ("AI", "인공지능", "해커톤", "경진대회", "AI", "공모전", "데이터톤")
+    term = terms[day.toordinal() % len(terms)]
+    if name == "K-Startup":
+        params = {"schStr": term}
+    elif name == "기업마당":
+        params = {"rows": 50, "cpage": 1, "schEndAt": "N", "condition": "searchPblancNm",
+                  "condition1": "AND", "keyword": term}
+    else:
+        params = {"sc": "y", "qt": "t", "q": term}
+    return index + "?" + urlencode(params)
+
+
+def board_notices(name, page):
+    """Read announcement identifiers only, never execute JavaScript links."""
+    index = BOARDS[name]
+    seen = set()
+    for link, title in page.links:
+        if name == "K-Startup":
+            match = re.fullmatch(r"javascript:go_view\((\d+)\);?", link)
+            if not match:
+                continue
+            link = index + "?schM=view&pbancSn=" + match[1]
+        parsed = urlsplit(link)
+        if parsed.scheme != "https" or parsed.hostname != urlsplit(index).hostname:
+            continue
+        try:
+            url = canonical(link)
+        except ValueError:
+            continue
+        if name == "기업마당" and not url.startswith("https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId="):
+            continue
+        if name == "서울대 공과대학" and not re.fullmatch(re.escape(index) + r"\?bbsidx=\d+&md=v", url):
+            continue
+        if name == "서울대 창업지원단" and not re.fullmatch(
+            r"https://startup\.snu\.ac\.kr/bbs/board\.php\?wr_id=\d+&bo_table=sub5_1", url
+        ):
+            continue
+        if url not in seen:
+            seen.add(url)
+            yield url, title
+    if not seen and not re.search(r"(?:검색|등록|조회).{0,18}(?:없습니다|0건)", page.content):
+        raise ValueError("no valid public board entries")
+
+
+def public_board(name, day):
+    search = board_url(name, day)
+    try:
+        page = korea.public_page(search)
+    except (OSError, ValueError):
+        # An empty keyword search can be served as HTTP 404. The general
+        # open-notice board remains useful and is subject to the same filters.
+        if search == BOARDS[name]:
+            raise
+        search = BOARDS[name]
+        page = korea.public_page(search)
+    count = 0
+    for url, title in board_notices(name, page):
+        if not korea.AI.search(title) or not korea.EVENT.search(title) or korea.RECAP.search(title):
+            continue
+        years = re.findall(r"(?<!\d)(20\d\d)(?!\d)", title)
+        if years and max(map(int, years)) < day.year - 1:
+            continue
+        yield {"source": name, "url": url, "discovery_url": search, "listing_title": title[:250], "korean_notice": True}
+        count += 1
+        if count == 3:
             break
 
 
@@ -123,25 +205,32 @@ def university_backup(name, day):
         except (OSError, ValueError):
             pass
     if social_search.available():
-        try:
-            result = social_search.search(f"site:{domain} {query}", language="ko-KR")
-            for row in result.get("results", [])[:30]:
-                url = row.get("url") or ""
-                host = urlsplit(url).hostname or ""
-                if host == domain or host.endswith("." + domain):
-                    links.append((url, sources.clean(row.get("title")) + " " + sources.clean(row.get("content"))))
-                    if "SearXNG" not in routes:
-                        routes.append("SearXNG")
-        except (OSError, ValueError):
-            pass
+        terms = ("AI 해커톤 참가 모집", "인공지능 공모전", "AI 창업 경진대회", "자율드론 챌린지")
+        university = query.split()[0]
+        for scope, phrase in ((domain, query), (domain, terms[day.toordinal() % len(terms)]), ("ac.kr", query)):
+            try:
+                result = social_search.search(f"site:{scope} {phrase}", language="ko-KR")
+                for row in result.get("results", [])[:30]:
+                    url = row.get("url") or ""
+                    host = urlsplit(url).hostname or ""
+                    label = sources.clean(row.get("title")) + " " + sources.clean(row.get("content"))
+                    if host == domain or host.endswith("." + domain) or (
+                        scope == "ac.kr" and host.endswith(".ac.kr") and university in label
+                        and re.search(department, label, re.I)
+                    ):
+                        links.append((url, label))
+                        if "SearXNG" not in routes:
+                            routes.append("SearXNG")
+            except (OSError, ValueError):
+                continue
     if not routes:
         raise ValueError("no alternative university listing available")
     candidates = {}
     for url, label in links:
         parsed = urlsplit(url)
-        if parsed.scheme != "https" or not parsed.hostname or not (
-            parsed.hostname == domain or parsed.hostname.endswith("." + domain)
-        ):
+        if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".ac.kr"):
+            continue
+        if not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)) and query.split()[0] not in label:
             continue
         if re.search(r"/(?:download|attachments?)(?:/|$)|\.(?:pdf|hwp|hwpx|docx?)$", parsed.path, re.I):
             continue
@@ -149,8 +238,11 @@ def university_backup(name, day):
             continue
         if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
             continue
-        official = canonical(url)
-        if official == FEEDS[name][0] or parsed.path in {"", "/"}:
+        try:
+            official = canonical(url)
+        except ValueError:
+            continue
+        if official == FEEDS[name][0] or parsed.path in {"", "/"} or (parsed.query and "?" not in official):
             continue
         candidates[official] = {"source": name, "url": official, "listing_title": label[:250], "korean_notice": True}
     return " + ".join(routes), list(candidates.values())[:3]
@@ -231,4 +323,6 @@ def jobs(day):
     yield NAME_LUMA, lambda: luma_seoul(day), ""
     for name in FEEDS:
         yield name, lambda name=name: listing(name, day), ""
+    for name in BOARDS:
+        yield name, lambda name=name: public_board(name, day), ""
     yield NAME_DIRECTORY, lambda: directory_links(day), ""

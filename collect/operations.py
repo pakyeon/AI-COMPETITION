@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 TITLE = "AI 대회 달력 운영 확인"
@@ -14,6 +15,36 @@ REVIEW = ROOT / "data/review.json"
 
 def read(path, default):
     return json.loads(path.read_text()) if path.exists() else default
+
+
+def social_summary(report):
+    if not report.get("social_posts"):
+        return
+    print("\n### 소셜 게시물별 수집 결과\n")
+    print("| 플랫폼 | 후보 | 후기 제외 후 | 게시물 확인 | 원문 후보 연결 | 상세 조회 | 일정 확인 | 반영 | 신규 | 중복 | 오류 | 신규 전환율 |")
+    print("|---|" + "---:|" * 11)
+    for name, row in sorted(report["social_posts"].items()):
+        keys = ("found", "relevant", "checked", "linked", "detailed", "dated", "verified", "new", "duplicate", "error")
+        rate = f"{100 * row['new'] / row['found']:.1f}%" if row["found"] else "—"
+        print(f"| {name} | " + " | ".join(str(row[k]) for k in keys) + f" | {rate} |")
+    print("\n하루에 같은 게시물은 단계별로 한 번만 셉니다. 한 게시물의 여러 링크에서 중복과 신규가 함께 나올 수 있습니다.")
+    print("\n### 공개 검색 색인 비교\n")
+    print("| 기간 | 플랫폼 | 기록 일수 | 후보 누계 | 상세 조회 | 반영 | 신규 | 후보 대비 신규 비율 |")
+    print("|---|---|---:|---:|---:|---:|---:|---:|")
+    today = date.fromisoformat(report["date"])
+    for offset in (0, 7):
+        end = today - timedelta(days=offset)
+        start = end - timedelta(days=6)
+        days = [start + timedelta(days=index) for index in range(7)]
+        records = [report if day == today else read(REPORT.parent / "reports" / f"{day}.json", {}) for day in days]
+        for name in sorted(report["social_posts"]):
+            source = name + " · SearXNG"
+            rows = [r["sources"][source] for r in records if source in r.get("sources", {})]
+            found, checks, verified, new = [sum(row.get(k, 0) for row in rows)
+                                            for k in ("found", "detail_checks", "verified", "new")]
+            rate = f"{100 * new / found:.1f}%" if found else "—"
+            print(f"| {start} ~ {end} | {name} | {len(rows)}/7 | {found} | {checks} | {verified} | {new} | {rate} |")
+    print("\n비교 표는 검색어 간 중복을 포함한 출처별 누계입니다. 기록 일수가 7일 미만이면 일부 날짜만 반영됩니다.")
 
 
 def summary():
@@ -35,12 +66,15 @@ def summary():
               f" {row['new']} | {row['changed']} | {row.get('date_review', 0)} | {len(row['errors'])} |")
     for name, row in sorted(report["sources"].items()):
         if backup := row.get("fallback"):
-            print(f"\n- {name} 직접 조회 실패 · {backup['route']}에서 후보 {backup['found']}건 확인")
+            print(f"\n- {name} 대체 조회 · {backup['route']}에서 후보 {backup['found']}건 확인")
+        if row.get("retry_on"):
+            print(f"\n- {name} 다음 직접 조회 가능일 {row['retry_on']} (KST)")
         if row.get("closed"):
             print(f"\n- {name} 마감·연습 대회 {row['closed']}건 제외")
     model = report.get("openai_model")
     print("\nOpenAI API " + ((model or "활성") if report["openai_enabled"] else "미설정"))
     print("\nSearXNG " + ("활성" if report["searxng_enabled"] else "미설정"))
+    social_summary(report)
 
 
 def gh(*args):
@@ -56,6 +90,14 @@ def error_description(error):
         "gaierror": "도메인 주소를 찾을 수 없음",
         "URLError (gaierror)": "도메인 주소를 찾을 수 없음",
         "URLError (SSLCertVerificationError)": "서버 인증서 검증 실패",
+        "rate_limited": "공개 요청 제한",
+        "login_required": "로그인 필요",
+        "content_unavailable": "콘텐츠가 없거나 공개 조회 불가",
+        "network_error": "네트워크 오류",
+        "timeout": "응답 시간 초과",
+        "tool_unavailable": "검색 프로그램 사용 불가",
+        "unexpected_output": "검색 결과 형식 변경",
+        "ValueError (university notice list unavailable)": "대학 게시판 목록 확인 실패",
         "ValueError (X public timeline rate-limited)": "공개 타임라인 요청 제한",
         "ValueError (Threads public search returned no available posts)": "공개 검색에서 게시물을 조회할 수 없음",
     }.get(error, error)
@@ -74,7 +116,10 @@ def issue():
         if failure["count"] < 3:
             continue
         row = report["sources"][name]
-        detail = f"- {name} · {failure['count']}일 · " + ", ".join(dict.fromkeys(map(error_description, row["errors"])))
+        reason = "직접 조회 대기" if row.get("paused") else ", ".join(dict.fromkeys(map(error_description, row["errors"])))
+        detail = f"- {name} · {failure['count']}일 · {reason}"
+        if row.get("retry_on"):
+            detail += f" · 다음 직접 조회 {row['retry_on']}"
         backup = row.get("fallback")
         if backup:
             detail += f" · {backup['route']} 후보 {backup['found']}건"

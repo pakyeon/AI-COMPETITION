@@ -306,16 +306,20 @@ def english_date(value):
         return None
 
 
+class SocialError(RuntimeError):
+    """Public, bounded error codes. Never forward CLI output to the report."""
+
+
 def tool_json(binary, args):
     if not shutil.which(binary):
-        raise ValueError(f"{binary} is unavailable")
-    result = subprocess.run([binary, *args], text=True, capture_output=True, timeout=30)
+        raise SocialError("tool_unavailable")
+    try:
+        result = subprocess.run([binary, *args], text=True, capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired as exc:
+        raise SocialError("timeout") from exc
     if result.returncode:
-        if binary == "x" and result.returncode == 5:
-            raise ValueError("X public timeline rate-limited")
-        if binary == "th" and result.returncode == 3:
-            raise ValueError("Threads public search returned no available posts")
-        raise ValueError(f"{binary} exited with status {result.returncode}")
+        code = {3: "content_unavailable", 4: "login_required", 5: "rate_limited", 6: "network_error"}
+        raise SocialError(code.get(result.returncode, f"exit_{result.returncode}"))
     output = result.stdout.strip()
     if not output:
         return []
@@ -328,6 +332,8 @@ def tool_json(binary, args):
             if isinstance(value.get(key), list):
                 return value[key]
         return [value]
+    if not isinstance(value, list):
+        raise SocialError("unexpected_output")
     return value
 
 
@@ -340,6 +346,7 @@ def social_hosts(url):
 
 
 def social_records(name, rows, origin):
+    from .social_search import EVENT_HINT, platform_for
     for row in rows:
         text = str(row.get("text") or row.get("full_text") or row.get("caption") or "")
         links = re.findall(r"https?://[^\s<>\]\)\"']+", text)
@@ -353,31 +360,34 @@ def social_records(name, rows, origin):
                 links.append(link.get("expanded_url") or link.get("url") or "")
             elif isinstance(link, str):
                 links.append(link)
-        if not AI.search(text):
-            continue
         social_url = row.get("permalink") or row.get("url") or origin
-        for link in links:
-            link = link.rstrip(".,;")
-            if link.startswith("https://") and (not social_hosts(link) or urlsplit(link).hostname == "t.co"):
+        external = list(dict.fromkeys(link.rstrip(".,;") for link in links if link.startswith("https://")
+                                      and (not social_hosts(link) or urlsplit(link).hostname == "t.co")))
+        if platform_for(social_url) == name:
+            if EVENT_HINT.search(text) and (AI.search(text) or re.search(
+                r"바이브\s*코딩|생성형|(?<![a-z])AI(?![a-z])", text, re.I
+            )):
+                yield {"source": name, "url": social_url, "discovery_url": social_url, "social_page": True,
+                       "social_context": text[:600], "social_links": external[:2]}
+        elif AI.search(text) and EVENT_HINT.search(text):
+            for link in external[:2]:
                 yield {"source": name, "url": link, "discovery_url": social_url}
 
 
-def x_posts(account):
-    rows = tool_json("x", ["timeline", account, "-n", "10", "-o", "json"])
-    for row in rows:
-        if row.get("id") and not row.get("url"):
-            row["url"] = f"https://x.com/{account}/status/{row['id']}"
-    yield from social_records("X", rows, f"https://x.com/{account}")
-
-
-def x_timelines(accounts):
-    # A rate limit applies to the shared anonymous access path. Let the index jobs continue independently.
-    for account in accounts:
-        yield from x_posts(account)
-
-
-def threads_posts(query):
-    yield from social_records("Threads", tool_json("th", ["search", query, "-n", "10", "-o", "json"]), "https://www.threads.com/")
+def public_posts(platform, term):
+    if platform == "X":
+        origin = f"https://x.com/{term}"
+        rows = tool_json("x", ["timeline", term, "-n", "10", "-o", "json"])
+    else:
+        origin = "https://www.threads.com/"
+        rows = tool_json("th", ["search", term, "-n", "10", "-o", "json"])
+    if not all(isinstance(row, dict) for row in rows):
+        raise SocialError("unexpected_output")
+    if platform == "X":
+        for row in rows:
+            if row.get("id") and not row.get("url"):
+                row["url"] = f"{origin}/status/{row['id']}"
+    return len(rows), list(social_records(platform, rows, origin))
 
 
 def instagram_posts(account):

@@ -1,0 +1,186 @@
+import json
+import subprocess
+import unittest
+from contextlib import redirect_stdout
+from datetime import date, timedelta
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
+
+from collect import korea, korean_feeds, operations, pipeline, social_search, sources
+from collect.network import Page, canonical
+from collect.storage import load_catalogue, read, save
+
+DAY = date(2026, 12, 13)
+CONFIG = read(pipeline.ROOT / "config/sources.json", {})
+
+
+class PublicBoardTests(unittest.TestCase):
+    def test_public_program_ids_survive_search_parameters(self):
+        start = korean_feeds.BOARDS["K-Startup"]
+        biz = "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do"
+        for base, raw, normalized in (
+            (start, "?pbancSn=1234&schM=view&schStr=AI", "?schM=view&pbancSn=1234"),
+            (biz, "?keyword=AI&pblancId=PBLN_1234&cpage=1", "?pblancId=PBLN_1234"),
+        ):
+            self.assertEqual(canonical(base + raw), base + normalized)
+            self.assertNotEqual(canonical(base + raw.replace("1234", "2345")), base + normalized)
+            with self.assertRaises(ValueError):
+                canonical(base + raw.replace("1234", "invalid"))
+
+    def test_board_adapters_filter_hosts_recap_and_duplicate_links(self):
+        cases = {
+            "K-Startup": ("javascript:go_view(123);", "?schM=view&pbancSn=123"),
+            "기업마당": ("/sii/siia/selectSIIA200Detail.do?keyword=AI&pblancId=PBLN_005", "?pblancId=PBLN_005"),
+            "서울대 공과대학": ("/communication/notice/notice?md=v&bbsidx=101", "?bbsidx=101&md=v"),
+            "서울대 창업지원단": ("/bbs/board.php?bo_table=sub5_1&wr_id=7", "?wr_id=7&bo_table=sub5_1"),
+        }
+        for name, (href, end) in cases.items():
+            with self.subTest(source=name):
+                html = (f'<a href="{href}">생성형 AI 경진대회 모집</a>' * 2
+                        + '<a href="https://outside.org/post">AI 해커톤</a>'
+                        + '<a href="javascript:go_view(222);">AI 공모전 결과 발표</a>'
+                        + '<a href="javascript:go_view(223);">AI 세미나</a>')
+                board = Page(html, korean_feeds.BOARDS[name])
+                with patch.object(korea, "public_page", return_value=board):
+                    results = list(korean_feeds.public_board(name, DAY))
+                self.assertEqual(len(results), 1)
+                self.assertTrue(results[0]["url"].endswith(end))
+                self.assertNotIn(results[0]["url"], pipeline.listing_urls(CONFIG))
+
+    def test_broken_search_uses_general_board_and_rejects_maintenance_page(self):
+        name = "기업마당"
+        base = korean_feeds.BOARDS[name]
+        board = Page('<a href="/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_987">AI 해커톤</a>', base)
+        with patch.object(korea, "public_page", side_effect=[OSError(), board]):
+            self.assertEqual(list(korean_feeds.public_board(name, DAY))[0]["discovery_url"], base)
+        with patch.object(korea, "public_page", return_value=Page("서비스가 중단되었습니다.", base)):
+            with self.assertRaises(ValueError):
+                list(korean_feeds.listing("계명대 창업지원단", DAY))
+            with self.assertRaises(ValueError):
+                list(korean_feeds.public_board(name, DAY))
+
+    def test_cross_campus_notice_requires_department_and_university_and_public_domain(self):
+        label = "계명대학교 창업지원단 AI 해커톤 모집"
+        official = "https://another.ac.kr/bbs/board.php?wr_id=123"
+        results = [{"url": official, "title": label},
+                   {"url": official + "4", "title": "타 학교 창업지원단 AI 해커톤"},
+                   {"url": official + "5", "title": "계명대학교 AI 해커톤"},
+                   {"url": "https://spoof.ac.kr.example.org/post", "title": label}]
+        with (patch.object(korean_feeds, "directory_rows", return_value=[]),
+              patch.object(social_search, "available", return_value=True),
+              patch.object(social_search, "search", return_value={"results": results})):
+            _, items = korean_feeds.university_backup("계명대 창업지원단", DAY)
+        self.assertEqual([row["url"] for row in items], [official])
+
+
+class SocialRecoveryTests(unittest.TestCase):
+    def test_account_failure_does_not_cancel_next_and_cursor_rotates(self):
+        with patch.object(social_search, "available", return_value=False):
+            jobs = [j for j in pipeline.source_jobs(CONFIG, DAY, False) if j[0] == "X"]
+            self.assertEqual(len(jobs), 2)
+            stats = {}
+            with patch.object(sources, "public_posts", side_effect=[sources.SocialError("network_error"), (1, [])]):
+                pipeline.collect_direct(jobs, stats, [], DAY, {}, CONFIG["x_accounts"])
+            self.assertEqual(stats["X"]["successful_jobs"], 1)
+            self.assertEqual(stats["X"]["queries"][jobs[1][2]]["result"], "irrelevant")
+            tomorrow = pipeline.source_jobs(CONFIG, DAY + timedelta(days=1), False, {"sources": stats})
+            self.assertFalse({j[2] for j in jobs} & {j[2] for j in tomorrow if j[0] == "X"})
+
+    def test_limit_respected_across_refreshes_without_stopping_threads(self):
+        limited = Mock(side_effect=sources.SocialError("rate_limited"))
+        blocked = Mock()
+        jobs = [("X", limited, "a"), ("X", blocked, "b"), ("Threads", lambda: (0, []), "AI")]
+        first = {}
+        pipeline.collect_direct(jobs, first, [], DAY, {"sources": {"X": {"limit_streak": 1}}}, ["a", "b"])
+        self.assertEqual(first["X"]["retry_on"], "2026-12-15")
+        self.assertEqual(first["X"]["next_account"], 1)
+        self.assertEqual(first["Threads"]["queries"]["AI"]["result"], "empty")
+        second = {}
+        pipeline.collect_direct(jobs, second, [], DAY + timedelta(days=1), {"sources": first}, ["a", "b"])
+        self.assertTrue(second["X"]["paused"])
+        limited.assert_called_once()
+        blocked.assert_not_called()
+
+    def test_threads_exit_codes_are_distinct_from_a_successful_empty_search(self):
+        with patch("shutil.which", return_value="th"), patch("subprocess.run") as run:
+            for status, expected in [(3, "content_unavailable"), (4, "login_required"), (5, "rate_limited"),
+                                     (6, "network_error")]:
+                run.return_value = subprocess.CompletedProcess([], status, stdout="", stderr="private text")
+                with self.assertRaisesRegex(sources.SocialError, "^" + expected + "$"):
+                    sources.public_posts("Threads", "AI")
+            run.return_value = subprocess.CompletedProcess([], 0, stdout="[]", stderr="")
+            self.assertEqual(sources.public_posts("Threads", "AI"), (0, []))
+
+    def test_threads_search_rotates_both_languages_daily(self):
+        queries = set()
+        for i in range(6):
+            jobs = pipeline.source_jobs(CONFIG, DAY + timedelta(days=i), False)
+            terms = [q for name, _, q in jobs if name == "Threads"]
+            self.assertEqual(len(terms), 2)
+            self.assertRegex(terms[0], "[가-힣]")
+            self.assertNotRegex(terms[1], "[가-힣]")
+            queries.update(terms)
+        self.assertEqual(len(queries), 12)
+
+    def test_web_research_shares_the_existing_korean_slot(self):
+        ai = Mock(key="available")
+        stats = {name: dict(pipeline.source_stats(), errors=["unavailable"])
+                 for name in korean_feeds.UNIVERSITY_INDEXES}
+        for day in (DAY, DAY + timedelta(days=1)):
+            jobs = pipeline.discovery_jobs(CONFIG, ai, day, stats)
+            self.assertEqual(len(jobs), 3)
+            self.assertEqual(jobs[2][0], korea.OPENAI)
+            jobs[2][1]()
+        for name in stats:
+            self.assertTrue(any(name in call.args[0] for call in ai.discover.call_args_list))
+        stats["Threads"] = dict(pipeline.source_stats(), errors=["content_unavailable"])
+        jobs = pipeline.discovery_jobs(CONFIG, ai, DAY, stats)
+        self.assertEqual(len(jobs), 3)
+        self.assertIn("Threads", jobs[1][2])
+
+    def test_social_funnel_uses_unique_posts_across_domains_and_links(self):
+        progress = social_search.PostProgress()
+        one = {"url": "https://threads.net/@user/post/xyz", "social_page": True, "social_context": "AI 해커톤"}
+        duplicate = dict(one, url="https://www.threads.com/@user/post/xyz?share=1", social_links=["https://example.org"])
+        recap = dict(one, url="https://threads.net/@user/post/abc", social_context="AI 해커톤 수상자 발표")
+        selected = list(progress.select([one, duplicate, recap]))
+        self.assertEqual(len(selected), 1)
+        self.assertIn("social_links", selected[0])
+        for stage in ["checked", "linked", "detailed", "detailed", "dated", "verified", "new"]:
+            progress.mark(selected[0], stage)
+        counts = progress.counts()["Threads"]
+        self.assertEqual([counts[k] for k in ("found", "relevant", "detailed", "new")], [2, 1, 1, 1])
+        self.assertNotIn("xyz", json.dumps(counts))
+
+    def test_refresh_follows_direct_post_to_an_official_event(self):
+        post = "https://x.com/example/status/818"
+        url = "https://example.org/contest"
+        social = list(sources.social_records("X", [{"url": post, "text": "AI hackathon " + url}], ""))
+        self.assertEqual(len(social), 1)
+        jobs = [("X", lambda: (1, social), CONFIG["x_accounts"][0])]
+        with (TemporaryDirectory() as tmp, patch.object(pipeline, "source_jobs", return_value=jobs),
+              patch.object(pipeline, "discovery_jobs", return_value=[]), patch.object(pipeline, "today", return_value=DAY),
+              patch.object(pipeline, "OpenAI") as client, redirect_stdout(StringIO())):
+            ai = client.return_value
+            ai.key, ai.model, ai.extraction_requests = "test", "test", 1
+            ai.extract.return_value = ({"title": "AI Hackathon", "kind": "hackathon", "official_url": url,
+                                        "application_deadline": "2026-12-27"}, [])
+            root = Path(tmp) / "data"
+            pipeline.work(root, Path(tmp) / "site")
+            report = read(root / "report.json", {})
+            self.assertEqual(report["detail_checks"], 1)
+            self.assertEqual(report["social_posts"]["X"]["new"], 1)
+            self.assertEqual(load_catalogue(root)["events"][0]["discovery_url"], post)
+
+    def test_comparison_uses_disjoint_seven_day_windows(self):
+        report = {"date": DAY.isoformat(), "social_posts": social_search.PostProgress().counts(),
+                  "sources": {"X · SearXNG": {"found": 4, "new": 1}}}
+        with TemporaryDirectory() as tmp, patch.object(operations, "REPORT", Path(tmp) / "report.json"):
+            save(Path(tmp) / "reports" / "2026-12-07.json", {"sources": {"X · SearXNG": {"found": 1}}})
+            save(Path(tmp) / "reports" / "2026-12-06.json", {"sources": {"X · SearXNG": {"found": 7}}})
+            with redirect_stdout(StringIO()) as output:
+                operations.social_summary(report)
+        self.assertIn("2026-12-07 ~ 2026-12-13 | X | 2/7 | 5", output.getvalue())
+        self.assertIn("2026-11-30 ~ 2026-12-06 | X | 1/7 | 7", output.getvalue())
