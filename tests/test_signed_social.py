@@ -8,6 +8,7 @@ from contextlib import nullcontext, redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -35,6 +36,60 @@ def result(url=X):
 
 
 class SocialLoginTests(unittest.TestCase):
+    def test_blank_popup_never_triggers_upload_and_allows_retry(self):
+        browser = Mock()
+        context = browser.new_context.return_value
+        context.pages = [Mock(url="https://x.com/i/flow/login"), Mock(url="about:blank")]
+        with (patch.object(connect_social, "open_browser", return_value=browser),
+              patch.object(connect_social, "github") as gh,
+              patch("builtins.input", side_effect=["YES", ""]) as prompt,
+              redirect_stdout(io.StringIO()) as output):
+            self.assertFalse(connect_social.connect(None, "X"))
+            self.assertEqual(prompt.call_count, 2)
+            self.assertIn("빈 창", output.getvalue())
+            context.storage_state.assert_not_called()
+            gh.assert_not_called()
+
+    def test_popup_can_navigate_while_terminal_is_waiting(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("requires Playwright")
+        path = signed.shutil.which("google-chrome") or signed.shutil.which("chromium")
+        if not path:
+            self.skipTest("requires Chromium")
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=path)
+            try:
+                context = browser.new_context()
+                context.route("**/*", lambda route: route.fulfill(
+                    status=200, content_type="text/html", body="<title>Local test</title>"))
+                page = context.new_page()
+                page.goto("https://service.test/")
+                arrived = Event()
+                def check_destination(frame):
+                    if urlsplit(frame.url).hostname == "provider.test":
+                        arrived.set()
+
+                context.on("page", lambda popup: popup.on("framenavigated", check_destination))
+                page.evaluate("""() => {
+                    const popup = window.open('about:blank');
+                    setTimeout(() => popup.location = 'https://provider.test/?code=PRIVATE', 900);
+                }""")
+
+                def confirm(_prompt):
+                    return "YES" if arrived.wait(5) else ""
+
+                with (patch("builtins.input", side_effect=confirm),
+                      patch.object(connect_social, "BLANK_SECONDS", 0),
+                      redirect_stdout(io.StringIO()) as output):
+                    self.assertTrue(connect_social.confirm_login(context, "X", "TEST"))
+                self.assertEqual(output.getvalue().count("about:blank"), 1)
+                self.assertNotIn("PRIVATE", output.getvalue())
+                self.assertNotIn("provider.test", output.getvalue())
+            finally:
+                browser.close()
+
     def test_probe_process_writes_private_results_and_summary_removes_them(self):
         with TemporaryDirectory() as root:
             env = dict(os.environ, SOCIAL_RESULTS_DIR=root, CALENDAR_SESSION="")

@@ -14,6 +14,9 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import Future
+from threading import Thread
+from time import monotonic
 from urllib.parse import urlsplit
 
 REPO = "pakyeon/AI-COMPETITION"
@@ -21,6 +24,7 @@ SITES = {
     "X": ("https://x.com/i/flow/login", "x.com", "CALENDAR_X_STATE"),
     "Threads": ("https://www.threads.com/login", "threads.com", "CALENDAR_THREADS_STATE"),
 }
+BLANK_SECONDS = 10
 
 
 class SetupError(Exception):
@@ -44,6 +48,61 @@ def open_browser(playwright):
     raise SetupError("Chrome 또는 Edge를 설치하거나 playwright install chromium 을 실행하세요.")
 
 
+def read_confirmation(answer, prompt):
+    try:
+        answer.set_result(input(prompt).strip())
+    except (EOFError, OSError):
+        answer.set_result("")
+    except Exception as error:
+        answer.set_exception(error)
+
+
+def confirm_login(context, platform, secret):
+    """Keep Playwright processing tab changes while waiting for local consent."""
+    prompt = (f"{platform} 홈 화면을 확인한 뒤 {REPO}의 {secret}에 등록하려면 YES를 입력하세요. "
+              "Enter만 누르면 건너뜁니다. ")
+    blank_since = None
+    warned = False
+    while True:
+        # Only the main thread touches Playwright. Never log popup URLs, which
+        # may contain sign-in parameters, or interact with the provider page.
+        answer = Future()
+        Thread(target=read_confirmation, args=(answer, prompt), daemon=True).start()
+        while context.pages:
+            page = context.pages[0]
+            try:
+                page.wait_for_timeout(250)
+            except Exception:
+                if page.is_closed():
+                    continue
+                print("\n로그인 창을 확인할 수 없습니다. Enter를 눌러 건너뛰세요.", flush=True)
+                answer.result()
+                return False
+            blank = any(tab.url == "about:blank" for tab in context.pages)
+            if blank:
+                now = monotonic()
+                if blank_since is None:
+                    blank_since = now
+                if not warned and now - blank_since >= BLANK_SECONDS:
+                    print("\n로그인 창이 about:blank에 머물러 있습니다. 빈 창만 닫고 원래 창에서 다시 시도하세요.")
+                    print("반복되면 평소 브라우저에서 로그인을 확인하세요. 기존 계정의 다른 로그인 방법이 표시되면 이 창에서 시도할 수 있습니다.")
+                    print(prompt, end="", flush=True)
+                    warned = True
+            else:
+                blank_since, warned = None, False
+            if answer.done():
+                break
+        # Finish this prompt before starting another platform, even if the
+        # browser was closed while the terminal was waiting for input.
+        if not context.pages and not answer.done():
+            print("\n로그인 창이 닫혔습니다. Enter를 눌러 건너뛰세요.", flush=True)
+        if answer.result() != "YES" or not context.pages:
+            return False
+        if not any(tab.url == "about:blank" for tab in context.pages):
+            return True
+        print("빈 창이 있어 등록하지 않았습니다. 빈 창을 닫고 로그인을 마친 뒤 다시 확인하세요.")
+
+
 def connect(playwright, platform):
     url, domain, secret = SITES[platform]
     print(f"\n{platform} 전용 새 창이 열립니다. 기존 브라우저 프로필은 읽지 않습니다.")
@@ -53,8 +112,7 @@ def connect(playwright, platform):
         context = browser.new_context(accept_downloads=False)
         page = context.new_page()
         page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        answer = input(f"로그인 완료 후 {REPO}의 {secret}에 이 세션을 등록하려면 YES를 입력하세요. 그 외에는 건너뜁니다. ").strip()
-        if answer != "YES":
+        if not confirm_login(context, platform, secret):
             return False
         if not any(urlsplit(tab.url).hostname in {domain, "www." + domain}
                    and urlsplit(tab.url).scheme == "https" for tab in context.pages):
