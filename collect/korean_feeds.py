@@ -5,12 +5,10 @@ from datetime import date, timedelta
 from urllib.parse import urlencode, urljoin, urlsplit
 from xml.etree import ElementTree
 
-from . import korea, social_search, sources
-from .network import canonical, comparison_source, request
+from . import korea, sources
+from .network import canonical, excluded_source, request
 
 FEEDS = {
-    "서울대 ANCHOR": ("https://rise.snu.ac.kr/boards/notice", r"/boards/notice\?bbsidx=\d+&md=v"),
-    "계명대 창업지원단": ("https://kubic.kmu.ac.kr/kubic2025/35015/subview.do", r"/bbs/[^/]+/\d+/\d+/artclView\.do"),
     "세종사이버대 AI학과": ("https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do", r"/artificial-intelligence/community/data\.do\?articleNo=\d+&mode=view"),
     "상지대 일반공지": ("https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/list.do", r"/prog/bbsArticle/[^/]+/view\.do\?nttId=\w+"),
     "한전KPS 공고": ("https://www.kps.co.kr/web/communication/kpsnews/notice.do", r"/web/Board/\d+/detailView\.do\?menu=\d+"),
@@ -21,10 +19,6 @@ FEEDS = {
 NAME_DAKER = "DAKER 공지"
 NAME_LUMA = "Luma 서울"
 NAME_DIRECTORY = "HACK:ON 주최사 링크"
-UNIVERSITY_INDEXES = {
-    "서울대 ANCHOR": ("snu.ac.kr", "서울대학교 ANCHOR 사업단 AI 경진대회", r"ANCHOR|앵커|RISE"),
-    "계명대 창업지원단": ("kmu.ac.kr", "계명대학교 창업지원단 AI 경진대회", r"창업지원단|KUBIC"),
-}
 DIRECTORY = "https://hackon.kr/hackathons"
 BOARDS = {
     "서울대 공과대학": "https://eng.snu.ac.kr/communication/notice/notice",
@@ -50,7 +44,6 @@ def listing(name, day):
             if name == "상지대 일반공지" and (match := re.search(r"fn_search_detail\('(\w+)'\)", action)):
                 links.append((index.replace("/list.do", "/view.do") + "?nttId=" + match[1], label))
     seen = set()
-    has_board_links = False
     for link, label in links:
         if not link.startswith("https://") or urlsplit(link).hostname != urlsplit(index).hostname:
             continue
@@ -58,7 +51,6 @@ def listing(name, day):
         key = urlsplit(url).path + ("?" + urlsplit(url).query if urlsplit(url).query else "")
         if not re.fullmatch(path, key) or url in seen:
             continue
-        has_board_links = True
         if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
             continue
         if span := DATE_RANGE.search(label):
@@ -75,8 +67,6 @@ def listing(name, day):
         yield candidate
         if len(seen) >= 3:
             break
-    if name in UNIVERSITY_INDEXES and not has_board_links:
-        raise ValueError("university notice list unavailable")
 
 
 def board_url(name, day):
@@ -166,7 +156,7 @@ def directory_links(day):
         title, url = row.get("t", ""), row.get("url", "")
         if row.get("abroad") or row.get("state") or (row.get("until") or "")[:10] < day.isoformat():
             continue
-        if not (korea.EVENT.search(title) and korea.AI.search(title)) or not url.startswith("https://") or comparison_source(url):
+        if not (korea.EVENT.search(title) and korea.AI.search(title)) or not url.startswith("https://") or excluded_source(url):
             continue
         try:
             url = canonical(url)
@@ -178,74 +168,6 @@ def directory_links(day):
                    "listing_title": title, "korean_notice": True}
         if len(seen) >= 12:
             break
-
-
-def university_backup(name, day):
-    """Check campus notices and public indexes for links back to the same university."""
-    domain, query, department = UNIVERSITY_INDEXES[name]
-    board_host = urlsplit(FEEDS[name][0]).hostname
-    links = []
-    routes = []
-    if name == "서울대 ANCHOR":
-        try:
-            page = korea.public_page("https://www.snu.ac.kr/snunow/notice/genernal")
-            notices = [(u, label) for u, label in page.links if "bbsidx=" in u]
-            if notices:
-                links.extend(notices)
-                routes.append("서울대학교 일반공지")
-        except (OSError, ValueError):
-            pass
-    else:
-        try:
-            rows = [row for row in directory_rows() if urlsplit(row.get("url") or "").hostname == board_host]
-            if rows:
-                routes.append("HACK:ON 대학 공고 링크")
-                links.extend((row["url"], row.get("t", "")) for row in rows
-                             if not row.get("state") and (row.get("until") or "")[:10] >= day.isoformat())
-        except (OSError, ValueError):
-            pass
-    if social_search.available():
-        terms = ("AI 해커톤 참가 모집", "인공지능 공모전", "AI 창업 경진대회", "자율드론 챌린지")
-        university = query.split()[0]
-        for scope, phrase in ((domain, query), (domain, terms[day.toordinal() % len(terms)]), ("ac.kr", query)):
-            try:
-                result = social_search.search(f"site:{scope} {phrase}", language="ko-KR")
-                for row in result.get("results", [])[:30]:
-                    url = row.get("url") or ""
-                    host = urlsplit(url).hostname or ""
-                    label = sources.clean(row.get("title")) + " " + sources.clean(row.get("content"))
-                    if host == domain or host.endswith("." + domain) or (
-                        scope == "ac.kr" and host.endswith(".ac.kr") and university in label
-                        and re.search(department, label, re.I)
-                    ):
-                        links.append((url, label))
-                        if "SearXNG" not in routes:
-                            routes.append("SearXNG")
-            except (OSError, ValueError):
-                continue
-    if not routes:
-        raise ValueError("no alternative university listing available")
-    candidates = {}
-    for url, label in links:
-        parsed = urlsplit(url)
-        if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".ac.kr"):
-            continue
-        if not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)) and query.split()[0] not in label:
-            continue
-        if re.search(r"/(?:download|attachments?)(?:/|$)|\.(?:pdf|hwp|hwpx|docx?)$", parsed.path, re.I):
-            continue
-        if parsed.hostname != board_host and not re.search(department, label, re.I):
-            continue
-        if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
-            continue
-        try:
-            official = canonical(url)
-        except ValueError:
-            continue
-        if official == FEEDS[name][0] or parsed.path in {"", "/"} or (parsed.query and "?" not in official):
-            continue
-        candidates[official] = {"source": name, "url": official, "listing_title": label[:250], "korean_notice": True}
-    return " + ".join(routes), list(candidates.values())[:3]
 
 
 def daker_announcements(day):
@@ -296,7 +218,7 @@ def luma_seoul(day):
             event = row.get("item", {})
             title = event.get("name", "")
             url = event.get("url", "")
-            if event.get("@type") != "Event" or urlsplit(url).hostname != "luma.com" or comparison_source(url):
+            if event.get("@type") != "Event" or urlsplit(url).hostname != "luma.com" or excluded_source(url):
                 continue
             if not (korea.EVENT.search(title) and korea.AI.search(title)) or korea.RECAP.search(title):
                 continue

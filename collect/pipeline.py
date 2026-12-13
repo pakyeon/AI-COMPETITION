@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 from .catalogue import DOMESTIC_SOURCES, event_status, identifier, normalize, scale
-from .network import canonical, comparison_source
+from .network import canonical, excluded_source
 from .openai_client import OpenAI
 from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, retention_window
 from .storage import load_catalogue, read, save, save_refresh
@@ -182,12 +182,6 @@ def discovery_jobs(config, ai, day, stats):
             jobs.append((name, lambda query=query, kind=kind: ai.discover(query, kind=kind, day=day), query))
     for query in rotating(searches.get("korean_web", []), int(len(jobs) < limit), day):
         query = query.format(year=day.year, month=day.month)
-        unavailable = [name for name in korean_feeds.UNIVERSITY_INDEXES
-                       if stats.get(name, {}).get("errors") and not stats[name]["found"]]
-        if unavailable:
-            focus = rotating(unavailable, 1, day)[0]
-            query += (f". {focus} 공고도 포함해 다른 교내 학과, 정부 기관 및 주최 기관의 공식 공지를 교차 검색. "
-                      "일정이 명시된 개별 대회 원문 링크만 인용")
         jobs.append((korea.OPENAI, lambda query=query: ai.discover(query, korean=True, day=day), query))
     if missing and len(jobs) < limit:
         query = "AI hackathon registration or machine learning competition submission deadline"
@@ -278,7 +272,7 @@ def failure(exc):
 
 def recover_discovery(stats, candidates, config, day):
     """Keep direct errors visible and record the alternative that actually supplied coverage."""
-    for name in (*korean_feeds.UNIVERSITY_INDEXES, "DACON", "X", "Threads"):
+    for name in ("DACON", "X", "Threads"):
         summary = stats.get(name)
         if not summary:
             continue
@@ -288,12 +282,7 @@ def recover_discovery(stats, candidates, config, day):
         elif not summary["errors"] or summary["successful_jobs"]:
             continue
         try:
-            if name in korean_feeds.UNIVERSITY_INDEXES:
-                route, found = korean_feeds.university_backup(name, day)
-                summary["found"] += len(found)
-                candidates.extend(found)
-                summary["fallback"] = {"route": route, "found": len(found)}
-            elif name == "DACON" and social_search.available():
+            if name == "DACON" and social_search.available():
                 found = list(korea.indexed("site:dacon.io/competitions AI 경진대회 참가 접수", day))
                 links = [(row["url"], "") for row in found]
                 for item in korea.dacon_links(links, "https://dacon.io/competitions"):
@@ -408,7 +397,7 @@ def due_reviews(pending, resolved, events, day, stats):
         if date.fromisoformat(item["review_after"]) > day:
             continue
         url = canonical(item["url"])
-        if url in resolved or comparison_source(url) or (selected and not item.get("last_error")):
+        if url in resolved or excluded_source(url) or (selected and not item.get("last_error")):
             continue
         existing = next((event for event in events.values() if event["official_url"] == url), {})
         source = existing.get("source") or item.get("source") or "공고 재검증"
@@ -427,7 +416,7 @@ def work(state_dir, site_dir, smoke=False):
     else:
         # Import the old monolithic catalogue only on the first refresh.
         published = read(site_dir / "events.json", {"events": []})
-    review_state = read(state_dir / "review.json", [])
+    review_state = [item for item in read(state_dir / "review.json", []) if not excluded_source(item["url"])]
     previous_report = read(state_dir / "report.json", {})
     previous_failure_days = previous_report.get("failure_days", {})
     events = {event["id"]: event.copy() for event in published["events"]}
@@ -467,6 +456,7 @@ def work(state_dir, site_dir, smoke=False):
          "discovery_url": event.get("discovery_url")}
         for event in sorted(events.values(), key=lambda item: (item.get("last_verified", ""), item["id"]))
         if event["status"] not in {"ended", "cancelled"} and event["source"] in stats and in_window(event, window)
+        and not excluded_source(event["official_url"])
     ][:3]
     normalized_urls = set()
     checked = set()
@@ -484,7 +474,7 @@ def work(state_dir, site_dir, smoke=False):
         name = candidate["source"]
         try:
             url = canonical(candidate["url"])
-            if url in directories or comparison_source(url) or comparison_source(candidate.get("discovery_url") or ""):
+            if url in directories or excluded_source(url) or excluded_source(candidate.get("discovery_url") or ""):
                 continue
             context = candidate.get("discovery_url", "") if candidate.get("match_social_context") else ""
             link_key = (url, context)

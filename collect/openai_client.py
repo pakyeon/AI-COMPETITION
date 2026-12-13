@@ -8,7 +8,7 @@ from calendar import month_abbr, month_name
 from datetime import date, datetime
 
 from . import korea, korean_feeds
-from .network import Page, canonical, comparison_source, request
+from .network import RETIRED_BOARDS, Page, canonical, excluded_source, request
 from .schedule import SCHEDULE_FIELDS, retention_window
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
 from .sources import iso, social_hosts
@@ -204,6 +204,7 @@ class OpenAI:
                 " Include local organizers, university and public-sector announcements, and dedicated registration pages run by the host."
                 " Search for several different active events. Cite individual event pages with entry deadlines, including official Event-us or Luma registration pages where applicable."
                 " Omit recaps, closed registration pages, community event digests and meetup-only listings."
+                f" Exclude sources on {', '.join(RETIRED_BOARDS)}."
             )
         if platforms:
             tool["filters"] = {"allowed_domains": [domain for name in platforms for domain in PLATFORMS[name][0]]}
@@ -230,7 +231,7 @@ class OpenAI:
                     context = title if EVENT_HINT.search(title) else ""
                     yield {"source": "OpenAI 소셜 검색", "url": url, "social_page": True, "discovery_url": url,
                            "social_title": title[:250], "social_context": context[:600]}
-                elif not platforms and not social_hosts(url) and not comparison_source(url):
+                elif not platforms and not social_hosts(url) and not excluded_source(url):
                     yield {"source": "OpenAI 웹 검색", "url": url, "kind": kind}
 
     def extract(self, candidate, cache):
