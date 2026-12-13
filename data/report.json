@@ -8,10 +8,6 @@
       "count": 1,
       "date": "2026-12-13"
     },
-    "OpenAI 웹 검색 · 한국어": {
-      "count": 1,
-      "date": "2026-12-13"
-    },
     "Threads": {
       "count": 10,
       "date": "2026-12-13"
@@ -27,10 +23,6 @@
     "서울대 ANCHOR": {
       "count": 3,
       "date": "2026-12-13"
-    },
-    "한국어 검색 · SearXNG": {
-      "count": 1,
-      "date": "2026-12-13"
     }
   },
   "openai_enabled": true,
@@ -38,12 +30,59 @@
   "openai_model": "gpt-6-luna",
   "retention": {
     "end": "2027-06-13",
-    "excluded_candidates": 5,
+    "excluded_candidates": 4,
     "removed_events": 0,
     "start": "2026-06-13"
   },
-  "review_count": 0,
+  "review_count": 3,
   "searxng_enabled": true,
+  "social_posts": {
+    "Instagram": {
+      "checked": 0,
+      "dated": 0,
+      "detailed": 0,
+      "duplicate": 0,
+      "error": 0,
+      "found": 0,
+      "linked": 0,
+      "new": 0,
+      "no_link": 0,
+      "relevant": 0,
+      "unchecked": 0,
+      "unconfirmed": 0,
+      "verified": 0
+    },
+    "Threads": {
+      "checked": 0,
+      "dated": 0,
+      "detailed": 0,
+      "duplicate": 0,
+      "error": 0,
+      "found": 0,
+      "linked": 0,
+      "new": 0,
+      "no_link": 0,
+      "relevant": 0,
+      "unchecked": 0,
+      "unconfirmed": 0,
+      "verified": 0
+    },
+    "X": {
+      "checked": 0,
+      "dated": 0,
+      "detailed": 0,
+      "duplicate": 0,
+      "error": 0,
+      "found": 0,
+      "linked": 0,
+      "new": 0,
+      "no_link": 0,
+      "relevant": 0,
+      "unchecked": 0,
+      "unconfirmed": 0,
+      "verified": 0
+    }
+  },
   "sources": {
     "AI Factory": {
       "changed": 0,
@@ -60,8 +99,8 @@
     "AIcrowd": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 17,
+      "detail_checks": 0,
+      "detail_deferred": 18,
       "detail_no_event": 0,
       "errors": [],
       "found": 18,
@@ -95,16 +134,16 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "DAKER 공지": {
       "changed": 0,
@@ -119,16 +158,16 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 20,
+      "changed": 23,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 62,
+      "found": 61,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 59
+      "verified": 58
     },
     "DrivenData": {
       "changed": 0,
@@ -167,16 +206,16 @@
       "verified": 1
     },
     "HACK:ON 주최사 링크": {
-      "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 3,
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 2,
       "detail_no_event": 0,
       "errors": [],
       "found": 4,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Instagram · SearXNG": {
       "changed": 0,
@@ -185,18 +224,18 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 8,
+      "found": 0,
       "new": 0,
       "queries": {
         "\"AI hackathon\" registration": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
         "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
@@ -204,17 +243,29 @@
       "successful_jobs": 2,
       "verified": 0
     },
-    "K-water 공고": {
+    "K-Startup": {
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "K-water 공고": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "Luma 서울": {
       "changed": 0,
@@ -253,40 +304,38 @@
       "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "changed": 3,
+      "changed": 1,
       "date_review": 1,
-      "detail_checks": 5,
-      "detail_deferred": 3,
-      "detail_no_event": 1,
+      "detail_checks": 3,
+      "detail_deferred": 2,
+      "detail_no_event": 0,
       "errors": [
         "URLError (SSLCertVerificationError)"
       ],
-      "found": 5,
+      "found": 4,
       "new": 0,
       "queries": {
         "data science datathon registrations open final solution submission deadlines": {
           "error": null,
-          "found": 5,
+          "found": 4,
           "new": 0,
           "verified": 0
         }
       },
       "successful_jobs": 1,
-      "verified": 3
+      "verified": 1
     },
     "OpenAI 웹 검색 · 한국어": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
       "detail_checks": 1,
       "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [
-        "ValueError (event page has too little readable text)"
-      ],
+      "errors": [],
       "found": 1,
       "new": 0,
       "queries": {
-        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
+        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함. 계명대 창업지원단 공고도 포함해 다른 교내 학과, 정부 기관 및 주최 기관의 공식 공지를 교차 검색. 일정이 명시된 개별 대회 원문 링크만 인용": {
           "error": null,
           "found": 1,
           "new": 0,
@@ -294,7 +343,7 @@
         }
       },
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "OpenAI 웹 검색 · 해커톤": {
       "changed": 0,
@@ -306,7 +355,7 @@
       "found": 2,
       "new": 0,
       "queries": {
-        "generative AI LLM agentic AI hackathon apply registration open": {
+        "generative AI LLM agentic AI hackathon apply registration open. Include events announced on X, Threads where possible. Follow leads to the organizer and cite the official event page only.": {
           "error": null,
           "found": 2,
           "new": 0,
@@ -323,24 +372,20 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
-        "ValueError (Threads public search returned no available posts)",
-        "ValueError (Threads public search returned no available posts)"
+        "content_unavailable",
+        "content_unavailable"
       ],
-      "fallback": {
-        "found": 3,
-        "route": "Threads · SearXNG"
-      },
       "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
-          "error": "ValueError (Threads public search returned no available posts)",
+        "machine learning competition deadline": {
+          "error": "content_unavailable",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
-          "error": "ValueError (Threads public search returned no available posts)",
+        "인공지능 공모전": {
+          "error": "content_unavailable",
           "found": 0,
           "new": 0,
           "verified": 0
@@ -356,23 +401,23 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 3,
+      "found": 0,
       "new": 0,
       "queries": {
-        "\"machine learning competition\"": {
+        "machine learning competition deadline": {
           "error": null,
-          "found": 3,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
-        "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
+        "인공지능 공모전": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         }
       },
-      "successful_jobs": 2,
+      "successful_jobs": 3,
       "verified": 0
     },
     "Unstop": {
@@ -394,14 +439,24 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
-        "ValueError (X public timeline rate-limited)"
+        "rate_limited"
       ],
-      "fallback": {
-        "found": 4,
-        "route": "X · SearXNG"
-      },
       "found": 0,
+      "limit_streak": 1,
       "new": 0,
+      "next_account": 2,
+      "queries": {
+        "kaggle": {
+          "error": "rate_limited",
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "retry_on": "2026-12-14",
+      "skipped": [
+        "MLHacks"
+      ],
       "successful_jobs": 0,
       "verified": 0
     },
@@ -412,7 +467,7 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 4,
+      "found": 0,
       "new": 0,
       "queries": {
         "\"machine learning\" shared task submission deadline": {
@@ -423,12 +478,12 @@
         },
         "生成AI ハッカソン 参加募集 機械学習 コンペ 締切": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
       },
-      "successful_jobs": 2,
+      "successful_jobs": 3,
       "verified": 0
     },
     "Zindi": {
@@ -473,19 +528,19 @@
       "successful_jobs": 0,
       "verified": 0
     },
-    "공고 재검증": {
+    "국토안전관리원 공모": {
       "changed": 0,
-      "date_review": 2,
-      "detail_checks": 2,
+      "date_review": 0,
+      "detail_checks": 0,
       "detail_deferred": 0,
-      "detail_no_event": 2,
+      "detail_no_event": 0,
       "errors": [],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0,
+      "successful_jobs": 1,
       "verified": 0
     },
-    "국토안전관리원 공모": {
+    "기업마당": {
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
@@ -527,11 +582,11 @@
       "successful_jobs": 0,
       "verified": 0
     },
-    "세종사이버대 AI학과": {
+    "서울대 공과대학": {
       "changed": 0,
-      "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
@@ -539,21 +594,43 @@
       "successful_jobs": 1,
       "verified": 0
     },
+    "서울대 창업지원단": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "세종사이버대 AI학과": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 3,
-      "detail_deferred": 8,
-      "detail_no_event": 1,
-      "errors": [
-        "ValueError (event page has too little readable text)"
-      ],
-      "found": 12,
+      "date_review": 0,
+      "detail_checks": 2,
+      "detail_deferred": 2,
+      "detail_no_event": 2,
+      "errors": [],
+      "found": 4,
       "new": 0,
       "queries": {
         "AI 해커톤 참가 신청 국내": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         },
@@ -565,7 +642,7 @@
         },
         "인공지능 경진대회 참가자 모집 공고": {
           "error": null,
-          "found": 4,
+          "found": 0,
           "new": 0,
           "verified": 0
         }
@@ -574,17 +651,17 @@
       "verified": 0
     },
     "한전KPS 공고": {
-      "changed": 0,
+      "changed": 1,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     }
   },
-  "verified_today": 81
+  "verified_today": 84
 }

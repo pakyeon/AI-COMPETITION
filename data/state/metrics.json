@@ -4,7 +4,7 @@
     "status": "upcoming"
   },
   "devpost-30463": {
-    "participants": 675,
+    "participants": 676,
     "status": "upcoming"
   },
   "devpost-30608": {
@@ -16,19 +16,19 @@
     "status": "upcoming"
   },
   "devpost-30740": {
-    "participants": 1178,
+    "participants": 1179,
     "status": "open"
   },
   "devpost-30764": {
-    "participants": 528,
+    "participants": 529,
     "status": "open"
   },
   "devpost-30789": {
-    "participants": 2271,
+    "participants": 2274,
     "status": "open"
   },
   "devpost-31083": {
-    "participants": 4843,
+    "participants": 4850,
     "status": "open"
   },
   "devpost-31134": {
@@ -60,11 +60,11 @@
     "status": "open"
   },
   "devpost-31571": {
-    "participants": 3142,
+    "participants": 3144,
     "status": "open"
   },
   "devpost-31572": {
-    "participants": 10019,
+    "participants": 10035,
     "status": "open"
   },
   "devpost-31612": {
@@ -72,7 +72,7 @@
     "status": "upcoming"
   },
   "devpost-31641": {
-    "participants": 41,
+    "participants": 42,
     "status": "open"
   },
   "devpost-31642": {
@@ -92,7 +92,7 @@
     "status": "upcoming"
   },
   "devpost-31787": {
-    "participants": 1443,
+    "participants": 1445,
     "status": "open"
   },
   "devpost-31827": {
@@ -100,15 +100,15 @@
     "status": "upcoming"
   },
   "devpost-31882": {
-    "participants": 57,
+    "participants": 58,
     "status": "upcoming"
   },
   "devpost-31886": {
-    "participants": 1066,
+    "participants": 1067,
     "status": "open"
   },
   "devpost-31893": {
-    "participants": 3644,
+    "participants": 3652,
     "status": "open"
   },
   "devpost-31907": {
@@ -124,7 +124,7 @@
     "status": "open"
   },
   "devpost-31972": {
-    "participants": 1384,
+    "participants": 1385,
     "status": "open"
   },
   "devpost-31973": {
@@ -152,7 +152,7 @@
     "status": "ended"
   },
   "devpost-32026": {
-    "participants": 5594,
+    "participants": 5602,
     "status": "open"
   },
   "devpost-32027": {
@@ -188,7 +188,7 @@
     "status": "ended"
   },
   "devpost-32093": {
-    "participants": 349,
+    "participants": 350,
     "status": "open"
   },
   "devpost-32102": {
@@ -204,7 +204,7 @@
     "status": "upcoming"
   },
   "devpost-32161": {
-    "participants": 188,
+    "participants": 189,
     "status": "open"
   },
   "devpost-32213": {
@@ -216,15 +216,15 @@
     "status": "ended"
   },
   "devpost-32228": {
-    "participants": 189,
+    "participants": 190,
     "status": "open"
   },
   "devpost-32230": {
-    "participants": 339,
+    "participants": 341,
     "status": "open"
   },
   "devpost-32231": {
-    "participants": 804,
+    "participants": 805,
     "status": "open"
   },
   "devpost-32246": {
@@ -240,7 +240,7 @@
     "status": "upcoming"
   },
   "devpost-32272": {
-    "participants": 81,
+    "participants": 83,
     "status": "open"
   },
   "devpost-32274": {
@@ -248,7 +248,7 @@
     "status": "open"
   },
   "devpost-32284": {
-    "participants": 90,
+    "participants": 91,
     "status": "upcoming"
   },
   "devpost-32289": {
@@ -284,7 +284,7 @@
     "status": "ended"
   },
   "devpost-32319": {
-    "participants": 553,
+    "participants": 560,
     "status": "upcoming"
   },
   "devpost-32320": {
@@ -300,7 +300,7 @@
     "status": "open"
   },
   "devpost-32348": {
-    "participants": 14,
+    "participants": 15,
     "status": "upcoming"
   },
   "devpost-32350": {
@@ -348,7 +348,7 @@
     "status": "open"
   },
   "event-1d3740b48f9df513": {
-    "participants": 590,
+    "participants": 592,
     "status": "open"
   },
   "event-1f4d74692571bfec": {
@@ -372,7 +372,7 @@
     "status": "upcoming"
   },
   "event-378694fca70372ea": {
-    "participants": 1020,
+    "participants": 1021,
     "status": "open"
   },
   "event-38751bfb46eea645": {
@@ -383,7 +383,7 @@
     "status": "open"
   },
   "event-443ba54b397d71c0": {
-    "participants": 348,
+    "participants": 373,
     "status": "open"
   },
   "event-4552fd4a1b269e89": {
@@ -408,7 +408,7 @@
     "status": "open"
   },
   "event-65237aec5263e653": {
-    "participants": 1314,
+    "participants": 1315,
     "status": "open"
   },
   "event-6875ff7d7fbe0e2d": {
@@ -443,7 +443,7 @@
     "status": "open"
   },
   "event-8751eb0e4269020c": {
-    "participants": 179,
+    "participants": 180,
     "status": "open"
   },
   "event-8d09bafeb62ed4f6": {
@@ -538,7 +538,7 @@
   },
   "event-e114577e1bc290cb": {
     "participants": null,
-    "status": "ended"
+    "status": "scheduled"
   },
   "event-e5db1eda0d88b0d6": {
     "participants": 12,
@@ -562,7 +562,7 @@
   },
   "event-ff68261dbb888b7f": {
     "participants": null,
-    "status": "open"
+    "status": "upcoming"
   },
   "mlh-01a1aa56-19c8-5939-c395-f3a555b4636b": {
     "status": "scheduled"

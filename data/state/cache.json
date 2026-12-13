@@ -318,7 +318,7 @@
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "64ccfc5ceea38c7f37ee23b46f970a70e5b55bd06eacab81a214aac8d23e1ebe",
+    "digest": "0cf78deed12332845deb4777f286bf5ea0092dcbd51905ce7be2a79f7619f6b0",
     "event": {
       "application_deadline": "2027-01-10",
       "application_start": "2026-11-16",
@@ -329,12 +329,12 @@
       "event_start": "2027-01-18",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "Online; offline final presentation and awards ceremony, venue to be announced",
+      "location": "온라인; 최종 발표 및 시상식 오프라인(장소 추후 공지)",
       "mode": "hybrid",
       "official_url": "https://bdai.co.kr/lectures/contest/18",
       "organizer": "Superb AI × BDAI",
-      "participants": 590,
-      "prize": "₩1,000,000",
+      "participants": 592,
+      "prize": "100만원",
       "status": "open",
       "submission_deadline": "2027-02-14",
       "submission_start": null,
@@ -380,27 +380,32 @@
     "unverified": []
   },
   "https://challenge.vibe-x.app/": {
-    "digest": "830203d97282f8c715755b3c8233943e2e87da31824ddded965f94ff60c1f86b",
+    "digest": "44f40d09b975030903d490614e82b84e7effbf3707468b3d218a66a9e8b806c1",
     "event": {
       "application_deadline": "2026-12-20",
       "application_start": "2026-12-01",
       "country": "KR",
-      "eligibility": "Anyone may participate regardless of age, occupation, or development experience; individual participation, one account per person.",
-      "eligible_regions": "",
-      "event_end": "2027-03-12",
-      "event_start": "2026-12-01",
+      "eligibility": "Anyone may participate, regardless of age, occupation, or development experience; individual participation, one account per person. Finalists must attend in person.",
+      "eligible_regions": "Worldwide; anyone may participate",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
-      "korea_eligible": null,
+      "korea_eligible": true,
       "location": "매일경제 대강당",
       "mode": "hybrid",
       "official_url": "https://challenge.vibe-x.app/",
       "organizer": "매일경제 · 고투엑스",
       "participants": 1000,
-      "prize": "총 시상금 1,700만원 (1위 1,000만원, 2위 500만원, 3위 200만원)",
-      "status": "upcoming",
+      "prize": "총 시상금 1,700만원: 1위 1,000만원, 2위 500만원, 3위 200만원; 단계별 제작 크레딧 제공",
+      "status": "open",
       "submission_deadline": "2027-02-05",
+      "submission_start": "2027-01-04",
       "title": "매경 AladdinX AI 창업경진대회"
-    }
+    },
+    "unverified": [
+      "event_start",
+      "event_end"
+    ]
   },
   "https://clas-semeval2027.github.io/clas.semeval2027/dates": {
     "digest": "ba88f0b5c9866765958f0c998f16985347a728881900ce8a98dc93cb2c142f45",
@@ -428,7 +433,7 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
-    "digest": "13fe5606ec23efb323253c6d0102fcc5ad2db363f9b7e97d0d629ec411eef9e2",
+    "digest": "ef16d7725a73417ec77df6dd0f808c1cfdfe0dec8ff54e70ff121981fee8a5fa",
     "event": {
       "application_deadline": "2026-12-11",
       "application_start": "2026-10-06",
@@ -436,7 +441,7 @@
       "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
       "eligible_regions": "",
       "event_end": null,
-      "event_start": null,
+      "event_start": "2026-12-22",
       "kind": "competition",
       "korea_eligible": null,
       "location": "",
@@ -446,11 +451,13 @@
       "participants": null,
       "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
       "status": "open",
-      "submission_deadline": "2026-12-11",
+      "submission_deadline": null,
       "submission_start": null,
       "title": "일상의 편리를 위한 AI서비스개발 공모전"
     },
-    "unverified": []
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -521,6 +528,13 @@
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
   },
+  "https://dacon.io/competitions/official/236690/overview/description": {
+    "cached_on": "2026-12-13",
+    "closed": true,
+    "digest": "7fe76ca3265a851d6c3d17da24497c6f62454798ca0993fb9330cb8195829ae0",
+    "event": null,
+    "unverified": []
+  },
   "https://dacon.io/competitions/official/236693/overview/description": {
     "cached_on": "2026-12-13",
     "closed": true,
@@ -529,23 +543,23 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "5587e4dece205a290b0794d7dbc9d4c11064c96a76f79d69adde4e77d079ea72",
+    "digest": "44fabb06758a1d3a9ef044b58cca31b37fc12d49306e4dbc9fad08f72eccd137",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "서비스 기획과 사용자 경험 개선에 관심 있는 사람 등; 참가 자격은 ‘데이커라면 누구나’로 안내됨. 1인 팀 참가.",
+      "eligibility": "서비스 기획 및 사용자 경험 개선, AI·바이브코딩 활용에 관심 있는 사람. 개인 참가만 가능. 채용 연계 혜택에 관심 있는 경우 채용 결격사유가 없어야 함.",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "오프라인 최종 발표·시연 장소 미공개",
+      "location": "온라인 진행, 최종 발표·시연 오프라인 (장소 미공개)",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘(DACON)",
-      "participants": 348,
-      "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
+      "organizer": "데이콘 (DACON)",
+      "participants": 373,
+      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
       "status": "open",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
@@ -688,6 +702,33 @@
     "event": null,
     "unverified": []
   },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
+    "digest": "7e2d04287dc7338f79df953b2c389b07086c852ded19b301b67713e6291e76ef",
+    "event": {
+      "application_deadline": "2026-11-11",
+      "application_start": "2026-10-27",
+      "country": "KR",
+      "eligibility": "전국 대학생",
+      "eligible_regions": "전국",
+      "event_end": null,
+      "event_start": "2026-11-19",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "한림대학교 레크레이션 센터 3층 체육관",
+      "mode": "onsite",
+      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v",
+      "organizer": "한림대학교 창업지원본부",
+      "participants": 100,
+      "prize": "총 상금 15,000,000원",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
+    },
+    "unverified": [
+      "event_end"
+    ]
+  },
   "https://envisionbox.org/gesture_challenge_2026.html": {
     "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
     "event": {
@@ -774,13 +815,13 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "64cc74c4fe30a7226f4ecf6a0b1c934cbd9bf92e85bf1399dd26de672c25a4b8",
+    "digest": "3f5a6bc9b653b59389f7e8f827c048f451eeac775c715a43e53e4df449bd27a8",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
       "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
-      "eligible_regions": "대한민국",
+      "eligible_regions": "대한민국 국민 누구나",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -1023,12 +1064,13 @@
     "unverified": []
   },
   "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks": {
-    "digest": "d0d0fded9bc6adfad1a4ebd8fd8526d84c63e111be99ff4debe2b06d7d1ae9b4",
+    "digest": "fa461339f77d911495ad8186759e165d59b657448f659e69ac7b6660ecc050ba",
     "event": {
-      "application_deadline": "2026-12-25",
+      "application_deadline": null,
+      "application_start": "2026-11-05",
       "country": "MO",
-      "eligibility": "",
-      "eligible_regions": "",
+      "eligibility": "Teams and individual participants are invited; no regional restrictions stated.",
+      "eligible_regions": "Not specified",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -1036,12 +1078,13 @@
       "location": "Macao, China",
       "mode": "unknown",
       "official_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
-      "organizer": "AIGCTrustDetect workshop organizers",
+      "organizer": "AIGCTrustDetect@COLING 2027 organizers",
       "participants": null,
-      "prize": "First Place Awards for top-ranked teams in each of three shared tasks; possible Second and Third Place Awards",
-      "status": "upcoming",
-      "submission_deadline": null,
-      "title": "AIGCTrustDetect@COLING 2027 Shared Tasks"
+      "prize": "First Place Awards for top-ranked teams in each task; second- and third-place awards may also be presented, depending on participation.",
+      "status": "open",
+      "submission_deadline": "2026-12-25",
+      "submission_start": null,
+      "title": "AIGCTrustDetect@COLING 2027 Shared Tasks (Tasks 1 and 2)"
     },
     "unverified": [
       "application_deadline",
@@ -1398,23 +1441,23 @@
     }
   },
   "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
-    "digest": "586b97de0c3b23b9015c1b3c7c6414688bb49cdead18ad7631eb25bafe0a6d6f",
+    "digest": "8545433a48fb429e9214ef561c5369faf16eb69cdfeb636f5e42128028fd0b41",
     "event": {
       "application_deadline": "2026-12-06",
       "application_start": "2026-11-23",
       "country": "",
-      "eligibility": "대국민 개인 또는 팀(중소기업, 협력사, 한전KPS 임직원 포함)",
-      "eligible_regions": "",
+      "eligibility": "대국민 개인 또는 팀 (중소기업, 협력사, 한전KPS 임직원 포함)",
+      "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
-      "korea_eligible": null,
+      "korea_eligible": true,
       "location": "",
       "mode": "online",
       "official_url": "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467",
       "organizer": "한전KPS",
       "participants": null,
-      "prize": "총 300만원: 최우수상 100만원(1팀), 우수상 50만원(2팀), 장려상 20만원(5팀). 한전KPS 임직원은 내부 규정 적용.",
+      "prize": "총 300만원: 최우수상 100만원 1팀, 우수상 50만원 2팀, 장려상 20만원 5팀",
       "status": "ended",
       "submission_deadline": null,
       "submission_start": null,
@@ -1537,6 +1580,31 @@
       "submission_deadline": null,
       "title": "강원 AI 활용 창업아이디어 경진대회"
     }
+  },
+  "https://www.sejong.ac.kr/kor/intro/notice1.do?articleNo=897498&mode=view": {
+    "digest": "9547fc15d7ea624134a07a2ca0e26bdcb5c79e94e840acc9af8933179e4161f6",
+    "event": {
+      "application_deadline": "2026-12-17",
+      "application_start": null,
+      "country": "KR",
+      "eligibility": "학부생 팀 대상. TRACK 1은 학부 2학년(학부 4학기 이하 등록) 이하, TRACK 2는 학년 제한 없이 학부생으로만 구성된 팀.",
+      "eligible_regions": "",
+      "event_end": "2027-02-04",
+      "event_start": "2026-12-22",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "세종대학교, 서울",
+      "mode": "unknown",
+      "official_url": "https://www.sejong.ac.kr/kor/intro/notice1.do?articleNo=897498&mode=view",
+      "organizer": "세종대학교 사물인터넷 혁신융합대학사업단",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "제3회 IoT & AI Open Platform Challenge(동계 개발자 챌린지)"
+    },
+    "unverified": []
   },
   "https://www.slaio.org/kaggle": {
     "digest": "0554ce61256f332a9a2f8fe5305672da9f9f72afc3364b5aecb97b79828e62ad",
