@@ -36,6 +36,7 @@ NOTICE_RANGE = re.compile(
 )
 INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
 DACON_PATH = re.compile(r"^/((?:competitions/(?:official|open)|competition)/\d+)(?:/|$)")
+DACON_CLOSED = re.compile(r"^\s*(?:마감|종료|연습)\s*$", re.M)
 DACON_HOSTS = {"dacon.io", "www.dacon.io", "app.dacon.io", "newapi.dacon.io",
                "r2-library.dacon.co.kr", "dacon.s3.ap-northeast-2.amazonaws.com"}
 
@@ -186,8 +187,19 @@ def dacon_links(links, index):
         yield {
             "source": "DACON", "url": f"https://dacon.io/{match[1]}/overview", "kind": "competition",
             "discovery_url": index, "listing_title": label.splitlines()[0] if label else "",
-            "closed": bool(re.search(r"^\s*(?:마감|종료|연습)\s*$", label, re.M)),
+            "closed": bool(DACON_CLOSED.search(label)),
         }
+
+
+def closed_detail(url, text):
+    """Indexed links can point straight to a finished DACON contest."""
+    parsed = urlsplit(url)
+    if parsed.hostname not in {"dacon.io", "www.dacon.io"} or not DACON_PATH.match(parsed.path):
+        return False
+    # Only the status above the navigation bar is authoritative. The schedule
+    # below it includes closed stages even when submissions are still open.
+    header, nav, _ = text.partition("대회안내")
+    return bool(nav and DACON_CLOSED.search(header))
 
 
 def rendered_detail(url):

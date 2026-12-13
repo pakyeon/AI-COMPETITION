@@ -23,6 +23,8 @@ def summary():
         return
     print(f"## AI 대회 달력 · {report['date']} (KST)")
     print(f"\n확인한 대회 {report['verified_today']}건 · 전체 {report['confirmed']}건 · 검토 {report['review_count']}건")
+    if report.get("awaiting_schedule"):
+        print(f"\n주최 측 일정 발표 대기 {report['awaiting_schedule']}건 · 주간 자동 재확인")
     if retention := report.get("retention"):
         print(f"\n보관 범위 {retention['start']} ~ {retention['end']} · "
               f"범위 밖 후보 {retention['excluded_candidates']}건 · 기존 목록에서 정리 {retention['removed_events']}건")
@@ -45,18 +47,34 @@ def gh(*args):
     return subprocess.run(["gh", *args], text=True, capture_output=True, check=True).stdout
 
 
+def issue_link(url):
+    return url.replace("<", "%3C").replace(">", "%3E").replace("\n", "").replace("\r", "")
+
+
+def error_description(error):
+    return {
+        "gaierror": "도메인 주소를 찾을 수 없음",
+        "URLError (gaierror)": "도메인 주소를 찾을 수 없음",
+        "URLError (SSLCertVerificationError)": "서버 인증서 검증 실패",
+        "ValueError (X public timeline rate-limited)": "공개 타임라인 요청 제한",
+        "ValueError (Threads public search returned no available posts)": "공개 검색에서 게시물을 조회할 수 없음",
+    }.get(error, error)
+
+
 def issue():
     report = read(REPORT, {})
     if not report:
         return
-    review = read(REVIEW, [])
+    queue = read(REVIEW, [])
+    review = [item for item in queue if not item.get("awaiting_schedule") or item.get("last_error")]
+    waiting = [item for item in queue if item.get("awaiting_schedule") and not item.get("last_error")]
     repeated = []
     recovered = []
     for name, failure in report.get("failure_days", {}).items():
         if failure["count"] < 3:
             continue
         row = report["sources"][name]
-        detail = f"- {name} · {failure['count']}일 · " + ", ".join(dict.fromkeys(row["errors"]))
+        detail = f"- {name} · {failure['count']}일 · " + ", ".join(dict.fromkeys(map(error_description, row["errors"])))
         backup = row.get("fallback")
         if backup:
             detail += f" · {backup['route']} 후보 {backup['found']}건"
@@ -64,11 +82,12 @@ def issue():
             recovered.append(detail)
         else:
             repeated.append(detail)
-    body = [f"최근 확인일 {report['date']} (KST)", ""]
+    body = [f"최근 확인일 {report['date']} (KST)", "",
+            f"수동 검토 {len(review)}건 · 일정 발표 대기 {len(waiting)}건", ""]
     if review:
         body.extend(["### 공고 검토", ""])
         for row in review[:30]:
-            url = row["url"].replace("<", "%3C").replace(">", "%3E").replace("\n", "").replace("\r", "")
+            url = issue_link(row["url"])
             reason = f" · {row['last_error']}" if row.get("last_error") else ""
             fields = ", ".join(row.get("fields", []))
             if fields:
@@ -81,6 +100,11 @@ def issue():
         body.extend(["### 3일 이상 일부 요청이 실패한 출처", *repeated, ""])
     if recovered:
         body.extend(["### 직접 조회 실패 후 대체 경로에서 공고 후보를 찾은 출처", *recovered, ""])
+    if waiting:
+        body.extend(["### 주최 측 일정 발표 대기", ""])
+        for row in waiting[:10]:
+            body.append(f"- 다음 자동 확인일 {row['review_after']} <{issue_link(row['url'])}>")
+        body.append("")
     repo = os.environ["GITHUB_REPOSITORY"]
     issues = json.loads(gh("issue", "list", "--repo", repo, "--state", "open", "--search", f'"{TITLE}" in:title', "--json", "number,title,author"))
     previous = next((str(item["number"]) for item in issues if item["title"] == TITLE and item["author"].get("is_bot")), None)

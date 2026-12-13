@@ -9,6 +9,12 @@ from collect.pipeline import discovery_jobs, event_status, normalize
 
 
 class KoreanSourcesTests(unittest.TestCase):
+    def test_closed_dacon_header_is_distinct_from_closed_stage(self):
+        url = "https://dacon.io/competitions/official/123/overview/description"
+        self.assertTrue(korea.closed_detail(url, "AI 경진대회\n마감\n대회안내\n일정"))
+        self.assertFalse(korea.closed_detail(url, "AI 경진대회\n진행중\n대회안내\n예선\n마감\n본선"))
+        self.assertFalse(korea.closed_detail("https://example.org/", "마감\n대회안내"))
+
     def test_dacon_competition_links_and_separate_deadlines(self):
         index = "https://dacon.io/competitions"
         links = [(index + "/official/10/overview", "AI 경진대회\n진행중"),

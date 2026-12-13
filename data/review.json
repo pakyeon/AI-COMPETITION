@@ -1,37 +1,11 @@
 [
   {
+    "awaiting_schedule": true,
     "fields": [
       "schedule"
     ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "review_after": "2027-01-12",
-    "source": "공고 재검증",
-    "url": "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx"
-  },
-  {
-    "fields": [
-      "schedule"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "review_after": "2027-01-12",
-    "source": "공고 재검증",
-    "url": "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon"
-  },
-  {
-    "fields": [
-      "event_start"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "review_after": "2027-01-12",
-    "source": "한국어 검색 · SearXNG",
-    "url": "https://dacon.io/competitions/official/236693/overview/description"
-  },
-  {
-    "fields": [
-      "schedule"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "review_after": "2027-01-12",
+    "message": "주최 측이 제출 마감일을 확정하면 일정을 다시 확인합니다.",
+    "review_after": "2026-12-20",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://sigturk.github.io/workshops/2027/shared-task"
   }

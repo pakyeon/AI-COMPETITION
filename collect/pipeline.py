@@ -20,6 +20,7 @@ from . import korea, korean_feeds, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 RECHECK_INTERVAL = timedelta(days=30)
+PUBLICATION_CHECK = timedelta(days=7)
 
 
 def today():
@@ -268,6 +269,9 @@ def prioritize_details(discovered, events, day):
     korean_searches = {korea.INDEX, korea.OPENAI}
     global_competitions = "OpenAI 웹 검색 · 경진대회"
     reserve = {korea.INDEX: 2, korea.OPENAI: 2, global_competitions: 2}
+    # Follow one result from each public social index before the detail
+    # budget fills up with ordinary listing pages.
+    reserve.update({social_search.indexed_name(platform): 1 for platform in social_search.PLATFORMS})
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
     invalid = []
@@ -419,7 +423,11 @@ def work(state_dir, site_dir, smoke=False):
                 platform = social_search.platform_for(url)
                 if ai.key and consumed < limit and social_checks.get(platform, 0) < 2:
                     social_checks[platform] = social_checks.get(platform, 0) + 1
+                    stats[name]["posts_checked"] = stats[name].get("posts_checked", 0) + 1
                     discovered_links = list(social_search.official_links(candidate))
+                    if platform and name == social_search.indexed_name(platform):
+                        queue.extend(discovered_links[1:])
+                        discovered_links = discovered_links[:1]
                     # Later extraction uses the exact linked official page.
                     queue.extendleft(reversed(discovered_links))
                 continue
@@ -437,11 +445,20 @@ def work(state_dir, site_dir, smoke=False):
                     review_dates[url] = (day + timedelta(days=1)).isoformat()
                 if url in official_texts:
                     candidate = {**candidate, "official_text": official_texts[url]}
+                waiting = pending.get(url, {}).get("awaiting_schedule")
+                if waiting:
+                    candidate = {**candidate, "awaiting_schedule": True}
                 previous_result = cache.get(url)
                 event, unverified = ai.extract(candidate, cache)
                 if candidate.get("recheck"):
                     review_dates[url] = next_review
                     pending[url].pop("last_error", None)
+                if waiting and previous_result is not None and previous_result is cache.get(url) and not event:
+                    # A reviewer confirmed the organizer has not published exact
+                    # dates. Revisit the page without re-buying the same extraction.
+                    if candidate.get("recheck"):
+                        review_dates[url] = (day + PUBLICATION_CHECK).isoformat()
+                    continue
                 unverified = unresolved_fields(url, event, unverified, overrides)
                 if unverified:
                     stats[name]["date_review"] += 1
@@ -450,7 +467,7 @@ def work(state_dir, site_dir, smoke=False):
                     stats[name]["detail_no_event"] += 1
                     # A fresh, definitive ineligible result supersedes a
                     # previous lead. Network failures and partial dates do not.
-                    if (candidate.get("recheck") and not unverified and url in cache and previous_result is not cache[url]
+                    if ((candidate.get("recheck") or waiting) and not unverified and url in cache and previous_result is not cache[url]
                             and not cache[url].get("event") and not pending[url].get("matched_url")
                             and not any(row["official_url"] == url for row in events.values())):
                         resolved.add(url)
@@ -520,12 +537,13 @@ def work(state_dir, site_dir, smoke=False):
             if first.get("date") != day.isoformat():
                 count += 1
             failure_days[name] = {"date": day.isoformat(), "count": count}
+    waiting_count = sum(1 for item in accumulated.values() if item.get("awaiting_schedule") and not item.get("last_error"))
     report = {
         "date": day.isoformat(), "sources": stats, "confirmed": len(events),
         "openai_enabled": bool(ai.key), "openai_model": ai.model if ai.key else None,
         "searxng_enabled": social_search.available(),
         "detail_checks": consumed, "openai_extraction_requests": ai.extraction_requests, "failure_days": failure_days,
-        "review_count": len(accumulated), "verified_today": len(checked),
+        "review_count": len(accumulated) - waiting_count, "awaiting_schedule": waiting_count, "verified_today": len(checked),
         "retention": {
             "start": window[0].isoformat(), "end": window[1].isoformat(),
             "excluded_candidates": len(excluded & outside_urls), "removed_events": count_before_pruning - len(events),

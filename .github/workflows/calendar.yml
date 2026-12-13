@@ -15,6 +15,8 @@ on:
     paths:
       - 'site/**'
       - 'data/events/**'
+      - 'data/review.json'
+      - 'data/report.json'
       - 'data/state/verification.json'
       - 'data/state/metrics.json'
       - 'collect/**'
@@ -27,6 +29,26 @@ concurrency:
 permissions: {}
 
 jobs:
+  sync_review:
+    # A manual review can resolve notices without another paid refresh.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Synchronize reviewed notices with the operations issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet HEAD^ HEAD -- data/review.json data/report.json; then
+            python3 -m collect.operations issue
+          fi
+
   collect:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && github.ref_name == github.event.repository.default_branch)
     runs-on: ubuntu-latest
