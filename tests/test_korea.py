@@ -9,6 +9,54 @@ from collect.pipeline import discovery_jobs, event_status, normalize
 
 
 class KoreanSourcesTests(unittest.TestCase):
+    def test_dacon_competition_links_and_separate_deadlines(self):
+        index = "https://dacon.io/competitions"
+        links = [(index + "/official/10/overview", "AI 경진대회\n진행중"),
+                 (index + "/official/10/overview/schedule", "일정"),
+                 (index + "/open/11/overview", "AI 대회\n연습"),
+                 ("https://elsewhere.org/competitions/official/12", "경진대회")]
+        with patch.object(korea, "browser_page", return_value=("", links)):
+            events = list(korea.dacon_listing(index))
+        self.assertEqual([event["closed"] for event in events], [False, True])
+        self.assertEqual(korea.notice_schedule(events[0], (
+            "참가 기간 : 2026년 9월 30일 10:00 ~ 11월 2일 10:00\n"
+            "리더보드 제출 마감 : 2026년 11월 1일(일) 10:00"
+        )), {"application_start": "2026-09-30T10:00:00+09:00",
+             "application_deadline": "2026-11-02T10:00:00+09:00",
+             "submission_deadline": "2026-11-01T10:00:00+09:00"})
+
+    def test_bdai_uses_year_span_and_explicit_kickoff(self):
+        rows = ("2026.11.16 - 2027.02.27\n11.16\n참가 신청 및 팀 빌딩 시작\n"
+                "01.10\n참가 신청 및 팀 빌딩 마감\n01.18\n해커톤 시작(과제 공개)\n"
+                "02.14\n과제 수행 및 최종 산출물 제출 마감\n02.27\n최종 발표 및 시상식")
+        self.assertEqual(korea.bdai_schedule(rows), {
+            "application_start": "2026-11-16", "application_deadline": "2027-01-10",
+            "event_start": "2027-01-18", "submission_deadline": "2027-02-14", "event_end": "2027-02-27",
+        })
+        self.assertEqual(korea.bdai_schedule(rows.split("\n", 1)[1]), {})
+
+    def test_aifactory_uses_last_submission_without_inventing_an_event(self):
+        content = ("참가 접수\n2026.12.11 13:00 ~ 2027.01.07 18:00\n신청\n"
+                   "예선(사전제안서 제출)\n2026.12.11 13:00 ~ 2027.01.07 18:00\n접수\n"
+                   "본선(결과물 제출)\n2027.02.01 09:00 ~ 2027.03.05 18:00\n최종\n"
+                   "심사 기간\n2027.03.08 09:00 ~ 2027.03.11 18:00\n심사")
+        self.assertEqual(korea.aifactory_schedule(content), {
+            "application_start": "2026-12-11T13:00:00+09:00", "application_deadline": "2027-01-07T18:00:00+09:00",
+            "submission_start": "2026-12-11T13:00:00+09:00", "submission_deadline": "2027-03-05T18:00:00+09:00",
+        })
+
+    def test_backup_uses_only_relevant_university_notices(self):
+        url = "https://www.snu.ac.kr/snunow/notice/genernal?bbsidx=12&md=v"
+        board = Mock(links=[(url, "서울대 ANCHOR AI 경진대회 공고"),
+                            (url.replace("12", "13"), "AI 경진대회"),
+                            (url.replace("snu.ac.kr", "snu.ac.kr.example.org"), "ANCHOR AI 경진대회")])
+        with patch.object(korea, "public_page", return_value=board), patch.object(
+            korean_feeds.social_search, "available", return_value=False
+        ):
+            route, results = korean_feeds.university_backup("서울대 ANCHOR", date(2026, 12, 13))
+        self.assertEqual(route, "서울대학교 일반공지")
+        self.assertEqual([item["url"] for item in results], [url])
+
     def test_aifactory_keeps_open_events_and_ignores_early_closures(self):
         html = """
             <a href="/ko/competitions/1">진행중 생성형 AI 해커톤</a>

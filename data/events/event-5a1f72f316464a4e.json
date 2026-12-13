@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackon.kr/hackathons",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-5a1f72f316464a4e",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://seonbom.com/apply",
+  "organizer": "선봄",
+  "prize": "20만 원",
+  "source": "HACK:ON 주최사 링크",
+  "submission_deadline": "2026-12-14",
+  "submission_start": null,
+  "title": "제1회 선봄 AI 박람회"
+}

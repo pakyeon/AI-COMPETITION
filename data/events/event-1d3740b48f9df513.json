@@ -1,11 +1,12 @@
 {
   "application_deadline": "2027-01-10",
+  "application_start": "2026-11-16",
   "country": "",
   "discovery_url": "https://bdai.co.kr/lectures/contest/18",
   "eligibility": "",
   "eligible_regions": "",
   "event_end": "2027-02-27",
-  "event_start": "2026-11-16",
+  "event_start": "2027-01-18",
   "id": "event-1d3740b48f9df513",
   "kind": "hackathon",
   "korea_eligible": null,

@@ -69,61 +69,35 @@
     "unverified": []
   },
   "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment": {
+    "cached_on": "2026-12-13",
     "digest": "37c229e398befba3bf747fbf1a5d8a85303c9454405b647b18ac9b28b47bd78d",
+    "event": null,
+    "unverified": []
+  },
+  "https://aichallenge4all.or.kr/": {
+    "digest": "502b47cebaf1a92f94062b556ef1a029432edd3c07bbf35b17e73d9c74eae208",
     "event": {
-      "application_deadline": "2026-09-21T20:00:00+09:00",
-      "application_start": "2026-09-14",
-      "country": "KR",
-      "eligibility": "4인 팀. 경북대학교 AI부트캠프 중급·고급 프로그램을 이수했거나 참여 중인 본교 재학생 대상",
-      "eligible_regions": "경북대학교 AI부트캠프 중급·고급 프로그램 이수자 또는 참여 중인 본교 재학생",
-      "event_end": null,
-      "event_start": "2026-11-25",
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "Not specified.",
+      "eligible_regions": "",
+      "event_end": "2026-12-13",
+      "event_start": "2026-05-01",
       "kind": "competition",
       "korea_eligible": null,
-      "location": "부여 롯데리조트",
-      "mode": "onsite",
-      "official_url": "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment",
-      "organizer": "교육부 / 한국산업기술진흥원(KIAT), 한국인공지능소프트웨어산업협회",
+      "location": "",
+      "mode": "online",
+      "official_url": "https://aichallenge4all.or.kr/",
+      "organizer": "전국민 AI 경진대회 운영사무국",
       "participants": null,
-      "prize": "총 7,250만 원",
+      "prize": "최대 5억원",
       "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
-      "title": "AI Bootcamp Innovation Challenger 2026"
+      "title": "2026 전국민 AI 경진대회"
     },
-    "unverified": [
-      "event_end"
-    ]
-  },
-  "https://aichallenge4all.or.kr/": {
-    "cached_on": "2026-12-12",
-    "digest": "502b47cebaf1a92f94062b556ef1a029432edd3c07bbf35b17e73d9c74eae208",
-    "event": null,
-    "unverified": [
-      "schedule"
-    ]
-  },
-  "https://aifactory.page/en/community": {
-    "digest": "cb5ef0f1725e12aa13a9f5d87c4a957f5598becb0bb8a2e43d99835bee3fa45f",
-    "event": {
-      "application_deadline": "2026-12-06",
-      "country": "",
-      "eligibility": "Not specified",
-      "eligible_regions": "",
-      "event_end": "2026-12-21T20:00:00+09:00",
-      "event_start": "2026-12-07T14:00:00+09:00",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "Online · Seoul (Korea Standard Time)",
-      "mode": "online",
-      "official_url": "https://aifactory.page/en/community",
-      "organizer": "AIFactory",
-      "participants": null,
-      "prize": "Grand Prize, First Prize and Excellence Award; prize money and credits to be announced once confirmed",
-      "status": "upcoming",
-      "submission_deadline": "2026-12-21T20:00:00+09:00",
-      "title": "2026 LangChain Personal Agent Hackathon"
-    }
+    "unverified": []
   },
   "https://aifactory.space/en": {
     "cached_on": "2026-12-04",
@@ -145,8 +119,8 @@
   "https://aifactory.space/ko/competitions/9320": {
     "digest": "b27700a471b3268fd12604c3714311294a39bef4ba1f3cafc7a2f776b451d70f",
     "event": {
-      "application_deadline": "2026-12-07",
-      "application_start": "2026-11-18",
+      "application_deadline": "2026-12-07T23:59:00+09:00",
+      "application_start": "2026-11-18T16:00:00+09:00",
       "country": "KR",
       "eligibility": "만 15세 이상 39세 이하 청년·대학생 등. 개인 또는 최대 5인 팀 참가 가능하며, 팀마다 개발 가능 인원 1명 이상 필요.",
       "eligible_regions": "전국 공개모집",
@@ -161,17 +135,11 @@
       "participants": 1079,
       "prize": "총 1,500만 원",
       "status": "ended",
-      "submission_deadline": "2026-12-07",
-      "submission_start": "2026-11-18",
+      "submission_deadline": "2026-12-07T23:59:00+09:00",
+      "submission_start": "2026-11-18T16:00:00+09:00",
       "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
     },
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
     "cached_on": "2026-12-13",
@@ -182,13 +150,13 @@
   "https://aifactory.space/ko/competitions/9326": {
     "digest": "3e5892d4ee1bd556f9c714f9bccfe96dbb3ebdbe74edd0e4f61b27962b17ccf5",
     "event": {
-      "application_deadline": "2026-12-21",
-      "application_start": "2026-12-01",
+      "application_deadline": "2026-12-21T20:00:00+09:00",
+      "application_start": "2026-12-01T23:17:00+09:00",
       "country": "",
       "eligibility": "",
       "eligible_regions": "",
-      "event_end": null,
-      "event_start": null,
+      "event_end": "2026-12-21T20:00:00+09:00",
+      "event_start": "2026-12-07T20:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
       "location": "온라인 · 서울 (한국 시간 기준)",
@@ -198,24 +166,17 @@
       "participants": 313,
       "prize": "대상·최우수상·우수상 각 1팀; 상금 및 크레딧 미정",
       "status": "open",
-      "submission_deadline": null,
-      "submission_start": "2026-12-07",
+      "submission_deadline": "2026-12-21T20:00:00+09:00",
+      "submission_start": "2026-12-07T20:00:00+09:00",
       "title": "2026 LangChain Personal Agent Hackathon"
     },
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "submission_start",
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://aifactory.space/ko/competitions/9332": {
     "digest": "a67c03488aae68a8119a33a45a20116d1282dba6182c569a499ed1a36ddcf06f",
     "event": {
-      "application_deadline": "2027-01-07",
-      "application_start": "2026-12-11",
+      "application_deadline": "2027-01-07T18:00:00+09:00",
+      "application_start": "2026-12-11T13:00:00+09:00",
       "country": "KR",
       "eligibility": "관심 있는 국내·외 개인 또는 팀. Track 1 대표는 신청 마감일 기준 박사학위 취득 7년 이내의 신진연구자 또는 이공계 학·석·박사 과정 재학생이어야 함. 기관 소속 대표는 국내 기관 소속 한국 국적자, 비소속 대표는 한국 국적자여야 함.",
       "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표는 신진연구자 또는 이공계 학·석·박사 과정 재학생이어야 하며, 대표의 국적·소속 요건이 별도로 적용됨.",
@@ -230,22 +191,17 @@
       "participants": 12,
       "prize": "총 상금 1,200만원; Track 1 시상은 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원.",
       "status": "open",
-      "submission_deadline": "2027-02-22",
-      "submission_start": "2026-12-11",
+      "submission_deadline": "2027-02-22T18:00:00+09:00",
+      "submission_start": "2026-12-11T13:00:00+09:00",
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "submission_start",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://aifactory.space/ko/competitions/9333": {
     "digest": "d7b2444ebc6bbef2ce2af8acbc7f84b5577c795a6ad332dd9672b7cbdf6c9216",
     "event": {
-      "application_deadline": "2027-01-07",
-      "application_start": "2026-12-11",
+      "application_deadline": "2027-01-07T18:00:00+09:00",
+      "application_start": "2026-12-11T13:00:00+09:00",
       "country": "",
       "eligibility": "개인 또는 팀으로 참가 가능. Track 2는 도메인 연구자와 AI 전문가 간 팀 구성이 원칙이며, 도메인 연구자 본인이 AI 전문성을 갖춘 경우 개인 참가 가능.",
       "eligible_regions": "국내·외 누구나 참여 가능. 팀 대표는 소속 기관이 있는 경우 국내 기관 소속 한국 국적자, 소속 기관이 없는 경우 한국 국적자여야 하며, 대표 외 팀원은 국적 및 소속과 관계없이 참가 가능.",
@@ -260,16 +216,11 @@
       "participants": 12,
       "prize": "총 상금 2,000만원 및 크레딧 $1,000",
       "status": "open",
-      "submission_deadline": null,
-      "submission_start": "2026-12-11",
+      "submission_deadline": "2027-03-05T18:00:00+09:00",
+      "submission_start": "2026-12-11T13:00:00+09:00",
       "title": "[Track 2] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "submission_start",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://aihackathon.com/": {
     "cached_on": "2026-12-10",
@@ -285,13 +236,13 @@
   "https://aiicentre.com/hackathon": {
     "digest": "6570f06d7f448318831fdef1730b3de244f9befe73b80b07a6902725045ac8cb",
     "event": {
-      "application_deadline": null,
-      "application_start": null,
+      "application_deadline": "2026-12-18T18:00:00-04:00",
+      "application_start": "2026-11-30",
       "country": "TT",
       "eligibility": "Tertiary-level students and young professionals aged 18+; teams of 3–5. Up to 100 participants.",
       "eligible_regions": "Trinidad and Tobago and eligible international participants",
       "event_end": "2027-01-09",
-      "event_start": "2026-12-07",
+      "event_start": "2026-12-07T18:00:00-04:00",
       "kind": "hackathon",
       "korea_eligible": false,
       "location": "Launch: Hilton Trinidad, Port of Spain; final: St. Augustine, Trinidad and Tobago",
@@ -300,15 +251,12 @@
       "organizer": "Artificial Intelligence Innovation Centre (AIIC), convened with The University of the West Indies",
       "participants": 100,
       "prize": "TT$51,000 total team prize pool",
-      "status": "upcoming",
-      "submission_deadline": "2027-01-01",
+      "status": "open",
+      "submission_deadline": "2027-01-01T18:00:00-04:00",
       "submission_start": null,
       "title": "Open-Source AI Hackathon 2026–2027"
     },
-    "unverified": [
-      "application_start",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://aindergarten.com/board/news": {
     "cached_on": "2026-12-04",
@@ -316,33 +264,10 @@
     "event": null
   },
   "https://ainnov.co.kr/pac2026": {
+    "cached_on": "2026-12-13",
     "digest": "9b3b9f9c27aaf02755b9c75ca358131e19ac7cde2cf2cbe1d5a08b9a3c36f2f9",
-    "event": {
-      "application_deadline": "2026-09-27",
-      "application_start": "2026-08-17",
-      "country": "KR",
-      "eligibility": "고등학생·대학원생·일반인; 팀당 최대 5명",
-      "eligible_regions": "",
-      "event_end": "2026-10-10",
-      "event_start": "2026-10-09",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "경북대학교 크리에이티브파크, 대구광역시",
-      "mode": "hybrid",
-      "official_url": "https://ainnov.co.kr/pac2026",
-      "organizer": "대구광역시, 스마트크리에이터",
-      "participants": null,
-      "prize": "총 상금 3,000만원",
-      "status": "ended",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "PAC 2026 피지컬 AI 챌린지"
-    },
-    "unverified": [
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://aiwhatson.com/hackathons": {
     "cached_on": "2026-12-06",
@@ -370,7 +295,7 @@
       "eligibility": "Individuals and teams may participate; teams may have up to 5 members.",
       "eligible_regions": "Not specified",
       "event_end": null,
-      "event_start": "2027-06-01",
+      "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
       "location": "San Francisco, California (workshop); competition submissions on CodaBench",
@@ -380,14 +305,11 @@
       "participants": null,
       "prize": "Not specified",
       "status": "open",
-      "submission_deadline": "2027-01-24",
+      "submission_deadline": "2027-01-24T23:59:00-12:00",
       "submission_start": "2027-01-08",
       "title": "BanglaKnight (BLP-2027 Task 1)"
     },
-    "unverified": [
-      "submission_deadline",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://bce.pusan.ac.kr/bbs/bce/220/1543408/download.do": {
     "cached_on": "2026-12-12",
@@ -396,25 +318,40 @@
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "cached_on": "2026-12-13",
     "digest": "88bd794523e988579a889ae03ee866dc0523690c89fafcb318511eb1017064c8",
-    "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "event": {
+      "application_deadline": "2027-01-10",
+      "application_start": "2026-11-16",
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-02-27",
+      "event_start": "2027-01-18",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "최종 발표 및 시상식 장소 미정",
+      "mode": "hybrid",
+      "official_url": "https://bdai.co.kr/lectures/contest/18",
+      "organizer": "Superb AI × BDAI",
+      "participants": null,
+      "prize": "100만원",
+      "status": "open",
+      "submission_deadline": "2027-02-14",
+      "submission_start": null,
+      "title": "2027 제 2회 Superb AI X BDAI Vision AI Hackathon"
+    },
+    "unverified": []
   },
   "https://behavior.stanford.edu/challenge/index.html": {
-    "cached_on": "2026-12-12",
+    "cached_on": "2026-12-13",
     "digest": "fc7532d15558e7f81e096bdfb635ed8930272c031585641656efce544b5e6975",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://bigtori.kalis.or.kr/contest/ai-idea-contest": {
     "digest": "b52f15e6126deeca2ef78406a27ce62a7ea0c9b050a95faf79f53936c2829443",
     "event": {
-      "application_deadline": null,
+      "application_deadline": "2026-12-10",
       "application_start": "2026-11-23",
       "country": "",
       "eligibility": "대한민국 국민 누구나(국토안전원 임직원 제외)",
@@ -429,14 +366,12 @@
       "organizer": "국토안전관리원",
       "participants": null,
       "prize": "총 상금 90만원 상당",
-      "status": "upcoming",
-      "submission_deadline": null,
+      "status": "ended",
+      "submission_deadline": "2026-12-10",
       "submission_start": null,
       "title": "대국민 혁신 아이디어 공모전"
     },
-    "unverified": [
-      "application_deadline"
-    ]
+    "unverified": []
   },
   "https://borowiecki.dev/pdf/2611.26171": {
     "cached_on": "2026-12-10",
@@ -468,12 +403,29 @@
     }
   },
   "https://clas-semeval2027.github.io/clas.semeval2027/dates": {
-    "cached_on": "2026-12-11",
     "digest": "ba88f0b5c9866765958f0c998f16985347a728881900ce8a98dc93cb2c142f45",
-    "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "challenge",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://clas-semeval2027.github.io/clas.semeval2027/dates",
+      "organizer": "CLaS · SemEval 2027",
+      "participants": null,
+      "prize": "",
+      "status": "scheduled",
+      "submission_deadline": "2027-01-31",
+      "submission_start": "2027-01-10",
+      "title": "CLaS: Cross-Lingual Alignment and Steering of Large Language Models Shared Task at SemEval 2027"
+    },
+    "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
     "digest": "13fe5606ec23efb323253c6d0102fcc5ad2db363f9b7e97d0d629ec411eef9e2",
@@ -522,14 +474,10 @@
     }
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
-    "cached_on": "2026-12-09",
+    "cached_on": "2026-12-13",
     "digest": "40e63cebfb0d6d0542a551ab8c7f7025ada28bd69c5522def092c9cfba0693e0",
     "event": null,
-    "unverified": [
-      "application_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://connpass.com/event/175300": {
     "cached_on": "2026-12-10",
@@ -620,30 +568,10 @@
     "unverified": []
   },
   "https://dev.meta.ai/events/global-hackathon": {
+    "cached_on": "2026-12-13",
     "digest": "844d7c9f740ea967948acbfd2425925d06895a0b210e5fd83ca532a392ef704f",
-    "event": {
-      "application_deadline": "2026-10-25",
-      "country": "",
-      "eligibility": "Open worldwide, subject to the exclusions stated in the official rules; participation is limited to selected applicants.",
-      "eligible_regions": "Worldwide, except prohibited or sanctioned countries and regions",
-      "event_end": "2026-11-08",
-      "event_start": "2026-10-26",
-      "kind": "hackathon",
-      "korea_eligible": false,
-      "location": "Virtual",
-      "mode": "online",
-      "official_url": "https://dev.meta.ai/events/global-hackathon",
-      "organizer": "Meta",
-      "participants": 20000,
-      "prize": "$1,000,000 total cash prize pool across two tracks",
-      "status": "upcoming",
-      "submission_deadline": "2026-11-04",
-      "title": "Meta Global AI Developer Hackathon"
-    },
-    "unverified": [
-      "application_deadline",
-      "submission_deadline"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://dictionary.cambridge.org/dictionary/english/agentic": {
     "cached_on": "2026-12-04",
@@ -856,22 +784,35 @@
     "unverified": []
   },
   "https://hackernoon.com/about/decentralizeai": {
-    "cached_on": "2026-12-06",
+    "cached_on": "2026-12-13",
     "digest": "b56b631c80365c636be60acf01ba19648c10a67567ffdc23722cbd5519b43238",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://hackon.kr/e/629ff289": {
-    "cached_on": "2026-12-13",
     "digest": "fd488422bc6eb3ef9b35b310e65495a3be58dc54c36c517025efc3e402d9a704",
-    "event": null,
-    "unverified": [
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "KR",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-01-09",
+      "event_start": "2027-01-09",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "디캠프 마포(프론트원) 5층 세미나실, 서울 마포구 마포대로 122",
+      "mode": "onsite",
+      "official_url": "https://hackon.kr/e/629ff289",
+      "organizer": "HACK:ON",
+      "participants": null,
+      "prize": "",
+      "status": "scheduled",
+      "submission_deadline": "2027-01-09T16:05:00+09:00",
+      "submission_start": null,
+      "title": "HACK:ON 겨울 AI 해커톤"
+    },
+    "unverified": []
   },
   "https://hackon.kr/e/d0c8a7e5": {
     "digest": "9ca4dac1f72c1be80e036f5caf9a260cb174d08b4a5db267b2f7bcb7594b507c",
@@ -891,14 +832,12 @@
       "organizer": "HACK:ON",
       "participants": null,
       "prize": "ElevenLabs Pro 3개월 (종합 1위); Tripo 크레딧",
-      "status": "scheduled",
+      "status": "ended",
       "submission_deadline": "2026-12-12",
       "submission_start": null,
       "title": "HACK:ON AI Game Hackathon 2026"
     },
-    "unverified": [
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://hackon.kr/hackathons": {
     "cached_on": "2026-12-04",
@@ -969,7 +908,7 @@
       "country": "",
       "eligibility": "",
       "eligible_regions": "",
-      "event_end": null,
+      "event_end": "2027-01-31",
       "event_start": "2027-01-30",
       "kind": "hackathon",
       "korea_eligible": null,
@@ -984,9 +923,7 @@
       "submission_start": null,
       "title": "LeedsHack 2027"
     },
-    "unverified": [
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://link.springer.com/journal/11837": {
     "cached_on": "2026-12-13",
@@ -998,11 +935,12 @@
     "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "",
       "eligibility": "Open to developers and builders worldwide; no specific eligibility criteria stated.",
       "eligible_regions": "Worldwide",
-      "event_end": "2026-12-13",
-      "event_start": "2026-12-11",
+      "event_end": "2026-12-13T18:00:00+01:00",
+      "event_start": "2026-12-11T17:00:00+01:00",
       "kind": "hackathon",
       "korea_eligible": false,
       "location": "Online",
@@ -1012,53 +950,23 @@
       "participants": 155,
       "prize": "To be announced",
       "status": "upcoming",
-      "submission_deadline": null,
+      "submission_deadline": "2026-12-13T17:00:00+01:00",
+      "submission_start": null,
       "title": "Agent Stack 48: Online AI Agents & MCP Hackathon by lablab"
     },
-    "unverified": [
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://luma.com/vc6rmvaz": {
+    "cached_on": "2026-12-13",
     "digest": "dad9c87d53d98332ef3ae79fbd5c0ae78d4506e9aaeaf74851f89a372ea0b2ec",
-    "event": {
-      "application_deadline": null,
-      "application_start": null,
-      "country": "KR",
-      "eligibility": "Applicants are selected through an application; individuals or teams of 3–4 may apply. No regional eligibility criteria stated.",
-      "eligible_regions": "",
-      "event_end": "2026-11-21",
-      "event_start": "2026-11-21",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "서울AI허브, Seoul, South Korea",
-      "mode": "onsite",
-      "official_url": "https://luma.com/vc6rmvaz",
-      "organizer": "Team.HUMAN (hosted on Luma; supported by Notion Korea)",
-      "participants": 100,
-      "prize": "Notion AI credits for winning teams: 10,000 per person for 1st place, 6,000 for 2nd, and 3,000 for 3rd; participant benefits also listed.",
-      "status": "ended",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "Notion AI Hackathon Seoul"
-    },
-    "unverified": [
-      "event_start",
-      "event_end"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://m.blog.naver.com/with_msip/224103514960": {
-    "cached_on": "2026-12-10",
+    "cached_on": "2026-12-13",
     "digest": "e7048535c24c47462abfca6207813f0afeb566863d99aa522589e7cbab6b9b22",
     "event": null,
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "submission_start",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://medvidu.github.io/": {
     "digest": "5dd44655d49b49ef96f933986d90728cd7c9be1b709063953dee6977905bc0a9",
@@ -1179,8 +1087,8 @@
       "country": "KR",
       "eligibility": "전국 대학(원)생 및 박사후연구원으로 구성된 팀; 팀당 2~4명, 지도교수 확인서 제출 필수",
       "eligible_regions": "전국",
-      "event_end": "2027-01-29",
-      "event_start": "2027-01-29",
+      "event_end": "2027-01-29T16:00:00+09:00",
+      "event_start": "2027-01-29T13:00:00+09:00",
       "kind": "competition",
       "korea_eligible": true,
       "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
@@ -1189,25 +1097,37 @@
       "organizer": "서울대학교 ANCHOR 사업단",
       "participants": null,
       "prize": "1등: 상금 100만원 및 서울대학교 명의 상장; 2~3등: 서울대학교 명의 상장",
-      "status": "upcoming",
-      "submission_deadline": "2027-01-11",
+      "status": "open",
+      "submission_deadline": "2027-01-11T18:00:00+09:00",
       "submission_start": "2026-12-22",
       "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
     },
-    "unverified": [
-      "submission_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://roboheard.github.io/": {
-    "cached_on": "2026-12-09",
     "digest": "4768959779859230504a643711a346e74517058357361d55fbd41fa58f08b484",
-    "event": null,
-    "unverified": [
-      "application_deadline",
-      "submission_deadline"
-    ]
+    "event": {
+      "application_deadline": "2026-11-30",
+      "application_start": null,
+      "country": "",
+      "eligibility": "등록을 마친 팀의 리더보드 제출 기준입니다. 기술 보고서와 트랙 2 지연 시간 평가 일정은 별도입니다.",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": "2026-09-15",
+      "kind": "challenge",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://roboheard.github.io/",
+      "organizer": "RoboHEARD 2027",
+      "participants": null,
+      "prize": "",
+      "status": "scheduled",
+      "submission_deadline": "2026-12-21",
+      "submission_start": "2026-12-15",
+      "title": "RoboHEARD 2027 Challenge"
+    },
+    "unverified": []
   },
   "https://sangji-ai-startup-2026.workspace-700806.chatgpt.site/": {
     "digest": "97d9c47177e2118c40210613b93afa02e0cefaf9548def75c59368ebaa3ffbf0",
@@ -1230,27 +1150,38 @@
       "submission_deadline": null,
       "title": "강원 AI 창업아이디어 경진대회"
     },
-    "unverified": [
-      "application_deadline",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://sbhacks.com/": {
-    "cached_on": "2026-12-07",
+    "cached_on": "2026-12-13",
     "digest": "f7c2dd1f642770a0ff2252e7be2c523d37f98bcfcac06eecd0fa9c3e9ab591b6",
     "event": null,
-    "unverified": [
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://seonbom.com/apply": {
-    "cached_on": "2026-12-08",
     "digest": "559777ab06525981c9192eccd043d2c29ef357697f48147a1caa1993164bbe05",
-    "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://seonbom.com/apply",
+      "organizer": "선봄",
+      "participants": null,
+      "prize": "20만 원",
+      "status": "open",
+      "submission_deadline": "2026-12-14",
+      "submission_start": null,
+      "title": "제1회 선봄 AI 박람회"
+    },
+    "unverified": []
   },
   "https://simedicine.net/competitions": {
     "cached_on": "2026-12-09",
@@ -1284,12 +1215,10 @@
     "unverified": []
   },
   "https://smartcity-ai.kr/apply": {
-    "cached_on": "2026-12-10",
+    "cached_on": "2026-12-13",
     "digest": "5fc1536d403eb9c2e0269e8ebf7fb48280dad1c137aaec6f852a9a6efa9c2920",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://theamse.org/hackathon/AgenticAIHackathon2026": {
     "digest": "6e904a216187e3145e33a3eeb18d41c5697aeb8910bf13bcbc6981ce972da8d9",
@@ -1348,30 +1277,10 @@
     "unverified": []
   },
   "https://www.2026datacontest.co.kr/": {
+    "cached_on": "2026-12-13",
     "digest": "4122402e96969105be64aca4b64a6dfd637535d05301ca355be1d958b08ceb27",
-    "event": {
-      "application_deadline": "2026-05-14T16:00:00+09:00",
-      "application_start": "2026-03-16",
-      "country": "",
-      "eligibility": "Individuals or groups (teams or companies) able to use both Ministry of Employment and Labor public data and AI technology; teams must have 2–4 members.",
-      "eligible_regions": "",
-      "event_end": "2026-07-21",
-      "event_start": "2026-03-16",
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "unknown",
-      "official_url": "https://www.2026datacontest.co.kr/",
-      "organizer": "고용노동부",
-      "participants": null,
-      "prize": "Idea planning: up to KRW 2,000,000; product/service development: up to KRW 4,000,000.",
-      "status": "upcoming",
-      "submission_deadline": "2026-05-14",
-      "title": "제5회 고용노동 공공데이터·AI 활용 공모전"
-    },
-    "unverified": [
-      "submission_deadline"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://www.aclweb.org/portal/content/part-shared-task-parameterized-argumentative-reasoning-eacl2027": {
     "cached_on": "2026-12-08",
@@ -1391,29 +1300,22 @@
     "event": null
   },
   "https://www.ai-union.kr/registration": {
-    "cached_on": "2026-12-06",
+    "cached_on": "2026-12-13",
     "digest": "1854f5dc7191976d3e9da59cc7f4501810cbb6251a54ce4a58785f5271c6b619",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026": {
-    "cached_on": "2026-12-12",
+    "cached_on": "2026-12-13",
     "digest": "c0487197017323a2ba608dcdd7457371085d691e11edb0d9ec633fe8bd907eca",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
-    "cached_on": "2026-12-10",
+    "cached_on": "2026-12-13",
     "digest": "5ea5a41d7c92662b326917b9ade869be97cbb8f8ba7885ace536bbd2f4eae803",
     "event": null,
-    "unverified": [
-      "submission_deadline",
-      "event_start"
-    ]
+    "unverified": []
   },
   "https://www.aicrowd.com/challenges/neurips-2023-citylearn-challenge": {
     "cached_on": "2026-12-04",
@@ -1424,28 +1326,6 @@
     "cached_on": "2026-12-05",
     "digest": "dab2154f3417b8302e581ba160f276861e067c2fc3fadb774e43e895397a68d1",
     "event": null
-  },
-  "https://www.drivendata.org/competitions": {
-    "digest": "8aac5468091b53a3202d21edd5487fd1045dec4937c5af6ebe0aec165eea01ac",
-    "event": {
-      "application_deadline": null,
-      "country": "",
-      "eligibility": "",
-      "eligible_regions": "",
-      "event_end": null,
-      "event_start": null,
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "unknown",
-      "official_url": "https://www.drivendata.org/competitions",
-      "organizer": "MIT Gabrieli Lab",
-      "participants": null,
-      "prize": "$50,000",
-      "status": "open",
-      "submission_deadline": "2027-02-08",
-      "title": "Where the Wild Features Are"
-    }
   },
   "https://www.fairbanksnative.org/johnson-omalley-program": {
     "cached_on": "2026-12-13",
@@ -1576,7 +1456,7 @@
       "country": "US",
       "eligibility": "",
       "eligible_regions": "",
-      "event_end": null,
+      "event_end": "2027-01-17",
       "event_start": "2027-01-16",
       "kind": "hackathon",
       "korea_eligible": null,
@@ -1591,9 +1471,7 @@
       "submission_start": null,
       "title": "QWER Hacks 2027"
     },
-    "unverified": [
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q": {
     "digest": "d04a6eeb0010e9f8719e37c4c702325374103fb44fb15dc2d2bba7a8e84fdeb3",

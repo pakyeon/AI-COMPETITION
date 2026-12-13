@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
-from .catalogue import DOMESTIC_SOURCES, event_status, normalize, scale
+from .catalogue import DOMESTIC_SOURCES, event_status, identifier, normalize, scale
 from .network import canonical, comparison_source
 from .openai_client import OpenAI
 from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, retention_window
@@ -208,9 +208,60 @@ def collect_jobs(executor, jobs, stats, candidates):
 
 
 def failure(exc):
+    if isinstance(exc, URLError) and not isinstance(exc, HTTPError):
+        return f"URLError ({type(exc.reason).__name__})"
     return f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__ + (
         f" ({exc})" if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else ""
     )
+
+
+def recover_discovery(stats, candidates, config, day):
+    """Keep direct errors visible and record the alternative that actually supplied coverage."""
+    for name in (*korean_feeds.UNIVERSITY_INDEXES, "DACON", "X", "Threads"):
+        summary = stats.get(name)
+        if not summary or not summary["errors"] or summary["successful_jobs"]:
+            continue
+        try:
+            if name in korean_feeds.UNIVERSITY_INDEXES:
+                route, found = korean_feeds.university_backup(name, day)
+                summary["found"] += len(found)
+                candidates.extend(found)
+                summary["fallback"] = {"route": route, "found": len(found)}
+            elif name == "DACON" and social_search.available():
+                found = list(korea.indexed("site:dacon.io/competitions AI 경진대회 참가 접수", day))
+                links = [(row["url"], "") for row in found]
+                for item in korea.dacon_links(links, "https://dacon.io/competitions"):
+                    candidates.append(item)
+                    summary["found"] += 1
+                if summary["found"]:
+                    summary["fallback"] = {"route": korea.INDEX, "found": summary["found"]}
+            elif social_search.available():
+                route = social_search.indexed_name(name)
+                index = stats.setdefault(route, source_stats())
+                if not index["found"]:
+                    posts = social_search.fallback_posts(name, day, config["x_accounts"])
+                    candidates.extend(posts)
+                    index["found"] += len(posts)
+                    index["successful_jobs"] += 1
+                if index["found"]:
+                    summary["fallback"] = {"route": route, "found": index["found"]}
+        except (OSError, ValueError) as exc:
+            summary["errors"].append(failure(exc))
+
+
+def listing_urls(config):
+    """Directories lead to announcements but never identify a particular event."""
+    return {canonical(feed["url"]) for feed in config["feeds"]} | {
+        canonical(feed[0]) for feed in (*korea.PLATFORMS.values(), *korean_feeds.FEEDS.values())
+    } | {"https://aifactory.page/en/community", "https://aifactory.page/ko/community", korean_feeds.DIRECTORY}
+
+
+def unresolved_fields(url, event, fields, overrides):
+    # The evidence checker retains a verified date even when the advertised time
+    # cannot be confirmed. Only a missing calendar day needs manual review.
+    event_id = overrides["aliases"].get(url) or identifier(event or {"official_url": url})
+    manual = overrides["events"].get(event_id, {})
+    return [key for key in fields if key not in manual and not (event or {}).get(key)]
 
 
 def prioritize_details(discovered, events, day):
@@ -279,18 +330,22 @@ def load_cache(state_dir, day):
 
 
 def due_reviews(pending, resolved, events, day, stats):
-    # Use at most one of the existing detail slots per refresh.
-    for item in sorted(pending, key=lambda row: row["review_after"]):
+    # One normal recheck plus one retry after a failed request, within the
+    # existing detail budget. A broken link must not stall all other rechecks.
+    selected = []
+    for item in sorted(pending, key=lambda row: (bool(row.get("last_error")), row["review_after"])):
         if date.fromisoformat(item["review_after"]) > day:
-            break
+            continue
         url = canonical(item["url"])
-        if url in resolved or comparison_source(url):
+        if url in resolved or comparison_source(url) or (selected and not item.get("last_error")):
             continue
         existing = next((event for event in events.values() if event["official_url"] == url), {})
         source = existing.get("source") or item.get("source") or "공고 재검증"
         stats.setdefault(source, source_stats())
-        return [{"source": source, "url": url, "kind": existing.get("kind"), "recheck": True}]
-    return []
+        selected.append({"source": source, "url": url, "kind": existing.get("kind"), "recheck": True})
+        if len(selected) == 2:
+            break
+    return selected
 
 
 def work(state_dir, site_dir, smoke=False):
@@ -309,7 +364,8 @@ def work(state_dir, site_dir, smoke=False):
     day = today()
     window = retention_window(day)
     cache = load_cache(state_dir, day)
-    resolved = {canonical(url) for url in overrides.get("resolved_review_urls", [])}
+    directories = listing_urls(config)
+    resolved = directories | {canonical(url) for url in overrides.get("resolved_review_urls", [])}
     next_review = (day + RECHECK_INTERVAL).isoformat()
     for item in review_state:
         item.setdefault("review_after", next_review)
@@ -319,9 +375,16 @@ def work(state_dir, site_dir, smoke=False):
     with ThreadPoolExecutor(max_workers=8) as executor:
         collect_jobs(executor, source_jobs(config, day, smoke), stats, candidates)
         if not smoke:
+            recover_discovery(stats, candidates, config, day)
             collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
+    for candidate in candidates:
+        if candidate.get("closed"):
+            summary = stats[candidate["source"]]
+            summary["closed"] = summary.get("closed", 0) + 1
+    candidates = [candidate for candidate in candidates if not candidate.get("closed")]
     structured = [candidate for candidate in candidates if "event" in candidate]
     discovered = [candidate for candidate in candidates if "event" not in candidate]
+    official_texts = {item["url"]: item["official_text"] for item in discovered if item.get("official_text")}
     priority, discovered = prioritize_details(discovered, events, day) if ai.key and not smoke else ([], discovered)
     prior = [
         {"source": event["source"], "url": event["official_url"], "kind": event["kind"],
@@ -331,19 +394,21 @@ def work(state_dir, site_dir, smoke=False):
     ][:3]
     normalized_urls = set()
     checked = set()
+    redirects = set()
     excluded = set()
     social_checks = {}
     consumed = 0
     limit = min(40, config["detail_daily_limit"])
     rechecks = due_reviews(review_state, resolved, events, day, stats) if ai.key and not smoke and limit else []
     review_dates = {canonical(item["url"]): item["review_after"] for item in review_state}
+    pending = {canonical(item["url"]): item for item in review_state}
     queue = deque(structured + rechecks + priority + prior + discovered)
     while queue:
         candidate = queue.popleft()
         name = candidate["source"]
         try:
             url = canonical(candidate["url"])
-            if comparison_source(url) or comparison_source(candidate.get("discovery_url") or ""):
+            if url in directories or comparison_source(url) or comparison_source(candidate.get("discovery_url") or ""):
                 continue
             context = candidate.get("discovery_url", "") if candidate.get("match_social_context") else ""
             link_key = (url, context)
@@ -370,14 +435,25 @@ def work(state_dir, site_dir, smoke=False):
                 stats[name]["detail_checks"] += 1
                 if candidate.get("recheck"):
                     review_dates[url] = (day + timedelta(days=1)).isoformat()
+                if url in official_texts:
+                    candidate = {**candidate, "official_text": official_texts[url]}
+                previous_result = cache.get(url)
                 event, unverified = ai.extract(candidate, cache)
                 if candidate.get("recheck"):
                     review_dates[url] = next_review
+                    pending[url].pop("last_error", None)
+                unverified = unresolved_fields(url, event, unverified, overrides)
                 if unverified:
                     stats[name]["date_review"] += 1
                     review.append({"url": url, "source": name, "fields": unverified, "message": "공고 일정의 근거를 확인해 주세요."})
                 if not event:
                     stats[name]["detail_no_event"] += 1
+                    # A fresh, definitive ineligible result supersedes a
+                    # previous lead. Network failures and partial dates do not.
+                    if (candidate.get("recheck") and not unverified and url in cache and previous_result is not cache[url]
+                            and not cache[url].get("event") and not pending[url].get("matched_url")
+                            and not any(row["official_url"] == url for row in events.values())):
+                        resolved.add(url)
                     continue
             event = {**event, "source": name, "discovery_url": candidate.get("discovery_url") or url}
             outcome = merge(events, event, review, day, overrides)
@@ -385,6 +461,8 @@ def work(state_dir, site_dir, smoke=False):
                 excluded.add(url)
             elif outcome:
                 checked.add(event["official_url"])
+                if event["official_url"] != url:
+                    redirects.add(url)
                 summary = stats[name]
                 summary["verified"] += 1
                 if outcome in {"new", "changed"}:
@@ -395,6 +473,8 @@ def work(state_dir, site_dir, smoke=False):
                     row["new"] += int(outcome == "new")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             stats[name]["errors"].append(failure(exc))
+            if candidate.get("recheck"):
+                pending[canonical(candidate["url"])]["last_error"] = failure(exc)
             if candidate.get("korean_notice") and isinstance(exc, (URLError, TimeoutError)):
                 if not isinstance(exc, HTTPError) or exc.code >= 500:
                     if not any(event["official_url"] == url for event in events.values()):
@@ -424,7 +504,7 @@ def work(state_dir, site_dir, smoke=False):
     accumulated = {}
     for item in review_state + review:
         url = canonical(item["url"])
-        if url in checked or url in resolved or url in outside_urls:
+        if url in checked or url in redirects or url in resolved or url in outside_urls:
             continue
         accumulated[url] = {**item, "url": url}
     # A successful partial extraction can still leave another field unresolved.

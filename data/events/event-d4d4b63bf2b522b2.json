@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://clas-semeval2027.github.io/clas.semeval2027/dates",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-d4d4b63bf2b522b2",
+  "kind": "challenge",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://clas-semeval2027.github.io/clas.semeval2027/dates",
+  "organizer": "CLaS · SemEval 2027",
+  "prize": "",
+  "source": "공식 공고 확인",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2027-01-10",
+  "title": "CLaS: Cross-Lingual Alignment and Steering of Large Language Models Shared Task at SemEval 2027"
+}

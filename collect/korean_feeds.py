@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
-from . import korea, sources
+from . import korea, social_search, sources
 from .network import canonical, comparison_source, request
 
 FEEDS = {
@@ -21,6 +21,11 @@ FEEDS = {
 NAME_DAKER = "DAKER 공지"
 NAME_LUMA = "Luma 서울"
 NAME_DIRECTORY = "HACK:ON 주최사 링크"
+UNIVERSITY_INDEXES = {
+    "서울대 ANCHOR": ("snu.ac.kr", "서울대학교 ANCHOR 사업단 AI 경진대회", r"ANCHOR|앵커|RISE"),
+    "계명대 창업지원단": ("kmu.ac.kr", "계명대학교 창업지원단 AI 경진대회", r"창업지원단|KUBIC"),
+}
+DIRECTORY = "https://hackon.kr/hackathons"
 NAMES = {*FEEDS, NAME_DAKER, NAME_LUMA, NAME_DIRECTORY}
 DATE_RANGE = re.compile(r"(20\d\d\.\d\d\.\d\d)\s*[-~]\s*(20\d\d\.\d\d\.\d\d)")
 DAKER_COMMUNITY = re.compile(r"(?:^|[-/])(?:apply|application|registration|signup|proposal-submission)(?:-|$)", re.I)
@@ -64,13 +69,18 @@ def listing(name, day):
             break
 
 
+def directory_rows():
+    page = korea.public_page(DIRECTORY)
+    data = next((value for attrs, value in page.scripts if attrs.get("id") == "hk-data"), {})
+    if not data.get("rows"):
+        raise ValueError("no public hackathon directory rows")
+    return data["rows"]
+
+
 def directory_links(day):
     """Use public directory links as leads and verify dates on the linked organizer page."""
-    index = "https://hackon.kr/hackathons"
-    page = korea.public_page(index)
-    data = next((value for attrs, value in page.scripts if attrs.get("id") == "hk-data"), {})
     seen = set()
-    for row in data.get("rows", []):
+    for row in directory_rows():
         title, url = row.get("t", ""), row.get("url", "")
         if row.get("abroad") or row.get("state") or (row.get("until") or "")[:10] < day.isoformat():
             continue
@@ -82,10 +92,68 @@ def directory_links(day):
             continue
         if url not in seen:
             seen.add(url)
-            yield {"source": NAME_DIRECTORY, "url": url, "discovery_url": index,
+            yield {"source": NAME_DIRECTORY, "url": url, "discovery_url": DIRECTORY,
                    "listing_title": title, "korean_notice": True}
         if len(seen) >= 12:
             break
+
+
+def university_backup(name, day):
+    """Check campus notices and public indexes for links back to the same university."""
+    domain, query, department = UNIVERSITY_INDEXES[name]
+    board_host = urlsplit(FEEDS[name][0]).hostname
+    links = []
+    routes = []
+    if name == "서울대 ANCHOR":
+        try:
+            page = korea.public_page("https://www.snu.ac.kr/snunow/notice/genernal")
+            notices = [(u, label) for u, label in page.links if "bbsidx=" in u]
+            if notices:
+                links.extend(notices)
+                routes.append("서울대학교 일반공지")
+        except (OSError, ValueError):
+            pass
+    else:
+        try:
+            rows = [row for row in directory_rows() if urlsplit(row.get("url") or "").hostname == board_host]
+            if rows:
+                routes.append("HACK:ON 대학 공고 링크")
+                links.extend((row["url"], row.get("t", "")) for row in rows
+                             if not row.get("state") and (row.get("until") or "")[:10] >= day.isoformat())
+        except (OSError, ValueError):
+            pass
+    if social_search.available():
+        try:
+            result = social_search.search(f"site:{domain} {query}", language="ko-KR")
+            for row in result.get("results", [])[:30]:
+                url = row.get("url") or ""
+                host = urlsplit(url).hostname or ""
+                if host == domain or host.endswith("." + domain):
+                    links.append((url, sources.clean(row.get("title")) + " " + sources.clean(row.get("content"))))
+                    if "SearXNG" not in routes:
+                        routes.append("SearXNG")
+        except (OSError, ValueError):
+            pass
+    if not routes:
+        raise ValueError("no alternative university listing available")
+    candidates = {}
+    for url, label in links:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or not (
+            parsed.hostname == domain or parsed.hostname.endswith("." + domain)
+        ):
+            continue
+        if re.search(r"/(?:download|attachments?)(?:/|$)|\.(?:pdf|hwp|hwpx|docx?)$", parsed.path, re.I):
+            continue
+        if parsed.hostname != board_host and not re.search(department, label, re.I):
+            continue
+        if not (korea.AI.search(label) and korea.EVENT.search(label)) or korea.RECAP.search(label):
+            continue
+        official = canonical(url)
+        if official == FEEDS[name][0] or parsed.path in {"", "/"}:
+            continue
+        candidates[official] = {"source": name, "url": official, "listing_title": label[:250], "korean_notice": True}
+    return " + ".join(routes), list(candidates.values())[:3]
 
 
 def daker_announcements(day):

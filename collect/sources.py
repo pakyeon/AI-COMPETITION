@@ -141,6 +141,10 @@ def listing_links(feed, final, links):
 
 
 def listing(feed):
+    if feed["name"] == "DACON":
+        from .korea import dacon_listing
+        yield from dacon_listing(feed["url"])
+        return
     raw, final = request(feed["url"])
     found = list(listing_links(feed, final, Page(raw, final).links))
     if not found and feed.get("render"):
