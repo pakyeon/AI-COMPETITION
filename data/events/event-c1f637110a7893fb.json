@@ -1,0 +1,15 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://www.drivendata.org/competitions/306/competition-doe-gems",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-c1f637110a7893fb",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://www.drivendata.org/competitions/306/competition-doe-gems",
+  "prize": "$300,000",
+  "source": "DrivenData",
+  "submission_deadline": "2026-12-03T22:00:00+00:00",
+  "title": "The Geologic Enhanced Mapping System (GEMS) Prize Challenge"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://cognizant-agenticweb.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32026",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://cognizant-agenticweb.devpost.com/",
+  "organizer": "Cognizant",
+  "prize": "$10,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-11",
+  "submission_start": "2026-11-11",
+  "title": "Open Agentic Web Challenge"
+}

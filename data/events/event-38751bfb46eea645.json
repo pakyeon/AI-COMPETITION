@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2027-01-07",
+  "application_start": "2026-12-11",
+  "country": "KR",
+  "discovery_url": "https://aifactory.space/ko/competitions/9332",
+  "eligibility": "관심 있는 국내·외 개인 또는 팀. Track 1 대표는 신청 마감일 기준 박사학위 취득 7년 이내의 신진연구자 또는 이공계 학·석·박사 과정 재학생이어야 함. 기관 소속 대표는 국내 기관 소속 한국 국적자, 비소속 대표는 한국 국적자여야 함.",
+  "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표는 신진연구자 또는 이공계 학·석·박사 과정 재학생이어야 하며, 대표의 국적·소속 요건이 별도로 적용됨.",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-38751bfb46eea645",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "일산 KINTEX, 대한민국 (시상식)",
+  "mode": "hybrid",
+  "official_url": "https://aifactory.space/ko/competitions/9332",
+  "organizer": "과학기술정보통신부",
+  "prize": "총 상금 1,200만원; Track 1 시상은 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원.",
+  "source": "AI Factory",
+  "submission_deadline": "2027-02-22",
+  "submission_start": "2026-12-11",
+  "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
+}

@@ -1,0 +1,16 @@
+{
+  "application_deadline": null,
+  "country": "KR",
+  "discovery_url": "https://luma.com/seoul",
+  "event_end": "2026-12-11T18:30:00+09:00",
+  "event_start": "2026-12-11T13:30:00+09:00",
+  "id": "event-459e1f897a5271dc",
+  "kind": "hackathon",
+  "location": "Seoul, South Korea",
+  "mode": "onsite",
+  "official_url": "https://luma.com/aisecurityseoul",
+  "organizer": "AI Builders · F5 · GMI Cloud",
+  "source": "Luma 서울",
+  "submission_deadline": null,
+  "title": "Capture, Build, Defend — AI Cybersecurity Hackathon 해커톤"
+}

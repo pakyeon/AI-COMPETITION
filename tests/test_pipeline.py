@@ -88,7 +88,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(merge(self.catalogue, future_submission, *args), "new")
 
     def test_refresh_prunes_expired_records_and_admits_future_candidates_when_window_moves(self):
-        existing = {**self.event, "source": "Devpost", "submission_deadline": "2026-06-13"}
+        existing = {**self.event, "source": "Devpost", "submission_deadline": "2026-06-13",
+                    "first_seen": "2026-05-18", "last_verified": "2026-06-01", "scale": "unknown"}
         expired = {**existing, "id": "expired", "official_url": "https://example.org/expired",
                    "first_seen": "2026-05-18", "last_verified": "2026-05-18",
                    "submission_deadline": "2026-06-12"}
@@ -116,12 +117,17 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(read(state / "report.json", {})["retention"], {
                     "start": "2026-06-13", "end": "2027-06-13", "excluded_candidates": 1, "removed_events": 1,
                 })
-                self.assertEqual(list(read(state / "cache.json", {})), [pending_url])
-                self.assertEqual(read(state / "review.json", []), [{"url": pending_url}])
+                self.assertFalse((state / "cache.json").exists())
+                self.assertEqual(list(read(state / "state/cache.json", {})), [pending_url])
+                self.assertEqual(read(state / "review.json", []), [{"url": pending_url, "review_after": "2027-01-12"}])
 
                 current.return_value = date(2026, 12, 14)
+                (site / "events.json").unlink()
                 work(state, site, smoke=True)
                 self.assertEqual([item["id"] for item in read(site / "events.json", {})["events"]], ["next"])
+                self.assertFalse((state / "events/first.json").exists())
+                self.assertEqual(list(read(state / "state/metrics.json", {})), ["next"])
+                self.assertEqual(list(read(state / "state/verification.json", {})["events"]), ["next"])
 
     def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
         args = (self.review, self.day, self.overrides)

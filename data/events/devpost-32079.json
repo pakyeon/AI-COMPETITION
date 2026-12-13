@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://learn-specs.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32079",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://learn-specs.devpost.com/",
+  "organizer": "Devpost",
+  "prize": "$2,500",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-07",
+  "submission_start": "2026-11-10",
+  "title": "Learn AR with SPECS"
+}

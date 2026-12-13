@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-11",
+  "application_start": "2026-10-06",
+  "country": "",
+  "discovery_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
+  "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-e114577e1bc290cb",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
+  "organizer": "세종사이버대학교 AI학과",
+  "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
+  "source": "세종사이버대 AI학과",
+  "submission_deadline": "2026-12-11",
+  "submission_start": null,
+  "title": "일상의 편리를 위한 AI서비스개발 공모전"
+}

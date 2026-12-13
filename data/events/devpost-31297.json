@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://build4all.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31297",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://build4all.devpost.com/",
+  "organizer": "CS4ALL",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-12",
+  "submission_start": "2026-12-05",
+  "title": "BUILD 4 ALL"
+}

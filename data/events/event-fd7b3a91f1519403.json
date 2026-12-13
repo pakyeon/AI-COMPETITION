@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "country": "US",
+  "discovery_url": "https://efficient-embodied-ai.github.io/challenge",
+  "eligibility": "Not specified; the page describes the benchmark as open.",
+  "eligible_regions": "Not specified; submissions are accepted through public pull requests.",
+  "event_end": "2026-12-18",
+  "event_start": "2026-10-30",
+  "id": "event-fd7b3a91f1519403",
+  "kind": "competition",
+  "location": "Online; CoRL 2026 EEAI Workshop in Austin, Texas",
+  "mode": "online",
+  "official_url": "https://efficient-embodied-ai.github.io/challenge",
+  "organizer": "Efficient Foundation Models for Real-Time Embodied AI (CoRL 2026 EEAI Workshop)",
+  "prize": "Monetary prizes, CoRL 2026 EEAI Workshop Award Certificates, an invitation to apply for Google Cloud credits, and Season 1 Systems Report co-authorship.",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2026-12-18T23:59:00-12:00",
+  "title": "EmbodiedX Benchmark and Challenge — Season 1"
+}

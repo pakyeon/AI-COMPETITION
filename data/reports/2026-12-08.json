@@ -1,0 +1,548 @@
+{
+  "confirmed": 122,
+  "date": "2026-12-08",
+  "detail_checks": 16,
+  "failure_days": {
+    "DACON": {
+      "count": 5,
+      "date": "2026-12-08"
+    },
+    "OpenAI 웹 검색 · 경진대회": {
+      "count": 1,
+      "date": "2026-12-08"
+    },
+    "Threads": {
+      "count": 5,
+      "date": "2026-12-08"
+    },
+    "X": {
+      "count": 5,
+      "date": "2026-12-08"
+    },
+    "계명대 창업지원단": {
+      "count": 5,
+      "date": "2026-12-08"
+    },
+    "한국어 검색 · SearXNG": {
+      "count": 2,
+      "date": "2026-12-08"
+    }
+  },
+  "openai_enabled": true,
+  "openai_extraction_requests": 14,
+  "openai_model": "gpt-6-luna",
+  "review_count": 30,
+  "searxng_enabled": true,
+  "sources": {
+    "AI Factory": {
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "AIcrowd": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 18,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 18,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "BDAI": {
+      "changed": 0,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 1,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "DACON": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [
+        "ValueError (public Korean event schedule did not render)"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "DAKER": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 2,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "DAKER 공지": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 1,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 2,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "Devpost": {
+      "changed": 58,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 63,
+      "new": 5,
+      "successful_jobs": 1,
+      "verified": 63
+    },
+    "DrivenData": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "EvalAI": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 2,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 3,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "HACK:ON": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "HACK:ON 주최사 링크": {
+      "changed": 0,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 2,
+      "detail_no_event": 1,
+      "errors": [],
+      "found": 6,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "Instagram · SearXNG": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 8,
+      "new": 0,
+      "queries": {
+        "\"AI hackathon\" registration": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "hackathon inteligência artificial inscrições competição ciência de dados prazo": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
+    },
+    "K-water 공고": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "Luma 서울": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "MLH": {
+      "changed": 3,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 21,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 24,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 3
+    },
+    "NIPA 공고": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "OpenAI 웹 검색 · 경진대회": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 3,
+      "detail_deferred": 3,
+      "detail_no_event": 1,
+      "errors": [
+        "URLError"
+      ],
+      "found": 5,
+      "new": 0,
+      "queries": {
+        "data science datathon registrations open final solution submission deadlines": {
+          "error": null,
+          "found": 5,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "OpenAI 웹 검색 · 한국어": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 1,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "queries": {
+        "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정": {
+          "error": null,
+          "found": 1,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "OpenAI 웹 검색 · 해커톤": {
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 3,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 3,
+      "new": 0,
+      "queries": {
+        "multimodal AI computer vision speech robotics hackathon register open": {
+          "error": null,
+          "found": 3,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "Threads": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [
+        "ValueError (Threads public search returned no available posts)",
+        "ValueError (Threads public search returned no available posts)"
+      ],
+      "found": 0,
+      "new": 0,
+      "queries": {
+        "\"generative AI\" hackathon": {
+          "error": "ValueError (Threads public search returned no available posts)",
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        },
+        "hackathon inteligência artificial inscrições competição ciência de dados prazo": {
+          "error": "ValueError (Threads public search returned no available posts)",
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "Threads · SearXNG": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 3,
+      "new": 0,
+      "queries": {
+        "\"generative AI\" hackathon": {
+          "error": null,
+          "found": 1,
+          "new": 0,
+          "verified": 0
+        },
+        "hackathon inteligência artificial inscrições competição ciência de dados prazo": {
+          "error": null,
+          "found": 2,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
+    },
+    "Unstop": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "X": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 6,
+      "detail_no_event": 0,
+      "errors": [
+        "ValueError (x exited with status 6)"
+      ],
+      "found": 6,
+      "new": 0,
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "X · SearXNG": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 4,
+      "new": 0,
+      "queries": {
+        "\"AI agent hackathon\" registration": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "hackathon inteligência artificial inscrições competição ciência de dados prazo": {
+          "error": null,
+          "found": 0,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 2,
+      "verified": 0
+    },
+    "Zindi": {
+      "changed": 9,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 10,
+      "new": 1,
+      "successful_jobs": 1,
+      "verified": 10
+    },
+    "connpass": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 20,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 20,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "계명대 창업지원단": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [
+        "URLError"
+      ],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "국토안전관리원 공모": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "상지대 일반공지": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 0
+    },
+    "서울대 ANCHOR": {
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "세종사이버대 AI학과": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    },
+    "한국어 검색 · SearXNG": {
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 2,
+      "detail_deferred": 9,
+      "detail_no_event": 0,
+      "errors": [
+        "HTTP 404"
+      ],
+      "found": 12,
+      "new": 0,
+      "queries": {
+        "AI 창업 아이디어 경진대회 참가 모집": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "site:go.kr AI 활용 아이디어 공모전 접수": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        },
+        "국내 AI 에이전트 바이브코딩 챌린지 참가 모집": {
+          "error": null,
+          "found": 4,
+          "new": 0,
+          "verified": 0
+        }
+      },
+      "successful_jobs": 3,
+      "verified": 0
+    },
+    "한전KPS 공고": {
+      "changed": 1,
+      "date_review": 0,
+      "detail_checks": 1,
+      "detail_deferred": 0,
+      "detail_no_event": 0,
+      "errors": [],
+      "found": 1,
+      "new": 0,
+      "successful_jobs": 1,
+      "verified": 1
+    }
+  },
+  "verified_today": 87
+}

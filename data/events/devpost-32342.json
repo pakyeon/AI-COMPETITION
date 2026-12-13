@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackrift-2026-online.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32342",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://hackrift-2026-online.devpost.com/",
+  "organizer": "Singapore Institute of Technology",
+  "prize": "$1,750",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-09",
+  "submission_start": "2026-12-08",
+  "title": "HackRift 2026"
+}

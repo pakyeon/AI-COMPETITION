@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://awspartnerautomation.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32071",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://awspartnerautomation.devpost.com/",
+  "organizer": "Amazon",
+  "prize": "$40,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-20",
+  "submission_start": "2026-11-18",
+  "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon"
+}

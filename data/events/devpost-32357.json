@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://innovation-ai.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32357",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "onsite",
+  "official_url": "https://innovation-ai.devpost.com/",
+  "organizer": "Butt Networks",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-22",
+  "submission_start": "2027-01-15",
+  "title": "Innovation AI"
+}

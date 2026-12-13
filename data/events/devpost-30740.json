@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://code-for-humanity.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-30740",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://code-for-humanity.devpost.com/",
+  "organizer": "nill",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-15",
+  "submission_start": "2026-07-16",
+  "title": "Code for Humanity"
+}

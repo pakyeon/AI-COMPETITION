@@ -1,0 +1,17 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-6130603f8a0cad3c",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling",
+  "prize": "$50,000",
+  "source": "DrivenData",
+  "submission_deadline": "2027-01-19",
+  "submission_start": null,
+  "title": "Where the Wild Features Are"
+}

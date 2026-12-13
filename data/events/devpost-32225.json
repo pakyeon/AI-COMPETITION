@@ -1,0 +1,19 @@
+{
+  "application_deadline": "2026-12-07",
+  "application_start": "2026-11-20",
+  "country": "",
+  "discovery_url": "https://promptwarsxsyntaxsquad.devpost.com/",
+  "event_end": "2026-12-09",
+  "event_start": "2026-12-09T10:00:00+05:30",
+  "id": "devpost-32225",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://promptwarsxsyntaxsquad.devpost.com/",
+  "organizer": "syntaxsquad",
+  "prize": "₹ 30,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-09T14:30:00+05:30",
+  "submission_start": null,
+  "title": "PromptWarsXSyntaxSquad"
+}

@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-14T18:00:00+09:00",
+  "application_start": "2026-11-16",
+  "country": "",
+  "discovery_url": "https://www.nipa.kr/home/2-1/17003",
+  "eligibility": "Track 01: 국민 누구나(만 14세 미만은 법정대리인 동의서 첨부); Track 02: AI 기술·서비스를 개발·보유한 기업·대학·연구기관·스타트업",
+  "eligible_regions": "대한민국",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-7329311fe930b527",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://smartcity-ai.kr/",
+  "organizer": "스마트도시협회",
+  "prize": "Track 01: 대상 100만 원, 최우수상 60만 원, 우수상 각 30만 원, 장려상 각 10만 원. Track 02: 대상 300만 원, 최우수상 200만 원, 우수상 각 100만 원, 장려상 각 30만 원.",
+  "source": "NIPA 공고",
+  "submission_deadline": "2026-12-14T18:00:00+09:00",
+  "submission_start": null,
+  "title": "2026 국가시범도시 AI 아이디어·기술 공모전"
+}

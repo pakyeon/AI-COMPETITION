@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ai-sprouts-winter-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32272",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://ai-sprouts-winter-hackathon.devpost.com/",
+  "organizer": "AI Sprouts",
+  "prize": "$100",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-13",
+  "submission_start": "2026-12-12",
+  "title": "AI Sprouts Winter Hackathon"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ucl-legal-tech-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32310",
+  "kind": "hackathon",
+  "location": "University College London",
+  "mode": "onsite",
+  "official_url": "https://ucl-legal-tech-hackathon.devpost.com/",
+  "organizer": "UCL Data Science Society",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-10",
+  "submission_start": "2026-12-03",
+  "title": "Code of Law: The Legal Tech Hackathon"
+}

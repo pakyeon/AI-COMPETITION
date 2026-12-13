@@ -1,0 +1,21 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://fluidsbench.org/run",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-fa32bd09f21a6dcb",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://fluidsbench.org/run",
+  "organizer": "FluidsBench",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2026-12-05T23:59:59-12:00",
+  "submission_start": "2026-10-06T15:00:00+00:00",
+  "title": "FluidsBench First Release"
+}

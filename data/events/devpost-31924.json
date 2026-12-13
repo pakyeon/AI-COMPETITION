@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackrise-26.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31924",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://hackrise-26.devpost.com/",
+  "organizer": "Mulearn MBCCET ",
+  "prize": "₹ 1,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2026-11-29",
+  "title": "HACKRISE'26"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ovo-hack-48.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32132",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://ovo-hack-48.devpost.com/",
+  "organizer": "Ovo Talent",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-20",
+  "submission_start": "2026-12-18",
+  "title": "OVO Hack 48"
+}

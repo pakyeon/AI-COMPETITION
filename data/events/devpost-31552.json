@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ugreenhackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31552",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://ugreenhackathon.devpost.com/",
+  "organizer": "UGREEN",
+  "prize": "$46,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-13",
+  "submission_start": "2026-10-22",
+  "title": "UGREEN Hackathon 2026 on AI NAS"
+}

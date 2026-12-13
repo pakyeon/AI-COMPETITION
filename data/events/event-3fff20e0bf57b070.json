@@ -1,0 +1,17 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-3fff20e0bf57b070",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose",
+  "prize": "$380,000",
+  "source": "DrivenData",
+  "submission_deadline": "2027-02-23T23:59:00+00:00",
+  "submission_start": null,
+  "title": "Data to Discovery: Advancing Space Crops & Astronaut Health"
+}

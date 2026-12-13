@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://burhacks.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32255",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://burhacks.devpost.com/",
+  "organizer": "BurHacks",
+  "prize": "$2,090",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-12",
+  "submission_start": "2027-02-05",
+  "title": "BurHacks - AI For The Little Things"
+}

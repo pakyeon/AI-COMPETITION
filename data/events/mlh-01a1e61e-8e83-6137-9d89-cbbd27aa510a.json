@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "CA",
+  "discovery_url": "https://www.mlh.com/events/technova-19/prizes",
+  "event_end": "2027-01-24T21:00:00+00:00",
+  "event_start": "2027-01-22T23:00:00+00:00",
+  "id": "mlh-01a1e61e-8e83-6137-9d89-cbbd27aa510a",
+  "kind": "hackathon",
+  "location": "Waterloo, Ontario",
+  "mode": "onsite",
+  "official_url": "https://www.mlh.com/events/technova-19/prizes",
+  "organizer": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "TechNova"
+}

@@ -1,0 +1,33 @@
+{
+  "confirmed": 62,
+  "date": "2026-12-03",
+  "detail_checks": 0,
+  "failure_days": {},
+  "openai_enabled": false,
+  "review_count": 0,
+  "searxng_enabled": false,
+  "sources": {
+    "Devpost": {
+      "changed": 9,
+      "errors": [],
+      "found": 63,
+      "new": 0,
+      "successful_jobs": 1
+    },
+    "DrivenData": {
+      "changed": 0,
+      "errors": [],
+      "found": 2,
+      "new": 2,
+      "successful_jobs": 1
+    },
+    "MLH": {
+      "changed": 0,
+      "errors": [],
+      "found": 24,
+      "new": 0,
+      "successful_jobs": 1
+    }
+  },
+  "verified_today": 62
+}

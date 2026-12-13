@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-11-12T10:00:00+09:00",
+  "application_start": "2026-10-01T10:00:00+09:00",
+  "country": "",
+  "discovery_url": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
+  "eligibility": "누구나 참가 가능; 만 14세 미만은 참가 신청 전 문의 필요",
+  "eligible_regions": "",
+  "event_end": "2026-12-29T23:59:00+09:00",
+  "event_start": "2026-12-29T10:00:00+09:00",
+  "id": "event-6875ff7d7fbe0e2d",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
+  "organizer": "한국투자공사(KIC)",
+  "prize": "총 15,000,000원",
+  "source": "DAKER",
+  "submission_deadline": "2026-12-22T10:00:00+09:00",
+  "submission_start": "2026-10-01T10:00:00+09:00",
+  "title": "국부펀드 KIC, AI 에이전트 공모전"
+}

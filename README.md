@@ -29,5 +29,5 @@
 
 일정은 주최사가 공개한 날짜를 기준으로 게시합니다. 정정이나 새 대회 제보에는 **대회명, 공식 공고 주소, 확인할 일정**을 함께 남겨주세요. [제보와 수정 요청](https://github.com/pakyeon/AI-COMPETITION/issues/new)
 
-- [공개 일정 데이터](site/events.json)
-- [최근 수집 결과](data/report.json) · [검토 중인 공고](data/review.json)
+- [공개 일정 데이터](https://pakyeon.github.io/AI-COMPETITION/events.json) · [대회별 원본](data/events)
+- [최근 수집 결과](data/report.json) · [이전 수집 기록](data/reports) · [검토 중인 공고](data/review.json)

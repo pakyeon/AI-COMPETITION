@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://haxiom-winter-hackathon-32368.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32368",
+  "kind": "hackathon",
+  "location": "Redmond, WA, USA",
+  "mode": "onsite",
+  "official_url": "https://haxiom-winter-hackathon-32368.devpost.com/",
+  "organizer": "Haxiom",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-10",
+  "submission_start": "2027-01-09",
+  "title": "Haxiom Winter Hackathon"
+}

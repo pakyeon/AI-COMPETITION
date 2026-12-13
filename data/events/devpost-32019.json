@@ -1,0 +1,17 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://hackai-toronto.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32019",
+  "kind": "hackathon",
+  "location": "Stan HQ - Toronto",
+  "mode": "onsite",
+  "official_url": "https://hackai-toronto.devpost.com/",
+  "organizer": "Stan",
+  "prize": "$CAD 23,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-06",
+  "title": "Hack AI x Stan"
+}

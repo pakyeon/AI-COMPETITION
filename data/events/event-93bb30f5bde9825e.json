@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-21T20:00:00+09:00",
+  "application_start": "2026-12-01",
+  "country": "",
+  "discovery_url": "https://aifactory.space/ko/competitions/9326",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": "2026-12-21T20:00:00+09:00",
+  "event_start": "2026-12-07T20:00:00+09:00",
+  "id": "event-93bb30f5bde9825e",
+  "kind": "hackathon",
+  "korea_eligible": null,
+  "location": "온라인 · 서울 (한국 시간 기준)",
+  "mode": "online",
+  "official_url": "https://aifactory.space/ko/competitions/9326",
+  "organizer": "LangChain KR (랭체인코리아)",
+  "prize": "대상·최우수상·우수상 각 1팀; 상금 및 크레딧 미정",
+  "source": "AI Factory",
+  "submission_deadline": "2026-12-21T20:00:00+09:00",
+  "submission_start": "2026-12-07",
+  "title": "2026 LangChain Personal Agent Hackathon"
+}

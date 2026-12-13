@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://www.mlh.com/events/leedshack-2027/prizes",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": "2027-01-30",
+  "id": "event-ed0384e2da5ebce7",
+  "kind": "hackathon",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://leedshack.com/",
+  "organizer": "Leeds Computing Society",
+  "prize": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "LeedsHack 2027"
+}

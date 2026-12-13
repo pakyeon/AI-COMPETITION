@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-02T23:59:00+00:00",
+  "application_start": "2026-10-07",
+  "country": "",
+  "discovery_url": "https://heartbeat-challenge.github.io/",
+  "eligibility": "Organizers and their PhD students are ineligible. Other institutional conflicts must be disclosed.",
+  "eligible_regions": "Teams from academia, industry, and independent research are welcome.",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-b77b901fdc699e9e",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://heartbeat-challenge.github.io/",
+  "organizer": "HEARTBEAT Challenge organizing team",
+  "prize": "Each track will have a winner. Up to five audited teams will be invited to submit two-page ICASSP papers and present at the SPGC session in Toronto.",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2026-12-29",
+  "submission_start": null,
+  "title": "HEARTBEAT Challenge 2027 | Human-Centered Audio Agents"
+}

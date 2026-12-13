@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://cloud9.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31571",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://cloud9.devpost.com/",
+  "organizer": "Cloud9",
+  "prize": "$25,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-12",
+  "submission_start": "2026-11-17",
+  "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026"
+}

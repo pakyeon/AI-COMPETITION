@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://neuroai-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32274",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://neuroai-hackathon.devpost.com/",
+  "organizer": "NeuroAI Initiative",
+  "prize": "$50",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-27",
+  "submission_start": "2026-12-13",
+  "title": "NeuroAI Hackathon"
+}

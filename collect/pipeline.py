@@ -1,50 +1,29 @@
 """Daily collection, merge, review and publication data."""
 
 import argparse
-import hashlib
 import json
 import os
 import re
-import tempfile
 import unicodedata
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
+from .catalogue import DOMESTIC_SOURCES, event_status, normalize, scale
 from .network import canonical, comparison_source
 from .openai_client import OpenAI
-from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, local_day, retention_window
+from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, retention_window
+from .storage import load_catalogue, read, save, save_refresh
 from . import korea, korean_feeds, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
-LABELS = {"hackathon", "competition", "challenge"}
-MODES = {"online", "onsite", "hybrid", "unknown"}
-STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
-DOMESTIC_SOURCES = korea.DOMESTIC_SOURCES | korean_feeds.NAMES | {"DACON"}
+RECHECK_INTERVAL = timedelta(days=30)
 
 
 def today():
     return datetime.now(SEOUL).date()
-
-
-def read(path, default):
-    return json.loads(path.read_text()) if path.exists() else default
-
-
-def save(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
-        temporary = Path(handle.name)
-        json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
-        handle.write("\n")
-    temporary.chmod(0o644)
-    temporary.replace(path)
-
-
-def identifier(event):
-    return event.get("id") or "event-" + hashlib.sha256(event["official_url"].encode()).hexdigest()[:16]
 
 
 def key_name(value):
@@ -55,78 +34,6 @@ def key_name(value):
 def alternate_title(event):
     title = unicodedata.normalize("NFKC", event["title"]).casefold()
     return re.sub(r"[^\w]", "", re.sub(r"(ai|인공지능)\s*활용(?=\s|$)", r"\1 ", title))
-
-
-def event_status(event, current):
-    if event["status"] in {"cancelled", "ended"}:
-        return event["status"]
-    opening = event.get("application_start")
-    if opening and current < local_day(opening):
-        return "upcoming"
-    deadlines = [event[key] for key in ("application_deadline", "submission_deadline") if event.get(key)]
-    if event.get("event_end"):
-        deadlines.append(event["event_end"])
-    elif event.get("event_start"):
-        deadlines.append(event["event_start"])
-    local_days = [local_day(value) for value in deadlines]
-    if local_days and max(local_days) < current:
-        return "ended"
-    if deadline := event.get("application_deadline"):
-        if opening:
-            return "open" if current <= local_day(deadline) else "scheduled"
-        if event["status"] == "open" and local_day(deadline) < current:
-            return "scheduled"
-    return event["status"]
-
-
-def scale(event):
-    """Published registrations or USD prize bracket. Other currencies stay in the original prize field."""
-    people = event.get("participants")
-    prize = event.get("prize") or ""
-    dollars = re.fullmatch(r"(?:US\$|USD\s*|\$)\s*([0-9][0-9,]*)(?:\.\d\d)?\+?(?:\s*USD)?", prize, re.I)
-    amount = int(dollars[1].replace(",", "")) if dollars else None
-    if people is not None and people <= 0:
-        people = None
-    if people is None and amount is None:
-        return "unknown"
-    if (people or 0) >= 1000 or (amount or 0) >= 50_000:
-        return "large"
-    if (people or 0) >= 100 or (amount or 0) >= 5_000:
-        return "medium"
-    return "small"
-
-
-def normalize(event):
-    event = event.copy()
-    event["official_url"] = canonical(event["official_url"])
-    if sources.social_hosts(event["official_url"]):
-        raise ValueError("official event URL must point to a competition or organizer site")
-    event["title"] = event["title"].strip()
-    if not event["title"] or len(event["title"]) > 250:
-        raise ValueError("missing or invalid title")
-    event["id"] = identifier(event)
-    event.setdefault("mode", "unknown")
-    event.setdefault("status", "scheduled")
-    if event["kind"] not in LABELS or event["mode"] not in MODES or event["status"] not in STATUSES:
-        raise ValueError("invalid classification")
-    for field in SCHEDULE_FIELDS:
-        event[field] = sources.iso(event.get(field))
-    if not any(event[key] for key in SCHEDULE_FIELDS):
-        raise ValueError("missing verifiable schedule")
-    if event["event_start"] and event["event_end"] and event["event_start"][:10] > event["event_end"][:10]:
-        raise ValueError("event ends before it starts")
-    if event["application_start"] and event["application_deadline"] and local_day(event["application_start"]) > local_day(event["application_deadline"]):
-        raise ValueError("applications close before they open")
-    if event["submission_start"] and event["submission_deadline"] and local_day(event["submission_start"]) > local_day(event["submission_deadline"]):
-        raise ValueError("submissions close before they open")
-    country = (event.get("country") or "").strip().upper()
-    event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
-    if event.get("source") in DOMESTIC_SOURCES and event["mode"] == "online":
-        event["country"] = ""
-    if event.get("korea_eligible") is not None and not isinstance(event["korea_eligible"], bool):
-        raise ValueError("invalid Korean eligibility")
-    event["scale"] = scale(event)
-    return event
 
 
 def merge(events, incoming, review, current, overrides):
@@ -281,10 +188,14 @@ def collect_job(job):
     return name, found, error, query
 
 
+def source_stats():
+    return {"found": 0, "new": 0, "changed": 0, "verified": 0, "errors": [], "successful_jobs": 0,
+            "detail_checks": 0, "detail_deferred": 0, "detail_no_event": 0, "date_review": 0}
+
+
 def collect_jobs(executor, jobs, stats, candidates):
     for name, found, error, query in executor.map(collect_job, jobs):
-        summary = stats.setdefault(name, {"found": 0, "new": 0, "changed": 0, "verified": 0, "errors": [], "successful_jobs": 0,
-                                          "detail_checks": 0, "detail_deferred": 0, "detail_no_event": 0, "date_review": 0})
+        summary = stats.setdefault(name, source_stats())
         if query:
             summary.setdefault("queries", {})[query] = {"found": len(found), "verified": 0, "new": 0, "error": error}
             found = [{**candidate, "source": name, "keyword": query} for candidate in found]
@@ -356,19 +267,52 @@ def prioritize_details(discovered, events, day):
     return priority + direct, ranked + invalid
 
 
+def load_cache(state_dir, day):
+    path = state_dir / "state/cache.json"
+    cache = read(path if path.exists() else state_dir / "cache.json", {})
+    for url, item in list(cache.items()):
+        if not item.get("event"):
+            cached_on = date.fromisoformat(item.setdefault("cached_on", day.isoformat()))
+            if day - cached_on >= RECHECK_INTERVAL:
+                del cache[url]
+    return cache
+
+
+def due_reviews(pending, resolved, events, day, stats):
+    # Use at most one of the existing detail slots per refresh.
+    for item in sorted(pending, key=lambda row: row["review_after"]):
+        if date.fromisoformat(item["review_after"]) > day:
+            break
+        url = canonical(item["url"])
+        if url in resolved or comparison_source(url):
+            continue
+        existing = next((event for event in events.values() if event["official_url"] == url), {})
+        source = existing.get("source") or item.get("source") or "공고 재검증"
+        stats.setdefault(source, source_stats())
+        return [{"source": source, "url": url, "kind": existing.get("kind"), "recheck": True}]
+    return []
+
+
 def work(state_dir, site_dir, smoke=False):
     config = read(ROOT / "config/sources.json", {})
     overrides = read(ROOT / "config/overrides.json", {"aliases": {}, "events": {}})
-    published = read(site_dir / "events.json", {"events": []})
+    if (state_dir / "state").exists() or (state_dir / "events").exists():
+        published = load_catalogue(state_dir)
+    else:
+        # Import the old monolithic catalogue only on the first refresh.
+        published = read(site_dir / "events.json", {"events": []})
     review_state = read(state_dir / "review.json", [])
     previous_report = read(state_dir / "report.json", {})
     previous_failure_days = previous_report.get("failure_days", {})
-    events = {event["id"]: event for event in published["events"]}
-    previous_catalog = json.dumps(published["events"], sort_keys=True)
-    cache = read(state_dir / "cache.json", {})
+    events = {event["id"]: event.copy() for event in published["events"]}
     ai = OpenAI()
     day = today()
     window = retention_window(day)
+    cache = load_cache(state_dir, day)
+    resolved = {canonical(url) for url in overrides.get("resolved_review_urls", [])}
+    next_review = (day + RECHECK_INTERVAL).isoformat()
+    for item in review_state:
+        item.setdefault("review_after", next_review)
     review = []
     stats = {}
     candidates = []
@@ -391,7 +335,9 @@ def work(state_dir, site_dir, smoke=False):
     social_checks = {}
     consumed = 0
     limit = min(40, config["detail_daily_limit"])
-    queue = deque(structured + priority + prior + discovered)
+    rechecks = due_reviews(review_state, resolved, events, day, stats) if ai.key and not smoke and limit else []
+    review_dates = {canonical(item["url"]): item["review_after"] for item in review_state}
+    queue = deque(structured + rechecks + priority + prior + discovered)
     while queue:
         candidate = queue.popleft()
         name = candidate["source"]
@@ -422,10 +368,14 @@ def work(state_dir, site_dir, smoke=False):
                     continue
                 consumed += 1
                 stats[name]["detail_checks"] += 1
+                if candidate.get("recheck"):
+                    review_dates[url] = (day + timedelta(days=1)).isoformat()
                 event, unverified = ai.extract(candidate, cache)
+                if candidate.get("recheck"):
+                    review_dates[url] = next_review
                 if unverified:
                     stats[name]["date_review"] += 1
-                    review.append({"url": url, "fields": unverified, "message": "공고 일정의 근거를 확인해 주세요."})
+                    review.append({"url": url, "source": name, "fields": unverified, "message": "공고 일정의 근거를 확인해 주세요."})
                 if not event:
                     stats[name]["detail_no_event"] += 1
                     continue
@@ -449,6 +399,8 @@ def work(state_dir, site_dir, smoke=False):
                 if not isinstance(exc, HTTPError) or exc.code >= 500:
                     if not any(event["official_url"] == url for event in events.values()):
                         review.append({"url": url, "message": "발견한 공식 공고에 접속할 수 없습니다. 원문과 일정을 확인해 주세요."})
+    if not checked and not any(item["successful_jobs"] for item in stats.values()):
+        raise SystemExit("Every source failed. The previous confirmed catalogue has been retained.")
     count_before_pruning = len(events)
     outside_urls = excluded.copy()
     for event_id, event in list(events.items()):
@@ -461,13 +413,14 @@ def work(state_dir, site_dir, smoke=False):
         event["status"] = event_status(event, day)
         events[event_id] = event
     for url, result in list(cache.items()):
-        if result.get("event") and not in_window(result["event"], window):
+        if not result.get("event"):
+            result.setdefault("cached_on", day.isoformat())
+        elif not in_window(result["event"], window):
             outside_urls.add(url)
             del cache[url]
     outside_urls.difference_update(event["official_url"] for event in events.values())
 
     # Hold unresolved notices across source outages while no verified date places them outside the window.
-    resolved = {canonical(url) for url in overrides.get("resolved_review_urls", [])}
     accumulated = {}
     for item in review_state + review:
         url = canonical(item["url"])
@@ -477,6 +430,8 @@ def work(state_dir, site_dir, smoke=False):
     # A successful partial extraction can still leave another field unresolved.
     accumulated.update({item["url"]: item for item in review
                         if "fields" in item and item["url"] not in resolved and item["url"] not in outside_urls})
+    for url, item in accumulated.items():
+        item["review_after"] = review_dates.get(url, next_review)
     failure_days = {}
     for name, summary in stats.items():
         if summary["errors"]:
@@ -498,17 +453,11 @@ def work(state_dir, site_dir, smoke=False):
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
     output = sorted(events.values(), key=lambda event: event["id"])
-    changed = json.dumps(output, sort_keys=True) != previous_catalog
-    save(state_dir / "cache.json", cache)
-    save(state_dir / "review.json", list(accumulated.values()))
-    save(state_dir / "report.json", report)
-    if changed or not (site_dir / "events.json").exists():
-        save(site_dir / "events.json", {
-            "updated_at": datetime.now(SEOUL).isoformat(timespec="seconds"),
-            "events": output,
-        })
-    if not checked and not any(item["successful_jobs"] for item in stats.values()):
-        raise SystemExit("Every source failed. The previous confirmed catalogue has been retained.")
+    updated_at = published.get("updated_at")
+    if not updated_at or output != published["events"]:
+        updated_at = datetime.now(SEOUL).isoformat(timespec="seconds")
+    catalogue = {"updated_at": updated_at, "events": output}
+    save_refresh(state_dir, site_dir, catalogue, cache, list(accumulated.values()), report, previous_report)
 
 
 def main():

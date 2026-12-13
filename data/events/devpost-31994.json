@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ai-openbuild.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31994",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://ai-openbuild.devpost.com/",
+  "organizer": "AI OpenBuild",
+  "prize": "$150",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-10",
+  "submission_start": "2026-11-05",
+  "title": "AI OpenBuild"
+}

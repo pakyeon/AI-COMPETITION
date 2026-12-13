@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://checkpoint-1.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31222",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://checkpoint-1.devpost.com/",
+  "organizer": "Checkpoint",
+  "prize": "$15,560",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-10",
+  "submission_start": "2027-01-08",
+  "title": "checkpoint 1 — games for good"
+}

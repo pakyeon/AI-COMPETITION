@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-27",
+  "application_start": "2026-11-18",
+  "country": "HK",
+  "discovery_url": "https://wsdm2027-cup.github.io/agenticsearch",
+  "eligibility": "No country or region restrictions; each person may belong to one team only. In-person attendance is not required.",
+  "eligible_regions": "Worldwide",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-617fa80911c0433a",
+  "kind": "competition",
+  "korea_eligible": false,
+  "location": "Online; winning-team presentations at ACM WSDM 2027 in Hong Kong",
+  "mode": "online",
+  "official_url": "https://wsdm2027-cup.github.io/agenticsearch",
+  "organizer": "Huawei Technologies, Co., Ltd.; openJiuwen",
+  "prize": "$10,000 total: one Gold team ($3,000), two Silver teams ($2,000 each), and three Bronze teams ($1,000 each).",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-02-05",
+  "submission_start": "2026-12-04",
+  "title": "Agentic Search over Instruction Trajectories — WSDM Cup 2027"
+}

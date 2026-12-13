@@ -1,0 +1,16 @@
+{
+  "application_deadline": "2026-12-14",
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://eval.ai/web/challenges/challenge-page/2742/overview",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-469da1c3e2e0a0f0",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://eval.ai/web/challenges/challenge-page/2742/overview",
+  "source": "EvalAI",
+  "submission_deadline": "2027-01-15",
+  "submission_start": "2026-12-15",
+  "title": "2026 Genomes to Fields (G2F) Maize Genotype x Environment Prediction Competition"
+}

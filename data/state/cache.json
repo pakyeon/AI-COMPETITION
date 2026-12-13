@@ -23,19 +23,23 @@
     "unverified": []
   },
   "https://acrt.com/": {
+    "cached_on": "2026-12-05",
     "digest": "58c477f1b1078129d5659ebdf36636d86487298be111d43dfc90a8f7321ed0b4",
     "event": null
   },
   "https://acrt.com/about-acrt": {
+    "cached_on": "2026-12-05",
     "digest": "04deccbd6f41e8fa32e0544a1bbf8e0f3149ce281db7d50ca350bebd90bbc1ed",
     "event": null
   },
   "https://aerospace.snu.ac.kr/board/notice?bbsidx=31603": {
+    "cached_on": "2026-12-12",
     "digest": "c6a443f5fd4e77d47cb7e677ff9659503b1f3b2f1b00c5ac6471b1c64fafcafe",
     "event": null,
     "unverified": []
   },
   "https://agentic.ai/what-is-agentic-ai": {
+    "cached_on": "2026-12-04",
     "digest": "b15484b0b96aac503cdf1b32a7acae51e7218541cb903810a1cf7b4a87706630",
     "event": null
   },
@@ -92,6 +96,7 @@
     ]
   },
   "https://aichallenge4all.or.kr/": {
+    "cached_on": "2026-12-12",
     "digest": "502b47cebaf1a92f94062b556ef1a029432edd3c07bbf35b17e73d9c74eae208",
     "event": null,
     "unverified": [
@@ -121,15 +126,18 @@
     }
   },
   "https://aifactory.space/en": {
+    "cached_on": "2026-12-04",
     "digest": "19356813ff3f35727df2d97980eb8fa97c4250bddb5c138417e0ab9a3ea2dd27",
     "event": null
   },
   "https://aifactory.space/en/competition": {
+    "cached_on": "2026-12-10",
     "digest": "ce965695a77cf997c8d461e58359b1c49b8a56ad136bb4ca479ea4fd29f515af",
     "event": null,
     "unverified": []
   },
   "https://aifactory.space/ko/competition": {
+    "cached_on": "2026-12-09",
     "digest": "2505cafc862978e450e5d46b71f7f0f5489ee085802293de3eb8f902dd1956f4",
     "event": null,
     "unverified": []
@@ -166,6 +174,7 @@
     ]
   },
   "https://aifactory.space/ko/competitions/9324": {
+    "cached_on": "2026-12-13",
     "digest": "f7d1c3055fba994ede8b342fe0be4f891811d7fb3c3a7f4a5cc8c327df17a05c",
     "event": null,
     "unverified": []
@@ -263,11 +272,13 @@
     ]
   },
   "https://aihackathon.com/": {
+    "cached_on": "2026-12-10",
     "digest": "1afd3e1cbc650a779b37aeed96462efb00914a04cd8fb06092f12ab9be830786",
     "event": null,
     "unverified": []
   },
   "https://aihackathon.jp/special/1220": {
+    "cached_on": "2026-12-04",
     "digest": "b30999f1f112c19683de037326fe2209f23e8ffa0fd012bf0e6c16f1b39f3042",
     "event": null
   },
@@ -300,6 +311,7 @@
     ]
   },
   "https://aindergarten.com/board/news": {
+    "cached_on": "2026-12-04",
     "digest": "b340988d98d128ed943ce629b2b9bad85b84695f9fbba599f49f535bae4cd43c",
     "event": null
   },
@@ -333,16 +345,19 @@
     ]
   },
   "https://aiwhatson.com/hackathons": {
+    "cached_on": "2026-12-06",
     "digest": "2353028ff98d44a5b1be9f22d775b57e7ddbbd32a1982f2b4ebc54b2dc68f1c7",
     "event": null,
     "unverified": []
   },
   "https://alexchilton.github.io/ml-competitions/board.html": {
+    "cached_on": "2026-12-10",
     "digest": "dd7616f3503da55522700e364b0d8993ec2c488aff17e3a40422d5baeecba7a1",
     "event": null,
     "unverified": []
   },
   "https://api.unstop.com/hackathons/forge-26-indias-biggest-gen-ai-buildathon-nxtwave-launchpad-1783707": {
+    "cached_on": "2026-12-04",
     "digest": "2dfd3ebd5ff8bd58b16d77d6b95180e3c30a55cfed4c879b14413fb3e79310c5",
     "event": null
   },
@@ -368,11 +383,13 @@
     }
   },
   "https://bce.pusan.ac.kr/bbs/bce/220/1543408/download.do": {
+    "cached_on": "2026-12-12",
     "digest": "0d957b0a14733e152450d55d63228fb341097292f86fa46094313bb7616f11fd",
     "event": null,
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
+    "cached_on": "2026-12-13",
     "digest": "88bd794523e988579a889ae03ee866dc0523690c89fafcb318511eb1017064c8",
     "event": null,
     "unverified": [
@@ -380,6 +397,7 @@
     ]
   },
   "https://behavior.stanford.edu/challenge/index.html": {
+    "cached_on": "2026-12-12",
     "digest": "fc7532d15558e7f81e096bdfb635ed8930272c031585641656efce544b5e6975",
     "event": null,
     "unverified": [
@@ -414,6 +432,7 @@
     ]
   },
   "https://borowiecki.dev/pdf/2611.26171": {
+    "cached_on": "2026-12-10",
     "digest": "11ed8811579daed79c4a1819ab86df2eca00fa56facbd2c31a6b8e457b9747bf",
     "event": null,
     "unverified": []
@@ -442,6 +461,7 @@
     }
   },
   "https://clas-semeval2027.github.io/clas.semeval2027/dates": {
+    "cached_on": "2026-12-11",
     "digest": "ba88f0b5c9866765958f0c998f16985347a728881900ce8a98dc93cb2c142f45",
     "event": null,
     "unverified": [
@@ -495,6 +515,7 @@
     }
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
+    "cached_on": "2026-12-09",
     "digest": "40e63cebfb0d6d0542a551ab8c7f7025ada28bd69c5522def092c9cfba0693e0",
     "event": null,
     "unverified": [
@@ -504,33 +525,40 @@
     ]
   },
   "https://connpass.com/event/175300": {
+    "cached_on": "2026-12-10",
     "digest": "a1798302e9faa34ed64b1ede7941761d564bcd065250fa9ae20821052b76c60d",
     "event": null,
     "unverified": []
   },
   "https://connpass.com/event/17870": {
+    "cached_on": "2026-12-13",
     "digest": "4a14b5e01e9ac5e74546baa63f83c5fc4cf8b1601eccd6ab619103e7d2fd6453",
     "event": null,
     "unverified": []
   },
   "https://connpass.com/event/3052": {
+    "cached_on": "2026-12-04",
     "digest": "f9eda8661db8c3e7ca8e85bdcc9e5b746e0d1d3e7b0e92458eb74e439ea1d1fe",
     "event": null
   },
   "https://connpass.com/event/6655": {
+    "cached_on": "2026-12-04",
     "digest": "63ec72ea11be35deadc3ba9358643942ec041eb68b5ea7f19a729bbf0eccf255",
     "event": null
   },
   "https://connpass.com/event/7177": {
+    "cached_on": "2026-12-05",
     "digest": "60d3ff97fb340cbef01b663121c344cbc592616d2aca4c26eeeed2896e6a7aab",
     "event": null
   },
   "https://connpass.com/event/8652": {
+    "cached_on": "2026-12-12",
     "digest": "3feec2796a71ba6546f57794a66742bb44e1fad97f80f5397b6f5dc14935c94e",
     "event": null,
     "unverified": []
   },
   "https://cukai.catholic.ac.kr/ai/community/notice.do": {
+    "cached_on": "2026-12-04",
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
   },
@@ -611,36 +639,44 @@
     ]
   },
   "https://dictionary.cambridge.org/dictionary/english/agentic": {
+    "cached_on": "2026-12-04",
     "digest": "8f932c3582a0efb62314724cc062d66cbeb91483b5131959f6e1fdaa4d9a971f",
     "event": null
   },
   "https://dictionary.cambridge.org/dictionary/english/decentralize": {
+    "cached_on": "2026-12-04",
     "digest": "640a690858b99d531a16536fd931829e808bce03beb2ea61bb88e582c5be4ca4",
     "event": null
   },
   "https://dictionary.cambridge.org/dictionary/english/the": {
+    "cached_on": "2026-12-06",
     "digest": "18c7601a504d8f8343d4c72cea3f851407a8822f209e712d8c3c35392847a916",
     "event": null,
     "unverified": []
   },
   "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/essay": {
+    "cached_on": "2026-12-04",
     "digest": "0c5336673c76a9abc7f8eb3dddc01a8610618b8cd5268cedfe0e32d1335f6684",
     "event": null
   },
   "https://dilab.hufs.ac.kr/deadlines": {
+    "cached_on": "2026-12-12",
     "digest": "5ba67ed22c7ed5518d21b2a99b1bdd5c0c3e26c8efb361ce258a05ba398471bc",
     "event": null,
     "unverified": []
   },
   "https://django.connpass.com/event/5307": {
+    "cached_on": "2026-12-04",
     "digest": "c5316162f4ea2b67bc4e739476cb4cbc2e5df50eb8858fc397ca5b1af76dfe45",
     "event": null
   },
   "https://dpa.mokpo.ac.kr/bbs/dpa/327/264966/download.do": {
+    "cached_on": "2026-12-04",
     "digest": "e0ebb5fcdd897c0bdd99f51af297ec0311a0e04a43e6670d8fa64694c6758b87",
     "event": null
   },
   "https://dpa.mokpo.ac.kr/bbs/dpa/327/265351/download.do": {
+    "cached_on": "2026-12-11",
     "digest": "23407c1236a288b2c937ac7f7ccc85ca3e2d5e7a6d0d22d581ffdc2324c79dae",
     "event": null,
     "unverified": []
@@ -692,10 +728,12 @@
     }
   },
   "https://en.wikipedia.org/wiki/Essay": {
+    "cached_on": "2026-12-04",
     "digest": "b7a8ef943ca469154e04c95dd1b5bd9b3f5eaee96aef7a750311402f4dd1b431",
     "event": null
   },
   "https://en.wikipedia.org/wiki/The": {
+    "cached_on": "2026-12-06",
     "digest": "173cf62f7c15bd3c853dec26f0b16690e26da49e42ec7dedbf8ba20bc8727cda",
     "event": null,
     "unverified": []
@@ -749,10 +787,12 @@
     "unverified": []
   },
   "https://event-us.kr/aifestival/event/140805": {
+    "cached_on": "2026-12-06",
     "digest": "18402e890ec29ed858b12984c9e1418d6681216823344f8ea0845e2aab977192",
     "event": null
   },
   "https://fib-2027.org/wp-content/uploads/2026/11/fib2027_AI-competition_Rules.pdf": {
+    "cached_on": "2026-12-04",
     "digest": "56ac82534c05bc4ae1da9432913bf04c84258b20f2ca910caff2e4feac65fffb",
     "event": null
   },
@@ -779,6 +819,7 @@
     }
   },
   "https://ghci.anitabindia.org/": {
+    "cached_on": "2026-12-04",
     "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
     "event": null
   },
@@ -808,6 +849,7 @@
     "unverified": []
   },
   "https://hackernoon.com/about/decentralizeai": {
+    "cached_on": "2026-12-06",
     "digest": "b56b631c80365c636be60acf01ba19648c10a67567ffdc23722cbd5519b43238",
     "event": null,
     "unverified": [
@@ -815,6 +857,7 @@
     ]
   },
   "https://hackon.kr/e/629ff289": {
+    "cached_on": "2026-12-13",
     "digest": "fd488422bc6eb3ef9b35b310e65495a3be58dc54c36c517025efc3e402d9a704",
     "event": null,
     "unverified": [
@@ -851,6 +894,7 @@
     ]
   },
   "https://hackon.kr/hackathons": {
+    "cached_on": "2026-12-04",
     "digest": "49bd4cecc1b118c102920cc79dfbc4b3cf244acd8088da0b6842271ac92ade82",
     "event": null
   },
@@ -880,6 +924,7 @@
     "unverified": []
   },
   "https://info.korea.ac.kr/info/board/course_competition.do?articleNo=1577841&mode=view": {
+    "cached_on": "2026-12-07",
     "digest": "42913c5d302a28c54ac67c0db8acb8bc4ca9614c94a9d7859894d106d10cae61",
     "event": null,
     "unverified": []
@@ -992,6 +1037,7 @@
     ]
   },
   "https://m.blog.naver.com/with_msip/224103514960": {
+    "cached_on": "2026-12-10",
     "digest": "e7048535c24c47462abfca6207813f0afeb566863d99aa522589e7cbab6b9b22",
     "event": null,
     "unverified": [
@@ -1023,10 +1069,12 @@
     }
   },
   "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do": {
+    "cached_on": "2026-12-04",
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
   "https://nipa.korea.ac.kr/bbs/koreaSejong/664/184108/download.do": {
+    "cached_on": "2026-12-08",
     "digest": "9e64952fcd7373ce94033dc8e9420b85f76b46c13e94998c61a73cd954d610b8",
     "event": null,
     "unverified": []
@@ -1058,6 +1106,7 @@
     ]
   },
   "https://openai.com/": {
+    "cached_on": "2026-12-10",
     "digest": "5d2bfc46dbc1c8c1b944613c42846e729851f2e2668840215a582138383ae65a",
     "event": null,
     "unverified": []
@@ -1139,6 +1188,7 @@
     ]
   },
   "https://roboheard.github.io/": {
+    "cached_on": "2026-12-09",
     "digest": "4768959779859230504a643711a346e74517058357361d55fbd41fa58f08b484",
     "event": null,
     "unverified": [
@@ -1173,6 +1223,7 @@
     ]
   },
   "https://sbhacks.com/": {
+    "cached_on": "2026-12-07",
     "digest": "f7c2dd1f642770a0ff2252e7be2c523d37f98bcfcac06eecd0fa9c3e9ab591b6",
     "event": null,
     "unverified": [
@@ -1181,6 +1232,7 @@
     ]
   },
   "https://seonbom.com/apply": {
+    "cached_on": "2026-12-08",
     "digest": "559777ab06525981c9192eccd043d2c29ef357697f48147a1caa1993164bbe05",
     "event": null,
     "unverified": [
@@ -1188,6 +1240,7 @@
     ]
   },
   "https://simedicine.net/competitions": {
+    "cached_on": "2026-12-09",
     "digest": "116bbab86cfc14b2ac9620ccaace0973977115ea021de5d75dcb37f6f206cf05",
     "event": null,
     "unverified": []
@@ -1218,6 +1271,7 @@
     "unverified": []
   },
   "https://smartcity-ai.kr/apply": {
+    "cached_on": "2026-12-10",
     "digest": "5fc1536d403eb9c2e0269e8ebf7fb48280dad1c137aaec6f852a9a6efa9c2920",
     "event": null,
     "unverified": [
@@ -1246,10 +1300,12 @@
     }
   },
   "https://wallethub.com/answers/cc/is-capital-one-quicksilver-accepted-everywhere-2140689900": {
+    "cached_on": "2026-12-04",
     "digest": "394b2904223d0063f28e4e2d9249348c74260e7497de845139dd9874d8f4aab2",
     "event": null
   },
   "https://wallethub.com/answers/cc/upgrade-capital-one-quicksilver-to-venture-2140684501": {
+    "cached_on": "2026-12-04",
     "digest": "5f9356826be4b93457360ef1ec0387d9fb8aec02a85564ab97fa3407614ca90a",
     "event": null
   },
@@ -1305,20 +1361,24 @@
     ]
   },
   "https://www.aclweb.org/portal/content/part-shared-task-parameterized-argumentative-reasoning-eacl2027": {
+    "cached_on": "2026-12-08",
     "digest": "cb74b0e4e7d2e88bd08528bacdad957220df1a70f3864d6a3412050db1d68ca0",
     "event": null,
     "unverified": []
   },
   "https://www.aclweb.org/portal/content/semeval-2027-task-7-cross-lingual-alignment-and-steering-large-language-models": {
+    "cached_on": "2026-12-06",
     "digest": "fb00e070d6a443064c9485fc89c3c6c087a74b7d4dfb263e413586790ba75522",
     "event": null,
     "unverified": []
   },
   "https://www.aclweb.org/portal/taxonomy/term/80": {
+    "cached_on": "2026-12-06",
     "digest": "6608a198399329b7eab4a56809c66aff56002ad29fbb6975af5cfa571a181488",
     "event": null
   },
   "https://www.ai-union.kr/registration": {
+    "cached_on": "2026-12-06",
     "digest": "1854f5dc7191976d3e9da59cc7f4501810cbb6251a54ce4a58785f5271c6b619",
     "event": null,
     "unverified": [
@@ -1326,6 +1386,7 @@
     ]
   },
   "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026": {
+    "cached_on": "2026-12-12",
     "digest": "c0487197017323a2ba608dcdd7457371085d691e11edb0d9ec633fe8bd907eca",
     "event": null,
     "unverified": [
@@ -1333,6 +1394,7 @@
     ]
   },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
+    "cached_on": "2026-12-10",
     "digest": "5ea5a41d7c92662b326917b9ade869be97cbb8f8ba7885ace536bbd2f4eae803",
     "event": null,
     "unverified": [
@@ -1341,10 +1403,12 @@
     ]
   },
   "https://www.aicrowd.com/challenges/neurips-2023-citylearn-challenge": {
+    "cached_on": "2026-12-04",
     "digest": "c440376a6dfa119ce38a3b14e94ad3f7895efaf4159b1653f0f8643c259db1a6",
     "event": null
   },
   "https://www.daejeon.go.kr/drh/board/boardNormalView.do": {
+    "cached_on": "2026-12-05",
     "digest": "dab2154f3417b8302e581ba160f276861e067c2fc3fadb774e43e895397a68d1",
     "event": null
   },
@@ -1371,6 +1435,7 @@
     }
   },
   "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
+    "cached_on": "2026-12-04",
     "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
     "event": null
   },
@@ -1422,15 +1487,18 @@
     "unverified": []
   },
   "https://www.meta.com/about": {
+    "cached_on": "2026-12-06",
     "digest": "2ece5e4bc6f222dbd98f3a16fe4c6a27dd22dac9941866863f0aad76cec4547a",
     "event": null,
     "unverified": []
   },
   "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do": {
+    "cached_on": "2026-12-04",
     "digest": "20193d7b4a03e58341ebc06920594bcc48d0a1f0cddd6dd3030d7002ed08a798",
     "event": null
   },
   "https://www.mokpo.ac.kr/bbs/www/148/135498/download.do": {
+    "cached_on": "2026-12-05",
     "digest": "48025c2f32095629480099603d0f7a3e3f78e2b8dd779af420c7bc64e7ae1cc6",
     "event": null
   },
@@ -1577,6 +1645,7 @@
     }
   },
   "https://yoill.com/event-725b4885c1": {
+    "cached_on": "2026-12-04",
     "digest": "d693d586aa31a68dfad18631222756912618a3753d6d9a661a17326a2d9312cd",
     "event": null
   }

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://lancerhacks-x-32290.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32290",
+  "kind": "hackathon",
+  "location": "Mountain View, CA, USA",
+  "mode": "onsite",
+  "official_url": "https://lancerhacks-x-32290.devpost.com/",
+  "organizer": "Saint Francis High School",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-28",
+  "submission_start": "2027-02-27",
+  "title": "LancerHacks X"
+}

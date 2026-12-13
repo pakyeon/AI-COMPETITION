@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://spartahack-12.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-30608",
+  "kind": "hackathon",
+  "location": "MSU - STEM Building",
+  "mode": "onsite",
+  "official_url": "https://spartahack-12.devpost.com/",
+  "organizer": "SpartaHack",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-07",
+  "submission_start": "2027-02-06",
+  "title": "SpartaHack 12"
+}

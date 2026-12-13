@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "KR",
+  "discovery_url": "https://hackon.kr/e/629ff289",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": "2027-01-09",
+  "event_start": "2027-01-09",
+  "id": "event-d10b4866106c5573",
+  "kind": "hackathon",
+  "korea_eligible": null,
+  "location": "디캠프 마포(프론트원) 5층 세미나실, 서울 마포구 마포대로 122",
+  "mode": "onsite",
+  "official_url": "https://hackon.kr/e/629ff289",
+  "organizer": "HACK:ON",
+  "prize": "",
+  "source": "HACK:ON",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "HACK:ON 겨울 AI 해커톤"
+}

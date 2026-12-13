@@ -5,3 +5,4 @@ dist/
 .bin/
 .env
 /docs/
+/site/events.json
