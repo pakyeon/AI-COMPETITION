@@ -1201,31 +1201,6 @@
       "title": "QuantiPhy Challenge — NeurIPS 2026 Competition"
     }
   },
-  "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v": {
-    "digest": "614228f3edfddd4c57380cc087ec1387e2ac9810e51a1122d3dbfc6058b25bb5",
-    "event": {
-      "application_deadline": "2026-12-14T23:59:00+09:00",
-      "application_start": "2026-11-30",
-      "country": "KR",
-      "eligibility": "전국 대학(원)생 및 박사후연구원으로 구성된 팀; 팀당 2~4명, 지도교수 확인서 제출 필수",
-      "eligible_regions": "전국",
-      "event_end": "2027-01-29T16:00:00+09:00",
-      "event_start": "2027-01-29T13:00:00+09:00",
-      "kind": "competition",
-      "korea_eligible": true,
-      "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
-      "mode": "hybrid",
-      "official_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
-      "organizer": "서울대학교 ANCHOR 사업단",
-      "participants": null,
-      "prize": "1등: 상금 100만원 및 서울대학교 명의 상장; 2~3등: 서울대학교 명의 상장",
-      "status": "open",
-      "submission_deadline": "2027-01-11T18:00:00+09:00",
-      "submission_start": "2026-12-22",
-      "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
-    },
-    "unverified": []
-  },
   "https://roboheard.github.io/": {
     "digest": "4768959779859230504a643711a346e74517058357361d55fbd41fa58f08b484",
     "event": {
@@ -1668,8 +1643,8 @@
       "country": "KR",
       "eligibility": "대학(원)생 및 박사후연구원으로 구성된 팀(팀당 2~4명, 지도교수 확인서 필수)",
       "eligible_regions": "전국",
-      "event_end": "2027-01-29",
-      "event_start": "2027-01-29",
+      "event_end": "2027-01-29T16:00:00+09:00",
+      "event_start": "2027-01-29T13:00:00+09:00",
       "kind": "challenge",
       "korea_eligible": true,
       "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
@@ -1683,10 +1658,7 @@
       "submission_start": null,
       "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
     },
-    "unverified": [
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",
