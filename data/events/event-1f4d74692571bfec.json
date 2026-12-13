@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://luma.com/lablab-ckep",
+  "eligibility": "Open to developers and builders worldwide; no specific eligibility criteria stated.",
+  "eligible_regions": "Worldwide",
+  "event_end": "2026-12-13T18:00:00+01:00",
+  "event_start": "2026-12-11T17:00:00+01:00",
+  "id": "event-1f4d74692571bfec",
+  "kind": "hackathon",
+  "korea_eligible": false,
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://luma.com/lablab-ckep",
+  "organizer": "lablab",
+  "prize": "To be announced",
+  "source": "OpenAI 웹 검색 · 해커톤",
+  "submission_deadline": "2026-12-13T17:00:00+01:00",
+  "submission_start": null,
+  "title": "Agent Stack 48: Online AI Agents & MCP Hackathon by lablab"
+}

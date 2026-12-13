@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://syntax-summit.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-30764",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://syntax-summit.devpost.com/",
+  "organizer": "Student Organization",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-14",
+  "submission_start": "2026-07-18",
+  "title": "Syntax Summit"
+}

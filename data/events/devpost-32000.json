@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://eaglehacks2027.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32000",
+  "kind": "hackathon",
+  "location": "Florida Gulf Coast University",
+  "mode": "onsite",
+  "official_url": "https://eaglehacks2027.devpost.com/",
+  "organizer": "INIT FGCU",
+  "prize": "$250",
+  "source": "Devpost",
+  "submission_deadline": "2027-03-14",
+  "submission_start": "2027-03-12",
+  "title": "EagleHacks 2027"
+}

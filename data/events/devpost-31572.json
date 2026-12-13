@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://codegeist2026.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31572",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://codegeist2026.devpost.com/",
+  "organizer": "Atlassian",
+  "prize": "$120,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-22",
+  "submission_start": "2026-10-27",
+  "title": "Codegeist 2026: Build with context. Ship with confidence."
+}

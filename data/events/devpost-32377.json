@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://moss-inference-hackathon-blb.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32377",
+  "kind": "hackathon",
+  "location": "OJone Building, Bengaluru. ",
+  "mode": "onsite",
+  "official_url": "https://moss-inference-hackathon-blb.devpost.com/",
+  "organizer": "Moss",
+  "prize": "₹ 50,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-19",
+  "submission_start": "2027-01-13",
+  "title": "Moss Inference Hackathon (Bengaluru Edition)"
+}

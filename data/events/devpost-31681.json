@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://tbd-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31681",
+  "kind": "hackathon",
+  "location": "Pennovation Works",
+  "mode": "onsite",
+  "official_url": "https://tbd-hackathon.devpost.com/",
+  "organizer": "Pennovation Works",
+  "prize": "$100",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-06",
+  "submission_start": null,
+  "title": "Decisions Modeling for Greater Philadelphia"
+}

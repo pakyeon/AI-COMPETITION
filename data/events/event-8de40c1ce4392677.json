@@ -1,0 +1,20 @@
+{
+  "application_deadline": "2026-12-09T18:00:00+09:00",
+  "application_start": "2026-11-23",
+  "country": "KR",
+  "discovery_url": "https://hackon.kr/hackathons",
+  "eligibility": "AI 행정혁신에 관심 있는 만 19~39세 청년. 개인 또는 3인 이내 팀.",
+  "eligible_regions": "전국",
+  "event_end": null,
+  "event_start": "2026-12-18",
+  "id": "event-8de40c1ce4392677",
+  "kind": "competition",
+  "location": "계명대학교 대명동산관 (발표심사)",
+  "mode": "onsite",
+  "official_url": "https://kubic.kmu.ac.kr/bbs/kubic2025/2441/241917/artclView.do",
+  "organizer": "대구광역시 남구청 · 계명대학교 창업지원단",
+  "prize": "우수 3개 개인·팀에 각 3,000만 원 상당의 사업화 지원",
+  "source": "공식 공고 확인",
+  "submission_deadline": null,
+  "title": "대구광역시 남구 AI 행정혁신 경진대회"
+}

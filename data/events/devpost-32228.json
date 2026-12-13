@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://constructed-2026.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32228",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://constructed-2026.devpost.com/",
+  "organizer": "LeapOn",
+  "prize": "$500",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-29",
+  "submission_start": "2026-12-08",
+  "title": "ConstructEd 2026"
+}

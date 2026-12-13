@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackstead.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32161",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://hackstead.devpost.com/",
+  "organizer": "Hackstead",
+  "prize": "$2,930",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-20",
+  "submission_start": "2026-12-06",
+  "title": "Hackstead: Winterfest"
+}

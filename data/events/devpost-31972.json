@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://slayy-hacks.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31972",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://slayy-hacks.devpost.com/",
+  "organizer": "cite & slayy",
+  "prize": "$4,500",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-25",
+  "submission_start": "2026-11-07",
+  "title": "SLAY HACKS"
+}

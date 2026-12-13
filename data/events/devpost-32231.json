@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32231",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+  "organizer": "Zyrelyx",
+  "prize": "$15,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-31T10:15:00-05:00",
+  "submission_start": "2026-12-01",
+  "title": "Zyrelyx Global AI Hackathon"
+}

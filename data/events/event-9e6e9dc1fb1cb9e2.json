@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-15",
+  "application_start": null,
+  "country": "SA",
+  "discovery_url": "https://isl.kaust.edu.sa/events/by-type/competition/2027/01/09/edge-ai-smart-cities-hackathon",
+  "eligibility": "University students from KAUST and neighboring universities in Jeddah, Makkah, and Madinah; teams of up to 4 members.",
+  "eligible_regions": "KAUST students and students from neighboring universities in Jeddah, Makkah, and Madinah",
+  "event_end": "2027-01-10",
+  "event_start": "2027-01-09",
+  "id": "event-9e6e9dc1fb1cb9e2",
+  "kind": "hackathon",
+  "korea_eligible": false,
+  "location": "KAUST Campus, Building 9",
+  "mode": "onsite",
+  "official_url": "https://isl.kaust.edu.sa/events/by-type/competition/2027/01/09/edge-ai-smart-cities-hackathon",
+  "organizer": "Information Science Lab, King Abdullah University of Science and Technology (KAUST), in collaboration with Arduino and Qualcomm",
+  "prize": "Arduino UNO Q hardware kits for top teams; global showcase opportunity for a winning team; certificates and promo codes for all participants.",
+  "source": "OpenAI 웹 검색 · 해커톤",
+  "submission_deadline": "2027-01-10",
+  "submission_start": null,
+  "title": "Edge AI for Smart Cities Hackathon 2027"
+}

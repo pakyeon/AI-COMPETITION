@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "US",
+  "discovery_url": "https://www.mlh.com/events/qwer-hacks-12/prizes",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": "2027-01-16",
+  "id": "event-35238f7ec5d16bce",
+  "kind": "hackathon",
+  "korea_eligible": null,
+  "location": "UCLA",
+  "mode": "unknown",
+  "official_url": "https://www.qwerhacks.com/",
+  "organizer": "QWER Hacks",
+  "prize": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "QWER Hacks 2027"
+}

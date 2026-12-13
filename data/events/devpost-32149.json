@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://knightlytics.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32149",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://knightlytics.devpost.com/",
+  "organizer": "UCF",
+  "prize": "$100",
+  "source": "Devpost",
+  "submission_deadline": "2027-04-11",
+  "submission_start": "2027-04-09",
+  "title": "Knightlytics"
+}

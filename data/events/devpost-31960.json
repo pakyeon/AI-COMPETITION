@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ml-build-challenge-4.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31960",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://ml-build-challenge-4.devpost.com/",
+  "organizer": "ML Empowerment Foundation",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-16",
+  "submission_start": "2026-11-01",
+  "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)"
+}

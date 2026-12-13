@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://codeathon-27.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32309",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://codeathon-27.devpost.com/",
+  "organizer": "SECE",
+  "prize": "₹ 35,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-06",
+  "submission_start": "2026-12-07",
+  "title": "Codeathon '27"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://techfiesta-27.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32348",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://techfiesta-27.devpost.com/",
+  "organizer": "Pune Institute of Computer Technology",
+  "prize": "₹ 350,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-20",
+  "submission_start": "2026-12-15",
+  "title": "TechFiesta'27"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "US",
+  "discovery_url": "https://wics-geaux-hack-2027.devpost.com/",
+  "event_end": "2027-03-21",
+  "event_start": "2027-03-19",
+  "id": "devpost-32048",
+  "kind": "hackathon",
+  "location": "LSU - Patrick F. Taylor Hall",
+  "mode": "onsite",
+  "official_url": "https://wics-geaux-hack-2027.devpost.com/",
+  "organizer": "Women In Computer Science @ LSU",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-03-21",
+  "submission_start": null,
+  "title": "WiCS Geaux Hack 2027"
+}

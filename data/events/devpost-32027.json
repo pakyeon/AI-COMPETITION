@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://civic-hacks-2027-32027.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32027",
+  "kind": "hackathon",
+  "location": "Boston University- CDS",
+  "mode": "onsite",
+  "official_url": "https://civic-hacks-2027-32027.devpost.com/",
+  "organizer": "BU Spark!",
+  "prize": "$300",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-21",
+  "submission_start": "2027-02-20",
+  "title": "Civic Hacks 2027"
+}

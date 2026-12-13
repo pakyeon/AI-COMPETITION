@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-14T23:59:00+09:00",
+  "application_start": "2026-11-30",
+  "country": "KR",
+  "discovery_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
+  "eligibility": "전국 대학(원)생 및 박사후연구원으로 구성된 팀; 팀당 2~4명, 지도교수 확인서 제출 필수",
+  "eligible_regions": "전국",
+  "event_end": "2027-01-29T16:00:00+09:00",
+  "event_start": "2027-01-29T13:00:00+09:00",
+  "id": "event-b17fa89a7b38dfd2",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "서울대학교 관악캠퍼스 유회진학술정보관(300동) 201호",
+  "mode": "hybrid",
+  "official_url": "https://rise.snu.ac.kr/boards/notice?bbsidx=3796&md=v",
+  "organizer": "서울대학교 ANCHOR 사업단",
+  "prize": "1등: 상금 100만원 및 서울대학교 명의 상장; 2~3등: 서울대학교 명의 상장",
+  "source": "서울대 ANCHOR",
+  "submission_deadline": "2027-01-11T18:00:00+09:00",
+  "submission_start": "2026-12-22",
+  "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
+}

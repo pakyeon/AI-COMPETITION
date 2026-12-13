@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://atmhackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32304",
+  "kind": "hackathon",
+  "location": "Highline Beta Hub",
+  "mode": "onsite",
+  "official_url": "https://atmhackathon.devpost.com/",
+  "organizer": "Caitlin Carter",
+  "prize": "$CAD 2,223",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-28",
+  "submission_start": "2027-02-21",
+  "title": "ATM: Agents, Trust & Money | Agentic Payments Hackathon Toronto 2.0"
+}

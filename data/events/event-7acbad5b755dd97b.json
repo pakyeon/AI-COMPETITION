@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-7acbad5b755dd97b",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
+  "organizer": "",
+  "prize": "$10,000 USD",
+  "source": "Zindi",
+  "submission_deadline": "2027-02-14T23:29:00+00:00",
+  "submission_start": null,
+  "title": "AMD Global Physical AI Behavioral Safety Challenge"
+}

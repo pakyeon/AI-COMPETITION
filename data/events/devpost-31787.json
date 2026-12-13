@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://genhacks-open.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31787",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://genhacks-open.devpost.com/",
+  "organizer": "Shail & Sharaf",
+  "prize": "$CAD 1,050",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-26",
+  "submission_start": "2026-11-01",
+  "title": "GenHacks"
+}

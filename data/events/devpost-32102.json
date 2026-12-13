@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "CA",
+  "discovery_url": "https://visionhacks.devpost.com/",
+  "event_end": "2027-01-30",
+  "event_start": "2027-01-30",
+  "id": "devpost-32102",
+  "kind": "hackathon",
+  "location": "Oakville, Canada",
+  "mode": "onsite",
+  "official_url": "https://visionhacks.devpost.com/",
+  "organizer": "Inference Labs",
+  "prize": "$CAD 3,500",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-30T15:30:00-05:00",
+  "submission_start": null,
+  "title": "VisionHacks"
+}

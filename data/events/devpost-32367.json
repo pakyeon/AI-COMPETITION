@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://tether-caribe-hack-2026.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32367",
+  "kind": "hackathon",
+  "location": "Universidad Americana, sede Cosmos",
+  "mode": "onsite",
+  "official_url": "https://tether-caribe-hack-2026.devpost.com/",
+  "organizer": "Tether Caribe Hackathon",
+  "prize": "$1,500",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-10",
+  "submission_start": "2026-12-09",
+  "title": "Tether Caribe Hack 2026"
+}

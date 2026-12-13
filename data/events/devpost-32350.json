@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://csai-research-winter-26.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32350",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://csai-research-winter-26.devpost.com/",
+  "organizer": "Cal Poly San Luis Obispo",
+  "prize": "$1,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-31",
+  "submission_start": "2026-12-08",
+  "title": "CSAI RESEARCH | WINTER 26"
+}

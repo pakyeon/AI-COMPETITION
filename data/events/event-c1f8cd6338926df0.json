@@ -1,0 +1,21 @@
+{
+  "application_deadline": "2027-01-17",
+  "application_start": null,
+  "country": "US",
+  "discovery_url": "https://banglaknight.github.io/participate",
+  "eligibility": "Individuals and teams (up to 5 members). Register on CodaBench.",
+  "eligible_regions": "worldwide",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-c1f8cd6338926df0",
+  "kind": "competition",
+  "location": "San Francisco, CA (workshop co-located at NAACL 2027)",
+  "mode": "online",
+  "official_url": "https://banglaknight.github.io/participate",
+  "organizer": "Third Workshop on Bangla Language Processing (BLP 2027) / BanglaKnight organizers",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-24T23:59:00-12:00",
+  "submission_start": null,
+  "title": "BanglaKnight (BLP-2027 Task 1)"
+}

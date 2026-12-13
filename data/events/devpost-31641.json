@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://agentra-2k26.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31641",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://agentra-2k26.devpost.com/",
+  "organizer": "Innovation Hacks",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-12",
+  "submission_start": "2026-12-04",
+  "title": "AGENTRA 2K26"
+}

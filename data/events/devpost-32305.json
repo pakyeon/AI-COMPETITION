@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "GB",
+  "discovery_url": "https://algosoup-fde-hackathon.devpost.com/",
+  "event_end": "2026-12-13T13:00:00+00:00",
+  "event_start": "2026-12-13T09:00:00+00:00",
+  "id": "devpost-32305",
+  "kind": "hackathon",
+  "location": "Corgi Cafe",
+  "mode": "onsite",
+  "official_url": "https://algosoup-fde-hackathon.devpost.com/",
+  "organizer": "Algosoup",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-13T11:30:00+00:00",
+  "submission_start": "2026-12-13T09:00:00+00:00",
+  "title": "Algosoup FDE Hackathon"
+}

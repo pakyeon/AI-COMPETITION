@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "IN",
+  "discovery_url": "https://www.mlh.com/events/makeathon-9-0/prizes",
+  "event_end": "2027-01-31T21:00:00+00:00",
+  "event_start": "2027-01-30T01:11:11+00:00",
+  "id": "mlh-01a1aa56-19c8-5939-c395-f3a555b4636b",
+  "kind": "hackathon",
+  "location": "Patiala, Punjab",
+  "mode": "onsite",
+  "official_url": "https://www.mlh.com/events/makeathon-9-0/prizes",
+  "organizer": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "Makeathon 9.0"
+}

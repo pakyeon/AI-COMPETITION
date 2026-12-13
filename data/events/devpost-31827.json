@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://basisglobalhackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31827",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://basisglobalhackathon.devpost.com/",
+  "organizer": "AI for Human Impact",
+  "prize": "$10,200",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-13",
+  "submission_start": "2027-02-06",
+  "title": "AI for Human Impact"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://aimlhacktathon2026.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32378",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://aimlhacktathon2026.devpost.com/",
+  "organizer": "IEEE RAS Studendent Branch at COMSAT ATD",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-13",
+  "submission_start": "2026-12-12",
+  "title": "Global AI and Robotics Hackathon 2026"
+}

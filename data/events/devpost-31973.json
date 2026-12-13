@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://deckthepixels.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31973",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://deckthepixels.devpost.com/",
+  "organizer": "Google",
+  "prize": "$25,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-07",
+  "submission_start": "2026-11-10",
+  "title": "Deck the Pixels"
+}

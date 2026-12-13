@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://scc-healthcare-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32031",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://scc-healthcare-hackathon.devpost.com/",
+  "organizer": "Steel City Codes",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-15",
+  "submission_start": "2027-01-01",
+  "title": "Steel City Codes Healthcare Hackathon"
+}

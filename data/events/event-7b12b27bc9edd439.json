@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-7b12b27bc9edd439",
+  "kind": "competition",
+  "mode": "online",
+  "official_url": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+  "organizer": "ITU",
+  "prize": "€30,000 EUR",
+  "source": "Zindi",
+  "submission_deadline": "2027-02-05T21:30:00+00:00",
+  "submission_start": null,
+  "title": "AI Agents for RAN Challenge"
+}

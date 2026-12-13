@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://sunnyhacks-jan-2027.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32213",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://sunnyhacks-jan-2027.devpost.com/",
+  "organizer": "SunnyHacks",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-01",
+  "submission_start": "2027-01-25",
+  "title": "SunnyHacks Jan 2027"
+}

@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackon.kr/e/d0c8a7e5",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": "2026-12-12",
+  "event_start": "2026-10-26",
+  "id": "event-be2a4fd6a13623db",
+  "kind": "hackathon",
+  "korea_eligible": null,
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://hackon.kr/e/d0c8a7e5",
+  "organizer": "HACK:ON",
+  "prize": "ElevenLabs Pro 3개월 (종합 1위); Tripo 크레딧",
+  "source": "HACK:ON",
+  "submission_deadline": "2026-12-12",
+  "submission_start": null,
+  "title": "HACK:ON AI Game Hackathon 2026"
+}

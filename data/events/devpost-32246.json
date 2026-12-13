@@ -1,0 +1,17 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://fanshawe-hacks.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32246",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://fanshawe-hacks.devpost.com/",
+  "organizer": "club",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-04",
+  "title": "Fanshawe Hacks"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://students-in-ai-build-challenge.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32360",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://students-in-ai-build-challenge.devpost.com/",
+  "organizer": "Students in AI",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-01",
+  "submission_start": "2027-01-09",
+  "title": "Students in AI Build Challenge"
+}

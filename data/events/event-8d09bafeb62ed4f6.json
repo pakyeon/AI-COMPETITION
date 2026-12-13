@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-10",
+  "application_start": "2026-11-23",
+  "country": "",
+  "discovery_url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
+  "eligibility": "대한민국 국민 누구나(국토안전원 임직원 제외)",
+  "eligible_regions": "대한민국",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-8d09bafeb62ed4f6",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
+  "organizer": "국토안전관리원",
+  "prize": "총 상금 90만원 상당",
+  "source": "국토안전관리원 공모",
+  "submission_deadline": "2026-12-10",
+  "submission_start": null,
+  "title": "대국민 혁신 아이디어 공모전"
+}

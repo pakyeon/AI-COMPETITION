@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://pico-space-program.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31886",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://pico-space-program.devpost.com/",
+  "organizer": "XR Bootcamp",
+  "prize": "$51,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-02-01",
+  "submission_start": "2026-11-18",
+  "title": "Build with AI - PICO Space Program"
+}

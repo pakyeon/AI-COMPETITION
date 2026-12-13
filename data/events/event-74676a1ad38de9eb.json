@@ -1,0 +1,20 @@
+{
+  "application_deadline": null,
+  "country": "",
+  "discovery_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-74676a1ad38de9eb",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks",
+  "organizer": "AIGCTrustDetect workshop organizers",
+  "prize": "First Place Awards for top-ranked teams in each of three shared tasks; possible Second and Third Place Awards",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2026-12-25",
+  "title": "AIGCTrustDetect@COLING 2027 Shared Tasks"
+}

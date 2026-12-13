@@ -1,0 +1,20 @@
+{
+  "application_deadline": "2026-12-09",
+  "country": "KR",
+  "discovery_url": "https://www.inu.ac.kr/isis/3538/subview.do",
+  "eligibility": "인천대·울산대 재학생 총 40명(대학별 20명, 학과·학년 무관)",
+  "eligible_regions": "인천대학교 및 울산대학교 재학생",
+  "event_end": "2026-12-24",
+  "event_start": "2026-12-22",
+  "id": "event-8d32089102e8a15a",
+  "kind": "hackathon",
+  "korea_eligible": true,
+  "location": "머큐어 앰배서더 울산 호텔, 울산",
+  "mode": "onsite",
+  "official_url": "https://www.inu.ac.kr/isis/3538/subview.do",
+  "organizer": "인천대학교·울산대학교 (앵커(RISE)사업단)",
+  "prize": "팀당 최대 160만 원",
+  "source": "OpenAI 웹 검색 · 한국어",
+  "submission_deadline": null,
+  "title": "인천대학교–울산대학교 초광역 피지컬 AI 해커톤"
+}

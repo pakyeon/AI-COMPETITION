@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": "2026-09-18",
+  "country": "",
+  "discovery_url": "https://propaganda.math.unipd.it/semeval2027task9",
+  "eligibility": "Teams must provide member names, affiliations, and emails; teams apply to one or more subtask-language combinations. No geographic restriction is stated.",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-a9d08a470f145fef",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://propaganda.math.unipd.it/semeval2027task9",
+  "organizer": "SemEval 2027 task organizers",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2027-01-12",
+  "title": "SemEval 2027 Task 9: Analysis of Multimodal Framing in the News"
+}

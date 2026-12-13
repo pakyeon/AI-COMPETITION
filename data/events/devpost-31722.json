@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://developerweek-new-york-2027.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31722",
+  "kind": "hackathon",
+  "location": "Meadowlands Exposition Center + Online",
+  "mode": "onsite",
+  "official_url": "https://developerweek-new-york-2027.devpost.com/",
+  "organizer": "DevNetwork",
+  "prize": "$12,500",
+  "source": "Devpost",
+  "submission_deadline": "2027-06-17",
+  "submission_start": "2027-05-31",
+  "title": "DeveloperWeek New York 2027 Hackathon"
+}

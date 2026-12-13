@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://interloop-ai-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32320",
+  "kind": "hackathon",
+  "location": "Gurugram, Delhi NCR (Exact Venue TBA)",
+  "mode": "onsite",
+  "official_url": "https://interloop-ai-hackathon.devpost.com/",
+  "organizer": "Interloop Consulting",
+  "prize": "₹ 65,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-07",
+  "submission_start": "2027-01-01",
+  "title": "Interloop AI Hackathon"
+}
