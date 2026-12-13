@@ -16,7 +16,7 @@ from .network import canonical, excluded_source
 from .openai_client import OpenAI
 from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, retention_window
 from .storage import load_catalogue, read, save, save_refresh
-from . import korea, korean_feeds, social_search, sources
+from . import korea, korean_feeds, signed_social, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 RECHECK_INTERVAL = timedelta(days=30)
@@ -328,6 +328,7 @@ def prioritize_details(discovered, events, day):
     # budget fills up with ordinary listing pages.
     reserve.update({social_search.indexed_name(platform): 1 for platform in social_search.PLATFORMS})
     reserve.update({"X": 1, "Threads": 1, "OpenAI 소셜 검색": 1})
+    reserve.update({signed_social.name(p): 1 for p in signed_social.PLATFORMS})
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
     invalid = []
@@ -367,6 +368,9 @@ def prioritize_details(discovered, events, day):
         url = candidate["url"]
         if url in selected or url in known_urls:
             continue
+        if candidate.get("signed") and not candidate.get("social_links"):
+            # Without a public link we cannot verify this post independently.
+            continue
         if reserve.get(name, 0) and url not in direct_urls:
             priority.append(candidate)
             reserve[name] -= 1
@@ -375,6 +379,10 @@ def prioritize_details(discovered, events, day):
         else:
             continue
         selected.add(url)
+    # Use at most one signed and one public result per platform before
+    # considering a second anonymous source. Do not raise the detail limit.
+    if any(item.get("signed") for item in priority):
+        priority.sort(key=lambda item: not item.get("signed"))
     return priority + direct, ranked + invalid
 
 
@@ -439,6 +447,11 @@ def work(state_dir, site_dir, smoke=False):
         if not smoke:
             collect_direct(direct, stats, candidates, day, previous_report, config["x_accounts"])
             recover_discovery(stats, candidates, config, day)
+            if directory := os.getenv("SOCIAL_RESULTS_DIR"):
+                for platform in signed_social.PLATFORMS:
+                    row, signed = signed_social.results(Path(directory), platform)
+                    stats[signed_social.name(platform)] = {**source_stats(), **row}
+                    candidates.extend(signed)
             collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
     progress = social_search.PostProgress()
     candidates = list(progress.select(candidates))
@@ -485,11 +498,13 @@ def work(state_dir, site_dir, smoke=False):
             normalized_urls.add(link_key)
             if candidate.get("social_page"):
                 platform = social_search.platform_for(url)
+                if candidate.get("signed") and not candidate.get("social_links"):
+                    continue
                 if ai.key and consumed < limit and social_checks.get(platform, 0) < 2:
                     social_checks[platform] = social_checks.get(platform, 0) + 1
                     stats[name]["posts_checked"] = stats[name].get("posts_checked", 0) + 1
                     progress.mark(candidate, "checked")
-                    direct_paused = bool(stats.get(platform, {}).get("retry_on"))
+                    direct_paused = bool(stats.get(platform, {}).get("retry_on") or candidate.get("signed"))
                     discovered_links = list(social_search.official_links(candidate, allow_direct=not direct_paused))
                     if discovered_links:
                         progress.mark(candidate, "linked")

@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .network import RETIRED_BOARDS
+from . import signed_social
 
 TITLE = "AI 대회 달력 운영 확인"
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,6 +31,16 @@ def social_summary(report):
         rate = f"{100 * row['new'] / row['found']:.1f}%" if row["found"] else "—"
         print(f"| {name} | " + " | ".join(str(row[k]) for k in keys) + f" | {rate} |")
     print("\n하루에 같은 게시물은 단계별로 한 번만 셉니다. 한 게시물의 여러 링크에서 중복과 신규가 함께 나올 수 있습니다.")
+    if any(signed_social.name(p) in report.get("sources", {}) for p in signed_social.PLATFORMS):
+        print("\n### 로그인 검색과 공개 검색 비교\n")
+        print("| 플랫폼 | 로그인 상태 | 로그인에서만 | 공개 검색에서만 | 양쪽 모두 |")
+        print("|---|---|---:|---:|---:|")
+        for platform in signed_social.PLATFORMS:
+            state = report["sources"].get(signed_social.name(platform), {}).get("session_status", "not_configured")
+            row = report["social_posts"][platform]
+            cells = [f"{row[key]} / {row[key + '_new']}" for key in ("signed_only", "public_only", "both")]
+            print(f"| {platform} | {error_description(state)} | " + " | ".join(cells) + " |")
+        print("\n각 칸은 후기와 중복을 뺀 게시물 수 / 신규 대회로 이어진 게시물 수입니다.")
     print("\n### 공개 검색 색인 비교\n")
     print("| 기간 | 플랫폼 | 기록 일수 | 후보 누계 | 상세 조회 | 반영 | 신규 | 후보 대비 신규 비율 |")
     print("|---|---|---:|---:|---:|---:|---:|---:|")
@@ -89,10 +100,16 @@ def issue_link(url):
 
 def error_description(error):
     return {
+        "ok": "조회 성공",
+        "empty": "검색 결과 없음",
+        "not_configured": "세션 미등록",
+        "paused": "재시도 대기",
+        "invalid_session": "세션 형식 오류 · 재연결 필요",
+        "access_denied": "접근 거부 · 계정 상태 확인 필요",
         "gaierror": "도메인 주소를 찾을 수 없음",
         "URLError (gaierror)": "도메인 주소를 찾을 수 없음",
         "URLError (SSLCertVerificationError)": "서버 인증서 검증 실패",
-        "rate_limited": "공개 요청 제한",
+        "rate_limited": "요청 제한",
         "login_required": "로그인 필요",
         "content_unavailable": "콘텐츠가 없거나 공개 조회 불가",
         "network_error": "네트워크 오류",
@@ -116,9 +133,10 @@ def issue():
     recovered = []
     for name, failure in report.get("failure_days", {}).items():
         # An earlier run's report can outlive a feed. Keep its metrics but stop alerting on it.
-        if failure["count"] < 3 or name in RETIRED_BOARDS.values():
-            continue
         row = report["sources"][name]
+        needs_login = row.get("session_status") in {"login_required", "invalid_session", "access_denied"}
+        if (failure["count"] < 3 and not needs_login) or name in RETIRED_BOARDS.values():
+            continue
         reason = "직접 조회 대기" if row.get("paused") else ", ".join(dict.fromkeys(map(error_description, row["errors"])))
         detail = f"- {name} · {failure['count']}일 · {reason}"
         if row.get("retry_on"):
@@ -145,7 +163,7 @@ def issue():
             body.append(f"- 나머지 {len(review) - 30}건은 `data/review.json`에서 확인할 수 있습니다.")
         body.append("")
     if repeated:
-        body.extend(["### 3일 이상 일부 요청이 실패한 출처", *repeated, ""])
+        body.extend(["### 로그인 확인이 필요하거나 3일 이상 요청이 실패한 출처", *repeated, ""])
     if recovered:
         body.extend(["### 직접 조회 실패 후 대체 경로에서 공고 후보를 찾은 출처", *recovered, ""])
     if waiting:

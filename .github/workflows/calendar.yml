@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Run the full daily refresh or publish the current catalogue
+        description: Refresh, publish, or check signed search without model calls or deployment
         type: choice
-        options: [refresh, deploy]
+        options: [refresh, deploy, social-check]
         default: refresh
   push:
     branches: [main]
@@ -49,6 +49,53 @@ jobs:
             python3 -m collect.operations issue
           fi
 
+  social_check:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'social-check' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - &calendar_checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - &calendar_python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - &social_setup
+        name: Prepare isolated search tools
+        id: social_setup
+        continue-on-error: true
+        run: |
+          python -m venv "$RUNNER_TEMP/social-venv"
+          "$RUNNER_TEMP/social-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r config/social-requirements.txt
+      - &signed_x
+        name: Search X with a dedicated session
+        if: steps.social_setup.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          CALENDAR_SESSION: ${{ secrets.CALENDAR_X_STATE }}
+          SOCIAL_RESULTS_DIR: ${{ runner.temp }}/social-results
+        run: |
+          "$RUNNER_TEMP/social-venv/bin/python" -m collect.signed_social X ${{ inputs.mode == 'social-check' && '--probe' || '' }} >/dev/null 2>&1
+      - &signed_threads
+        name: Search Threads with a dedicated session
+        if: steps.social_setup.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          CALENDAR_SESSION: ${{ secrets.CALENDAR_THREADS_STATE }}
+          SOCIAL_RESULTS_DIR: ${{ runner.temp }}/social-results
+        run: |
+          "$RUNNER_TEMP/social-venv/bin/python" -m collect.signed_social Threads ${{ inputs.mode == 'social-check' && '--probe' || '' }} >/dev/null 2>&1
+      - name: Report counts only
+        env:
+          SOCIAL_RESULTS_DIR: ${{ runner.temp }}/social-results
+        run: python -m collect.signed_social summary | tee -a "$GITHUB_STEP_SUMMARY"
+
   collect:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && github.ref_name == github.event.repository.default_branch)
     runs-on: ubuntu-latest
@@ -59,10 +106,11 @@ jobs:
     outputs:
       catalogue_commit: ${{ steps.commit.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - *calendar_checkout
+      - *calendar_python
+      - *social_setup
+      - *signed_x
+      - *signed_threads
       - uses: actions/setup-go@v6
         with:
           go-version: '1.26.5'
@@ -119,6 +167,7 @@ jobs:
         id: refresh
         continue-on-error: true
         env:
+          SOCIAL_RESULTS_DIR: ${{ runner.temp }}/social-results
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
@@ -129,6 +178,9 @@ jobs:
           python -c "import ssl; assert ssl.create_default_context().cert_store_stats()['x509_ca'] > 0"
           python -m collect.pipeline
           python -m collect.build --check
+      - name: Remove temporary social results
+        if: always()
+        run: rm -f "$RUNNER_TEMP/social-results/X.json" "$RUNNER_TEMP/social-results/Threads.json"
       - name: Append run summary
         if: always()
         run: python -m collect.operations summary >> "$GITHUB_STEP_SUMMARY"
@@ -136,6 +188,7 @@ jobs:
         id: commit
         if: steps.refresh.outcome == 'success'
         env:
+          GH_TOKEN: ${{ github.token }}
           TARGET_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name 'github-actions[bot]'
@@ -143,7 +196,7 @@ jobs:
           git add -A -- data
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh AI competition calendar'
-            git push origin "HEAD:$TARGET_BRANCH"
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:$TARGET_BRANCH"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Update operations issue

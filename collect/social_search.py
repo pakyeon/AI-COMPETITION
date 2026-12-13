@@ -71,6 +71,7 @@ class PostProgress:
 
     def __init__(self):
         self.posts = {platform: {stage: set() for stage in self.stages} for platform in PLATFORMS}
+        self.channels = {platform: {"signed": set(), "public": set()} for platform in PLATFORMS}
 
     def select(self, candidates):
         selected = {}
@@ -86,9 +87,11 @@ class PostProgress:
             row["found"].add(ref)
             if is_recap(item):
                 continue
+            self.channels[platform]["signed" if item.get("signed") else "public"].add(ref)
             if key in selected:
                 if item.get("social_links"):
-                    selected[key]["social_links"] = item["social_links"]
+                    old = selected[key].get("social_links", [])
+                    selected[key]["social_links"] = list(dict.fromkeys(item["social_links"] + old))[:2]
                 continue
             row["relevant"].add(ref)
             selected[key] = {**item, "post_key": key}
@@ -106,6 +109,11 @@ class PostProgress:
             totals["unchecked"] = len(stages["relevant"] - stages["checked"])
             totals["no_link"] = len(stages["checked"] - stages["linked"] - stages["error"])
             totals["unconfirmed"] = len(stages["detailed"] - stages["dated"] - stages["error"])
+            signed, public = self.channels[name]["signed"], self.channels[name]["public"]
+            for channel, ids in (("signed_only", signed - public), ("public_only", public - signed),
+                                 ("both", signed & public)):
+                totals[channel] = len(ids)
+                totals[channel + "_new"] = len(ids & stages["new"])
             counts[name] = totals
         return counts
 
