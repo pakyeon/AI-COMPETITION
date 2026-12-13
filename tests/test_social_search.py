@@ -3,10 +3,18 @@ from datetime import date
 from unittest.mock import Mock, patch
 
 from collect import social_search
-from collect.pipeline import discovery_jobs, recover_discovery, source_stats
+from collect.pipeline import discovery_jobs, prioritize_details, recover_discovery, source_stats
 
 
 class SocialSearchTests(unittest.TestCase):
+    def test_index_posts_get_followed_even_on_busy_listing_days(self):
+        direct = [{"source": "DACON", "url": f"https://example.org/contest/{i}"} for i in range(20)]
+        posts = [{"source": "Threads · SearXNG", "url": f"https://threads.com/@account/post/{i}",
+                  "social_page": True} for i in range(4)]
+        priority, _ = prioritize_details(direct + posts, {}, date(2026, 12, 13))
+        self.assertTrue(priority[0]["social_page"])
+        self.assertEqual(sum(bool(post.get("social_page")) for post in priority), 1)
+
     def test_indexed_fallback_preserves_failures_and_avoids_double_counting(self):
         stats = {name: dict(source_stats(), errors=["unavailable"]) for name in ["X", "Threads"]}
         stats["X · SearXNG"] = dict(source_stats(), found=2)

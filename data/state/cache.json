@@ -522,31 +522,11 @@
     "event": null
   },
   "https://dacon.io/competitions/official/236693/overview/description": {
+    "cached_on": "2026-12-13",
+    "closed": true,
     "digest": "4e61cc45aebd88d2c1f3ea85e01b2f05cef2a140b421bec1655800f0a84dbb11",
-    "event": {
-      "application_deadline": "2026-06-08",
-      "application_start": "2026-05-26",
-      "country": "",
-      "eligibility": "",
-      "eligible_regions": "",
-      "event_end": "2026-08-11",
-      "event_start": null,
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "online",
-      "official_url": "https://dacon.io/competitions/official/236693/overview/description",
-      "organizer": "DACON",
-      "participants": 237,
-      "prize": "상금 1,220만 원",
-      "status": "ended",
-      "submission_deadline": "2026-07-15",
-      "submission_start": null,
-      "title": "2026 AI·SW중심대학 디지털 경진대회 : SW부문"
-    },
-    "unverified": [
-      "event_start"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
     "digest": "5587e4dece205a290b0794d7dbc9d4c11064c96a76f79d69adde4e77d079ea72",
@@ -1031,11 +1011,10 @@
   },
   "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon": {
     "cached_on": "2026-12-13",
+    "closed": true,
     "digest": "0165e73a1cf6d546c4fced4f5eb8f3005144e4687361abd214b683ebc475a875",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://nipa.korea.ac.kr/bbs/koreaSejong/664/184108/download.do": {
     "cached_on": "2026-12-08",
@@ -1294,11 +1273,10 @@
   },
   "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx": {
     "cached_on": "2026-12-13",
+    "closed": true,
     "digest": "672a4ddd71b8770ee55ab637137c5be53993a2d5edad90c4d29c28b882554f6c",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://wallethub.com/answers/cc/is-capital-one-quicksilver-accepted-everywhere-2140689900": {
     "cached_on": "2026-12-04",

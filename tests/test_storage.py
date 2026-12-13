@@ -112,6 +112,38 @@ class StorageTests(unittest.TestCase):
         self.assertEqual([row["review_after"] for row in rows], ["2026-12-02", "2027-01-01"])
         self.assertEqual(read(self.data / "report.json", {})["detail_checks"], 1)
 
+    def test_waiting_for_dates_is_checked_weekly_and_changes_are_not_suppressed(self):
+        url = "https://example.org/task"
+        save(self.data / "review.json", [{"url": url, "review_after": "2026-12-02", "awaiting_schedule": True}])
+        save(self.data / "state/cache.json", {url: {
+            "digest": "old", "event": None, "unverified": ["schedule"], "cached_on": "2026-12-01",
+        }})
+
+        def changed(candidate, cache):
+            cache[url] = {"digest": "new", "event": None, "unverified": ["submission_deadline"]}
+            return None, ["submission_deadline"]
+
+        with (
+            patch("collect.pipeline.OpenAI") as api,
+            patch("collect.pipeline.today", return_value=date(2026, 12, 2)) as day,
+            patch("collect.pipeline.source_jobs", return_value=[("Test", list, "")]),
+            patch("collect.pipeline.discovery_jobs", return_value=[]),
+            redirect_stdout(StringIO()),
+        ):
+            client = api.return_value
+            client.key, client.model, client.extraction_requests = "test", "test", 0
+            client.extract.return_value = (None, ["schedule"])
+            work(self.data, self.site)
+            self.assertTrue(client.extract.call_args.args[0]["awaiting_schedule"])
+            self.assertEqual(read(self.data / "review.json", [])[0]["review_after"], "2026-12-09")
+            self.assertEqual(read(self.data / "report.json", {})["review_count"], 0)
+            day.return_value = date(2026, 12, 9)
+            client.extract.side_effect = changed
+            work(self.data, self.site)
+        self.assertEqual(read(self.data / "report.json", {})["review_count"], 1)
+        self.assertEqual(read(self.data / "report.json", {})["awaiting_schedule"], 0)
+        self.assertEqual(read(self.data / "review.json", [])[0]["fields"], ["submission_deadline"])
+
     def test_all_sources_failing_preserves_prior_reports_and_events(self):
         def failed():
             raise OSError("offline")
