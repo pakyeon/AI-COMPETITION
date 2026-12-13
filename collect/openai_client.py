@@ -9,12 +9,10 @@ from datetime import date, datetime
 
 from . import korea, korean_feeds
 from .network import Page, canonical, comparison_source, request
+from .schedule import SCHEDULE_FIELDS, retention_window
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
 from .sources import iso, social_hosts
 
-SCHEDULE_FIELDS = (
-    "application_start", "application_deadline", "submission_start", "submission_deadline", "event_start", "event_end",
-)
 FIELDS = {
     "title": {"type": "string"},
     "organizer": {"type": "string"},
@@ -178,12 +176,18 @@ class OpenAI:
 
     def discover(self, query, platforms=(), *, day, kind=None, korean=False):
         tool = {"type": "web_search", "search_context_size": "low"}
+        first, last = retention_window(day)
+        date_scope = (
+            "Look for events with a registration, submission, or event period overlapping "
+            f"{first} through {last} inclusive in Korea Standard Time."
+        )
         scope = {
             "competition": "Find public model or data competitions, datathons, benchmark challenges, or workshop shared tasks with ranked predictions, systems or solutions. Include Kaggle and independent organizers. Exclude hackathons without a model or data track, ordinary calls for papers, and permanent practice leaderboards.",
             "hackathon": "Find public AI hackathons with an open or upcoming application or event date.",
         }.get(kind, "Find active or upcoming public AI hackathons or AI competitions in the requested region or language.")
         instruction = (
             f"{scope} Use the organizer's dates to check that participants can still enter or submit as of {day}. "
+            f"{date_scope} "
             "Give up to five brief results. Cite the official announcement, rules or registration page for each specific event. "
             "Exclude Dev-Event, event digests and copies of their listings. Search focus: " + query
         )
@@ -199,7 +203,8 @@ class OpenAI:
             instruction = (
                 "Find publicly visible posts announcing an AI hackathon, AI competition or submission deadline. "
                 f"Cover each requested network where possible: {', '.join(platforms)}. "
-                f"Prefer open or upcoming events as of {day}. Return up to two posts per network, each with the actual event name "
+                f"Prefer open or upcoming events as of {day}. {date_scope} "
+                "Return up to two posts per network, each with the actual event name "
                 "and a citation to its individual post. Omit recaps, profiles and hashtag pages. Search focus: " + query
             )
         parts = self.authenticate(

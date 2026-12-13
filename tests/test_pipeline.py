@@ -1,12 +1,17 @@
 import unittest
 import json
+from contextlib import redirect_stdout
 from datetime import date
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from collect import korea, sources
 from collect.network import Page
 from collect.openai_client import SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
-from collect.pipeline import event_status, merge, normalize, prioritize_details, rotating, scale
+from collect.pipeline import event_status, merge, normalize, prioritize_details, read, rotating, save, scale, work
+from collect.schedule import in_window, retention_window
 
 
 class PipelineTests(unittest.TestCase):
@@ -51,6 +56,72 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(event_status(event, date(2026, 12, 4)), "ended")
         event["status"] = "cancelled"
         self.assertEqual(event_status(event, date(2026, 12, 4)), "cancelled")
+
+    def test_retention_uses_calendar_months_and_includes_both_seoul_dates(self):
+        self.assertEqual(retention_window(date(2027, 8, 31)), (date(2027, 2, 28), date(2028, 2, 29)))
+        window = retention_window(date(2026, 12, 13))
+        cases = [
+            ({"application_start": "2026-06-13"}, True),
+            ({"submission_deadline": "2027-06-13"}, True),
+            ({"event_end": "2027-06-13T15:00:00Z"}, False),
+            ({"event_start": "2026-06-12T15:00:00Z"}, True),
+            ({"event_start": "2026-06-12", "event_end": "2027-06-14"}, True),
+            ({"application_deadline": "2026-06-12", "event_start": "2027-06-14"}, False),
+        ]
+        for schedule, expected in cases:
+            with self.subTest(schedule=schedule):
+                self.assertEqual(in_window(schedule, window), expected)
+
+    def test_merge_checks_retention_after_preserving_known_dates_and_overrides(self):
+        args = (self.review, self.day, self.overrides)
+        earliest = {**self.event, "application_start": "2026-12-01"}
+        self.assertEqual(merge(self.catalogue, earliest, *args), "new")
+        future_submission = {**self.event, "submission_deadline": "2027-06-10"}
+        self.assertEqual(merge(self.catalogue, future_submission, *args), "changed")
+        self.assertEqual(self.catalogue["first"]["application_start"], "2026-12-01")
+        self.assertEqual(self.catalogue["first"]["submission_deadline"], "2027-06-10")
+
+        self.catalogue.clear()
+        self.assertEqual(merge(self.catalogue, future_submission, *args), "outside_window")
+        self.assertEqual(self.catalogue, {})
+        self.overrides["events"]["first"] = {"application_start": "2026-12-01"}
+        self.assertEqual(merge(self.catalogue, future_submission, *args), "new")
+
+    def test_refresh_prunes_expired_records_and_admits_future_candidates_when_window_moves(self):
+        existing = {**self.event, "source": "Devpost", "submission_deadline": "2026-06-13"}
+        expired = {**existing, "id": "expired", "official_url": "https://example.org/expired",
+                   "first_seen": "2026-05-18", "last_verified": "2026-05-18",
+                   "submission_deadline": "2026-06-12"}
+        next_event = {**self.event, "id": "next", "title": "AI Hack 2027", "submission_deadline": "2027-06-14"}
+        official_url = "https://example.org/next"
+        pending_url = "https://example.org/pending"
+        with TemporaryDirectory() as directory:
+            state = Path(directory) / "data"
+            site = Path(directory) / "site"
+            save(site / "events.json", {"events": [existing, expired]})
+            save(state / "cache.json", {
+                expired["official_url"]: {"event": expired},
+                pending_url: {"event": None},
+            })
+            save(state / "review.json", [{"url": expired["official_url"]}, {"url": pending_url}])
+            candidate = {"url": official_url, "source": "Devpost", "event": next_event}
+            with patch("collect.pipeline.OpenAI") as ai, patch("collect.pipeline.today") as current, patch(
+                "collect.pipeline.source_jobs", return_value=[("Devpost", lambda: [candidate], "")]
+            ), redirect_stdout(StringIO()):
+                ai.return_value.key = None
+                ai.return_value.extraction_requests = 0
+                current.return_value = date(2026, 12, 13)
+                work(state, site, smoke=True)
+                self.assertEqual([item["id"] for item in read(site / "events.json", {})["events"]], ["first"])
+                self.assertEqual(read(state / "report.json", {})["retention"], {
+                    "start": "2026-06-13", "end": "2027-06-13", "excluded_candidates": 1, "removed_events": 1,
+                })
+                self.assertEqual(list(read(state / "cache.json", {})), [pending_url])
+                self.assertEqual(read(state / "review.json", []), [{"url": pending_url}])
+
+                current.return_value = date(2026, 12, 14)
+                work(state, site, smoke=True)
+                self.assertEqual([item["id"] for item in read(site / "events.json", {})["events"]], ["next"])
 
     def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
         args = (self.review, self.day, self.overrides)

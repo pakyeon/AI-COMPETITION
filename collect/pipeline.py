@@ -9,17 +9,16 @@ import tempfile
 import unicodedata
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from zoneinfo import ZoneInfo
 
 from .network import canonical, comparison_source
-from .openai_client import SCHEDULE_FIELDS, OpenAI
+from .openai_client import OpenAI
+from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, local_day, retention_window
 from . import korea, korean_feeds, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
-SEOUL = ZoneInfo("Asia/Seoul")
 LABELS = {"hackathon", "competition", "challenge"}
 MODES = {"online", "onsite", "hybrid", "unknown"}
 STATUSES = {"open", "upcoming", "scheduled", "ended", "cancelled"}
@@ -56,12 +55,6 @@ def key_name(value):
 def alternate_title(event):
     title = unicodedata.normalize("NFKC", event["title"]).casefold()
     return re.sub(r"[^\w]", "", re.sub(r"(ai|인공지능)\s*활용(?=\s|$)", r"\1 ", title))
-
-
-def local_day(value):
-    if len(value) == 10:
-        return date.fromisoformat(value)
-    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(SEOUL).date()
 
 
 def event_status(event, current):
@@ -139,25 +132,9 @@ def normalize(event):
 def merge(events, incoming, review, current, overrides):
     event = normalize(incoming)
     aliases = overrides["aliases"]
-    names = {key_name(previous["title"]): previous for previous in events.values() if previous.get("official_url")}
     same_url = next((previous for previous in events.values() if previous["official_url"] == event["official_url"]), None)
     lookup = aliases.get(event["official_url"], event["id"])
     previous = events.get(lookup) or same_url
-    source = event.get("source", "")
-    discovered = source in DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
-    if not previous and discovered and event_status(event, current) == "ended":
-        return None
-    if not previous:
-        same_name = names.get(key_name(event["title"]))
-        if not same_name and event.get("organizer"):
-            organizer = key_name(event["organizer"])
-            same_name = next((item for item in events.values()
-                              if item["status"] not in {"ended", "cancelled"}
-                              and key_name(item.get("organizer") or "") == organizer
-                              and alternate_title(item) == alternate_title(event)), None)
-        if same_name and same_name["status"] not in {"ended", "cancelled"}:
-            review.append({"url": event["official_url"], "matched_url": same_name["official_url"], "message": "같은 이름의 대회가 다른 주소에 있습니다."})
-            return None
     day = current.isoformat()
     if previous:
         event["id"] = previous["id"]
@@ -188,6 +165,30 @@ def merge(events, incoming, review, current, overrides):
     event["last_verified"] = day
     event = normalize({**event, **overrides["events"].get(event["id"], {})})
     event["status"] = event_status(event, current)
+    window = retention_window(current)
+    if not in_window(event, window):
+        if previous:
+            events[event["id"]] = event
+        return "outside_window"
+    if not previous:
+        source = event.get("source", "")
+        discovered = source in DOMESTIC_SOURCES or source == "EvalAI" or source.startswith("OpenAI 웹 검색") or social_search.platform_for(event.get("discovery_url", ""))
+        if discovered and event["status"] == "ended":
+            return None
+        active = [
+            item for item in events.values()
+            if item["status"] not in {"ended", "cancelled"} and in_window(item, window)
+        ]
+        names = {key_name(item["title"]): item for item in active}
+        same_name = names.get(key_name(event["title"]))
+        if not same_name and event.get("organizer"):
+            organizer = key_name(event["organizer"])
+            alternate = alternate_title(event)
+            same_name = next((item for item in active if key_name(item.get("organizer") or "") == organizer
+                              and alternate_title(item) == alternate), None)
+        if same_name:
+            review.append({"url": event["official_url"], "matched_url": same_name["official_url"], "message": "같은 이름의 대회가 다른 주소에 있습니다."})
+            return None
     comparable = {"last_verified"}
     different = not previous or {k: v for k, v in previous.items() if k not in comparable} != {
         k: v for k, v in event.items() if k not in comparable
@@ -367,6 +368,7 @@ def work(state_dir, site_dir, smoke=False):
     cache = read(state_dir / "cache.json", {})
     ai = OpenAI()
     day = today()
+    window = retention_window(day)
     review = []
     stats = {}
     candidates = []
@@ -381,10 +383,11 @@ def work(state_dir, site_dir, smoke=False):
         {"source": event["source"], "url": event["official_url"], "kind": event["kind"],
          "discovery_url": event.get("discovery_url")}
         for event in sorted(events.values(), key=lambda item: (item.get("last_verified", ""), item["id"]))
-        if event["status"] not in {"ended", "cancelled"} and event["source"] in stats
+        if event["status"] not in {"ended", "cancelled"} and event["source"] in stats and in_window(event, window)
     ][:3]
     normalized_urls = set()
     checked = set()
+    excluded = set()
     social_checks = {}
     consumed = 0
     limit = min(40, config["detail_daily_limit"])
@@ -428,7 +431,9 @@ def work(state_dir, site_dir, smoke=False):
                     continue
             event = {**event, "source": name, "discovery_url": candidate.get("discovery_url") or url}
             outcome = merge(events, event, review, day, overrides)
-            if outcome:
+            if outcome == "outside_window":
+                excluded.add(url)
+            elif outcome:
                 checked.add(event["official_url"])
                 summary = stats[name]
                 summary["verified"] += 1
@@ -444,21 +449,34 @@ def work(state_dir, site_dir, smoke=False):
                 if not isinstance(exc, HTTPError) or exc.code >= 500:
                     if not any(event["official_url"] == url for event in events.values()):
                         review.append({"url": url, "message": "발견한 공식 공고에 접속할 수 없습니다. 원문과 일정을 확인해 주세요."})
-    for event_id, event in events.items():
+    count_before_pruning = len(events)
+    outside_urls = excluded.copy()
+    for event_id, event in list(events.items()):
         patch = overrides["events"].get(event_id, {})
-        events[event_id] = normalize({**event, **patch}) if patch else event
-        events[event_id]["status"] = event_status(events[event_id], day)
+        event = normalize({**event, **patch}) if patch else event
+        if not in_window(event, window):
+            outside_urls.add(event["official_url"])
+            del events[event_id]
+            continue
+        event["status"] = event_status(event, day)
+        events[event_id] = event
+    for url, result in list(cache.items()):
+        if result.get("event") and not in_window(result["event"], window):
+            outside_urls.add(url)
+            del cache[url]
+    outside_urls.difference_update(event["official_url"] for event in events.values())
 
-    # Hold pending discrepancies across source outages and clear only after a successful refresh or explicit acknowledgement.
+    # Hold unresolved notices across source outages while no verified date places them outside the window.
     resolved = {canonical(url) for url in overrides.get("resolved_review_urls", [])}
     accumulated = {}
     for item in review_state + review:
         url = canonical(item["url"])
-        if url in checked or url in resolved:
+        if url in checked or url in resolved or url in outside_urls:
             continue
         accumulated[url] = {**item, "url": url}
     # A successful partial extraction can still leave another field unresolved.
-    accumulated.update({item["url"]: item for item in review if "fields" in item and item["url"] not in resolved})
+    accumulated.update({item["url"]: item for item in review
+                        if "fields" in item and item["url"] not in resolved and item["url"] not in outside_urls})
     failure_days = {}
     for name, summary in stats.items():
         if summary["errors"]:
@@ -473,6 +491,10 @@ def work(state_dir, site_dir, smoke=False):
         "searxng_enabled": social_search.available(),
         "detail_checks": consumed, "openai_extraction_requests": ai.extraction_requests, "failure_days": failure_days,
         "review_count": len(accumulated), "verified_today": len(checked),
+        "retention": {
+            "start": window[0].isoformat(), "end": window[1].isoformat(),
+            "excluded_candidates": len(excluded & outside_urls), "removed_events": count_before_pruning - len(events),
+        },
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
     output = sorted(events.values(), key=lambda event: event["id"])

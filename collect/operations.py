@@ -23,6 +23,9 @@ def summary():
         return
     print(f"## AI 대회 달력 · {report['date']} (KST)")
     print(f"\n확인한 대회 {report['verified_today']}건 · 전체 {report['confirmed']}건 · 검토 {report['review_count']}건")
+    if retention := report.get("retention"):
+        print(f"\n보관 범위 {retention['start']} ~ {retention['end']} · "
+              f"범위 밖 후보 {retention['excluded_candidates']}건 · 기존 목록에서 정리 {retention['removed_events']}건")
     print("\n| 출처 | 발견 | 상세 확인 | 한도 이월 | 신규 | 변경 | 일정 검토 | 오류 |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|")
     for name, row in sorted(report["sources"].items()):
