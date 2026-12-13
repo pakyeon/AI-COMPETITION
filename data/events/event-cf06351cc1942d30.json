@@ -1,5 +1,6 @@
 {
   "application_deadline": null,
+  "application_start": null,
   "country": "",
   "discovery_url": "https://competition.phail.ai/",
   "eligibility": "Not stated.",
@@ -8,12 +9,14 @@
   "event_start": "2026-10-18",
   "id": "event-cf06351cc1942d30",
   "kind": "competition",
+  "korea_eligible": null,
   "location": "Online simulation; real-robot finale (location not stated)",
   "mode": "hybrid",
   "official_url": "https://competition.phail.ai/",
   "organizer": "Nebius and Positronic Robotics",
-  "prize": "Nebius GPU credits and Positronic Eval credits; amounts not stated.",
+  "prize": "Nebius GPU credits and Positronic Eval credits",
   "source": "OpenAI 웹 검색 · 경진대회",
   "submission_deadline": null,
+  "submission_start": null,
   "title": "Physical AI Competition"
 }

@@ -1,9 +1,10 @@
 {
   "application_deadline": null,
+  "application_start": null,
   "country": "",
   "discovery_url": "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live",
-  "eligibility": "Open to individuals aged 18 and older in eligible countries.",
-  "eligible_regions": "Individuals 18 and older in eligible countries; eligible countries are not specified.",
+  "eligibility": "Individuals aged 18 and older in eligible countries.",
+  "eligible_regions": "Eligible countries; specific countries are not listed.",
   "event_end": "2026-12-15T09:00:00-06:00",
   "event_start": null,
   "id": "event-c2a446dd1ab425aa",
@@ -13,8 +14,9 @@
   "mode": "online",
   "official_url": "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live",
   "organizer": "Moores Lab AI",
-  "prize": "$2,250 shared among the top three: $1,000 for first place, $750 for second, and $500 for third.",
+  "prize": "$2,250 total: $1,000 first place, $750 second place, and $500 third place.",
   "source": "OpenAI 웹 검색 · 경진대회",
   "submission_deadline": "2026-12-15T09:00:00-06:00",
+  "submission_start": null,
   "title": "Moores Lab AI Benchmarking Challenge"
 }

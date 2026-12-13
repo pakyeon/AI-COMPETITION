@@ -3,15 +3,11 @@
   "date": "2026-12-13",
   "detail_checks": 16,
   "failure_days": {
-    "DACON": {
-      "count": 10,
-      "date": "2026-12-13"
-    },
-    "Instagram · SearXNG": {
+    "OpenAI 웹 검색 · 경진대회": {
       "count": 1,
       "date": "2026-12-13"
     },
-    "OpenAI 웹 검색 · 경진대회": {
+    "OpenAI 웹 검색 · 한국어": {
       "count": 1,
       "date": "2026-12-13"
     },
@@ -21,10 +17,6 @@
     },
     "X": {
       "count": 10,
-      "date": "2026-12-13"
-    },
-    "X · SearXNG": {
-      "count": 1,
       "date": "2026-12-13"
     },
     "계명대 창업지원단": {
@@ -41,15 +33,15 @@
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 7,
+  "openai_extraction_requests": 10,
   "openai_model": "gpt-6-luna",
   "retention": {
     "end": "2027-06-13",
-    "excluded_candidates": 3,
+    "excluded_candidates": 5,
     "removed_events": 0,
     "start": "2026-06-13"
   },
-  "review_count": 2,
+  "review_count": 4,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
@@ -67,8 +59,8 @@
     "AIcrowd": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 18,
+      "detail_checks": 1,
+      "detail_deferred": 17,
       "detail_no_event": 0,
       "errors": [],
       "found": 18,
@@ -77,29 +69,28 @@
       "verified": 0
     },
     "BDAI": {
-      "changed": 0,
-      "date_review": 1,
+      "changed": 1,
+      "date_review": 0,
       "detail_checks": 1,
       "detail_deferred": 0,
-      "detail_no_event": 1,
+      "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "DACON": {
       "changed": 0,
+      "closed": 15,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [
-        "ValueError (public Korean event schedule did not render)"
-      ],
-      "found": 0,
+      "errors": [],
+      "found": 15,
       "new": 0,
-      "successful_jobs": 0,
+      "successful_jobs": 1,
       "verified": 0
     },
     "DAKER": {
@@ -127,16 +118,16 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 11,
+      "changed": 20,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 63,
+      "found": 62,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 60
+      "verified": 59
     },
     "DrivenData": {
       "changed": 0,
@@ -153,8 +144,8 @@
     "EvalAI": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_checks": 1,
+      "detail_deferred": 1,
       "detail_no_event": 0,
       "errors": [],
       "found": 3,
@@ -165,21 +156,21 @@
     "HACK:ON": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_checks": 1,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 1
     },
     "HACK:ON 주최사 링크": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 1,
-      "detail_deferred": 2,
-      "detail_no_event": 1,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 3,
+      "detail_no_event": 0,
       "errors": [],
       "found": 4,
       "new": 0,
@@ -189,12 +180,10 @@
     "Instagram · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 3,
+      "detail_checks": 0,
       "detail_deferred": 0,
-      "detail_no_event": 2,
-      "errors": [
-        "HTTP 410"
-      ],
+      "detail_no_event": 0,
+      "errors": [],
       "found": 8,
       "new": 0,
       "queries": {
@@ -263,40 +252,42 @@
       "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "changed": 1,
+      "changed": 3,
       "date_review": 1,
-      "detail_checks": 3,
+      "detail_checks": 5,
       "detail_deferred": 3,
-      "detail_no_event": 0,
+      "detail_no_event": 1,
       "errors": [
-        "URLError"
+        "URLError (SSLCertVerificationError)"
       ],
       "found": 5,
-      "new": 1,
+      "new": 0,
       "queries": {
         "data science datathon registrations open final solution submission deadlines": {
           "error": null,
           "found": 5,
-          "new": 1,
-          "verified": 1
+          "new": 0,
+          "verified": 0
         }
       },
       "successful_jobs": 1,
-      "verified": 2
+      "verified": 3
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 2,
+      "detail_checks": 1,
       "detail_deferred": 0,
-      "detail_no_event": 1,
-      "errors": [],
-      "found": 2,
+      "detail_no_event": 0,
+      "errors": [
+        "ValueError (event page has too little readable text)"
+      ],
+      "found": 1,
       "new": 0,
       "queries": {
         "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
           "error": null,
-          "found": 2,
+          "found": 1,
           "new": 0,
           "verified": 0
         }
@@ -308,15 +299,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 3,
+      "detail_deferred": 2,
       "detail_no_event": 0,
       "errors": [],
-      "found": 3,
+      "found": 2,
       "new": 0,
       "queries": {
         "generative AI LLM agentic AI hackathon apply registration open": {
           "error": null,
-          "found": 3,
+          "found": 2,
           "new": 0,
           "verified": 0
         }
@@ -334,6 +325,10 @@
         "ValueError (Threads public search returned no available posts)",
         "ValueError (Threads public search returned no available posts)"
       ],
+      "fallback": {
+        "found": 3,
+        "route": "Threads · SearXNG"
+      },
       "found": 0,
       "new": 0,
       "queries": {
@@ -360,12 +355,12 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 0,
+      "found": 3,
       "new": 0,
       "queries": {
         "\"machine learning competition\"": {
           "error": null,
-          "found": 0,
+          "found": 3,
           "new": 0,
           "verified": 0
         },
@@ -400,6 +395,10 @@
       "errors": [
         "ValueError (X public timeline rate-limited)"
       ],
+      "fallback": {
+        "found": 4,
+        "route": "X · SearXNG"
+      },
       "found": 0,
       "new": 0,
       "successful_jobs": 0,
@@ -408,12 +407,10 @@
     "X · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
+      "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [
-        "HTTP 403"
-      ],
+      "errors": [],
       "found": 4,
       "new": 0,
       "queries": {
@@ -434,7 +431,7 @@
       "verified": 0
     },
     "Zindi": {
-      "changed": 2,
+      "changed": 3,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
@@ -448,9 +445,9 @@
     "connpass": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 19,
-      "detail_no_event": 1,
+      "detail_checks": 0,
+      "detail_deferred": 20,
+      "detail_no_event": 0,
       "errors": [],
       "found": 20,
       "new": 0,
@@ -464,8 +461,24 @@
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
-        "URLError"
+        "URLError (SSLCertVerificationError)"
       ],
+      "fallback": {
+        "found": 0,
+        "route": "HACK:ON 대학 공고 링크"
+      },
+      "found": 0,
+      "new": 0,
+      "successful_jobs": 0,
+      "verified": 0
+    },
+    "공고 재검증": {
+      "changed": 0,
+      "date_review": 2,
+      "detail_checks": 2,
+      "detail_deferred": 0,
+      "detail_no_event": 2,
+      "errors": [],
       "found": 0,
       "new": 0,
       "successful_jobs": 0,
@@ -504,6 +517,10 @@
       "errors": [
         "gaierror"
       ],
+      "fallback": {
+        "found": 0,
+        "route": "서울대학교 일반공지"
+      },
       "found": 0,
       "new": 0,
       "successful_jobs": 0,
@@ -523,9 +540,9 @@
     },
     "한국어 검색 · SearXNG": {
       "changed": 0,
-      "date_review": 2,
+      "date_review": 1,
       "detail_checks": 3,
-      "detail_deferred": 9,
+      "detail_deferred": 8,
       "detail_no_event": 1,
       "errors": [
         "ValueError (event page has too little readable text)"
@@ -568,5 +585,5 @@
       "verified": 0
     }
   },
-  "verified_today": 79
+  "verified_today": 81
 }

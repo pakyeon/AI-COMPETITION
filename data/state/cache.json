@@ -318,7 +318,7 @@
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "88bd794523e988579a889ae03ee866dc0523690c89fafcb318511eb1017064c8",
+    "digest": "64ccfc5ceea38c7f37ee23b46f970a70e5b55bd06eacab81a214aac8d23e1ebe",
     "event": {
       "application_deadline": "2027-01-10",
       "application_start": "2026-11-16",
@@ -329,12 +329,12 @@
       "event_start": "2027-01-18",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "최종 발표 및 시상식 장소 미정",
+      "location": "Online; offline final presentation and awards ceremony, venue to be announced",
       "mode": "hybrid",
       "official_url": "https://bdai.co.kr/lectures/contest/18",
       "organizer": "Superb AI × BDAI",
-      "participants": null,
-      "prize": "100만원",
+      "participants": 590,
+      "prize": "₩1,000,000",
       "status": "open",
       "submission_deadline": "2027-02-14",
       "submission_start": null,
@@ -453,25 +453,29 @@
     "unverified": []
   },
   "https://competition.phail.ai/": {
-    "digest": "6ef10bf2c3305239cae6f9f01127e07779e0a5da127e2d9dc7912c7cd1411f83",
+    "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "",
-      "eligibility": "Not stated.",
-      "eligible_regions": "Not stated; competition includes online simulation and a real-robot finale.",
+      "eligibility": "",
+      "eligible_regions": "",
       "event_end": "2026-12-18",
       "event_start": "2026-10-18",
       "kind": "competition",
-      "location": "Online simulation; real-robot finale (location not stated)",
+      "korea_eligible": null,
+      "location": "",
       "mode": "hybrid",
       "official_url": "https://competition.phail.ai/",
       "organizer": "Nebius and Positronic Robotics",
       "participants": null,
-      "prize": "Nebius GPU credits and Positronic Eval credits; amounts not stated.",
-      "status": "upcoming",
+      "prize": "Nebius GPU credits and Positronic Eval credits",
+      "status": "scheduled",
       "submission_deadline": null,
+      "submission_start": null,
       "title": "Physical AI Competition"
-    }
+    },
+    "unverified": []
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
     "cached_on": "2026-12-13",
@@ -516,6 +520,33 @@
     "cached_on": "2026-12-04",
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
+  },
+  "https://dacon.io/competitions/official/236693/overview/description": {
+    "digest": "4e61cc45aebd88d2c1f3ea85e01b2f05cef2a140b421bec1655800f0a84dbb11",
+    "event": {
+      "application_deadline": "2026-06-08",
+      "application_start": "2026-05-26",
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-08-11",
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://dacon.io/competitions/official/236693/overview/description",
+      "organizer": "DACON",
+      "participants": 237,
+      "prize": "상금 1,220만 원",
+      "status": "ended",
+      "submission_deadline": "2026-07-15",
+      "submission_start": null,
+      "title": "2026 AI·SW중심대학 디지털 경진대회 : SW부문"
+    },
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
     "digest": "5587e4dece205a290b0794d7dbc9d4c11064c96a76f79d69adde4e77d079ea72",
@@ -642,25 +673,29 @@
     "unverified": []
   },
   "https://efficient-embodied-ai.github.io/challenge": {
-    "digest": "1e7cd9eb485a22236103bd0bc1b439126c9a093533111739a6fe5754424e2d8b",
+    "digest": "692062ee104d56ca9f9fd7547246df2215a6c8201d3ac77b413d2023f6a8a52c",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "US",
-      "eligibility": "Not specified; the page describes the benchmark as open.",
-      "eligible_regions": "Not specified; submissions are accepted through public pull requests.",
-      "event_end": "2026-12-18",
-      "event_start": "2026-10-30",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
       "kind": "competition",
-      "location": "Online; CoRL 2026 EEAI Workshop in Austin, Texas",
+      "korea_eligible": null,
+      "location": "Hilton Austin, Austin, Texas (CoRL workshop recognition; competition submissions are online)",
       "mode": "online",
       "official_url": "https://efficient-embodied-ai.github.io/challenge",
-      "organizer": "Efficient Foundation Models for Real-Time Embodied AI (CoRL 2026 EEAI Workshop)",
+      "organizer": "Efficient Foundation Models for Real-Time Embodied AI (EEAI) Workshop organizers",
       "participants": null,
-      "prize": "Monetary prizes, CoRL 2026 EEAI Workshop Award Certificates, an invitation to apply for Google Cloud credits, and Season 1 Systems Report co-authorship.",
+      "prize": "Monetary prizes, CoRL 2026 EEAI Workshop Award Certificates, invitation to apply for Google Cloud credits, and Season 1 Systems Report co-authorship",
       "status": "upcoming",
-      "submission_deadline": "2026-12-18T23:59:00-12:00",
+      "submission_deadline": "2026-12-18",
+      "submission_start": "2026-10-30",
       "title": "EmbodiedX Benchmark and Challenge — Season 1"
-    }
+    },
+    "unverified": []
   },
   "https://en.wikipedia.org/wiki/Essay": {
     "cached_on": "2026-12-04",
@@ -994,6 +1029,14 @@
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
   },
+  "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon": {
+    "cached_on": "2026-12-13",
+    "digest": "0165e73a1cf6d546c4fced4f5eb8f3005144e4687361abd214b683ebc475a875",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
   "https://nipa.korea.ac.kr/bbs/koreaSejong/664/184108/download.do": {
     "cached_on": "2026-12-08",
     "digest": "9e64952fcd7373ce94033dc8e9420b85f76b46c13e94998c61a73cd954d610b8",
@@ -1183,6 +1226,14 @@
     },
     "unverified": []
   },
+  "https://sigturk.github.io/workshops/2027/shared-task": {
+    "cached_on": "2026-12-13",
+    "digest": "2d531f107edf17cd31c1542c339f7b5713ca2fe0d5f9949249ae2a2593a771a0",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
   "https://simedicine.net/competitions": {
     "cached_on": "2026-12-09",
     "digest": "116bbab86cfc14b2ac9620ccaace0973977115ea021de5d75dcb37f6f206cf05",
@@ -1240,6 +1291,14 @@
       "submission_deadline": "2026-11-22",
       "title": "Agentic AI Hackathon 2026"
     }
+  },
+  "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx": {
+    "cached_on": "2026-12-13",
+    "digest": "672a4ddd71b8770ee55ab637137c5be53993a2d5edad90c4d29c28b882554f6c",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://wallethub.com/answers/cc/is-capital-one-quicksilver-accepted-everywhere-2140689900": {
     "cached_on": "2026-12-04",
@@ -1402,13 +1461,14 @@
     "event": null
   },
   "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live": {
-    "digest": "5a01c70ab15ab137ad9ce4ff803c95662b8ee6f34e6571888a35b6903e378770",
+    "digest": "eedddac7091e73d64bacb48d6735beddcf8e2b253f8b6d3dca714ac422d92402",
     "event": {
       "application_deadline": null,
+      "application_start": null,
       "country": "",
-      "eligibility": "Open to individuals aged 18 and older in eligible countries.",
-      "eligible_regions": "Individuals 18 and older in eligible countries; eligible countries are not specified.",
-      "event_end": "2026-12-15T09:00:00-06:00",
+      "eligibility": "Individuals aged 18 and older in eligible countries.",
+      "eligible_regions": "Eligible countries; specific countries are not listed.",
+      "event_end": null,
       "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
@@ -1417,11 +1477,15 @@
       "official_url": "https://www.mooreslab.ai/blog-posts/build-it-prove-it-win-cash-the-moores-lab-ai-benchmarking-challenge-is-live",
       "organizer": "Moores Lab AI",
       "participants": null,
-      "prize": "$2,250 shared among the top three: $1,000 for first place, $750 for second, and $500 for third.",
+      "prize": "$2,250 total: $1,000 first place, $750 second place, and $500 third place.",
       "status": "open",
-      "submission_deadline": "2026-12-15T09:00:00-06:00",
+      "submission_deadline": "2026-12-15",
+      "submission_start": null,
       "title": "Moores Lab AI Benchmarking Challenge"
-    }
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge": {
     "digest": "73abe0470d8f588375105be03e692e15e51b04b8bd08b9165cc869a23e1e801d",

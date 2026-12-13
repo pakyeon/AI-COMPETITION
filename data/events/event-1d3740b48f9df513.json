@@ -10,12 +10,13 @@
   "id": "event-1d3740b48f9df513",
   "kind": "hackathon",
   "korea_eligible": null,
-  "location": "최종 발표 및 시상식 장소 미정",
+  "location": "Online; offline final presentation and awards ceremony, venue to be announced",
   "mode": "hybrid",
   "official_url": "https://bdai.co.kr/lectures/contest/18",
   "organizer": "Superb AI × BDAI",
-  "prize": "100만원",
+  "prize": "₩1,000,000",
   "source": "BDAI",
   "submission_deadline": "2027-02-14",
+  "submission_start": null,
   "title": "2027 제 2회 Superb AI X BDAI Vision AI Hackathon"
 }
