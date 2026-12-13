@@ -387,8 +387,8 @@
       "country": "KR",
       "eligibility": "Anyone may participate, regardless of age, occupation, or development experience; individual participation, one account per person. Finalists must attend in person.",
       "eligible_regions": "Worldwide; anyone may participate",
-      "event_end": null,
-      "event_start": null,
+      "event_end": "2027-03-12",
+      "event_start": "2027-01-04",
       "kind": "competition",
       "korea_eligible": true,
       "location": "매일경제 대강당",
@@ -399,13 +399,10 @@
       "prize": "총 시상금 1,700만원: 1위 1,000만원, 2위 500만원, 3위 200만원; 단계별 제작 크레딧 제공",
       "status": "open",
       "submission_deadline": "2027-02-05",
-      "submission_start": "2027-01-04",
+      "submission_start": null,
       "title": "매경 AladdinX AI 창업경진대회"
     },
-    "unverified": [
-      "event_start",
-      "event_end"
-    ]
+    "unverified": []
   },
   "https://clas-semeval2027.github.io/clas.semeval2027/dates": {
     "digest": "ba88f0b5c9866765958f0c998f16985347a728881900ce8a98dc93cb2c142f45",
@@ -441,7 +438,7 @@
       "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
       "eligible_regions": "",
       "event_end": null,
-      "event_start": "2026-12-22",
+      "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
       "location": "",
@@ -451,13 +448,11 @@
       "participants": null,
       "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
       "status": "open",
-      "submission_deadline": null,
+      "submission_deadline": "2026-12-11",
       "submission_start": null,
       "title": "일상의 편리를 위한 AI서비스개발 공모전"
     },
-    "unverified": [
-      "event_start"
-    ]
+    "unverified": []
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -703,31 +698,11 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
+    "cached_on": "2026-12-13",
+    "closed": true,
     "digest": "7e2d04287dc7338f79df953b2c389b07086c852ded19b301b67713e6291e76ef",
-    "event": {
-      "application_deadline": "2026-11-11",
-      "application_start": "2026-10-27",
-      "country": "KR",
-      "eligibility": "전국 대학생",
-      "eligible_regions": "전국",
-      "event_end": null,
-      "event_start": "2026-11-19",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "한림대학교 레크레이션 센터 3층 체육관",
-      "mode": "onsite",
-      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v",
-      "organizer": "한림대학교 창업지원본부",
-      "participants": 100,
-      "prize": "총 상금 15,000,000원",
-      "status": "open",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
-    },
-    "unverified": [
-      "event_end"
-    ]
+    "event": null,
+    "unverified": []
   },
   "https://envisionbox.org/gesture_challenge_2026.html": {
     "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
@@ -1086,10 +1061,7 @@
       "submission_start": null,
       "title": "AIGCTrustDetect@COLING 2027 Shared Tasks (Tasks 1 and 2)"
     },
-    "unverified": [
-      "application_deadline",
-      "submission_deadline"
-    ]
+    "unverified": []
   },
   "https://openai.com/": {
     "cached_on": "2026-12-10",
@@ -1589,7 +1561,7 @@
       "country": "KR",
       "eligibility": "학부생 팀 대상. TRACK 1은 학부 2학년(학부 4학기 이하 등록) 이하, TRACK 2는 학년 제한 없이 학부생으로만 구성된 팀.",
       "eligible_regions": "",
-      "event_end": "2027-02-04",
+      "event_end": "2027-01-25",
       "event_start": "2026-12-22",
       "kind": "competition",
       "korea_eligible": null,
