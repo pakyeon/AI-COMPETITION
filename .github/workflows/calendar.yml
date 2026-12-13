@@ -124,7 +124,9 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
           ENABLE_INSTALOADER: ${{ vars.ENABLE_INSTALOADER }}
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
         run: |
+          python -c "import ssl; assert ssl.create_default_context().cert_store_stats()['x509_ca'] > 0"
           python -m collect.pipeline
           python -m collect.build --check
       - name: Append run summary

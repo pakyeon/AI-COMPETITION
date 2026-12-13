@@ -48,9 +48,20 @@
         "\"machine learning\" shared task submission deadline"
       ],
       "Threads": [
-        "\"AI hackathon\"",
-        "\"machine learning competition\"",
-        "\"generative AI\" hackathon"
+        "AI 해커톤",
+        "인공지능 공모전",
+        "바이브코딩 대회",
+        "AI 경진대회 참가자 모집",
+        "생성형 AI 챌린지",
+        "AI 창업 해커톤 모집"
+      ],
+      "Threads_global": [
+        "AI hackathon registration",
+        "machine learning competition deadline",
+        "AI agent challenge",
+        "生成AI ハッカソン 参加募集",
+        "generative AI hackathon",
+        "人工智能 黑客松 报名"
       ],
       "Instagram": [
         "\"AI hackathon\" registration"
@@ -65,6 +76,7 @@
     {"name": "connpass", "url": "https://connpass.com/search/?q=AI", "path": "^/event/[0-9]+/?$", "subdomains": true}
   ],
   "x_accounts": ["devpost", "kaggle", "MLHacks", "DrivenDataOrg", "ZindiAfrica", "aicrowdHQ"],
+  "x_daily_accounts": 2,
   "instagram_accounts": ["devpost", "mlhacks"],
   "social_daily_queries": 2,
   "discovery_daily_queries": 3,

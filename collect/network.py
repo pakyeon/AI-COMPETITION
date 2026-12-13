@@ -37,6 +37,19 @@ def canonical(url):
         params = parse_qs(parsed.query)
         query = urlencode({key: params[key][0] for key in ("brdId", "s_mid", "seq") if key in params})
         host = "m.kwater.or.kr"
+    elif host in {"www.bizinfo.go.kr", "bizinfo.go.kr"} and path == "/sii/siia/selectSIIA200Detail.do":
+        notice = parse_qs(parsed.query).get("pblancId", [""])[0]
+        if not re.fullmatch(r"PBLN_\d+", notice):
+            raise ValueError("missing public business notice ID")
+        host, query = "www.bizinfo.go.kr", urlencode({"pblancId": notice})
+    elif host in {"www.k-startup.go.kr", "k-startup.go.kr"} and path == "/web/contents/bizpbanc-ongoing.do":
+        params = parse_qs(parsed.query)
+        notice = params.get("pbancSn", [""])[0]
+        if notice or params.get("schM") == ["view"]:
+            if not re.fullmatch(r"\d+", notice):
+                raise ValueError("missing public startup notice ID")
+            query = urlencode({"schM": "view", "pbancSn": notice})
+        host = "www.k-startup.go.kr"
     elif host.endswith(".ac.kr"):
         path = re.sub(r"(?:;|%3b)(?:cms_)?jsessionid(?:=|%3d)[^/]*", "", path, flags=re.I)
         params = parse_qs(parsed.query)

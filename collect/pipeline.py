@@ -112,7 +112,7 @@ def rotating(items, count, day):
     return [items[(offset + index) % len(items)] for index in range(min(count, len(items)))]
 
 
-def source_jobs(config, day, smoke):
+def source_jobs(config, day, smoke, previous=None):
     jobs = [("Devpost", sources.devpost, ""), ("MLH", sources.mlh, ""), ("DrivenData", sources.drivendata, "")]
     if smoke:
         return jobs
@@ -132,18 +132,23 @@ def source_jobs(config, day, smoke):
     for feed in config["feeds"]:
         if feed["name"] != "DrivenData":
             jobs.append((feed["name"], lambda feed=feed: sources.listing(feed), ""))
-    if config["x_accounts"]:
-        jobs.append(("X", lambda: sources.x_timelines(config["x_accounts"]), ""))
+    accounts = config["x_accounts"]
+    if accounts:
+        previous_x = (previous or {}).get("sources", {}).get("X", {})
+        offset = previous_x.get("next_account", day.toordinal()) % len(accounts)
+        for account in (accounts[offset:] + accounts[:offset])[:config.get("x_daily_accounts", 2)]:
+            jobs.append(("X", lambda account=account: sources.public_posts("X", account), account))
     for account in config["instagram_accounts"]:
         if os.getenv("ENABLE_INSTALOADER") == "1":
             jobs.append(("Instagram", lambda account=account: sources.instagram_posts(account), ""))
     limit = config["social_daily_queries"]
     for platform in social_search.PLATFORMS:
         queries = rotating(searches["social"][platform], min(1, limit), day)
-        queries.extend(rotating(searches["regional"], limit - len(queries), day))
+        languages = searches["social"].get(platform + "_global", searches["regional"])
+        queries.extend(rotating(languages, limit - len(queries), day))
         for query in queries:
             if platform == "Threads":
-                jobs.append(("Threads", lambda query=query: sources.threads_posts(query), query))
+                jobs.append(("Threads", lambda query=query: sources.public_posts("Threads", query), query))
             if social_search.available():
                 jobs.append((social_search.indexed_name(platform),
                              lambda platform=platform, query=query: social_search.indexed_posts(platform, query, day), query))
@@ -161,10 +166,22 @@ def discovery_jobs(config, ai, day, stats):
     jobs = []
     for label, kind in (("경진대회", "competition"), ("해커톤", "hackathon")):
         for query in rotating(searches[kind], int(len(jobs) < limit), day):
+            gaps = [p for p in missing if p in {"X", "Threads"} and (
+                stats.get(p, {}).get("errors") or stats.get(p, {}).get("paused")
+            )]
+            if kind == "hackathon" and gaps:
+                query += (f". Include events announced on {', '.join(gaps)} where possible. "
+                          "Follow leads to the organizer and cite the official event page only.")
             name = "OpenAI 웹 검색 · " + label
             jobs.append((name, lambda query=query, kind=kind: ai.discover(query, kind=kind, day=day), query))
     for query in rotating(searches.get("korean_web", []), int(len(jobs) < limit), day):
         query = query.format(year=day.year, month=day.month)
+        unavailable = [name for name in korean_feeds.UNIVERSITY_INDEXES
+                       if stats.get(name, {}).get("errors") and not stats[name]["found"]]
+        if unavailable:
+            focus = rotating(unavailable, 1, day)[0]
+            query += (f". {focus} 공고도 포함해 다른 교내 학과, 정부 기관 및 주최 기관의 공식 공지를 교차 검색. "
+                      "일정이 명시된 개별 대회 원문 링크만 인용")
         jobs.append((korea.OPENAI, lambda query=query: ai.discover(query, korean=True, day=day), query))
     if missing and len(jobs) < limit:
         query = "AI hackathon registration or machine learning competition submission deadline"
@@ -194,6 +211,43 @@ def source_stats():
             "detail_checks": 0, "detail_deferred": 0, "detail_no_event": 0, "date_review": 0}
 
 
+def collect_direct(jobs, stats, candidates, day, previous, accounts):
+    """Isolate account errors but respect platform-wide anonymous limits."""
+    for name, run, term in jobs:
+        row = stats.setdefault(name, source_stats())
+        last = previous.get("sources", {}).get(name, {})
+        if last.get("retry_on", "") > day.isoformat():
+            for key in ("retry_on", "limit_streak", "next_account"):
+                if key in last:
+                    row[key] = last[key]
+            row["paused"] = True
+        if "retry_on" in row:
+            row.setdefault("skipped", []).append(term)
+            continue
+        if name == "X":
+            row["next_account"] = (accounts.index(term) + 1) % len(accounts)
+        query = {"found": 0, "new": 0, "verified": 0, "error": None}
+        row.setdefault("queries", {})[term] = query
+        try:
+            count, found = run()
+        except (sources.SocialError, ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
+            reason = str(exc) if isinstance(exc, sources.SocialError) else type(exc).__name__
+            query["error"] = reason
+            row["errors"].append(reason)
+            if reason in {"rate_limited", "login_required", "tool_unavailable"}:
+                wait = 1
+                if reason == "rate_limited":
+                    streak = min(3, last.get("limit_streak", 0) + 1)
+                    row["limit_streak"] = streak
+                    wait = 2 ** (streak - 1)
+                row["retry_on"] = (day + timedelta(days=wait)).isoformat()
+            continue
+        query.update(rows=count, found=len(found), result="matched" if found else "irrelevant" if count else "empty")
+        row["successful_jobs"] += 1
+        row["found"] += len(found)
+        candidates.extend({**item, "keyword": term} for item in found)
+
+
 def collect_jobs(executor, jobs, stats, candidates):
     for name, found, error, query in executor.map(collect_job, jobs):
         summary = stats.setdefault(name, source_stats())
@@ -220,7 +274,12 @@ def recover_discovery(stats, candidates, config, day):
     """Keep direct errors visible and record the alternative that actually supplied coverage."""
     for name in (*korean_feeds.UNIVERSITY_INDEXES, "DACON", "X", "Threads"):
         summary = stats.get(name)
-        if not summary or not summary["errors"] or summary["successful_jobs"]:
+        if not summary:
+            continue
+        if name in {"X", "Threads"}:
+            if summary["found"] and not summary["errors"]:
+                continue
+        elif not summary["errors"] or summary["successful_jobs"]:
             continue
         try:
             if name in korean_feeds.UNIVERSITY_INDEXES:
@@ -254,7 +313,8 @@ def listing_urls(config):
     """Directories lead to announcements but never identify a particular event."""
     return {canonical(feed["url"]) for feed in config["feeds"]} | {
         canonical(feed[0]) for feed in (*korea.PLATFORMS.values(), *korean_feeds.FEEDS.values())
-    } | {"https://aifactory.page/en/community", "https://aifactory.page/ko/community", korean_feeds.DIRECTORY}
+    } | {canonical(url) for url in korean_feeds.BOARDS.values()} | {
+        "https://aifactory.page/en/community", "https://aifactory.page/ko/community", korean_feeds.DIRECTORY}
 
 
 def unresolved_fields(url, event, fields, overrides):
@@ -272,6 +332,7 @@ def prioritize_details(discovered, events, day):
     # Follow one result from each public social index before the detail
     # budget fills up with ordinary listing pages.
     reserve.update({social_search.indexed_name(platform): 1 for platform in social_search.PLATFORMS})
+    reserve.update({"X": 1, "Threads": 1, "OpenAI 소셜 검색": 1})
     known_urls = {event["official_url"] for event in events.values()}
     groups = {}
     invalid = []
@@ -377,10 +438,15 @@ def work(state_dir, site_dir, smoke=False):
     stats = {}
     candidates = []
     with ThreadPoolExecutor(max_workers=8) as executor:
-        collect_jobs(executor, source_jobs(config, day, smoke), stats, candidates)
+        jobs = source_jobs(config, day, smoke, previous_report)
+        direct = [job for job in jobs if job[0] in {"X", "Threads"}]
+        collect_jobs(executor, [job for job in jobs if job[0] not in {"X", "Threads"}], stats, candidates)
         if not smoke:
+            collect_direct(direct, stats, candidates, day, previous_report, config["x_accounts"])
             recover_discovery(stats, candidates, config, day)
             collect_jobs(executor, discovery_jobs(config, ai, day, stats), stats, candidates)
+    progress = social_search.PostProgress()
+    candidates = list(progress.select(candidates))
     for candidate in candidates:
         if candidate.get("closed"):
             summary = stats[candidate["source"]]
@@ -417,6 +483,8 @@ def work(state_dir, site_dir, smoke=False):
             context = candidate.get("discovery_url", "") if candidate.get("match_social_context") else ""
             link_key = (url, context)
             if url in checked or link_key in normalized_urls:
+                if not candidate.get("social_page"):
+                    progress.mark(candidate, "duplicate")
                 continue
             normalized_urls.add(link_key)
             if candidate.get("social_page"):
@@ -424,8 +492,11 @@ def work(state_dir, site_dir, smoke=False):
                 if ai.key and consumed < limit and social_checks.get(platform, 0) < 2:
                     social_checks[platform] = social_checks.get(platform, 0) + 1
                     stats[name]["posts_checked"] = stats[name].get("posts_checked", 0) + 1
+                    progress.mark(candidate, "checked")
                     discovered_links = list(social_search.official_links(candidate))
-                    if platform and name == social_search.indexed_name(platform):
+                    if discovered_links:
+                        progress.mark(candidate, "linked")
+                    if platform:
                         queue.extend(discovered_links[1:])
                         discovered_links = discovered_links[:1]
                     # Later extraction uses the exact linked official page.
@@ -441,6 +512,7 @@ def work(state_dir, site_dir, smoke=False):
                     continue
                 consumed += 1
                 stats[name]["detail_checks"] += 1
+                progress.mark(candidate, "detailed")
                 if candidate.get("recheck"):
                     review_dates[url] = (day + timedelta(days=1)).isoformat()
                 if url in official_texts:
@@ -474,9 +546,12 @@ def work(state_dir, site_dir, smoke=False):
                     continue
             event = {**event, "source": name, "discovery_url": candidate.get("discovery_url") or url}
             outcome = merge(events, event, review, day, overrides)
+            progress.mark(candidate, "dated")
             if outcome == "outside_window":
                 excluded.add(url)
             elif outcome:
+                progress.mark(candidate, "verified")
+                progress.mark(candidate, "new" if outcome == "new" else "duplicate")
                 checked.add(event["official_url"])
                 if event["official_url"] != url:
                     redirects.add(url)
@@ -489,6 +564,7 @@ def work(state_dir, site_dir, smoke=False):
                     row["verified"] += 1
                     row["new"] += int(outcome == "new")
         except (OSError, ValueError, KeyError, TypeError) as exc:
+            progress.mark(candidate, "error")
             stats[name]["errors"].append(failure(exc))
             if candidate.get("recheck"):
                 pending[canonical(candidate["url"])]["last_error"] = failure(exc)
@@ -531,7 +607,9 @@ def work(state_dir, site_dir, smoke=False):
         item["review_after"] = review_dates.get(url, next_review)
     failure_days = {}
     for name, summary in stats.items():
-        if summary["errors"]:
+        if summary.get("paused") and name in previous_failure_days:
+            failure_days[name] = previous_failure_days[name]
+        elif summary["errors"]:
             first = previous_failure_days.get(name, {})
             count = first.get("count", 0)
             if first.get("date") != day.isoformat():
@@ -540,6 +618,7 @@ def work(state_dir, site_dir, smoke=False):
     waiting_count = sum(1 for item in accumulated.values() if item.get("awaiting_schedule") and not item.get("last_error"))
     report = {
         "date": day.isoformat(), "sources": stats, "confirmed": len(events),
+        "social_posts": progress.counts(),
         "openai_enabled": bool(ai.key), "openai_model": ai.model if ai.key else None,
         "searxng_enabled": social_search.available(),
         "detail_checks": consumed, "openai_extraction_requests": ai.extraction_requests, "failure_days": failure_days,

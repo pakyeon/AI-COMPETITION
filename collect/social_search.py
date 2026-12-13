@@ -8,7 +8,7 @@ from threading import BoundedSemaphore
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
-from .network import MAX_BYTES, NoRedirect, Page, request
+from .network import MAX_BYTES, NoRedirect, Page, comparison_source, request
 from .sources import clean, social_hosts
 
 LOCAL_SEARCH = "http://127.0.0.1:9320"
@@ -20,7 +20,7 @@ PLATFORMS = {
 }
 EVENT_HINT = re.compile(
     r"hackath[oó]n|hackat[oó]n|datathon|competition|challenge|shared task|registration|"
-    r"해커톤|경진대회|공모전|모집|접수|ハッカソン|コンペ|参加募集|締切|黑客松|竞赛|报名|"
+    r"해커톤|경진\s*대회|바이브\s*코딩\s*대회|데이터톤|챌린지|공모전|모집|접수|ハッカソン|コンペ|参加募集|締切|黑客松|竞赛|报名|"
     r"concours|competiç|convocatoria|هاكاثون|مسابقة", re.I,
 )
 SIGNUP = re.compile(r"regist(?:er|rations?)(?: are| is)? (?:now )?open|apply now|submission deadline|"
@@ -48,6 +48,62 @@ def platform_for(url):
 
 def indexed_name(platform):
     return platform + " · SearXNG"
+
+
+def post_id(url):
+    """Collapse host aliases and tracking parameters without storing post text."""
+    platform = platform_for(url)
+    if not platform:
+        return None
+    path = PLATFORMS[platform][1].match(urlsplit(url).path)[0]
+    return platform, path.rsplit("/", 1)[-1]
+
+
+class PostProgress:
+    """Each post contributes at most once per stage, even if it has several links."""
+    stages = ("found", "relevant", "checked", "linked", "detailed", "dated", "verified", "new",
+              "duplicate", "error")
+
+    def __init__(self):
+        self.posts = {platform: {stage: set() for stage in self.stages} for platform in PLATFORMS}
+
+    def select(self, candidates):
+        selected = {}
+        for item in candidates:
+            if not item.get("social_page"):
+                yield item
+                continue
+            key = post_id(item["url"])
+            if not key:
+                continue
+            platform, ref = key
+            row = self.posts[platform]
+            row["found"].add(ref)
+            context = item.get("social_context", "")
+            if RECAP.search(context) and not SIGNUP.search(context):
+                continue
+            if key in selected:
+                if item.get("social_links"):
+                    selected[key]["social_links"] = item["social_links"]
+                continue
+            row["relevant"].add(ref)
+            selected[key] = {**item, "post_key": key}
+        yield from selected.values()
+
+    def mark(self, item, stage):
+        if key := item.get("post_key"):
+            platform, ref = key
+            self.posts[platform][stage].add(ref)
+
+    def counts(self):
+        counts = {}
+        for name, stages in self.posts.items():
+            totals = {key: len(values) for key, values in stages.items()}
+            totals["unchecked"] = len(stages["relevant"] - stages["checked"])
+            totals["no_link"] = len(stages["checked"] - stages["linked"] - stages["error"])
+            totals["unconfirmed"] = len(stages["detailed"] - stages["dated"] - stages["error"])
+            counts[name] = totals
+        return counts
 
 
 def search(query, *, language="auto"):
@@ -144,23 +200,25 @@ def fallback_posts(platform, day, accounts):
 
 
 def official_links(candidate):
-    links = {}
+    links = dict.fromkeys(candidate.get("social_links", []))
     context = candidate.get("social_context") or ""
     for link in EXTERNAL_LINK.findall(context):
-        if not social_hosts(link):
+        if not social_hosts(link) and not comparison_source(link):
             links[link.rstrip(".,;")] = None
-    try:
-        raw, final = request(candidate["url"])
-    except (OSError, ValueError):
-        # The public search snippet can remain available when the post page is unavailable.
-        pass
-    else:
-        page = Page(raw, final)
-        for url, label in page.links[:120]:
-            if EVENT_HINT.search(url + " " + label) and url.startswith("https://") and not social_hosts(url):
-                links[url] = None
-        if not context.strip():
-            context = " ".join(page.content[:900].split())
+    if not links:
+        try:
+            raw, final = request(candidate["url"])
+        except (OSError, ValueError):
+            # A public index snippet can survive a temporary outage.
+            pass
+        else:
+            page = Page(raw, final)
+            for url, label in page.links[:120]:
+                if EVENT_HINT.search(url + " " + label) and url.startswith("https://") and not social_hosts(url):
+                    links[url] = None
+            if not context.strip():
+                context = " ".join(page.content[:900].split())
+    links = {url: None for url in links if not comparison_source(url)}
     if links:
         for url in list(links)[:2]:
             yield {**candidate, "url": url, "social_page": False,
@@ -178,12 +236,12 @@ def official_links(candidate):
         lead = lead[max(0, match.start() - 78):match.end() + 84]
     words = re.findall(r"[^\s\"'<>]+", lead)
     words = [word for word in words if not word.lower().startswith(("http", "instagram", "threads"))]
-    if not specific and len(words) < 4:
+    if not specific and len(words) < 4 and not (len(words) >= 2 and re.search(r"[가-힣]", lead)):
         return
     query = f'"{specific}"' if specific else " ".join(words[:14])
     results = search(query).get("results", [])
     for row in results[:3]:
         url = row.get("url") or ""
-        if url.startswith("https://") and not social_hosts(url):
+        if url.startswith("https://") and not social_hosts(url) and not comparison_source(url):
             yield {**candidate, "url": url, "social_page": False,
                    "social_context": context, "match_social_context": True}
