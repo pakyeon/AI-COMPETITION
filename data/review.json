@@ -74,6 +74,7 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "review_after": "2027-01-03",
+    "source": "HACK:ON 주최사 링크",
     "url": "https://seonbom.com/apply"
   },
   {
@@ -82,6 +83,7 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "review_after": "2027-01-03",
+    "source": "BDAI",
     "url": "https://bdai.co.kr/lectures/contest/18"
   },
   {
@@ -243,6 +245,7 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "review_after": "2027-01-09",
+    "source": "한국어 검색 · SearXNG",
     "url": "https://ainnov.co.kr/pac2026"
   },
   {
@@ -342,6 +345,7 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "review_after": "2027-01-11",
+    "source": "한국어 검색 · SearXNG",
     "url": "https://aichallenge4all.or.kr/"
   },
   {
@@ -371,5 +375,15 @@
     "message": "공고 일정의 근거를 확인해 주세요.",
     "review_after": "2027-01-12",
     "url": "https://aifactory.space/ko/competitions/9320"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-12",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://banglaknight.github.io/participate"
   }
 ]

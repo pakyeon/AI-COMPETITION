@@ -137,8 +137,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competition": {
-    "cached_on": "2026-12-09",
-    "digest": "2505cafc862978e450e5d46b71f7f0f5489ee085802293de3eb8f902dd1956f4",
+    "cached_on": "2026-12-13",
+    "digest": "c9aad38d0569d418eb382640b3980d54b45540fe2249c8a614e90bdf44a39b16",
     "event": null,
     "unverified": []
   },
@@ -175,7 +175,7 @@
   },
   "https://aifactory.space/ko/competitions/9324": {
     "cached_on": "2026-12-13",
-    "digest": "f7d1c3055fba994ede8b342fe0be4f891811d7fb3c3a7f4a5cc8c327df17a05c",
+    "digest": "0eb8084375407c607550dfd70ea4ca87f18e5b344f407f119a6ef7a669b9b102",
     "event": null,
     "unverified": []
   },
@@ -362,25 +362,32 @@
     "event": null
   },
   "https://banglaknight.github.io/participate": {
-    "digest": "05f8ca538686ed493992ba1216b9828b53dcfca29d700e2dc54f26a12f3ec0f5",
+    "digest": "c5299a93434bb10d06924c07e447404f1db76183eab6e16e9e903954383e4f2d",
     "event": {
       "application_deadline": "2027-01-17",
+      "application_start": "2026-10-17",
       "country": "US",
-      "eligibility": "Individuals and teams (up to 5 members). Register on CodaBench.",
-      "eligible_regions": "worldwide",
-      "event_end": "2027-02-03",
-      "event_start": "2027-01-08",
+      "eligibility": "Individuals and teams may participate; teams may have up to 5 members.",
+      "eligible_regions": "Not specified",
+      "event_end": null,
+      "event_start": "2027-06-01",
       "kind": "competition",
-      "location": "San Francisco, CA (workshop co-located at NAACL 2027)",
-      "mode": "online",
+      "korea_eligible": null,
+      "location": "San Francisco, California (workshop); competition submissions on CodaBench",
+      "mode": "hybrid",
       "official_url": "https://banglaknight.github.io/participate",
-      "organizer": "Third Workshop on Bangla Language Processing (BLP 2027) / BanglaKnight organizers",
+      "organizer": "Third Workshop on Bangla Language Processing (BLP 2027)",
       "participants": null,
-      "prize": "",
+      "prize": "Not specified",
       "status": "open",
       "submission_deadline": "2027-01-24",
+      "submission_start": "2027-01-08",
       "title": "BanglaKnight (BLP-2027 Task 1)"
-    }
+    },
+    "unverified": [
+      "submission_deadline",
+      "event_end"
+    ]
   },
   "https://bce.pusan.ac.kr/bbs/bce/220/1543408/download.do": {
     "cached_on": "2026-12-12",
@@ -682,27 +689,27 @@
     "unverified": []
   },
   "https://eduethics.inu.ac.kr/bbs/inu/2611/430875/artclView.do": {
-    "digest": "34f1a20ba548144a0891fe5ddeb318e9c602aba25b65a3f69a3d31b2687e184d",
+    "digest": "7fe6ea2e9d7d446d79754df41cdd7816a0efb174f031c16842b206eaa58c1392",
     "event": {
       "application_deadline": "2026-11-02",
       "application_start": "2026-09-21",
       "country": "KR",
-      "eligibility": "인천대학교 학부 인문·사회·예체능 계열 재적생, 2~5인 팀",
-      "eligible_regions": "인천대학교 학부 인문·사회·예체능 계열 재적생",
+      "eligibility": "인천대학교 학부 인문·사회·예체능 계열 재적생 대상. 2~5인 팀으로 참가.",
+      "eligible_regions": "",
       "event_end": null,
       "event_start": null,
-      "kind": "competition",
-      "korea_eligible": true,
-      "location": "인천대학교 송도캠퍼스, 교수회관 1층 다목적실 예정",
-      "mode": "hybrid",
+      "kind": "challenge",
+      "korea_eligible": null,
+      "location": "인천대학교 송도캠퍼스, 인천",
+      "mode": "onsite",
       "official_url": "https://eduethics.inu.ac.kr/bbs/inu/2611/430875/artclView.do",
       "organizer": "인천대학교 AI/SW교육원",
-      "participants": 20,
-      "prize": "총 700만원",
-      "status": "open",
+      "participants": null,
+      "prize": "총 700만원: 대상 300만원, 최우수상 200만원, 우수상 100만원, 장려상 2팀 각 50만원",
+      "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
-      "title": "2026 INU 소셜 AI 임팩트 챌린지(아이디어톤·해커톤)"
+      "title": "2026 INU 소셜 AI 임팩트 챌린지(아이디어톤&해커톤)"
     },
     "unverified": []
   },
@@ -980,6 +987,12 @@
     "unverified": [
       "event_end"
     ]
+  },
+  "https://link.springer.com/journal/11837": {
+    "cached_on": "2026-12-13",
+    "digest": "88bf70b2f91e98aa72d81fcfeb2dc75607698577296f4bb5fadac48309f20f1b",
+    "event": null,
+    "unverified": []
   },
   "https://luma.com/lablab-ckep": {
     "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
@@ -1434,6 +1447,12 @@
       "title": "Where the Wild Features Are"
     }
   },
+  "https://www.fairbanksnative.org/johnson-omalley-program": {
+    "cached_on": "2026-12-13",
+    "digest": "94cb0d71de23b849a2dafcbd350f51e13a9f1a83d6973c50ec7b912a05ca0b7d",
+    "event": null,
+    "unverified": []
+  },
   "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
     "cached_on": "2026-12-04",
     "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
@@ -1523,6 +1542,31 @@
       "submission_deadline": "2026-12-15T09:00:00-06:00",
       "title": "Moores Lab AI Benchmarking Challenge"
     }
+  },
+  "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge": {
+    "digest": "73abe0470d8f588375105be03e692e15e51b04b8bd08b9165cc869a23e1e801d",
+    "event": {
+      "application_deadline": null,
+      "application_start": "2026-09-15",
+      "country": "",
+      "eligibility": "Individuals must be U.S. citizens or permanent residents; private entities must be incorporated and maintain a primary place of business in the United States. Participants must be 18 or older and meet the other challenge rules.",
+      "eligible_regions": "United States; non-U.S. citizens and non-permanent residents may participate on an otherwise eligible team but are not eligible to win monetary prizes.",
+      "event_end": null,
+      "event_start": null,
+      "kind": "challenge",
+      "korea_eligible": false,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge",
+      "organizer": "National Institutes of Health (NIH), National Library of Medicine (NLM)",
+      "participants": null,
+      "prize": "$250,000 total: $125,000 per task, with $100,000 for first place and $25,000 for second place in each task.",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-31",
+      "submission_start": "2027-01-18",
+      "title": "The Semantic Precision for AI Retrieval of Knowledge (SPARK) dbGaP Challenge"
+    },
+    "unverified": []
   },
   "https://www.qwerhacks.com/": {
     "digest": "28c3e1126a3ae8ce2a0e433bf5c5c836a2b87be3724f5d5d37d4c3e6379c02b5",

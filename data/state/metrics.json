@@ -28,7 +28,7 @@
     "status": "open"
   },
   "devpost-31083": {
-    "participants": 4838,
+    "participants": 4840,
     "status": "open"
   },
   "devpost-31134": {
@@ -64,7 +64,7 @@
     "status": "open"
   },
   "devpost-31572": {
-    "participants": 9997,
+    "participants": 10004,
     "status": "open"
   },
   "devpost-31612": {
@@ -108,7 +108,7 @@
     "status": "open"
   },
   "devpost-31893": {
-    "participants": 3636,
+    "participants": 3638,
     "status": "open"
   },
   "devpost-31907": {
@@ -152,7 +152,7 @@
     "status": "ended"
   },
   "devpost-32026": {
-    "participants": 5589,
+    "participants": 5590,
     "status": "open"
   },
   "devpost-32027": {
@@ -188,7 +188,7 @@
     "status": "ended"
   },
   "devpost-32093": {
-    "participants": 347,
+    "participants": 348,
     "status": "open"
   },
   "devpost-32102": {
@@ -196,7 +196,7 @@
     "status": "upcoming"
   },
   "devpost-32132": {
-    "participants": 162,
+    "participants": 163,
     "status": "upcoming"
   },
   "devpost-32149": {
@@ -240,15 +240,15 @@
     "status": "upcoming"
   },
   "devpost-32272": {
-    "participants": 78,
+    "participants": 79,
     "status": "open"
   },
   "devpost-32274": {
-    "participants": 4,
+    "participants": 5,
     "status": "open"
   },
   "devpost-32284": {
-    "participants": 88,
+    "participants": 89,
     "status": "upcoming"
   },
   "devpost-32289": {
@@ -284,7 +284,7 @@
     "status": "ended"
   },
   "devpost-32319": {
-    "participants": 546,
+    "participants": 549,
     "status": "upcoming"
   },
   "devpost-32320": {
@@ -332,8 +332,12 @@
     "status": "upcoming"
   },
   "devpost-32378": {
-    "participants": 114,
+    "participants": 115,
     "status": "open"
+  },
+  "event-045465f699db6fa6": {
+    "participants": null,
+    "status": "upcoming"
   },
   "event-0a666d17011d2990": {
     "participants": 1000,
@@ -396,7 +400,7 @@
     "status": "open"
   },
   "event-65237aec5263e653": {
-    "participants": 1311,
+    "participants": 1314,
     "status": "open"
   },
   "event-6875ff7d7fbe0e2d": {
@@ -513,7 +517,7 @@
     "status": "open"
   },
   "event-dd4420207ea97c75": {
-    "participants": 592,
+    "participants": 593,
     "status": "open"
   },
   "event-e114577e1bc290cb": {

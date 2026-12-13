@@ -1,5 +1,5 @@
 {
-  "confirmed": 141,
+  "confirmed": 142,
   "date": "2026-12-13",
   "detail_checks": 16,
   "failure_days": {
@@ -7,11 +7,11 @@
       "count": 10,
       "date": "2026-12-13"
     },
-    "OpenAI 웹 검색 · 경진대회": {
+    "Instagram · SearXNG": {
       "count": 1,
       "date": "2026-12-13"
     },
-    "OpenAI 웹 검색 · 한국어": {
+    "OpenAI 웹 검색 · 경진대회": {
       "count": 1,
       "date": "2026-12-13"
     },
@@ -21,6 +21,10 @@
     },
     "X": {
       "count": 10,
+      "date": "2026-12-13"
+    },
+    "X · SearXNG": {
+      "count": 1,
       "date": "2026-12-13"
     },
     "계명대 창업지원단": {
@@ -37,34 +41,34 @@
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 8,
+  "openai_extraction_requests": 7,
   "openai_model": "gpt-6-luna",
   "retention": {
     "end": "2027-06-13",
-    "excluded_candidates": 5,
-    "removed_events": 4,
+    "excluded_candidates": 3,
+    "removed_events": 0,
     "start": "2026-06-13"
   },
-  "review_count": 48,
+  "review_count": 49,
   "searxng_enabled": true,
   "sources": {
     "AI Factory": {
-      "changed": 1,
-      "date_review": 1,
-      "detail_checks": 2,
+      "changed": 0,
+      "date_review": 0,
+      "detail_checks": 1,
       "detail_deferred": 3,
       "detail_no_event": 1,
       "errors": [],
       "found": 4,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 0
     },
     "AIcrowd": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 17,
+      "detail_checks": 0,
+      "detail_deferred": 18,
       "detail_no_event": 0,
       "errors": [],
       "found": 18,
@@ -123,14 +127,14 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 44,
+      "changed": 11,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 63,
-      "new": 2,
+      "new": 0,
       "successful_jobs": 1,
       "verified": 60
     },
@@ -149,8 +153,8 @@
     "EvalAI": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 1,
+      "detail_checks": 0,
+      "detail_deferred": 2,
       "detail_no_event": 0,
       "errors": [],
       "found": 3,
@@ -160,10 +164,10 @@
     },
     "HACK:ON": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 1,
-      "detail_deferred": 0,
-      "detail_no_event": 1,
+      "date_review": 0,
+      "detail_checks": 0,
+      "detail_deferred": 1,
+      "detail_no_event": 0,
       "errors": [],
       "found": 1,
       "new": 0,
@@ -185,10 +189,12 @@
     "Instagram · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
+      "detail_checks": 3,
       "detail_deferred": 0,
-      "detail_no_event": 0,
-      "errors": [],
+      "detail_no_event": 2,
+      "errors": [
+        "HTTP 410"
+      ],
       "found": 8,
       "new": 0,
       "queries": {
@@ -257,36 +263,34 @@
       "verified": 0
     },
     "OpenAI 웹 검색 · 경진대회": {
-      "changed": 0,
-      "date_review": 0,
-      "detail_checks": 2,
-      "detail_deferred": 2,
+      "changed": 1,
+      "date_review": 1,
+      "detail_checks": 3,
+      "detail_deferred": 3,
       "detail_no_event": 0,
       "errors": [
         "URLError"
       ],
-      "found": 4,
+      "found": 5,
       "new": 1,
       "queries": {
         "data science datathon registrations open final solution submission deadlines": {
           "error": null,
-          "found": 4,
+          "found": 5,
           "new": 1,
           "verified": 1
         }
       },
       "successful_jobs": 1,
-      "verified": 1
+      "verified": 2
     },
     "OpenAI 웹 검색 · 한국어": {
       "changed": 0,
       "date_review": 0,
       "detail_checks": 2,
       "detail_deferred": 0,
-      "detail_no_event": 0,
-      "errors": [
-        "HTTP 404"
-      ],
+      "detail_no_event": 1,
+      "errors": [],
       "found": 2,
       "new": 0,
       "queries": {
@@ -304,15 +308,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 1,
+      "detail_deferred": 3,
       "detail_no_event": 0,
       "errors": [],
-      "found": 1,
+      "found": 3,
       "new": 0,
       "queries": {
         "generative AI LLM agentic AI hackathon apply registration open": {
           "error": null,
-          "found": 1,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -391,12 +395,12 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
         "ValueError (X public timeline rate-limited)"
       ],
-      "found": 2,
+      "found": 0,
       "new": 0,
       "successful_jobs": 0,
       "verified": 0
@@ -404,10 +408,12 @@
     "X · SearXNG": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
+      "detail_checks": 1,
       "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [],
+      "errors": [
+        "HTTP 403"
+      ],
       "found": 4,
       "new": 0,
       "queries": {
@@ -428,7 +434,7 @@
       "verified": 0
     },
     "Zindi": {
-      "changed": 10,
+      "changed": 2,
       "date_review": 0,
       "detail_checks": 0,
       "detail_deferred": 0,
@@ -518,11 +524,10 @@
     "한국어 검색 · SearXNG": {
       "changed": 0,
       "date_review": 2,
-      "detail_checks": 4,
-      "detail_deferred": 8,
+      "detail_checks": 3,
+      "detail_deferred": 9,
       "detail_no_event": 1,
       "errors": [
-        "ValueError (event page has too little readable text)",
         "ValueError (event page has too little readable text)"
       ],
       "found": 12,

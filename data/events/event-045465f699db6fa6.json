@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": "2026-09-15",
+  "country": "",
+  "discovery_url": "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge",
+  "eligibility": "Individuals must be U.S. citizens or permanent residents; private entities must be incorporated and maintain a primary place of business in the United States. Participants must be 18 or older and meet the other challenge rules.",
+  "eligible_regions": "United States; non-U.S. citizens and non-permanent residents may participate on an otherwise eligible team but are not eligible to win monetary prizes.",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-045465f699db6fa6",
+  "kind": "challenge",
+  "korea_eligible": false,
+  "location": "",
+  "mode": "unknown",
+  "official_url": "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge",
+  "organizer": "National Institutes of Health (NIH), National Library of Medicine (NLM)",
+  "prize": "$250,000 total: $125,000 per task, with $100,000 for first place and $25,000 for second place in each task.",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2027-01-18",
+  "title": "The Semantic Precision for AI Retrieval of Knowledge (SPARK) dbGaP Challenge"
+}
