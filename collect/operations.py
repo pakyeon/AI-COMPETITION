@@ -7,7 +7,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from .network import RETIRED_BOARDS
+from .network import RETIRED_BOARDS, RETIRED_SOCIAL
 from . import signed_social
 
 TITLE = "AI 대회 달력 운영 확인"
@@ -117,7 +117,6 @@ def error_description(error):
         "tool_unavailable": "검색 프로그램 사용 불가",
         "unexpected_output": "검색 결과 형식 변경",
         "ValueError (university notice list unavailable)": "대학 게시판 목록 확인 실패",
-        "ValueError (X public timeline rate-limited)": "공개 타임라인 요청 제한",
         "ValueError (Threads public search returned no available posts)": "공개 검색에서 게시물을 조회할 수 없음",
     }.get(error, error)
 
@@ -133,9 +132,11 @@ def issue():
     recovered = []
     for name, failure in report.get("failure_days", {}).items():
         # An earlier run's report can outlive a feed. Keep its metrics but stop alerting on it.
+        if name in RETIRED_BOARDS.values() or name.partition(" · ")[0] in RETIRED_SOCIAL.values():
+            continue
         row = report["sources"][name]
         needs_login = row.get("session_status") in {"login_required", "invalid_session", "access_denied"}
-        if (failure["count"] < 3 and not needs_login) or name in RETIRED_BOARDS.values():
+        if failure["count"] < 3 and not needs_login:
             continue
         reason = "직접 조회 대기" if row.get("paused") else ", ".join(dict.fromkeys(map(error_description, row["errors"])))
         detail = f"- {name} · {failure['count']}일 · {reason}"

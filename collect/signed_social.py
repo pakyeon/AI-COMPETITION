@@ -21,7 +21,7 @@ from .schedule import SEOUL
 from .storage import read
 
 ROOT = Path(__file__).resolve().parent.parent
-PLATFORMS = ("X", "Threads")
+PLATFORMS = ("Threads",)
 ERRORS = {"login_required", "access_denied", "rate_limited", "network_error", "unexpected_output",
           "tool_unavailable", "timeout", "invalid_session"}
 
@@ -30,48 +30,25 @@ def name(platform):
     return platform + " · 로그인"
 
 
-def queries(platform, config, day):
+def queries(config, day):
     """One Korean and one rotating global search, with no event-specific terms."""
     terms = config["searches"]["social"]
     local, global_ = terms["Threads"], terms["Threads_global"]
     i = day.toordinal()
-    if platform == "X":
-        local, global_ = terms["X_ko"], terms["X_signed_global"]
     return [local[i % len(local)], global_[i % len(global_)]]
 
 
-def session(platform, raw):
+def session(raw):
     try:
-        host = "x.com" if platform == "X" else "threads.com"
         now = time.time()
         cookies = [c for c in json.loads(raw)["cookies"]
-                   if c["domain"].lstrip(".") in {host, "www." + host} and c["value"]
+                   if c["domain"].lstrip(".") in {"threads.com", "www.threads.com"} and c["value"]
                    and (c.get("expires", -1) <= 0 or c["expires"] > now)]
-        required = {"auth_token", "ct0"} if platform == "X" else {"sessionid"}
-        if not required <= {c["name"] for c in cookies}:
+        if not any(c["name"] == "sessionid" for c in cookies):
             raise sources.SocialError("login_required")
         return {"cookies": cookies, "origins": []}
     except (ValueError, AttributeError, TypeError, KeyError):
         raise sources.SocialError("invalid_session") from None
-
-
-@contextmanager
-def x_client(state, day):
-    # Explicit client construction avoids all browser/profile auto-discovery.
-    from twitter_cli.client import TwitterClient
-    from twitter_cli.search import build_search_query
-
-    values = {c["name"]: c["value"] for c in state["cookies"]}
-    client = TwitterClient(values["auth_token"], values["ct0"],
-                           rate_limit_config={"maxRetries": 0, "maxCount": 10})
-
-    def search(term):
-        query = build_search_query(term, since=(day - timedelta(days=7)).isoformat(),
-                                   has=["links"], exclude=["retweets", "replies"])
-        tweets = client.fetch_search(query, count=10, product="Latest")
-        return [{"url": f"https://x.com/{t.author.screen_name}/status/{t.id}", "text": t.text, "urls": t.urls}
-                for t in tweets if not (t.is_subscriber_only or t.is_promoted or t.is_retweet)]
-    yield search
 
 
 # Same public search page and permalink approach as threads-toolkit. Keep
@@ -166,7 +143,7 @@ def public_link(link):
                for key in parse_qs(parts.query, keep_blank_values=True)):
             return None
         url = urlunsplit(parts._replace(fragment=""))
-        if not excluded_source(url) and (not sources.social_hosts(url) or parts.hostname == "t.co"):
+        if not excluded_source(url) and not sources.social_hosts(url):
             return url
     except (AttributeError, TypeError, ValueError):
         pass
@@ -187,7 +164,6 @@ def leads(platform, rows):
             continue
         links = list(dict.fromkeys(expanded.get(item["url"], []) +
                                  [link for raw in item.get("social_links", []) if (link := public_link(raw))]))
-        links.sort(key=lambda link: urlsplit(link).hostname == "t.co")
         yield {"url": permalink, "links": links[:2]}
 
 
@@ -198,25 +174,22 @@ def error_code(exc):
         return "tool_unavailable"
     if type(exc).__name__ == "TimeoutError":
         return "timeout"
-    if getattr(exc, "status_code", None) == 403:
-        return "access_denied"
-    return {"not_authenticated": "login_required", "rate_limited": "rate_limited",
-            "network_error": "network_error", "query_id_error": "unexpected_output"}.get(
-                getattr(exc, "error_code", ""), "network_error")
+    return "network_error"
 
 
 def run(platform, raw, day, config, previous, probe=False):
+    if platform not in PLATFORMS:
+        raise ValueError("unsupported signed search platform")
     result = {"status": "not_configured", "queries": 0, "rows": 0, "posts": []}
     if not raw:
         return result
     prior = previous.get("sources", {}).get(name(platform), {})
     if prior.get("retry_on", "") > day.isoformat():
         return dict(result, status="paused", retry_on=prior["retry_on"], limit_streak=prior.get("limit_streak", 1))
-    client = x_client if platform == "X" else threads_client
     found = {}
     try:
-        with client(session(platform, raw), day) as search:
-            for term in queries(platform, config, day)[:1 if probe else 2]:
+        with threads_client(session(raw), day) as search:
+            for term in queries(config, day)[:1 if probe else 2]:
                 rows = search(term)
                 result["queries"] += 1
                 result["rows"] += len(rows)

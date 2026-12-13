@@ -105,7 +105,7 @@ def indexed(query, day):
         " -site:github.com/brave-people/Dev-Event -site:github.com/chanyeong-dev/Dev-Event"
     )
     exclusions += "".join(f" -site:{host}" for host in RETIRED_BOARDS)
-    results = social_search.search(query + exclusions, language="ko-KR")
+    results = social_search.search(query + exclusions + social_search.SOCIAL_EXCLUSIONS, language="ko-KR")
     rows = results.get("results", [])
     if not rows and results.get("unresponsive_engines"):
         raise ValueError("SearXNG upstream engines were unavailable")

@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from collect import korea, korean_feeds, operations, pipeline, social_search, sources
-from collect.network import Page, canonical
-from collect.openai_client import cited_schedule
+from collect.network import Page, canonical, excluded_source, public
+from collect.openai_client import OpenAI, cited_schedule
 from collect.storage import load_catalogue, read, save
 
 DAY = date(2026, 12, 13)
@@ -94,7 +94,7 @@ class PublicBoardTests(unittest.TestCase):
         self.assertTrue({"서울대 공과대학", "서울대 창업지원단", "HACK:ON 주최사 링크"} <= names)
         stale = {name: dict(pipeline.source_stats(), errors=["unavailable"]) for name in retired}
         with patch.object(social_search, "available", return_value=True), patch.object(social_search, "search") as search:
-            pipeline.recover_discovery(stale, [], CONFIG, DAY)
+            pipeline.recover_discovery(stale, [], DAY)
             search.assert_not_called()
         self.assertEqual(pipeline.due_reviews([
             {"url": url, "review_after": DAY.isoformat()} for url in
@@ -114,7 +114,7 @@ class PublicBoardTests(unittest.TestCase):
             self.assertIn("-site:kubic.kmu.ac.kr", search.call_args.args[0])
 
     def test_issue_omits_retired_failures_but_keeps_live_warnings(self):
-        names = ["서울대 ANCHOR", "계명대 창업지원단", "Threads"]
+        names = ["서울대 ANCHOR", "계명대 창업지원단", "X", "X · 로그인", "X · SearXNG", "Threads"]
         report = {"date": DAY.isoformat(), "failure_days": {n: {"count": 3} for n in names},
                   "sources": {n: {"errors": ["network_error"]} for n in names}}
         with (patch.object(operations, "read", side_effect=[report, []]),
@@ -123,13 +123,65 @@ class PublicBoardTests(unittest.TestCase):
             operations.issue()
             body = gh.call_args.args[-1]
         self.assertIn("Threads", body)
-        for name in names[:2]:
+        for name in names[:-1]:
             self.assertNotIn(name, body)
 
 
 class SocialRecoveryTests(unittest.TestCase):
+    def test_only_threads_and_instagram_are_scheduled_even_with_stale_x_failures(self):
+        with (patch.object(social_search, "available", return_value=True),
+              patch.dict(pipeline.os.environ, ENABLE_INSTALOADER="1")):
+            jobs = pipeline.source_jobs(CONFIG, DAY, False)
+        names = [name for name, _, _ in jobs]
+        self.assertEqual(set(social_search.PLATFORMS), {"Threads", "Instagram"})
+        self.assertEqual(names.count("Threads"), 2)
+        self.assertEqual(names.count("Instagram"), len(CONFIG["instagram_accounts"]))
+        for name in ("Threads", "Instagram"):
+            self.assertEqual(names.count(social_search.indexed_name(name)), 2)
+        self.assertFalse(any(name.partition(" · ")[0] == "X" for name in names))
+        stale = {"X": dict(pipeline.source_stats(), errors=["rate_limited"], paused=True)}
+        with patch.object(social_search, "available", return_value=True), patch.object(social_search, "search") as search:
+            pipeline.recover_discovery(stale, [], DAY)
+            search.assert_not_called()
+        discovery = pipeline.discovery_jobs(CONFIG, Mock(key="available"), DAY, stale)
+        self.assertEqual(len(discovery), CONFIG["discovery_daily_queries"])
+        self.assertNotIn("announced on X", discovery[1][2])
+
+    def test_x_links_never_enter_requests_or_consume_threads_link_slots(self):
+        retired = ["https://X.com/org/status/9", "https://mobile.twitter.com./a/status/1",
+                   "https://t.co/abcdef", "https://www.x.com/"]
+        with patch("socket.getaddrinfo") as resolve:
+            for link in retired:
+                self.assertTrue(excluded_source(link))
+                self.assertIsNone(social_search.platform_for(link))
+                with self.assertRaisesRegex(ValueError, "excluded"):
+                    public(link)
+            resolve.assert_not_called()
+        self.assertFalse(excluded_source("https://onoffmix.com/event/123"))
+        post = "https://www.threads.com/@event/post/ABCD"
+        link = "https://example.org/hackathon"
+        rows = [{"url": post, "text": "AI hackathon", "urls": retired + [link]}]
+        candidate, = sources.social_records("Threads", rows, "")
+        self.assertEqual(candidate["social_links"], [link])
+        with patch.object(social_search, "request") as fetch:
+            self.assertEqual(list(social_search.official_links({"url": retired[0]})), [])
+            fetch.assert_not_called()
+
+    def test_web_discovery_rejects_excluded_citations_and_limits_social_search(self):
+        client = OpenAI()
+        urls = ["https://x.com/u/status/123", "https://twitter.com/u/status/123", "https://t.co/abc",
+                "https://threads.net/@org/post/ABC", "https://www.instagram.com/p/ABC/", "https://example.org/ai"]
+        response = [{"annotations": [{"type": "url_citation", "url": url} for url in urls]}]
+        with patch.object(client, "authenticate", return_value=response) as call:
+            general = list(client.discover("AI hackathon", day=DAY))
+            self.assertEqual([lead["url"] for lead in general], urls[-1:])
+            social = list(client.discover("AI hackathon", tuple(social_search.PLATFORMS), day=DAY))
+            self.assertEqual([lead["url"] for lead in social], urls[3:5])
+            domains = call.call_args.kwargs["tools"][0]["filters"]["allowed_domains"]
+            self.assertEqual(set(domains), {"threads.com", "threads.net", "instagram.com"})
+
     def test_public_search_does_not_fetch_posts_during_platform_backoff(self):
-        candidate = {"url": "https://x.com/user/status/123", "social_context": "City AI Hackathon registration open"}
+        candidate = {"url": "https://threads.com/@user/post/123", "social_context": "City AI Hackathon registration open"}
         with patch.object(social_search, "request") as direct, patch.object(social_search, "available", return_value=True), \
                 patch.object(social_search, "search", return_value={"results": [{"url": "https://example.org/city"}]}):
             links = list(social_search.official_links(candidate, allow_direct=False))
@@ -140,7 +192,7 @@ class SocialRecoveryTests(unittest.TestCase):
         pages = [{"results": [{"url": "https://threads.com/@org/post/1", "title": "AI 해커톤 수상자 발표"}]},
                  {"results": [{"url": "https://threads.com/@org/post/2", "title": "AI Hackathon apply now"}]}]
         with patch.object(social_search, "search", side_effect=pages):
-            candidates = social_search.fallback_posts("Threads", DAY, [])
+            candidates = social_search.fallback_posts(DAY)
         progress = social_search.PostProgress()
         chosen = list(progress.select(candidates))
         self.assertEqual(progress.counts()["Threads"]["found"], 2)
@@ -148,38 +200,31 @@ class SocialRecoveryTests(unittest.TestCase):
 
     def test_localized_index_requests_and_single_domain_fallback(self):
         with patch.object(social_search, "search", return_value={"results": []}) as search:
-            social_search.fallback_posts("Threads", DAY, [])
+            social_search.fallback_posts(DAY)
             self.assertEqual([(call.args[0], call.kwargs["language"]) for call in search.call_args_list],
                              [("site:threads.com AI 해커톤", "ko-KR"), ("site:threads.com AI hackathon", "en-US")])
-            social_search.fallback_posts("X", DAY, [])
-            search.assert_called_with("site:x.com AI hackathon", language="en-US")
         self.assertEqual(social_search.query_language("AI ハッカソン"), "ja-JP")
         self.assertEqual(social_search.query_language("AI 黑客松"), "zh-CN")
 
-    def test_account_failure_does_not_cancel_next_and_cursor_rotates(self):
-        with patch.object(social_search, "available", return_value=False):
-            jobs = [j for j in pipeline.source_jobs(CONFIG, DAY, False) if j[0] == "X"]
-            self.assertEqual(len(jobs), 2)
-            stats = {}
-            with patch.object(sources, "public_posts", side_effect=[sources.SocialError("network_error"), (1, [])]):
-                pipeline.collect_direct(jobs, stats, [], DAY, {}, CONFIG["x_accounts"])
-            self.assertEqual(stats["X"]["successful_jobs"], 1)
-            self.assertEqual(stats["X"]["queries"][jobs[1][2]]["result"], "irrelevant")
-            tomorrow = pipeline.source_jobs(CONFIG, DAY + timedelta(days=1), False, {"sources": stats})
-            self.assertFalse({j[2] for j in jobs} & {j[2] for j in tomorrow if j[0] == "X"})
+    def test_query_failure_does_not_cancel_next_query(self):
+        jobs = [j for j in pipeline.source_jobs(CONFIG, DAY, False) if j[0] == "Threads"]
+        self.assertEqual(len(jobs), 2)
+        stats = {}
+        with patch.object(sources, "public_posts", side_effect=[sources.SocialError("network_error"), (1, [])]):
+            pipeline.collect_direct(jobs, stats, [], DAY, {})
+        self.assertEqual(stats["Threads"]["successful_jobs"], 1)
+        self.assertEqual(stats["Threads"]["queries"][jobs[1][2]]["result"], "irrelevant")
 
-    def test_limit_respected_across_refreshes_without_stopping_threads(self):
+    def test_threads_limit_respected_across_refreshes(self):
         limited = Mock(side_effect=sources.SocialError("rate_limited"))
         blocked = Mock()
-        jobs = [("X", limited, "a"), ("X", blocked, "b"), ("Threads", lambda: (0, []), "AI")]
+        jobs = [("Threads", limited, "a"), ("Threads", blocked, "b")]
         first = {}
-        pipeline.collect_direct(jobs, first, [], DAY, {"sources": {"X": {"limit_streak": 1}}}, ["a", "b"])
-        self.assertEqual(first["X"]["retry_on"], "2026-12-15")
-        self.assertEqual(first["X"]["next_account"], 1)
-        self.assertEqual(first["Threads"]["queries"]["AI"]["result"], "empty")
+        pipeline.collect_direct(jobs, first, [], DAY, {"sources": {"Threads": {"limit_streak": 1}}})
+        self.assertEqual(first["Threads"]["retry_on"], "2026-12-15")
         second = {}
-        pipeline.collect_direct(jobs, second, [], DAY + timedelta(days=1), {"sources": first}, ["a", "b"])
-        self.assertTrue(second["X"]["paused"])
+        pipeline.collect_direct(jobs, second, [], DAY + timedelta(days=1), {"sources": first})
+        self.assertTrue(second["Threads"]["paused"])
         limited.assert_called_once()
         blocked.assert_not_called()
 
@@ -189,9 +234,9 @@ class SocialRecoveryTests(unittest.TestCase):
                                      (6, "network_error")]:
                 run.return_value = subprocess.CompletedProcess([], status, stdout="", stderr="private text")
                 with self.assertRaisesRegex(sources.SocialError, "^" + expected + "$"):
-                    sources.public_posts("Threads", "AI")
+                    sources.public_posts("AI")
             run.return_value = subprocess.CompletedProcess([], 0, stdout="[]", stderr="")
-            self.assertEqual(sources.public_posts("Threads", "AI"), (0, []))
+            self.assertEqual(sources.public_posts("AI"), (0, []))
 
     def test_threads_search_rotates_both_languages_daily(self):
         queries = set()
@@ -233,11 +278,11 @@ class SocialRecoveryTests(unittest.TestCase):
         self.assertNotIn("xyz", json.dumps(counts))
 
     def test_refresh_follows_direct_post_to_an_official_event(self):
-        post = "https://x.com/example/status/818"
+        post = "https://threads.com/@example/post/818"
         url = "https://example.org/contest"
-        social = list(sources.social_records("X", [{"url": post, "text": "AI hackathon " + url}], ""))
+        social = list(sources.social_records("Threads", [{"url": post, "text": "AI hackathon " + url}], ""))
         self.assertEqual(len(social), 1)
-        jobs = [("X", lambda: (1, social), CONFIG["x_accounts"][0])]
+        jobs = [("Threads", lambda: (1, social), "AI hackathon")]
         with (TemporaryDirectory() as tmp, patch.object(pipeline, "source_jobs", return_value=jobs),
               patch.object(pipeline, "discovery_jobs", return_value=[]), patch.object(pipeline, "today", return_value=DAY),
               patch.object(pipeline, "OpenAI") as client, redirect_stdout(StringIO())):
@@ -249,16 +294,16 @@ class SocialRecoveryTests(unittest.TestCase):
             pipeline.work(root, Path(tmp) / "site")
             report = read(root / "report.json", {})
             self.assertEqual(report["detail_checks"], 1)
-            self.assertEqual(report["social_posts"]["X"]["new"], 1)
+            self.assertEqual(report["social_posts"]["Threads"]["new"], 1)
             self.assertEqual(load_catalogue(root)["events"][0]["discovery_url"], post)
 
     def test_comparison_uses_disjoint_seven_day_windows(self):
         report = {"date": DAY.isoformat(), "social_posts": social_search.PostProgress().counts(),
-                  "sources": {"X · SearXNG": {"found": 4, "new": 1}}}
+                  "sources": {"Threads · SearXNG": {"found": 4, "new": 1}}}
         with TemporaryDirectory() as tmp, patch.object(operations, "REPORT", Path(tmp) / "report.json"):
-            save(Path(tmp) / "reports" / "2026-12-07.json", {"sources": {"X · SearXNG": {"found": 1}}})
-            save(Path(tmp) / "reports" / "2026-12-06.json", {"sources": {"X · SearXNG": {"found": 7}}})
+            save(Path(tmp) / "reports" / "2026-12-07.json", {"sources": {"Threads · SearXNG": {"found": 1}}})
+            save(Path(tmp) / "reports" / "2026-12-06.json", {"sources": {"Threads · SearXNG": {"found": 7}}})
             with redirect_stdout(StringIO()) as output:
                 operations.social_summary(report)
-        self.assertIn("2026-12-07 ~ 2026-12-13 | X | 2/7 | 5", output.getvalue())
-        self.assertIn("2026-11-30 ~ 2026-12-06 | X | 1/7 | 7", output.getvalue())
+        self.assertIn("2026-12-07 ~ 2026-12-13 | Threads | 2/7 | 5", output.getvalue())
+        self.assertIn("2026-11-30 ~ 2026-12-06 | Threads | 1/7 | 7", output.getvalue())

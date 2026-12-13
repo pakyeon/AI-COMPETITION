@@ -8,7 +8,7 @@ from calendar import month_abbr, month_name
 from datetime import date, datetime
 
 from . import korea, korean_feeds
-from .network import RETIRED_BOARDS, Page, canonical, excluded_source, request
+from .network import RETIRED_BOARDS, RETIRED_SOCIAL, Page, canonical, excluded_source, request
 from .schedule import SCHEDULE_FIELDS, retention_window
 from .social_search import EVENT_HINT, PLATFORMS, platform_for
 from .sources import iso, social_hosts
@@ -196,6 +196,7 @@ class OpenAI:
             f"{scope} Use the organizer's dates to check that participants can still enter or submit as of {day}. "
             f"{date_scope} "
             "Give up to five brief results. Cite the official announcement, rules or registration page for each specific event. "
+            f"Do not search or use sources on {', '.join(RETIRED_SOCIAL)}. "
             "Exclude Dev-Event, event digests and copies of their listings. Search focus: " + query
         )
         if korean:

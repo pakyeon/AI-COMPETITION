@@ -8,13 +8,13 @@ from threading import BoundedSemaphore
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
-from .network import MAX_BYTES, NoRedirect, Page, excluded_source, request
+from .network import MAX_BYTES, RETIRED_SOCIAL, NoRedirect, Page, excluded_source, request
 from .sources import clean, social_hosts
 
 LOCAL_SEARCH = "http://127.0.0.1:9320"
 SEARCH_SLOTS = BoundedSemaphore(3)
+SOCIAL_EXCLUSIONS = "".join(f" -site:{domain}" for domain in RETIRED_SOCIAL)
 PLATFORMS = {
-    "X": (("x.com", "twitter.com"), re.compile(r"/(?:[^/]+/status|i/web/status)/\d+(?=/|$)")),
     "Threads": (("threads.com", "threads.net"), re.compile(r"/@[^/]+/post/[\w-]+(?=/|$)")),
     "Instagram": (("instagram.com",), re.compile(r"/(?:[\w.]+/)?(?:p|reel|tv)/[\w-]+(?=/|$)")),
 }
@@ -196,22 +196,14 @@ def indexed_posts(platform, query, day, *, domain=None):
         yield candidate
 
 
-def fallback_posts(platform, day, accounts):
+def fallback_posts(day):
     """Use one-domain queries when a search engine ignores compound site filters."""
-    if platform == "X":
-        queries = [("AI hackathon", "x.com")]
-        if accounts:
-            account = accounts[day.toordinal() % len(accounts)]
-            queries.append((f'"{account}" "AI" competition', "x.com"))
-    elif platform == "Threads":
-        queries = [("AI 해커톤", "threads.com"), ("AI hackathon", "threads.com")]
-    else:
-        raise ValueError("unsupported social fallback")
+    queries = [("AI 해커톤", "threads.com"), ("AI hackathon", "threads.com")]
     error = None
     found = []
     for query, domain in queries:
         try:
-            posts = list(indexed_posts(platform, query, day, domain=domain))
+            posts = list(indexed_posts("Threads", query, day, domain=domain))
         except (OSError, ValueError) as exc:
             error = exc
             continue
@@ -224,6 +216,8 @@ def fallback_posts(platform, day, accounts):
 
 
 def official_links(candidate, *, allow_direct=True):
+    if excluded_source(candidate["url"]):
+        return
     links = dict.fromkeys(candidate.get("social_links", []))
     context = candidate.get("social_context") or ""
     for link in EXTERNAL_LINK.findall(context):
@@ -263,7 +257,7 @@ def official_links(candidate, *, allow_direct=True):
     if not specific and len(words) < 4 and not (len(words) >= 2 and re.search(r"[가-힣]", lead)):
         return
     query = f'"{specific}"' if specific else " ".join(words[:14])
-    results = search(query, language=query_language(query)).get("results", [])
+    results = search(query + SOCIAL_EXCLUSIONS, language=query_language(query)).get("results", [])
     for row in results[:3]:
         url = row.get("url") or ""
         if url.startswith("https://") and not social_hosts(url) and not excluded_source(url):

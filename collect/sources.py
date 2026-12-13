@@ -11,7 +11,7 @@ from itertools import islice
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urljoin, urlsplit
 
-from .network import Page, canonical, request
+from .network import RETIRED_SOCIAL, Page, canonical, excluded_source, request
 
 AI = re.compile(r"\b(?:ai|genai|llm|machine learning|data science|computer vision|neural network)\b|인공지능|기계학습|머신러닝|人工知能|生成AI|機械学習|人工智能|inteligencia artificial|intelligence artificielle|inteligência artificial", re.I)
 MONTH = r"[A-Za-z]{3}"
@@ -328,7 +328,7 @@ def tool_json(binary, args):
     except ValueError:
         value = [json.loads(line) for line in output.splitlines() if line.strip()]
     if isinstance(value, dict):
-        for key in ("posts", "tweets", "items", "data"):
+        for key in ("posts", "items", "data"):
             if isinstance(value.get(key), list):
                 return value[key]
         return [value]
@@ -338,9 +338,9 @@ def tool_json(binary, args):
 
 
 def social_hosts(url):
-    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    host = (urlsplit(url).hostname or "").lower().rstrip(".").removeprefix("www.")
     return any(host == name or host.endswith("." + name) for name in (
-        "x.com", "twitter.com", "threads.net", "threads.com", "instagram.com", "t.co",
+        *RETIRED_SOCIAL, "threads.net", "threads.com", "instagram.com",
         "facebook.com", "linkedin.com", "youtube.com",
     ))
 
@@ -361,8 +361,10 @@ def social_records(name, rows, origin):
             elif isinstance(link, str):
                 links.append(link)
         social_url = row.get("permalink") or row.get("url") or origin
+        if excluded_source(social_url):
+            continue
         external = list(dict.fromkeys(link.rstrip(".,;") for link in links if link.startswith("https://")
-                                      and (not social_hosts(link) or urlsplit(link).hostname == "t.co")))
+                                      and not social_hosts(link)))
         if platform_for(social_url) == name:
             if EVENT_HINT.search(text) and (AI.search(text) or re.search(
                 r"바이브\s*코딩|생성형|(?<![a-z])AI(?![a-z])", text, re.I
@@ -374,20 +376,12 @@ def social_records(name, rows, origin):
                 yield {"source": name, "url": link, "discovery_url": social_url}
 
 
-def public_posts(platform, term):
-    if platform == "X":
-        origin = f"https://x.com/{term}"
-        rows = tool_json("x", ["timeline", term, "-n", "10", "-o", "json"])
-    else:
-        origin = "https://www.threads.com/"
-        rows = tool_json("th", ["search", term, "-n", "10", "-o", "json"])
+def public_posts(term):
+    origin = "https://www.threads.com/"
+    rows = tool_json("th", ["search", term, "-n", "10", "-o", "json"])
     if not all(isinstance(row, dict) for row in rows):
         raise SocialError("unexpected_output")
-    if platform == "X":
-        for row in rows:
-            if row.get("id") and not row.get("url"):
-                row["url"] = f"{origin}/status/{row['id']}"
-    return len(rows), list(social_records(platform, rows, origin))
+    return len(rows), list(social_records("Threads", rows, origin))
 
 
 def instagram_posts(account):

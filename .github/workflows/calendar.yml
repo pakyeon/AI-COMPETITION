@@ -30,7 +30,7 @@ permissions: {}
 
 jobs:
   sync_review:
-    # A manual review can resolve notices without another paid refresh.
+    # Manual reviews and retired sources can resolve alerts without a paid refresh.
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
@@ -45,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet HEAD^ HEAD -- data/review.json data/report.json; then
+          if ! git diff --quiet HEAD^ HEAD -- data/review.json data/report.json collect/network.py collect/operations.py; then
             python3 -m collect.operations issue
           fi
 
@@ -71,16 +71,6 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/social-venv"
           "$RUNNER_TEMP/social-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r config/social-requirements.txt
-      - &signed_x
-        name: Search X with a dedicated session
-        if: steps.social_setup.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 2
-        env:
-          CALENDAR_SESSION: ${{ secrets.CALENDAR_X_STATE }}
-          SOCIAL_RESULTS_DIR: ${{ runner.temp }}/social-results
-        run: |
-          "$RUNNER_TEMP/social-venv/bin/python" -m collect.signed_social X ${{ inputs.mode == 'social-check' && '--probe' || '' }} >/dev/null 2>&1
       - &signed_threads
         name: Search Threads with a dedicated session
         if: steps.social_setup.outcome == 'success'
@@ -109,22 +99,18 @@ jobs:
       - *calendar_checkout
       - *calendar_python
       - *social_setup
-      - *signed_x
       - *signed_threads
       - uses: actions/setup-go@v6
         with:
           go-version: '1.26.5'
           cache: false
         continue-on-error: true
-      - name: Install pinned public social search tools
+      - name: Install pinned Threads search tool
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/calendar-bin"
           echo "$RUNNER_TEMP/calendar-bin" >> "$GITHUB_PATH"
-          status=0
-          GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/x-cli/cmd/x@ff9aa9e77c415b724c115a0ee8f7a978784c9b68 || status=1
-          GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/threads-cli/cmd/th@cbf00eb0f68e49f95cc315c9379b4287697ea81d || status=1
-          exit "$status"
+          GOBIN="$RUNNER_TEMP/calendar-bin" go install github.com/tamnd/threads-cli/cmd/th@cbf00eb0f68e49f95cc315c9379b4287697ea81d
       - name: Install optional Instagram profile reader
         if: vars.ENABLE_INSTALOADER == '1'
         continue-on-error: true
@@ -180,7 +166,7 @@ jobs:
           python -m collect.build --check
       - name: Remove temporary social results
         if: always()
-        run: rm -f "$RUNNER_TEMP/social-results/X.json" "$RUNNER_TEMP/social-results/Threads.json"
+        run: rm -f "$RUNNER_TEMP/social-results/Threads.json"
       - name: Append run summary
         if: always()
         run: python -m collect.operations summary >> "$GITHUB_STEP_SUMMARY"
