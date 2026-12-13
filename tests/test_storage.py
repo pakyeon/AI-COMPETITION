@@ -46,6 +46,9 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(load_catalogue(self.data), self.catalogue)
 
     def test_inconsistent_state_cannot_replace_the_public_snapshot(self):
+        save(self.record, {**read(self.record, None), "title": "Changed title"})
+        with self.assertRaisesRegex(ValueError, "differ from the collected catalogue"):
+            build(self.data, self.site, check=True)
         save(self.data / "state/metrics.json", {})
         with self.assertRaisesRegex(ValueError, "IDs differ"):
             build(self.data, self.site)

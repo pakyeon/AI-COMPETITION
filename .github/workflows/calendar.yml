@@ -104,8 +104,7 @@ jobs:
           ENABLE_INSTALOADER: ${{ vars.ENABLE_INSTALOADER }}
         run: |
           python -m collect.pipeline
-          python -m collect.build
-          python -m collect.verify site/events.json
+          python -m collect.build --check
       - name: Append run summary
         if: always()
         run: python -m collect.operations summary >> "$GITHUB_STEP_SUMMARY"
