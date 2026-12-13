@@ -135,12 +135,38 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9320": {
-    "digest": "852f9601bc276676c9cad4b2a8c9614d20257d9f52c632404374b608ee91f6d3",
-    "event": null,
-    "unverified": []
+    "digest": "b27700a471b3268fd12604c3714311294a39bef4ba1f3cafc7a2f776b451d70f",
+    "event": {
+      "application_deadline": "2026-12-07",
+      "application_start": "2026-11-18",
+      "country": "KR",
+      "eligibility": "만 15세 이상 39세 이하 청년·대학생 등. 개인 또는 최대 5인 팀 참가 가능하며, 팀마다 개발 가능 인원 1명 이상 필요.",
+      "eligible_regions": "전국 공개모집",
+      "event_end": "2026-12-19",
+      "event_start": "2026-12-18",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "KT&G 상상플래닛(성수), 서울",
+      "mode": "hybrid",
+      "official_url": "https://aifactory.space/ko/competitions/9320",
+      "organizer": "서울특별시; 서울창업허브; 서울경제진흥원(SBA)",
+      "participants": 1079,
+      "prize": "총 1,500만 원",
+      "status": "ended",
+      "submission_deadline": "2026-12-07",
+      "submission_start": "2026-11-18",
+      "title": "2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)"
+    },
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "digest": "1cb8b541936f9d4203cab998cdf4007687db4454c2ac0ff20a03dce56e4db607",
+    "digest": "f7d1c3055fba994ede8b342fe0be4f891811d7fb3c3a7f4a5cc8c327df17a05c",
     "event": null,
     "unverified": []
   },
@@ -347,7 +373,7 @@
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "511268fabf55586d24e852efe553a76446929ffe6ebbd30d0561e68956a04c01",
+    "digest": "88bd794523e988579a889ae03ee866dc0523690c89fafcb318511eb1017064c8",
     "event": null,
     "unverified": [
       "schedule"
@@ -479,6 +505,11 @@
   },
   "https://connpass.com/event/175300": {
     "digest": "a1798302e9faa34ed64b1ede7941761d564bcd065250fa9ae20821052b76c60d",
+    "event": null,
+    "unverified": []
+  },
+  "https://connpass.com/event/17870": {
+    "digest": "4a14b5e01e9ac5e74546baa63f83c5fc4cf8b1601eccd6ab619103e7d2fd6453",
     "event": null,
     "unverified": []
   },
@@ -614,6 +645,31 @@
     "event": null,
     "unverified": []
   },
+  "https://eduethics.inu.ac.kr/bbs/inu/2611/430875/artclView.do": {
+    "digest": "34f1a20ba548144a0891fe5ddeb318e9c602aba25b65a3f69a3d31b2687e184d",
+    "event": {
+      "application_deadline": "2026-11-02",
+      "application_start": "2026-09-21",
+      "country": "KR",
+      "eligibility": "인천대학교 학부 인문·사회·예체능 계열 재적생, 2~5인 팀",
+      "eligible_regions": "인천대학교 학부 인문·사회·예체능 계열 재적생",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "인천대학교 송도캠퍼스, 교수회관 1층 다목적실 예정",
+      "mode": "hybrid",
+      "official_url": "https://eduethics.inu.ac.kr/bbs/inu/2611/430875/artclView.do",
+      "organizer": "인천대학교 AI/SW교육원",
+      "participants": 20,
+      "prize": "총 700만원",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026 INU 소셜 AI 임팩트 챌린지(아이디어톤·해커톤)"
+    },
+    "unverified": []
+  },
   "https://efficient-embodied-ai.github.io/challenge": {
     "digest": "1e7cd9eb485a22236103bd0bc1b439126c9a093533111739a6fe5754424e2d8b",
     "event": {
@@ -664,31 +720,6 @@
       "status": "upcoming",
       "submission_deadline": "2026-11-30",
       "title": "Gesture Challenge 2026"
-    },
-    "unverified": []
-  },
-  "https://eval.ai/web/challenges/challenge-page/2099/overview": {
-    "digest": "fc05879a3f609bf8ebf7e78cca72cc0351132c66c39935a5f13ccab2f8867ff7",
-    "event": {
-      "application_deadline": null,
-      "application_start": null,
-      "country": "",
-      "eligibility": "",
-      "eligible_regions": "",
-      "event_end": "2024-06-01",
-      "event_start": null,
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "online",
-      "official_url": "https://eval.ai/web/challenges/challenge-page/2099/overview",
-      "organizer": "",
-      "participants": null,
-      "prize": "",
-      "status": "ended",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "Brain-to-Text Benchmark '24"
     },
     "unverified": []
   },
@@ -784,28 +815,8 @@
     ]
   },
   "https://hackon.kr/e/629ff289": {
-    "digest": "08a09d48523bcde07e316fc1a040872dcca971ddecd5bdf6bb5275d433ac5409",
-    "event": {
-      "application_deadline": null,
-      "application_start": null,
-      "country": "KR",
-      "eligibility": "",
-      "eligible_regions": "",
-      "event_end": "2027-01-09",
-      "event_start": "2027-01-09",
-      "kind": "hackathon",
-      "korea_eligible": null,
-      "location": "디캠프 마포(프론트원) 5층 세미나실, 서울 마포구 마포대로 122",
-      "mode": "onsite",
-      "official_url": "https://hackon.kr/e/629ff289",
-      "organizer": "HACK:ON",
-      "participants": null,
-      "prize": "",
-      "status": "scheduled",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "HACK:ON 겨울 AI 해커톤"
-    },
+    "digest": "fd488422bc6eb3ef9b35b310e65495a3be58dc54c36c517025efc3e402d9a704",
+    "event": null,
     "unverified": [
       "submission_deadline",
       "event_start",
@@ -1321,34 +1332,6 @@
       "schedule"
     ]
   },
-  "https://www.aicrowd.com/challenges/hackaprompt-2023": {
-    "digest": "3f8081be48cd3814825c3cfc0aa61fb022d9f41e906e7eb6d105dee11f865b23",
-    "event": {
-      "application_deadline": null,
-      "application_start": null,
-      "country": "",
-      "eligibility": "Not specified",
-      "eligible_regions": "",
-      "event_end": "2023-06-03",
-      "event_start": "2023-05-05",
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "online",
-      "official_url": "https://www.aicrowd.com/challenges/hackaprompt-2023",
-      "organizer": "Learn Prompting",
-      "participants": null,
-      "prize": "Cash prizes: $5,000 for first place; separate $2,000 FlanT5-XXL prize; additional prizes and books.",
-      "status": "ended",
-      "submission_deadline": null,
-      "submission_start": null,
-      "title": "HackAPrompt 2023"
-    },
-    "unverified": [
-      "event_start",
-      "event_end"
-    ]
-  },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
     "digest": "5ea5a41d7c92662b326917b9ade869be97cbb8f8ba7885ace536bbd2f4eae803",
     "event": null,
@@ -1522,6 +1505,31 @@
       "submission_deadline": null,
       "title": "강원 AI 활용 창업아이디어 경진대회"
     }
+  },
+  "https://www.slaio.org/kaggle": {
+    "digest": "0554ce61256f332a9a2f8fe5305672da9f9f72afc3364b5aecb97b79828e62ad",
+    "event": {
+      "application_deadline": "2027-01-07",
+      "application_start": "2026-12-07",
+      "country": "",
+      "eligibility": "Individual entry; eligible students must be Sri Lankan citizens, born after 1 July 2007, and have no university coursework.",
+      "eligible_regions": "Sri Lankan citizens who meet SLAIO Regulation 4; must have been born after 1 July 2007 and not registered for or taken university coursework.",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": false,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://www.slaio.org/kaggle",
+      "organizer": "Sri Lanka Artificial Intelligence Olympiad (SLAIO)",
+      "participants": null,
+      "prize": "Up to 10 places in the SLAIO Final Round; four students are chosen for Team Sri Lanka at the Final Round.",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-14",
+      "submission_start": "2026-12-14",
+      "title": "SLAIO Kaggle Challenge"
+    },
+    "unverified": []
   },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",

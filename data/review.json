@@ -287,14 +287,6 @@
   },
   {
     "fields": [
-      "event_start",
-      "event_end"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "url": "https://www.aicrowd.com/challenges/hackaprompt-2023"
-  },
-  {
-    "fields": [
       "schedule"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
@@ -320,5 +312,16 @@
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
     "url": "https://leedshack.com/"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "url": "https://aifactory.space/ko/competitions/9320"
   }
 ]
