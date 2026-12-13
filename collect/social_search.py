@@ -8,7 +8,7 @@ from threading import BoundedSemaphore
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 
-from .network import MAX_BYTES, NoRedirect, Page, comparison_source, request
+from .network import MAX_BYTES, NoRedirect, Page, excluded_source, request
 from .sources import clean, social_hosts
 
 LOCAL_SEARCH = "http://127.0.0.1:9320"
@@ -219,7 +219,7 @@ def official_links(candidate, *, allow_direct=True):
     links = dict.fromkeys(candidate.get("social_links", []))
     context = candidate.get("social_context") or ""
     for link in EXTERNAL_LINK.findall(context):
-        if not social_hosts(link) and not comparison_source(link):
+        if not social_hosts(link) and not excluded_source(link):
             links[link.rstrip(".,;")] = None
     if not links and allow_direct:
         try:
@@ -234,7 +234,7 @@ def official_links(candidate, *, allow_direct=True):
                     links[url] = None
             if not context.strip():
                 context = " ".join(page.content[:900].split())
-    links = {url: None for url in links if not comparison_source(url)}
+    links = {url: None for url in links if not excluded_source(url)}
     if links:
         for url in list(links)[:2]:
             yield {**candidate, "url": url, "social_page": False,
@@ -258,6 +258,6 @@ def official_links(candidate, *, allow_direct=True):
     results = search(query, language=query_language(query)).get("results", [])
     for row in results[:3]:
         url = row.get("url") or ""
-        if url.startswith("https://") and not social_hosts(url) and not comparison_source(url):
+        if url.startswith("https://") and not social_hosts(url) and not excluded_source(url):
             yield {**candidate, "url": url, "social_page": False,
                    "social_context": context, "match_social_context": True}

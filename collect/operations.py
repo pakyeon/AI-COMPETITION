@@ -7,6 +7,8 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from .network import RETIRED_BOARDS
+
 TITLE = "AI 대회 달력 운영 확인"
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "data/report.json"
@@ -113,7 +115,8 @@ def issue():
     repeated = []
     recovered = []
     for name, failure in report.get("failure_days", {}).items():
-        if failure["count"] < 3:
+        # An earlier run's report can outlive a feed. Keep its metrics but stop alerting on it.
+        if failure["count"] < 3 or name in RETIRED_BOARDS.values():
             continue
         row = report["sources"][name]
         reason = "직접 조회 대기" if row.get("paused") else ", ".join(dict.fromkeys(map(error_description, row["errors"])))

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from . import social_search, sources
-from .network import Page, canonical, comparison_source, request
+from .network import RETIRED_BOARDS, Page, canonical, excluded_source, request
 
 EVENT = re.compile(r"해커톤|경진\s*대회|공모(?:전|\s|$)|데이터톤|챌린지|아이디어톤|hackathon|datathon|build\s*challenge", re.I)
 AI = re.compile(r"(?<![A-Za-z0-9])(?:AI|LLM)(?![A-Za-z0-9])|생성형|인공지능|머신러닝|자율\s*드론|바이브\s*코딩", re.I)
@@ -79,7 +79,7 @@ def listing(name):
         if not active:
             page = public_page(link)
             for target, label in page.links:
-                if not target.startswith("https://") or urlsplit(target).hostname == host or comparison_source(target):
+                if not target.startswith("https://") or urlsplit(target).hostname == host or excluded_source(target):
                     continue
                 if urlsplit(target).hostname in {"forms.gle", "docs.google.com", "form.naver.com", "naver.me"}:
                     continue
@@ -104,6 +104,7 @@ def indexed(query, day):
         " -site:devevent.app -site:dev-event.vercel.app"
         " -site:github.com/brave-people/Dev-Event -site:github.com/chanyeong-dev/Dev-Event"
     )
+    exclusions += "".join(f" -site:{host}" for host in RETIRED_BOARDS)
     results = social_search.search(query + exclusions, language="ko-KR")
     rows = results.get("results", [])
     if not rows and results.get("unresponsive_engines"):
@@ -115,7 +116,7 @@ def indexed(query, day):
         content = title + " " + sources.clean(row.get("content"))
         if not (EVENT.search(content) and AI.search(content)) or RECAP.search(title):
             continue
-        if not url.startswith("https://") or sources.social_hosts(url) or comparison_source(url):
+        if not url.startswith("https://") or sources.social_hosts(url) or excluded_source(url):
             continue
         try:
             url = canonical(url)

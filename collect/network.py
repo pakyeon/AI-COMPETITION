@@ -10,6 +10,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 USER_AGENT = "AICompetitionCalendar/1.0 (public event discovery)"
 MAX_BYTES = 4_000_000
+RETIRED_BOARDS = {
+    "rise.snu.ac.kr": "서울대 ANCHOR",
+    "kubic.kmu.ac.kr": "계명대 창업지원단",
+}
 
 
 def comparison_source(url):
@@ -20,6 +24,12 @@ def comparison_source(url):
         host in {"github.com", "raw.githubusercontent.com", "codeload.github.com", "api.github.com"}
         and re.match(repo, parsed.path.lower().removeprefix("/repos")) is not None
     )
+
+
+def excluded_source(url):
+    """Exclude retired boards from new requests without invalidating historical records."""
+    host = (urlsplit(url).hostname or "").lower().rstrip(".")
+    return any(host == board or host.endswith("." + board) for board in RETIRED_BOARDS) or comparison_source(url)
 
 
 def canonical(url):
@@ -66,8 +76,8 @@ def canonical(url):
 
 def public(url):
     canonical(url)
-    if comparison_source(url):
-        raise ValueError("comparison source is excluded from collection")
+    if excluded_source(url):
+        raise ValueError("source is excluded from collection")
     host = urlsplit(url).hostname
     addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
     if not addresses or any(not ipaddress.ip_address(entry[4][0]).is_global for entry in addresses):

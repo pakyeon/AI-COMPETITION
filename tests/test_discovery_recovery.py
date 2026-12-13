@@ -85,22 +85,46 @@ class PublicBoardTests(unittest.TestCase):
             self.assertEqual(list(korean_feeds.public_board(name, DAY))[0]["discovery_url"], base)
         with patch.object(korea, "public_page", return_value=Page("서비스가 중단되었습니다.", base)):
             with self.assertRaises(ValueError):
-                list(korean_feeds.listing("계명대 창업지원단", DAY))
-            with self.assertRaises(ValueError):
                 list(korean_feeds.public_board(name, DAY))
 
-    def test_cross_campus_notice_requires_department_and_university_and_public_domain(self):
-        label = "계명대학교 창업지원단 AI 해커톤 모집"
-        official = "https://another.ac.kr/bbs/board.php?wr_id=123"
-        results = [{"url": official, "title": label},
-                   {"url": official + "4", "title": "타 학교 창업지원단 AI 해커톤"},
-                   {"url": official + "5", "title": "계명대학교 AI 해커톤"},
-                   {"url": "https://spoof.ac.kr.example.org/post", "title": label}]
-        with (patch.object(korean_feeds, "directory_rows", return_value=[]),
-              patch.object(social_search, "available", return_value=True),
-              patch.object(social_search, "search", return_value={"results": results})):
-            _, items = korean_feeds.university_backup("계명대 창업지원단", DAY)
-        self.assertEqual([row["url"] for row in items], [official])
+    def test_retired_feeds_do_not_schedule_direct_or_recovery_jobs(self):
+        names = {name for name, _, _ in pipeline.source_jobs(CONFIG, DAY, False)}
+        retired = {"서울대 ANCHOR", "계명대 창업지원단"}
+        self.assertFalse(names & retired)
+        self.assertTrue({"서울대 공과대학", "서울대 창업지원단", "HACK:ON 주최사 링크"} <= names)
+        stale = {name: dict(pipeline.source_stats(), errors=["unavailable"]) for name in retired}
+        with patch.object(social_search, "available", return_value=True), patch.object(social_search, "search") as search:
+            pipeline.recover_discovery(stale, [], CONFIG, DAY)
+            search.assert_not_called()
+        self.assertEqual(pipeline.due_reviews([
+            {"url": url, "review_after": DAY.isoformat()} for url in
+            ("https://rise.snu.ac.kr/boards/notice", "https://kubic.kmu.ac.kr/notice")
+        ], set(), {}, DAY, {}), [])
+
+    def test_general_search_and_directory_ignore_retired_hosts(self):
+        urls = ["https://rise.snu.ac.kr/boards/notice?bbsidx=1&md=v", "https://kubic.kmu.ac.kr/bbs/123",
+                "https://www.snu.ac.kr/snunow/events?bbsidx=45&md=v"]
+        title = "AI 해커톤 참가 모집"
+        rows = [{"url": url, "title": title, "t": title, "until": "2026-12-30"} for url in urls]
+        with patch.object(korean_feeds, "directory_rows", return_value=rows):
+            self.assertEqual([row["url"] for row in korean_feeds.directory_links(DAY)], urls[2:])
+        with patch.object(social_search, "search", return_value={"results": rows}) as search:
+            self.assertEqual([row["url"] for row in korea.indexed("AI 해커톤", DAY)], urls[2:])
+            self.assertIn("-site:rise.snu.ac.kr", search.call_args.args[0])
+            self.assertIn("-site:kubic.kmu.ac.kr", search.call_args.args[0])
+
+    def test_issue_omits_retired_failures_but_keeps_live_warnings(self):
+        names = ["서울대 ANCHOR", "계명대 창업지원단", "Threads"]
+        report = {"date": DAY.isoformat(), "failure_days": {n: {"count": 3} for n in names},
+                  "sources": {n: {"errors": ["network_error"]} for n in names}}
+        with (patch.object(operations, "read", side_effect=[report, []]),
+              patch.dict(operations.os.environ, GITHUB_REPOSITORY="example/test", GITHUB_RUN_ID="123"),
+              patch.object(operations, "gh", return_value="[]") as gh):
+            operations.issue()
+            body = gh.call_args.args[-1]
+        self.assertIn("Threads", body)
+        for name in names[:2]:
+            self.assertNotIn(name, body)
 
 
 class SocialRecoveryTests(unittest.TestCase):
@@ -180,17 +204,15 @@ class SocialRecoveryTests(unittest.TestCase):
             queries.update(terms)
         self.assertEqual(len(queries), 12)
 
-    def test_web_research_shares_the_existing_korean_slot(self):
+    def test_web_research_keeps_the_existing_korean_slot_without_retired_feeds(self):
         ai = Mock(key="available")
         stats = {name: dict(pipeline.source_stats(), errors=["unavailable"])
-                 for name in korean_feeds.UNIVERSITY_INDEXES}
-        for day in (DAY, DAY + timedelta(days=1)):
-            jobs = pipeline.discovery_jobs(CONFIG, ai, day, stats)
-            self.assertEqual(len(jobs), 3)
-            self.assertEqual(jobs[2][0], korea.OPENAI)
-            jobs[2][1]()
+                 for name in ("서울대 ANCHOR", "계명대 창업지원단")}
+        jobs = pipeline.discovery_jobs(CONFIG, ai, DAY, stats)
+        self.assertEqual(len(jobs), 3)
+        self.assertEqual(jobs[2][0], korea.OPENAI)
         for name in stats:
-            self.assertTrue(any(name in call.args[0] for call in ai.discover.call_args_list))
+            self.assertNotIn(name, jobs[2][2])
         stats["Threads"] = dict(pipeline.source_stats(), errors=["content_unavailable"])
         jobs = pipeline.discovery_jobs(CONFIG, ai, DAY, stats)
         self.assertEqual(len(jobs), 3)

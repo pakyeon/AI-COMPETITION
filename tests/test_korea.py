@@ -3,7 +3,7 @@ from datetime import date
 from unittest.mock import Mock, patch
 
 from collect import korea, korean_feeds
-from collect.network import Page, canonical, comparison_source
+from collect.network import Page, canonical, comparison_source, excluded_source, public
 from collect.openai_client import dates_in_evidence
 from collect.pipeline import discovery_jobs, event_status, normalize
 
@@ -51,17 +51,15 @@ class KoreanSourcesTests(unittest.TestCase):
             "submission_start": "2026-12-11T13:00:00+09:00", "submission_deadline": "2027-03-05T18:00:00+09:00",
         })
 
-    def test_backup_uses_only_relevant_university_notices(self):
-        url = "https://www.snu.ac.kr/snunow/notice/genernal?bbsidx=12&md=v"
-        board = Mock(links=[(url, "서울대 ANCHOR AI 경진대회 공고"),
-                            (url.replace("12", "13"), "AI 경진대회"),
-                            (url.replace("snu.ac.kr", "snu.ac.kr.example.org"), "ANCHOR AI 경진대회")])
-        with patch.object(korea, "public_page", return_value=board), patch.object(
-            korean_feeds.social_search, "available", return_value=False
-        ):
-            route, results = korean_feeds.university_backup("서울대 ANCHOR", date(2026, 12, 13))
-        self.assertEqual(route, "서울대학교 일반공지")
-        self.assertEqual([item["url"] for item in results], [url])
+    def test_retired_hosts_block_requests_but_not_stored_records_or_other_departments(self):
+        with patch("collect.network.socket.getaddrinfo") as lookup:
+            for host in ("rise.snu.ac.kr", "KUBIC.KMU.AC.KR.", "www.rise.snu.ac.kr"):
+                url = canonical(f"https://{host}/notice")
+                with self.assertRaisesRegex(ValueError, "excluded"):
+                    public(url)
+            lookup.assert_not_called()
+        for host in ("eng.snu.ac.kr", "startup.snu.ac.kr", "www.snu.ac.kr", "www.kmu.ac.kr", "enterprise.snu.ac.kr"):
+            self.assertFalse(excluded_source(f"https://{host}/notice"))
 
     def test_aifactory_keeps_open_events_and_ignores_early_closures(self):
         html = """
