@@ -1575,15 +1575,29 @@
     "unverified": []
   },
   "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q": {
-    "cached_on": "2026-12-13",
-    "digest": "800060858e7126aec7266a0702b987ab5c8ee25d077d8afc37297e01c3f6d01c",
-    "event": null,
-    "unverified": [
-      "application_start",
-      "application_deadline",
-      "event_start",
-      "event_end"
-    ]
+    "digest": "bfe65decd19e6c786ca8fcd3adbb23b547563b408c7268d8ccb4294da7136a4e",
+    "event": {
+      "application_deadline": "2026-12-07",
+      "application_start": "2026-11-18",
+      "country": "KR",
+      "eligibility": "강원특별자치도 소재 대학 재학생",
+      "eligible_regions": "강원특별자치도",
+      "event_end": "2026-12-16",
+      "event_start": "2026-12-16",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "원주 시티호텔 기업도시점 애스톤포레홀, 강원특별자치도 원주시",
+      "mode": "onsite",
+      "official_url": "https://www.sangji.ac.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000316775Zy0vV9q",
+      "organizer": "상지대학교 앵커사업단",
+      "participants": 12,
+      "prize": "총 상금 300만원",
+      "status": "scheduled",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "강원 AI 활용 창업아이디어 경진대회"
+    },
+    "unverified": []
   },
   "https://www.sejong.ac.kr/kor/intro/notice1.do?articleNo=897498&mode=view": {
     "digest": "9547fc15d7ea624134a07a2ca0e26bdcb5c79e94e840acc9af8933179e4161f6",

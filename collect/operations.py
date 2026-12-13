@@ -31,11 +31,17 @@ def social_summary(report):
         rate = f"{100 * row['new'] / row['found']:.1f}%" if row["found"] else "—"
         print(f"| {name} | " + " | ".join(str(row[k]) for k in keys) + f" | {rate} |")
     print("\n하루에 같은 게시물은 단계별로 한 번만 셉니다. 한 게시물의 여러 링크에서 중복과 신규가 함께 나올 수 있습니다.")
-    if any(signed_social.name(p) in report.get("sources", {}) for p in signed_social.PLATFORMS):
+    # A standalone authentication probe has no per-post overlap with the daily run.
+    compared = []
+    for platform in signed_social.PLATFORMS:
+        signed = report.get("sources", {}).get(signed_social.name(platform))
+        if signed and not signed.get("probe_run") and "signed_only" in report["social_posts"].get(platform, {}):
+            compared.append(platform)
+    if compared:
         print("\n### 로그인 검색과 공개 검색 비교\n")
         print("| 플랫폼 | 로그인 상태 | 로그인에서만 | 공개 검색에서만 | 양쪽 모두 |")
         print("|---|---|---:|---:|---:|")
-        for platform in signed_social.PLATFORMS:
+        for platform in compared:
             state = report["sources"].get(signed_social.name(platform), {}).get("session_status", "not_configured")
             row = report["social_posts"][platform]
             cells = [f"{row[key]} / {row[key + '_new']}" for key in ("signed_only", "public_only", "both")]
@@ -75,6 +81,8 @@ def summary():
     print("\n| 출처 | 발견 | 상세 확인 | 한도 이월 | 신규 | 변경 | 일정 검토 | 오류 |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|")
     for name, row in sorted(report["sources"].items()):
+        if row.get("probe_run"):
+            name += " (별도 연결 진단)"
         print(f"| {name} | {row['found']} | {row.get('detail_checks', 0)} | {row.get('detail_deferred', 0)} |"
               f" {row['new']} | {row['changed']} | {row.get('date_review', 0)} | {len(row['errors'])} |")
     for name, row in sorted(report["sources"].items()):
@@ -121,6 +129,15 @@ def error_description(error):
     }.get(error, error)
 
 
+def signed_search_covered(name, sources):
+    """Only supersede public search failures, never downstream detail errors."""
+    if name not in signed_social.PLATFORMS or sources[name].get("detail_checks"):
+        return False
+    signed = sources.get(signed_social.name(name), {})
+    return (signed.get("session_status") in {"ok", "empty"}
+            and signed.get("successful_jobs", 0) > 0 and not signed.get("errors"))
+
+
 def issue():
     report = read(REPORT, {})
     if not report:
@@ -133,6 +150,8 @@ def issue():
     for name, failure in report.get("failure_days", {}).items():
         # An earlier run's report can outlive a feed. Keep its metrics but stop alerting on it.
         if name in RETIRED_BOARDS.values() or name.partition(" · ")[0] in RETIRED_SOCIAL.values():
+            continue
+        if signed_search_covered(name, report["sources"]):
             continue
         row = report["sources"][name]
         needs_login = row.get("session_status") in {"login_required", "invalid_session", "access_denied"}

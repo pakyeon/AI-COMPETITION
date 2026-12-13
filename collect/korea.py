@@ -40,6 +40,11 @@ COMPETITION_RANGE = re.compile(
     + r"\s*[~–∼-]\s*(?:" + NOTICE_STAMP.format(tag="end_")
     + r"|(?P<same_month_day>\d{1,2})[일.])", re.M
 )
+COMPETITION_DAY = re.compile(
+    r"[^\w]*(?:[가-하\d][.)]\s*)?(?:경진\s*대회|해커톤|본선|결선|대회)(?:\s*(?:일자|일시|개최일))?\s*[:：]\s*"
+    r"['’‘]?(20\d{2}|\d{2})\s*[.년/-]\s*(\d{1,2})\s*[.월/-]\s*(\d{1,2})\s*[.일]?"
+    r"(?:\s*\(\s*([월화수목금토일])(?:요일)?\s*\))?"
+)
 INVITE_ONLY = "초대받은 사용자만 참여할 수 있습니다"
 DACON_PATH = re.compile(r"^/((?:competitions/(?:official|open)|competition)/\d+)(?:/|$)")
 DACON_CLOSED = re.compile(r"^\s*(?:마감|종료|연습)\s*$", re.M)
@@ -270,6 +275,31 @@ def application_window(content):
     return labelled_window(content, NOTICE_RANGE, "application_start", "application_deadline")
 
 
+def university_event_window(content):
+    period = labelled_window(content, COMPETITION_RANGE, "event_start", "event_end")
+    if period:
+        return period
+    # Only accept a complete, explicitly labelled single date. A partial
+    # range, announcement of results or two separate rounds is ambiguous.
+    days = set()
+    for line in content.splitlines():
+        match = COMPETITION_DAY.fullmatch(line.strip())
+        if not match:
+            continue
+        year, month, day, weekday = match.groups()
+        try:
+            stamp = date(int(year) + (2000 if len(year) == 2 else 0), int(month), int(day))
+        except ValueError:
+            return {}
+        if weekday and weekday != "월화수목금토일"[stamp.weekday()]:
+            return {}
+        days.add(stamp.isoformat())
+    if len(days) != 1:
+        return {}
+    only_day, = days
+    return {"event_start": only_day, "event_end": only_day}
+
+
 def daker_schedule(content):
     """Use labelled stages. The overall range supplies the years for the rows."""
     table = re.search(r"^상세 일정\s*\n(20\d\d\.\d\d\.\d\d)\s*~\s*(20\d\d\.\d\d\.\d\d)([\s\S]*?)^상금 및 혜택", content, re.M)
@@ -396,7 +426,10 @@ def notice_schedule(candidate, content):
                 schedule["submission_start"] = local_timestamp(opening, start_clock)
                 schedule["submission_deadline"] = local_timestamp(closing, end_clock)
         return schedule
-    schedule = application_window(content) if candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES else {}
-    if (url.hostname or "").endswith(".ac.kr"):
-        schedule.update(labelled_window(content, COMPETITION_RANGE, "event_start", "event_end"))
+    # Rechecks of known events carry the official URL but no listing flags.
+    university = (url.hostname or "").endswith(".ac.kr")
+    notice = university or candidate.get("korean_notice") or candidate["source"] in DOMESTIC_SOURCES
+    schedule = application_window(content) if notice else {}
+    if university:
+        schedule.update(university_event_window(content))
     return schedule

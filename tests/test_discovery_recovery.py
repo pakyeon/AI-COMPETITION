@@ -18,6 +18,40 @@ CONFIG = read(pipeline.ROOT / "config/sources.json", {})
 
 
 class PublicBoardTests(unittest.TestCase):
+    def test_university_short_years_and_single_competition_day_survive_rechecks(self):
+        text = ("강원 AI 활용 창업아이디어 경진대회\n대상: 강원특별자치도 소재 대학 재학생\n"
+                "모집기간: 26.11.18.(수) ~ 26.12.07.(월)\n1차 선발 및 결과 발표: 26.12.08.(화)\n"
+                "경진대회: 26.12.16.(수)\n")
+        notice = {"url": "https://www.example.ac.kr/notice/1", "source": "상지대 일반공지"}
+        expected = {"application_start": "2026-11-18", "application_deadline": "2026-12-07",
+                    "event_start": "2026-12-16", "event_end": "2026-12-16"}
+        for extra in ({"korean_notice": True}, {}, {"recheck": True}):
+            self.assertEqual(korea.notice_schedule({**notice, **extra}, text), expected)
+
+        # A prior negative cache entry must not put already confirmed dates
+        # back into review when the extractor omits line citations.
+        client = OpenAI()
+        item = {**notice, "official_text": "공식 공고 내용\n" * 12 + text}
+        cache = {}
+        result = {"eligible": True, "event": {"title": "AI 경진대회", **expected}, "date_evidence": {}}
+        with patch.object(client, "authenticate", return_value=[{"text": json.dumps(result)}]) as call:
+            client.extract(item, cache)
+            cache[item["url"]].update(event=None, unverified=list(expected))
+            event, flagged = client.extract(item, cache)
+            self.assertEqual(flagged, [])
+            self.assertEqual({key: event[key] for key in expected}, expected)
+            self.assertEqual(client.extract(item, cache), (event, []))
+            self.assertEqual(call.call_count, 2)
+
+    def test_university_single_day_needs_unambiguous_evidence(self):
+        self.assertEqual(korea.university_event_window("○ 대회 일자 : 2027년 1월 8일 (금요일)"),
+                         {"event_start": "2027-01-08", "event_end": "2027-01-08"})
+        for line in ("경진대회: 12.16.(수)", "경진대회: 26.12.16.(월)", "경진대회: 26.02.30.",
+                     "결과 발표: 26.12.08.", "경진대회 접수: 26.12.08.", "시상식: 2026.12.16.",
+                     "경진대회: 26.12.16. ~ 26.12.17.", "경진대회: 26.12.16.\n결선: 26.12.17.",
+                     "대회: 26.12.16.(예정)", "대회: 26.12.16. 09:00 ~ 17:00"):
+            self.assertEqual(korea.university_event_window(line), {}, line)
+
     def test_competition_period_excludes_separate_awards_and_resolves_short_end_date(self):
         candidate = {"url": "https://example.ac.kr/notice", "source": korea.INDEX}
         schedule = korea.notice_schedule(candidate, (
@@ -128,6 +162,56 @@ class PublicBoardTests(unittest.TestCase):
 
 
 class SocialRecoveryTests(unittest.TestCase):
+    def test_standalone_probe_is_not_counted_as_a_daily_comparison(self):
+        report = {"date": DAY.isoformat(), "social_posts": social_search.PostProgress().counts(),
+                  "sources": {"Threads · 로그인": {"session_status": "ok", "probe_run": "diagnostic"}}}
+        with redirect_stdout(StringIO()) as output:
+            operations.social_summary(report)
+        self.assertNotIn("로그인 검색과 공개 검색 비교", output.getvalue())
+        del report["sources"]["Threads · 로그인"]["probe_run"]
+        with redirect_stdout(StringIO()) as output:
+            operations.social_summary(report)
+        self.assertIn("로그인 검색과 공개 검색 비교", output.getvalue())
+
+    def test_confirmed_signed_search_covers_only_public_threads_failures(self):
+        direct = {"errors": ["content_unavailable"], "fallback": {"route": "Threads · SearXNG", "found": 4}}
+        signed = {"session_status": "ok", "successful_jobs": 1, "errors": []}
+        report = {"date": DAY.isoformat(), "sources": {"Threads": direct, "Threads · 로그인": signed},
+                  "failure_days": {"Threads": {"count": 10}}}
+        waiting = {"awaiting_schedule": True, "review_after": "2026-12-20", "url": "https://example.org/pending"}
+        previous = json.dumps([{"title": operations.TITLE, "author": {"is_bot": True}, "number": 1}])
+        with (patch.dict(operations.os.environ, GITHUB_REPOSITORY="example/test", GITHUB_RUN_ID="123"),
+              patch.object(operations, "gh", return_value=previous) as gh):
+            for status in ("ok", "empty"):
+                signed["session_status"] = status
+                with patch.object(operations, "read", side_effect=[report, [waiting]]):
+                    operations.issue()
+                self.assertEqual(gh.call_args.args[:3], ("issue", "close", "1"))
+            review = {"message": "날짜 확인", "url": "https://example.org/review"}
+            with patch.object(operations, "read", side_effect=[report, [review, waiting]]):
+                operations.issue()
+            self.assertEqual(gh.call_args.args[:3], ("issue", "edit", "1"))
+            self.assertIn("날짜 확인", gh.call_args.args[-1])
+            self.assertNotIn("Threads", gh.call_args.args[-1])
+        self.assertEqual(report["failure_days"]["Threads"]["count"], 10)
+
+    def test_failed_or_missing_signed_search_never_masks_an_outage(self):
+        sources = {"Threads": {"errors": ["network_error"]}}
+        self.assertFalse(operations.signed_search_covered("Threads", sources))
+        for status in ("not_configured", "login_required", "invalid_session", "rate_limited",
+                       "paused", "access_denied", "unexpected_output", "network_error"):
+            sources["Threads · 로그인"] = {"session_status": status, "successful_jobs": 1}
+            self.assertFalse(operations.signed_search_covered("Threads", sources), status)
+        signed = sources["Threads · 로그인"] = {"session_status": "ok", "successful_jobs": 0}
+        self.assertFalse(operations.signed_search_covered("Threads", sources))
+        signed.update(successful_jobs=1, errors=["timeout"])
+        self.assertFalse(operations.signed_search_covered("Threads", sources))
+        signed.update(errors=[])
+        for name in ("Instagram", "Threads · SearXNG", "Threads · 로그인"):
+            self.assertFalse(operations.signed_search_covered(name, sources))
+        sources["Threads"]["detail_checks"] = 1
+        self.assertFalse(operations.signed_search_covered("Threads", sources))
+
     def test_only_threads_and_instagram_are_scheduled_even_with_stale_x_failures(self):
         with (patch.object(social_search, "available", return_value=True),
               patch.dict(pipeline.os.environ, ENABLE_INSTALOADER="1")):
