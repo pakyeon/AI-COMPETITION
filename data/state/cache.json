@@ -169,8 +169,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-13",
-    "digest": "83d0e1ea89383ee958f03053575dc065a1e003e8d583f177cb2421bd2da581af",
+    "cached_on": "2026-12-14",
+    "digest": "b631f7bbe502bc783680360aba83a1d0860bd4c19d05a8942c81efdefb4e054d",
     "event": null,
     "unverified": []
   },
@@ -345,7 +345,7 @@
     "unverified": []
   },
   "https://bdai.co.kr/lectures/contest/18": {
-    "digest": "0cf78deed12332845deb4777f286bf5ea0092dcbd51905ce7be2a79f7619f6b0",
+    "digest": "f03a52eef963406943545ae299a2ca51cda9b9edd0a8fcea74ca47b7402d4a54",
     "event": {
       "application_deadline": "2027-01-10",
       "application_start": "2026-11-16",
@@ -356,11 +356,11 @@
       "event_start": "2027-01-18",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "온라인; 최종 발표 및 시상식 오프라인(장소 추후 공지)",
+      "location": "온라인 진행, 최종 발표 및 시상식 오프라인 (장소 미정)",
       "mode": "hybrid",
       "official_url": "https://bdai.co.kr/lectures/contest/18",
       "organizer": "Superb AI × BDAI",
-      "participants": 592,
+      "participants": 629,
       "prize": "100만원",
       "status": "open",
       "submission_deadline": "2027-02-14",
@@ -463,7 +463,7 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
-    "digest": "ef16d7725a73417ec77df6dd0f808c1cfdfe0dec8ff54e70ff121981fee8a5fa",
+    "digest": "a9423320b997d8174a65a7f5c019245347551b64d63307aa1e503d67bccdc4c8",
     "event": {
       "application_deadline": "2026-12-11",
       "application_start": "2026-10-06",
@@ -480,10 +480,10 @@
       "organizer": "세종사이버대학교 AI학과",
       "participants": null,
       "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
-      "status": "open",
-      "submission_deadline": "2026-12-11",
+      "status": "upcoming",
+      "submission_deadline": null,
       "submission_start": null,
-      "title": "일상의 편리를 위한 AI서비스개발 공모전"
+      "title": "AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』"
     },
     "unverified": []
   },
@@ -599,23 +599,23 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "44fabb06758a1d3a9ef044b58cca31b37fc12d49306e4dbc9fad08f72eccd137",
+    "digest": "d2d0164fa615aa3766a614aa9ff80eec4f403f18425eac8fc75e7b050bc36bc5",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "서비스 기획 및 사용자 경험 개선, AI·바이브코딩 활용에 관심 있는 사람. 개인 참가만 가능. 채용 연계 혜택에 관심 있는 경우 채용 결격사유가 없어야 함.",
+      "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "온라인 진행, 최종 발표·시연 오프라인 (장소 미공개)",
+      "location": "",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘 (DACON)",
-      "participants": 373,
-      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
+      "organizer": "데이콘(DACON)",
+      "participants": 416,
+      "prize": "총 1,000,000원",
       "status": "open",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
@@ -869,13 +869,13 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "3f5a6bc9b653b59389f7e8f827c048f451eeac775c715a43e53e4df449bd27a8",
+    "digest": "f7292467868e1bea1dde2e40fa662b1ef4a23740c757839fa54f4062dfef118e",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
-      "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
-      "eligible_regions": "대한민국 국민 누구나",
+      "eligibility": "대한민국 국민 누구나; 개인 또는 최대 5인 팀",
+      "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -885,7 +885,7 @@
       "official_url": "https://hackathon.imaginationgroup.co.kr/kwater",
       "organizer": "한국수자원공사(K-water)",
       "participants": null,
-      "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
+      "prize": "총상금 500만 원",
       "status": "open",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
       "submission_start": "2026-11-25T10:00:00+09:00",
@@ -982,6 +982,31 @@
       "submission_deadline": "2026-12-29",
       "submission_start": null,
       "title": "HEARTBEAT Challenge 2027 | Human-Centered Audio Agents"
+    },
+    "unverified": []
+  },
+  "https://ie.pusan.ac.kr/bbs/ie/182/1441730/artclView.do": {
+    "digest": "c0f32eda2c502b7d1f5cc4e51a1b62af7e12f7811435925c05e26023d78c083e",
+    "event": {
+      "application_deadline": "2026-06-07",
+      "application_start": null,
+      "country": "",
+      "eligibility": "모집 대상은 부산대학교 정보컴퓨터공학부 또는 산업공학과 재학생이며, 부산대학교 대표팀 1개 팀을 선발합니다.",
+      "eligible_regions": "",
+      "event_end": "2026-08-10",
+      "event_start": "2026-08-10",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "onsite",
+      "official_url": "https://ie.pusan.ac.kr/bbs/ie/182/1441730/artclView.do",
+      "organizer": "성균관대학교 미래차부트캠프사업단",
+      "participants": null,
+      "prize": "대상: 교육부 장관상; 금상: 교육부 장관상; 은상: KIAT 원장상; 동상 및 장려상: KEA 회장상",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "전국 대학생 AI 자율주행 경진대회"
     },
     "unverified": []
   },
@@ -1346,6 +1371,12 @@
       "title": "Agentic AI Hackathon 2026"
     }
   },
+  "https://thinkyou.co.kr/contest/60159": {
+    "cached_on": "2026-12-14",
+    "digest": "b7136429a65d833113d25b72e848b67ebcae849a7dddba41308fad40d84f09bc",
+    "event": null,
+    "unverified": []
+  },
   "https://tvtc.gov.sa/ar/mediacenter/events/pages/ai-riyadah-hackathon.aspx": {
     "cached_on": "2026-12-13",
     "closed": true,
@@ -1451,18 +1482,18 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-13",
-    "digest": "30fae52760bf7f031081e2cb16e114afabd3fd6af8f607d35dc35e4d2f39316f",
+    "cached_on": "2026-12-14",
+    "digest": "816aa0b342d9f1948982f6b2377082c226ef3e64f125f03ad462f264f51da0d0",
     "event": null,
     "unverified": []
   },
   "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
-    "digest": "8545433a48fb429e9214ef561c5369faf16eb69cdfeb636f5e42128028fd0b41",
+    "digest": "3349a71711823af63b9118d8fe7cb14ce119c90d394d848761f7089a1699eed2",
     "event": {
       "application_deadline": "2026-12-06",
       "application_start": "2026-11-23",
       "country": "",
-      "eligibility": "대국민 개인 또는 팀 (중소기업, 협력사, 한전KPS 임직원 포함)",
+      "eligibility": "대국민 개인 또는 팀(중소기업, 협력사, 한전KPS 임직원 포함)",
       "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
@@ -1473,7 +1504,7 @@
       "official_url": "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467",
       "organizer": "한전KPS",
       "participants": null,
-      "prize": "총 300만원: 최우수상 100만원 1팀, 우수상 50만원 2팀, 장려상 20만원 5팀",
+      "prize": "최우수상 100만원 1팀, 우수상 50만원 2팀, 장려상 20만원 5팀 (총 300만원, 8팀)",
       "status": "ended",
       "submission_deadline": null,
       "submission_start": null,
@@ -1673,6 +1704,34 @@
       "title": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지"
     },
     "unverified": []
+  },
+  "https://www.ultralytics.com/challenge": {
+    "digest": "ac9c0955cd70d1fef4aa0e8d3c8d49258a59538dd788200d93b0c490f3a1ee89",
+    "event": {
+      "application_deadline": null,
+      "application_start": "2027-01-27",
+      "country": "",
+      "eligibility": "Individuals or teams of up to four; Ultralytics staff cannot enter",
+      "eligible_regions": "Anyone of legal age, wherever a competition like this is lawful",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": false,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://www.ultralytics.com/challenge",
+      "organizer": "Ultralytics",
+      "participants": null,
+      "prize": "$100,000 in prizes",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "Ultralytics YOLO27 Challenge"
+    },
+    "unverified": [
+      "submission_start",
+      "submission_deadline"
+    ]
   },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",

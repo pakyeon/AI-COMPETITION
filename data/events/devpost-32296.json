@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://12-days-of-ai.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32296",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://12-days-of-ai.devpost.com/",
+  "organizer": "Westwood AI Club",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-14",
+  "submission_start": "2026-12-25",
+  "title": "12 days of AI"
+}

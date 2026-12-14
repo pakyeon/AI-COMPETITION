@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": "2027-01-27",
+  "country": "",
+  "discovery_url": "https://www.ultralytics.com/challenge",
+  "eligibility": "Individuals or teams of up to four; Ultralytics staff cannot enter",
+  "eligible_regions": "Anyone of legal age, wherever a competition like this is lawful",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-ad2eb2a32194fc62",
+  "kind": "competition",
+  "korea_eligible": false,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://www.ultralytics.com/challenge",
+  "organizer": "Ultralytics",
+  "prize": "$100,000 in prizes",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "Ultralytics YOLO27 Challenge"
+}

@@ -8,5 +8,15 @@
     "review_after": "2026-12-20",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://sigturk.github.io/workshops/2027/shared-task"
+  },
+  {
+    "fields": [
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-13",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://www.ultralytics.com/challenge"
   }
 ]
