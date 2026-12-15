@@ -9,6 +9,7 @@ export const milestones = [
   ["application_start", stages.opening, "opening"],
   ["application_deadline", stages.application, "application"],
   ["submission_start", stages.submission_opening, "submission_opening"],
+  ["entry_submission_deadline", "1차 제출 마감", "submission"],
   ["submission_deadline", stages.submission, "submission"],
   ["event_start", "행사 시작", "event"],
   ["event_end", "행사 종료", "event"],
@@ -85,7 +86,9 @@ export function eventMilestones(event) {
     const value = event[field];
     if (boundary(value) === null) continue;
     const day = dayKey(value);
-    result.push({ field, label, stage, value, day, event });
+    const milestoneLabel = field === "submission_deadline" && boundary(event.entry_submission_deadline) !== null
+      ? "최종 제출 마감" : label;
+    result.push({ field, label: milestoneLabel, stage, value, day, event });
   }
   return result;
 }
@@ -142,7 +145,7 @@ export function groupByDate(events, stage) {
 }
 
 export function nextMilestone(event, now, field = "", stage = "") {
-  const items = eventMilestones(event).filter((item) => matchesStage(item.stage, stage) && (!field || item.field === field));
+  const items = eventMilestones(event).filter((item) => matchesStage(item.stage, stage) && (!field || (field === "submission_deadline" ? item.stage === "submission" : item.field === field)));
   items.sort((a, b) => milestoneTime(a) - milestoneTime(b));
   return items.find((item) => milestoneTime(item) >= now) || items.at(-1);
 }
