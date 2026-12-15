@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://checkpoint-x-lineage.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32395",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://checkpoint-x-lineage.devpost.com/",
+  "organizer": "Checkpoint",
+  "prize": "$16,000",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-27",
+  "submission_start": "2026-12-21",
+  "title": "checkpoint x lineage — unfinished business"
+}

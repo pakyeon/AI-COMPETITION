@@ -169,8 +169,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-14",
-    "digest": "b631f7bbe502bc783680360aba83a1d0860bd4c19d05a8942c81efdefb4e054d",
+    "cached_on": "2026-12-16",
+    "digest": "4191b48059469db616d5c463bc00262f77f62c6925d380d3a3b0ca16240cfc0d",
     "event": null,
     "unverified": []
   },
@@ -305,6 +305,12 @@
   "https://alexchilton.github.io/ml-competitions/board.html": {
     "cached_on": "2026-12-10",
     "digest": "dd7616f3503da55522700e364b0d8993ec2c488aff17e3a40422d5baeecba7a1",
+    "event": null,
+    "unverified": []
+  },
+  "https://alphasquare.co.kr/home/stock-summary": {
+    "cached_on": "2026-12-16",
+    "digest": "132461c9631f467a9d0de787b078374edde3dff41201f5fc022600c4035edba2",
     "event": null,
     "unverified": []
   },
@@ -584,6 +590,13 @@
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
   },
+  "https://dacon.io/competitions/official/236619/overview/schedule": {
+    "cached_on": "2026-12-16",
+    "closed": true,
+    "digest": "e1b78b11babe7603b79b9e9275f923f9135624d4bfb07ce68c27f56fcf22252d",
+    "event": null,
+    "unverified": []
+  },
   "https://dacon.io/competitions/official/236690/overview/description": {
     "cached_on": "2026-12-13",
     "closed": true,
@@ -758,6 +771,61 @@
     "event": null,
     "unverified": []
   },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
+    "digest": "6cd818ce9156250ff555bf75b7e8c2c9d9375fbcd8544b8b04718f2d01e319cb",
+    "event": {
+      "application_deadline": "2026-07-03",
+      "application_start": null,
+      "country": "KR",
+      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 4인 이하 팀(1인 가능)",
+      "eligible_regions": "대한민국",
+      "event_end": null,
+      "event_start": null,
+      "kind": "hackathon",
+      "korea_eligible": true,
+      "location": "천안 MG인재개발원",
+      "mode": "onsite",
+      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v",
+      "organizer": "기상청 기상기후인재개발원",
+      "participants": null,
+      "prize": "총상금 1,000만 원, 총 6개 팀 시상",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026 기상·기후 AI 해커톤 경진대회"
+    },
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ]
+  },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v": {
+    "digest": "f14440269eeca176c7d5c8adfd894651015eaa8b521c0e4e895de68a858fa28c",
+    "event": {
+      "application_deadline": "2026-07-17",
+      "application_start": null,
+      "country": "",
+      "eligibility": "국내외 대학 학부생; 개인 또는 4인 이하 팀",
+      "eligible_regions": "",
+      "event_end": "2026-08-07",
+      "event_start": "2026-06-29",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v",
+      "organizer": "서울대학교 데이터사이언스대학원",
+      "participants": null,
+      "prize": "대상 1팀 1,000만원, 금상 1팀 500만원, 은상 1팀 300만원, 동상 1팀 200만원, 장려상 3팀 각 100만원",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "서울대학교 AI경진대회 (SNU AI Challenge 2026)"
+    },
+    "unverified": []
+  },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
     "digest": "db6b83c406a7667f193dc478d1c44b7393be76611a17f423083f69ec42aadf99",
     "event": {
@@ -863,6 +931,12 @@
       "title": "FluidsBench First Release"
     }
   },
+  "https://gcontest.co.kr/front/m/comp/view/38408": {
+    "cached_on": "2026-12-16",
+    "digest": "31230ae63a037727b18a90868d5bbf7551f77048ed8ba5f56a63c0a644b4606a",
+    "event": null,
+    "unverified": []
+  },
   "https://ghci.anitabindia.org/": {
     "cached_on": "2026-12-04",
     "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
@@ -906,7 +980,7 @@
     "unverified": []
   },
   "https://hackon.kr/e/629ff289": {
-    "digest": "fd488422bc6eb3ef9b35b310e65495a3be58dc54c36c517025efc3e402d9a704",
+    "digest": "08c2ac25de1e3c8f2a33d37c14ab4bd50239ce95be9f8ea5f2129b36884687f1",
     "event": {
       "application_deadline": null,
       "application_start": null,
@@ -924,11 +998,14 @@
       "participants": null,
       "prize": "",
       "status": "scheduled",
-      "submission_deadline": "2027-01-09T16:05:00+09:00",
+      "submission_deadline": null,
       "submission_start": null,
       "title": "HACK:ON 겨울 AI 해커톤"
     },
-    "unverified": []
+    "unverified": [
+      "event_start",
+      "event_end"
+    ]
   },
   "https://hackon.kr/e/d0c8a7e5": {
     "digest": "9ca4dac1f72c1be80e036f5caf9a260cb174d08b4a5db267b2f7bcb7594b507c",
@@ -1072,6 +1149,17 @@
     "event": null,
     "unverified": []
   },
+  "https://luma.com/8kksnd3m": {
+    "cached_on": "2026-12-16",
+    "digest": "5d016bbece5e9935dd7dd9c19674881f536bdb0e7567c3b2e67deaa37f08cb5e",
+    "event": null,
+    "unverified": [
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
+  },
   "https://luma.com/lablab-ckep": {
     "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
     "event": {
@@ -1174,8 +1262,8 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-13",
-    "digest": "6cbf0796b950caa95b766ec658b2bc1254c4d98086efe0d627c3d340b926cbe9",
+    "cached_on": "2026-12-16",
+    "digest": "e8e7ec7364941cec4ccdf7623a6b6e91805a111730a095ee154859cecfb8e95c",
     "event": null,
     "unverified": []
   },
@@ -1437,6 +1525,12 @@
     "event": null,
     "unverified": []
   },
+  "https://www.aclweb.org/portal/events/emnlp-2004/index.html.var": {
+    "cached_on": "2026-12-16",
+    "digest": "3bf913fcfd42b4d23959fbc80db5db743e929e0d1777a91cfb41c3ae93f0c7e6",
+    "event": null,
+    "unverified": []
+  },
   "https://www.aclweb.org/portal/taxonomy/term/80": {
     "cached_on": "2026-12-06",
     "digest": "6608a198399329b7eab4a56809c66aff56002ad29fbb6975af5cfa571a181488",
@@ -1476,14 +1570,20 @@
     "event": null,
     "unverified": []
   },
+  "https://www.hankookilbo.com/news/article/A2026092114110000717": {
+    "cached_on": "2026-12-16",
+    "digest": "5bedace4912aa4642dff0191ee5570673709c7d629166370528d722dea08de27",
+    "event": null,
+    "unverified": []
+  },
   "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
     "cached_on": "2026-12-04",
     "digest": "a09f61269eb73069d806a238c1c484e1b65fdf042aa38d20883dcfb25b69a25f",
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-14",
-    "digest": "816aa0b342d9f1948982f6b2377082c226ef3e64f125f03ad462f264f51da0d0",
+    "cached_on": "2026-12-16",
+    "digest": "47130550d64032dff3bafa2175748b0d593267448f7556d945fe8d26da285ce2",
     "event": null,
     "unverified": []
   },

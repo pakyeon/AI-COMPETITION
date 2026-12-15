@@ -18,5 +18,28 @@
     "review_after": "2027-01-13",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://www.ultralytics.com/challenge"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-15",
+    "source": "한국어 검색 · SearXNG",
+    "url": "https://luma.com/8kksnd3m"
+  },
+  {
+    "fields": [
+      "application_start",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-15",
+    "source": "서울대 공과대학",
+    "url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v"
   }
 ]
