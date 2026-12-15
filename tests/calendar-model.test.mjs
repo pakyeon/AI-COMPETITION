@@ -76,3 +76,22 @@ test("search handles full-width text and differences in punctuation", () => {
   assert.deepEqual(filterEvents([event], {}, "", "K-WATER AI", now), [event]);
   assert.deepEqual(filterEvents([event], {}, "", "K-water 로봇", now), []);
 });
+
+test("the submission calendar and list use the first deadline without hiding the final", () => {
+  const first = "2027-01-04T10:00:00+09:00";
+  const final = "2027-01-23T10:00:00+09:00";
+  const event = {
+    id: "multi-stage", application_deadline: first, entry_submission_deadline: first, submission_deadline: final,
+  };
+  const before = Date.parse(first) - 1000;
+  const after = Date.parse(first) + 1000;
+
+  const days = groupByDate([event], "submission");
+  assert.deepEqual([...days.keys()], ["2027-01-04", "2027-01-23"]);
+  assert.equal(days.get("2027-01-04").get(event.id).items[0].label, "1차 제출 마감");
+  assert.equal(days.get("2027-01-23").get(event.id).items[0].label, "최종 제출 마감");
+  assert.equal(nextMilestone(event, before, "submission_deadline").value, first);
+  assert.equal(nextMilestone(event, after, "submission_deadline").value, final);
+  assert.equal(participation(event, after), "closed");
+  assert.equal(nextMilestone({ submission_deadline: final }, before, "submission_deadline").label, "제출 마감");
+});

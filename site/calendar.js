@@ -52,6 +52,7 @@ const milestoneIcons = {
   application_start: "application-start",
   application_deadline: "application-deadline",
   submission_start: "submission-start",
+  entry_submission_deadline: "submission-deadline",
   submission_deadline: "submission-deadline",
   event_start: "event-start",
   event_end: "event-end",

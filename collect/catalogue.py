@@ -82,6 +82,10 @@ def normalize(event):
         raise ValueError("applications close before they open")
     if event["submission_start"] and event["submission_deadline"] and local_day(event["submission_start"]) > local_day(event["submission_deadline"]):
         raise ValueError("submissions close before they open")
+    if "entry_submission_deadline" in event:
+        entry = event["entry_submission_deadline"] = sources.iso(event["entry_submission_deadline"])
+        if entry and event["submission_deadline"] and local_day(entry) > local_day(event["submission_deadline"]):
+            raise ValueError("first submissions close after final submissions")
     country = (event.get("country") or "").strip().upper()
     event["country"] = country if re.fullmatch("[A-Z]{2}", country) else ""
     if event.get("source") in DOMESTIC_SOURCES and event["mode"] == "online":
