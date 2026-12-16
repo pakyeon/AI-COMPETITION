@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2026-12-18",
+  "application_start": null,
+  "country": "GR",
+  "discovery_url": "https://www.aclweb.org/portal/node/14654",
+  "eligibility": "Participants submit systems for shared tasks on persuasion techniques and disinformation detection. The announcement also mentions PolEval, which is independently organized.",
+  "eligible_regions": "Online or onsite participation; broader audience invited, including participants outside the SlavicNLP community",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-3f0fa3c415616ffb",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "Athens, Greece (SlavicNLP Workshop at EACL)",
+  "mode": "hybrid",
+  "official_url": "https://www.aclweb.org/portal/node/14654",
+  "organizer": "SlavicNLP Organizing Committee",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-07",
+  "submission_start": null,
+  "title": "Shared Tasks on Disinformation and Persuasion (SlavicNLP Workshop 2027)"
+}

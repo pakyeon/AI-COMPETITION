@@ -33,8 +33,6 @@
   },
   {
     "fields": [
-      "application_start",
-      "event_start",
       "event_end"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
