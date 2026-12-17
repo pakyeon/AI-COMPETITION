@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "JP",
+  "discovery_url": "https://www.mva-org.jp/mva2027/challenge/news.html",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-026fcf23a90e67c3",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "Kyushu University, Fukuoka, Japan; online submissions and finalist interviews",
+  "mode": "hybrid",
+  "official_url": "https://www.mva-org.jp/mva2027/challenge/news.html",
+  "organizer": "MVA2027",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-02-10",
+  "submission_start": "2026-11-14",
+  "title": "SMOTP4SB Challenge, MVA2027"
+}

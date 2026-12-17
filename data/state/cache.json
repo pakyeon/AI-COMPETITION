@@ -175,8 +175,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-16",
-    "digest": "cee5eaf620237f21c23967c68ac2fae76d4cd6b7fb72325d91f59135d3f3973d",
+    "cached_on": "2026-12-17",
+    "digest": "d1da78129bb35335709cb629cabd4c7b64f25535865fe36dc5717f45914d8f36",
     "event": null,
     "unverified": []
   },
@@ -653,12 +653,12 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "d2d0164fa615aa3766a614aa9ff80eec4f403f18425eac8fc75e7b050bc36bc5",
+    "digest": "a6495ea4aa998cc61f7aaf45d8d785830cb8cc3a46669d91846f7768b1fbba63",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나; 1인 팀으로만 참가 가능",
+      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 합니다.",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
@@ -667,8 +667,8 @@
       "location": "",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘(DACON)",
-      "participants": 416,
+      "organizer": "데이콘 (DACON)",
+      "participants": 495,
       "prize": "총 1,000,000원",
       "status": "open",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
@@ -806,6 +806,12 @@
     "digest": "b7a8ef943ca469154e04c95dd1b5bd9b3f5eaee96aef7a750311402f4dd1b431",
     "event": null
   },
+  "https://en.wikipedia.org/wiki/O": {
+    "cached_on": "2026-12-17",
+    "digest": "189832d23b3e44d68e90a1154aeef67872e16198fd0fa17df76d63a1974f134f",
+    "event": null,
+    "unverified": []
+  },
   "https://en.wikipedia.org/wiki/The": {
     "cached_on": "2026-12-06",
     "digest": "173cf62f7c15bd3c853dec26f0b16690e26da49e42ec7dedbf8ba20bc8727cda",
@@ -866,13 +872,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "db6b83c406a7667f193dc478d1c44b7393be76611a17f423083f69ec42aadf99",
+    "digest": "8cdfdd0ae70f7ed2c6d4dba85fa0a792a71b5ad26dc872de8d038a4bbc96eb60",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "전국 대학생 대상",
-      "eligible_regions": "대한민국 전국 대학생",
+      "eligibility": "전국 대학생",
+      "eligible_regions": "대한민국",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -883,7 +889,7 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "upcoming",
+      "status": "open",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
@@ -982,12 +988,12 @@
     "event": null
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
-    "digest": "f7292467868e1bea1dde2e40fa662b1ef4a23740c757839fa54f4062dfef118e",
+    "digest": "a618b655e6dc6ba099d7fd57b323707f25d908e816e1a08e22cc0bf564287697",
     "event": {
       "application_deadline": "2026-12-06T23:59:00+09:00",
       "application_start": "2026-11-20T10:00:00+09:00",
       "country": "",
-      "eligibility": "대한민국 국민 누구나; 개인 또는 최대 5인 팀",
+      "eligibility": "대한민국 국민 누구나 참가 가능. 개인 또는 최대 5인 팀.",
       "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
@@ -998,7 +1004,7 @@
       "official_url": "https://hackathon.imaginationgroup.co.kr/kwater",
       "organizer": "한국수자원공사(K-water)",
       "participants": null,
-      "prize": "총상금 500만 원",
+      "prize": "총상금 500만 원: 대상 300만 원, 최우수상 150만 원, 우수상 50만 원",
       "status": "open",
       "submission_deadline": "2026-12-13T10:00:00+09:00",
       "submission_start": "2026-11-25T10:00:00+09:00",
@@ -1100,6 +1106,33 @@
       "title": "HEARTBEAT Challenge 2027 | Human-Centered Audio Agents"
     },
     "unverified": []
+  },
+  "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1": {
+    "digest": "2033f5f4431ee9f865e338b91cae8d115fb71d7376a8da0de7b37ebdeadb4bb7",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "Not stated",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1",
+      "organizer": "VIDraft",
+      "participants": null,
+      "prize": "$5,000 total: $500 for each of nine track winners and an additional $500 for the overall winner; ties split the corresponding prize.",
+      "status": "open",
+      "submission_deadline": "2027-03-31",
+      "submission_start": null,
+      "title": "CellOS Brain Challenge"
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://ie.pusan.ac.kr/bbs/ie/182/1441730/artclView.do": {
     "digest": "c0f32eda2c502b7d1f5cc4e51a1b62af7e12f7811435925c05e26023d78c083e",
@@ -1289,6 +1322,12 @@
     "event": null,
     "unverified": []
   },
+  "https://maps7.com/ko/%EB%9F%AC%EC%8B%9C%EC%95%84.html": {
+    "cached_on": "2026-12-17",
+    "digest": "c5c6251baee4f629253da3faa80ac1c9507c96f410fa60e8264398e8e8b8826a",
+    "event": null,
+    "unverified": []
+  },
   "https://medvidu.github.io/": {
     "digest": "5dd44655d49b49ef96f933986d90728cd7c9be1b709063953dee6977905bc0a9",
     "event": {
@@ -1314,6 +1353,12 @@
     "cached_on": "2026-12-04",
     "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
     "event": null
+  },
+  "https://msfsaddons.com/2026/12/05/a2a-comanche-250-update-2-2-2-garmin-g5-hypoxia-msfs-2024": {
+    "cached_on": "2026-12-17",
+    "digest": "289fdee9869cffddc0804ba083b68c9553fcf9a5a36d5064c5158e7440a3162b",
+    "event": null,
+    "unverified": []
   },
   "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon": {
     "cached_on": "2026-12-13",
@@ -1552,8 +1597,8 @@
     }
   },
   "https://thinkyou.co.kr/contest/60159": {
-    "cached_on": "2026-12-14",
-    "digest": "b7136429a65d833113d25b72e848b67ebcae849a7dddba41308fad40d84f09bc",
+    "cached_on": "2026-12-17",
+    "digest": "2581067fa7ae6aa265a79264dfd19beacee88d9314f28d3548c327c3273ee83a",
     "event": null,
     "unverified": []
   },
@@ -1699,8 +1744,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-16",
-    "digest": "0285907adb3eab1e13a9a9e4f3a044034b1f4b334f76ecd172c9120b9e5fafb4",
+    "cached_on": "2026-12-17",
+    "digest": "7fe80b01d6b3e320fd4fbc2048eea2e75031e72b04b07774ad536306269cf18f",
     "event": null,
     "unverified": []
   },
@@ -1767,6 +1812,33 @@
       "submission_deadline": "2026-12-15",
       "submission_start": null,
       "title": "Moores Lab AI Benchmarking Challenge"
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
+  },
+  "https://www.mva-org.jp/mva2027/challenge/news.html": {
+    "digest": "85706c276addbccb1f10c57e849018c024c299790bf9b867d503237731f3ce69",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "JP",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Kyushu University, Fukuoka, Japan; online submissions and finalist interviews",
+      "mode": "hybrid",
+      "official_url": "https://www.mva-org.jp/mva2027/challenge/news.html",
+      "organizer": "MVA2027",
+      "participants": null,
+      "prize": "",
+      "status": "scheduled",
+      "submission_deadline": "2027-02-10",
+      "submission_start": "2026-11-14",
+      "title": "SMOTP4SB Challenge, MVA2027"
     },
     "unverified": [
       "submission_deadline"
@@ -1870,6 +1942,12 @@
       "submission_start": null,
       "title": "제3회 IoT & AI Open Platform Challenge(동계 개발자 챌린지)"
     },
+    "unverified": []
+  },
+  "https://www.shehacks.ca/": {
+    "cached_on": "2026-12-17",
+    "digest": "eb25c50dd35ca4803e37524172cb637aa5213eb0b71d271228baae39cd402f7a",
+    "event": null,
     "unverified": []
   },
   "https://www.slaio.org/kaggle": {

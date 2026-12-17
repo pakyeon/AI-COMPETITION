@@ -39,5 +39,11 @@
     "review_after": "2027-01-15",
     "source": "서울대 공과대학",
     "url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v"
+  },
+  {
+    "matched_url": "https://ai-agentathon.devpost.com/",
+    "message": "같은 이름의 대회가 다른 주소에 있습니다.",
+    "review_after": "2027-01-16",
+    "url": "https://ai-agentathon-32407.devpost.com/"
   }
 ]

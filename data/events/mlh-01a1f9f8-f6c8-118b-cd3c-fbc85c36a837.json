@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "US",
+  "discovery_url": "https://www.mlh.com/events/cruzhacks-ea/prizes",
+  "event_end": "2027-01-17T20:00:00+00:00",
+  "event_start": "2027-01-15T22:00:00+00:00",
+  "id": "mlh-01a1f9f8-f6c8-118b-cd3c-fbc85c36a837",
+  "kind": "hackathon",
+  "location": "Santa Cruz, California",
+  "mode": "onsite",
+  "official_url": "https://www.mlh.com/events/cruzhacks-ea/prizes",
+  "organizer": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "Cruzhacks"
+}

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://cruzhacks27.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-30119",
+  "kind": "hackathon",
+  "location": "UC Santa Cruz - Stevenson Event Center",
+  "mode": "onsite",
+  "official_url": "https://cruzhacks27.devpost.com/",
+  "organizer": "CruzHacks",
+  "prize": "$80,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-17",
+  "submission_start": "2027-01-16",
+  "title": "CruzHacks 2027"
+}

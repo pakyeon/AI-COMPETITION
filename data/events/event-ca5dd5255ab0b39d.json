@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1",
+  "eligibility": "Not stated",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-ca5dd5255ab0b39d",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1",
+  "organizer": "VIDraft",
+  "prize": "$5,000 total: $500 for each of nine track winners and an additional $500 for the overall winner; ties split the corresponding prize.",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-03-31",
+  "submission_start": null,
+  "title": "CellOS Brain Challenge"
+}
