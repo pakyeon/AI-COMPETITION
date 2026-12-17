@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2027-01-11T23:59:00+09:00",
+  "application_start": "2026-12-21T00:00:00+09:00",
+  "country": "KR",
+  "discovery_url": "https://www.genrank.com/ko-kr/hackathon/2027",
+  "eligibility": "만 14세 이상 국내 거주자(국적 무관). 개인 또는 2~4인 팀. 주최사 임직원 및 가족 제외.",
+  "eligible_regions": "대한민국 거주",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-9a9241738793319a",
+  "kind": "hackathon",
+  "korea_eligible": true,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://www.genrank.com/ko-kr/contest",
+  "organizer": "GenRank.com",
+  "prize": "총상금 1,000만 원",
+  "source": "GenRank 공식 공고",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "GenRank.com 개발·영상 공모전 2027"
+}

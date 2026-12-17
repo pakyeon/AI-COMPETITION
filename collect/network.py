@@ -34,6 +34,15 @@ def excluded_source(url):
     return any(host == domain or host.endswith("." + domain) for domain in RETIRED_HOSTS) or comparison_source(url)
 
 
+def index_only_source(url):
+    """Search-index citations are allowed; do not request this host directly."""
+    try:
+        host = (urlsplit(url).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    return host == "genrank.com" or host.endswith(".genrank.com")
+
+
 def canonical(url):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
@@ -80,6 +89,8 @@ def public(url):
     canonical(url)
     if excluded_source(url):
         raise ValueError("source is excluded from collection")
+    if index_only_source(url):
+        raise ValueError("source is search-index only")
     host = urlsplit(url).hostname
     addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
     if not addresses or any(not ipaddress.ip_address(entry[4][0]).is_global for entry in addresses):

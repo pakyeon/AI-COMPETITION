@@ -26,6 +26,12 @@
 - **행사 플랫폼** [Luma 서울](https://luma.com/seoul) · [connpass](https://connpass.com/search/?q=AI)
 - **공개 웹·소셜** OpenAI 웹 검색 · SearXNG · Threads · Instagram
 
+### 검색으로 찾는 젠랭크 공고
+
+젠랭크는 [이용약관](https://www.genrank.com/terms?hl=ko)에 따라 사이트를 직접 스크래핑하지 않습니다.
+기존 SearXNG에서 연도가 확인되는 공식 해커톤 공고를 찾아 [검토 목록](data/review.json)에 넣습니다.
+검색 요약으로 날짜를 추정하거나 자동 게시하지 않으며, 검색에 아직 색인되지 않은 공고는 찾지 못할 수 있습니다.
+
 ## 데이터와 제보
 
 일정은 주최사가 공개한 날짜를 기준으로 게시합니다. 정정이나 새 대회 제보에는 **대회명, 공식 공고 주소, 확인할 일정**을 함께 남겨주세요. [제보와 수정 요청](https://github.com/pakyeon/AI-COMPETITION/issues/new)

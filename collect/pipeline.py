@@ -12,11 +12,11 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 from .catalogue import DOMESTIC_SOURCES, event_status, identifier, normalize, scale
-from .network import canonical, excluded_source
+from .network import canonical, excluded_source, index_only_source
 from .openai_client import OpenAI
 from .schedule import SEOUL, SCHEDULE_FIELDS, in_window, retention_window
 from .storage import load_catalogue, read, save, save_refresh
-from . import korea, korean_feeds, signed_social, social_search, sources
+from . import genrank, korea, korean_feeds, signed_social, social_search, sources
 
 ROOT = Path(__file__).resolve().parent.parent
 RECHECK_INTERVAL = timedelta(days=30)
@@ -122,6 +122,7 @@ def source_jobs(config, day, smoke):
     jobs.extend(korea.organizer_jobs())
     jobs.extend(korean_feeds.jobs(day))
     if social_search.available():
+        jobs.append((genrank.INDEX, lambda: genrank.indexed(day), genrank.QUERY))
         for template in rotating(searches.get("korean_index", []), 3, day):
             query = template.format(year=day.year, month=day.month)
             jobs.append((korea.INDEX, lambda query=query: korea.indexed(query, day), query))
@@ -395,7 +396,8 @@ def due_reviews(pending, resolved, events, day, stats):
         if date.fromisoformat(item["review_after"]) > day:
             continue
         url = canonical(item["url"])
-        if url in resolved or excluded_source(url) or (selected and not item.get("last_error")):
+        if (url in resolved or excluded_source(url) or index_only_source(url)
+                or (selected and not item.get("last_error"))):
             continue
         existing = next((event for event in events.values() if event["official_url"] == url), {})
         source = existing.get("source") or item.get("source") or "공고 재검증"
@@ -452,6 +454,8 @@ def work(state_dir, site_dir, smoke=False):
     candidates = [candidate for candidate in candidates if not candidate.get("closed")]
     structured = [candidate for candidate in candidates if "event" in candidate]
     discovered = [candidate for candidate in candidates if "event" not in candidate]
+    index_only = [candidate for candidate in discovered if index_only_source(candidate["url"])]
+    discovered = [candidate for candidate in discovered if not index_only_source(candidate["url"])]
     official_texts = {item["url"]: item["official_text"] for item in discovered if item.get("official_text")}
     priority, discovered = prioritize_details(discovered, events, day) if ai.key and not smoke else ([], discovered)
     prior = [
@@ -459,8 +463,14 @@ def work(state_dir, site_dir, smoke=False):
          "discovery_url": event.get("discovery_url")}
         for event in sorted(events.values(), key=lambda item: (item.get("last_verified", ""), item["id"]))
         if event["status"] not in {"ended", "cancelled"} and event["source"] in stats and in_window(event, window)
-        and not excluded_source(event["official_url"])
+        and not excluded_source(event["official_url"]) and not index_only_source(event["official_url"])
     ][:3]
+    verified_editions = {
+        match[1] for event in events.values()
+        if index_only_source(event["official_url"])
+        if (match := genrank.announcement(event["official_url"], day, genrank.edition_hint(event["title"])))
+    }
+    indexed_notices = verified_editions.copy()
     normalized_urls = set()
     checked = set()
     redirects = set()
@@ -471,13 +481,24 @@ def work(state_dir, site_dir, smoke=False):
     rechecks = due_reviews(review_state, resolved, events, day, stats) if ai.key and not smoke and limit else []
     review_dates = {canonical(item["url"]): item["review_after"] for item in review_state}
     pending = {canonical(item["url"]): item for item in review_state}
-    queue = deque(structured + rechecks + priority + prior + discovered)
+    queue = deque(index_only + structured + rechecks + priority + prior + discovered)
     while queue:
         candidate = queue.popleft()
         name = candidate["source"]
         try:
             url = canonical(candidate["url"])
             if url in directories or excluded_source(url) or excluded_source(candidate.get("discovery_url") or ""):
+                continue
+            if index_only_source(url):
+                # An undated landing page needs an explicit edition from search;
+                # it is not a separate event from the dated notice.
+                match = genrank.announcement(url, day, candidate.get("index_edition"))
+                if match:
+                    notice, edition = match
+                    if notice not in resolved and edition not in resolved and edition not in indexed_notices:
+                        indexed_notices.add(edition)
+                        review.append({"url": notice, "source": name, "index_edition": edition,
+                                       "message": "검색에서 발견한 젠랭크 공식 공고입니다. 원문과 일정을 확인해 주세요."})
                 continue
             context = candidate.get("discovery_url", "") if candidate.get("match_social_context") else ""
             link_key = (url, context)
@@ -601,6 +622,15 @@ def work(state_dir, site_dir, smoke=False):
         url = canonical(item["url"])
         if url in checked or url in redirects or url in resolved or url in outside_urls:
             continue
+        edition = item.get("index_edition")
+        if edition:
+            if edition in resolved or edition in verified_editions:
+                continue
+            previous = next((key for key, row in accumulated.items() if row.get("index_edition") == edition), None)
+            if previous is not None and previous != url:
+                if genrank.preference(url, edition) <= genrank.preference(previous, edition):
+                    continue
+                del accumulated[previous]
         accumulated[url] = {**item, "url": url}
     # A successful partial extraction can still leave another field unresolved.
     accumulated.update({item["url"]: item for item in review

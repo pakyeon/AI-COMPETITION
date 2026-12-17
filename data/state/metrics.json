@@ -501,6 +501,9 @@
     "participants": 70,
     "status": "scheduled"
   },
+  "event-9a9241738793319a": {
+    "status": "upcoming"
+  },
   "event-9e6e9dc1fb1cb9e2": {
     "participants": null,
     "status": "upcoming"
