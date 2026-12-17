@@ -11,6 +11,7 @@ from collect import genrank, network, pipeline
 DAY = date(2026, 12, 17)
 NOTICE = "https://www.genrank.com/ko-kr/hackathon/2027"
 ALIAS = "https://www.genrank.com/hackathon"
+CONTEST = "https://www.genrank.com/ko-kr/contest"
 SNIPPET = "GenRank.com 온라인 해커톤 2027 참가 등록 시작"
 
 
@@ -27,6 +28,23 @@ class GenRankTests(unittest.TestCase):
                 {"url": NOTICE, "source": genrank.INDEX, "index_edition": "2027"},
             ])
         search.assert_called_once_with(genrank.QUERY, language="ko-KR")
+
+    def test_current_contest_wins_over_legacy_urls_but_not_entry_form(self):
+        with patch.object(genrank.social_search, "search", return_value={"results": [
+            {"url": CONTEST + "/entry", "title": "GenRank.com 공모전 2027"},
+            {"url": NOTICE, "title": SNIPPET},
+            {"url": CONTEST, "title": "GenRank.com 개발·영상 공모전 2027"},
+            {"url": ALIAS, "content": SNIPPET},
+        ]}):
+            self.assertEqual(list(genrank.indexed(DAY)), [
+                {"url": CONTEST, "source": genrank.INDEX, "index_edition": "2027"},
+            ])
+        with patch.object(genrank.social_search, "search", return_value={"results": [
+            {"url": CONTEST, "title": "GenRank.com 개발 공모전"},
+            {"url": CONTEST, "title": "GenRank.com 개발 공모전 2026·공모전 2027"},
+            {"url": CONTEST + "/entry", "title": "GenRank.com 공모전 2027"},
+        ]}):
+            self.assertEqual(list(genrank.indexed(DAY)), [])
 
     def test_undated_alias_requires_one_explicit_edition_in_search_result(self):
         with patch.object(genrank.social_search, "search", return_value={"results": [
@@ -87,14 +105,24 @@ class GenRankTests(unittest.TestCase):
                 self.assertEqual([item["url"] for item in pipeline.read(state / "review.json", [])], [NOTICE])
                 ai.return_value.extract.assert_not_called()
 
+                # The preferred current URL replaces the earlier dated route.
+                candidates[:] = [{"url": CONTEST, "source": genrank.INDEX, "index_edition": "2027"}]
+                pipeline.work(state, site)
+                self.assertEqual([item["url"] for item in pipeline.read(state / "review.json", [])], [CONTEST])
+
                 # Readers do not see the announcement until someone confirms the schedule.
                 repo = Path(__file__).resolve().parent.parent
                 current = pipeline.load_catalogue(repo / "data")
-                verified = next(row for row in current["events"] if row["official_url"] == NOTICE)
-                self.assertIsNone(verified["application_deadline"])
+                verified = next(row for row in current["events"] if row["official_url"] == CONTEST)
+                self.assertEqual(verified["id"], "event-9a9241738793319a")
+                self.assertEqual(verified["discovery_url"], NOTICE)
+                self.assertEqual(verified["application_deadline"], "2027-01-11T23:59:00+09:00")
+                self.assertIsNone(verified["submission_start"])
                 current["events"] = [verified]
                 from collect.storage import catalogue_files, write_changes
                 write_changes(catalogue_files(state, current))
+                candidates[:] = [{"url": NOTICE, "source": genrank.INDEX, "index_edition": "2027"},
+                                 {"url": CONTEST, "source": genrank.INDEX, "index_edition": "2027"}]
                 pipeline.work(state, site)
                 self.assertEqual(pipeline.read(state / "review.json", []), [])
                 self.assertEqual(len(pipeline.read(site / "events.json", {})["events"]), 1)

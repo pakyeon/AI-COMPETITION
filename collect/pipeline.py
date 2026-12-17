@@ -465,7 +465,12 @@ def work(state_dir, site_dir, smoke=False):
         if event["status"] not in {"ended", "cancelled"} and event["source"] in stats and in_window(event, window)
         and not excluded_source(event["official_url"]) and not index_only_source(event["official_url"])
     ][:3]
-    indexed_notices = {canonical(event["official_url"]) for event in events.values()}
+    verified_editions = {
+        match[1] for event in events.values()
+        if index_only_source(event["official_url"])
+        if (match := genrank.announcement(event["official_url"], day, genrank.edition_hint(event["title"])))
+    }
+    indexed_notices = verified_editions.copy()
     normalized_urls = set()
     checked = set()
     redirects = set()
@@ -485,12 +490,12 @@ def work(state_dir, site_dir, smoke=False):
             if url in directories or excluded_source(url) or excluded_source(candidate.get("discovery_url") or ""):
                 continue
             if index_only_source(url):
-                # Only a dated organizer announcement is a usable search lead.
-                # In particular, an undated redirect is not a separate edition.
+                # An undated landing page needs an explicit edition from search;
+                # it is not a separate event from the dated notice.
                 match = genrank.announcement(url, day, candidate.get("index_edition"))
                 if match:
                     notice, edition = match
-                    if {notice, edition}.isdisjoint(resolved | indexed_notices):
+                    if notice not in resolved and edition not in resolved and edition not in indexed_notices:
                         indexed_notices.add(edition)
                         review.append({"url": notice, "source": name, "index_edition": edition,
                                        "message": "검색에서 발견한 젠랭크 공식 공고입니다. 원문과 일정을 확인해 주세요."})
@@ -619,11 +624,11 @@ def work(state_dir, site_dir, smoke=False):
             continue
         edition = item.get("index_edition")
         if edition:
-            if edition in resolved or any(row["official_url"] == edition for row in events.values()):
+            if edition in resolved or edition in verified_editions:
                 continue
             previous = next((key for key, row in accumulated.items() if row.get("index_edition") == edition), None)
             if previous is not None and previous != url:
-                if url != edition:
+                if genrank.preference(url, edition) <= genrank.preference(previous, edition):
                     continue
                 del accumulated[previous]
         accumulated[url] = {**item, "url": url}

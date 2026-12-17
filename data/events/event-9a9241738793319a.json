@@ -1,5 +1,5 @@
 {
-  "application_deadline": null,
+  "application_deadline": "2027-01-11T23:59:00+09:00",
   "application_start": "2026-12-21T00:00:00+09:00",
   "country": "KR",
   "discovery_url": "https://www.genrank.com/ko-kr/hackathon/2027",
@@ -12,11 +12,11 @@
   "korea_eligible": true,
   "location": "",
   "mode": "online",
-  "official_url": "https://www.genrank.com/ko-kr/hackathon/2027",
+  "official_url": "https://www.genrank.com/ko-kr/contest",
   "organizer": "GenRank.com",
   "prize": "총상금 1,000만 원",
   "source": "GenRank 공식 공고",
-  "submission_deadline": "2027-01-11T23:59:00+09:00",
-  "submission_start": "2026-12-28T00:00:00+09:00",
-  "title": "GenRank.com 온라인 해커톤 2027"
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "GenRank.com 개발·영상 공모전 2027"
 }
