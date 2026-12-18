@@ -45,5 +45,26 @@
     "message": "같은 이름의 대회가 다른 주소에 있습니다.",
     "review_after": "2027-01-16",
     "url": "https://ai-agentathon-32407.devpost.com/"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-17",
+    "source": "OpenAI 웹 검색 · 한국어",
+    "url": "https://event-us.kr/aifactory2/event/142440"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-17",
+    "source": "AIcrowd",
+    "url": "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026"
   }
 ]

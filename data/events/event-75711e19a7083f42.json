@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "ES",
+  "discovery_url": "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-75711e19a7083f42",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "Online competition; presentation at ICST 2027 in San Sebastián, Spain",
+  "mode": "hybrid",
+  "official_url": "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track",
+  "organizer": "ICST 2027 Challenge Competition Track; organizers include AI4I and University of Bern",
+  "prize": "Prizes for the teams ranked in the first three places; amounts unspecified",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-15",
+  "submission_start": "2026-11-01",
+  "title": "ICST 2027 UAV Perception Testing Track"
+}

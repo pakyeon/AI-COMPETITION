@@ -175,8 +175,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-17",
-    "digest": "d1da78129bb35335709cb629cabd4c7b64f25535865fe36dc5717f45914d8f36",
+    "cached_on": "2026-12-18",
+    "digest": "b3f33e4c9da9a4462c0a796f501cb3dd9e1ed119d14237e5814ce992c21aac94",
     "event": null,
     "unverified": []
   },
@@ -558,6 +558,31 @@
     "event": null,
     "unverified": []
   },
+  "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track": {
+    "digest": "81ab41509c2129a05e0b655ad448abecd0f85c9d639af62853233d02c3061e91",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "ES",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Online competition; presentation at ICST 2027 in San Sebastián, Spain",
+      "mode": "hybrid",
+      "official_url": "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track",
+      "organizer": "ICST 2027 Challenge Competition Track; organizers include AI4I and University of Bern",
+      "participants": null,
+      "prize": "Prizes for the teams ranked in the first three places; amounts unspecified",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-15",
+      "submission_start": "2026-11-01",
+      "title": "ICST 2027 UAV Perception Testing Track"
+    },
+    "unverified": []
+  },
   "https://connpass.com/event/175300": {
     "cached_on": "2026-12-10",
     "digest": "a1798302e9faa34ed64b1ede7941761d564bcd065250fa9ae20821052b76c60d",
@@ -871,6 +896,12 @@
     },
     "unverified": []
   },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8305&md=v": {
+    "cached_on": "2026-12-18",
+    "digest": "12593402ea2bc75afc79dc7203701a9832aa2e799ff6c56b8303e577366d0cd1",
+    "event": null,
+    "unverified": []
+  },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
     "digest": "8cdfdd0ae70f7ed2c6d4dba85fa0a792a71b5ad26dc872de8d038a4bbc96eb60",
     "event": {
@@ -943,6 +974,17 @@
       "title": "CLIP2 - The 2nd Cadenza Lyrics Intelligibility Prediction Challenge"
     },
     "unverified": []
+  },
+  "https://event-us.kr/aifactory2/event/142440": {
+    "cached_on": "2026-12-18",
+    "digest": "e49e89e95d0a702c94ce7cdf16396be5c32c684897123b3a4e4c94228f7ddbb0",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://event-us.kr/aifestival/event/140805": {
     "cached_on": "2026-12-06",
@@ -1165,6 +1207,12 @@
     "event": null,
     "unverified": []
   },
+  "https://inthiswork.com/archives/432151": {
+    "cached_on": "2026-12-18",
+    "digest": "6acd48dc13b4a99f6b6f25671cfbb4e5cf23638256788265584a3dad83d86387",
+    "event": null,
+    "unverified": []
+  },
   "https://isl.kaust.edu.sa/events/by-type/competition/2027/01/09/edge-ai-smart-cities-hackathon": {
     "digest": "e4a3bc9500db901434007f15eac05b454673044475e8bde87d9f311662f0376d",
     "event": {
@@ -1350,9 +1398,10 @@
     }
   },
   "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do": {
-    "cached_on": "2026-12-04",
-    "digest": "dc7b49f5e04a74e7d4289fa728b8faf9a64c5707feab2c6d002370f6b51dec06",
-    "event": null
+    "cached_on": "2026-12-18",
+    "digest": "9e15a2ecbc3f6519867bc890476899cec618340c3cf985b5d6f9b9f8f76203b6",
+    "event": null,
+    "unverified": []
   },
   "https://msfsaddons.com/2026/12/05/a2a-comanche-250-update-2-2-2-garmin-g5-hypoxia-msfs-2024": {
     "cached_on": "2026-12-17",
@@ -1399,8 +1448,14 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-16",
-    "digest": "f8fe7485c596570e254ea044853668f79bbc259af788fc55a428b355c986c296",
+    "cached_on": "2026-12-18",
+    "digest": "637b9917f60f322bbe9c73211e847cf9b9c80a7ee09e5c5dbb6be5533aac41a0",
+    "event": null,
+    "unverified": []
+  },
+  "https://pemtpemt32.github.io/posts/2026-10-11-ai%ED%8A%B8%EB%A0%8C%EB%93%9C-%EC%98%A4%EB%8A%98%EC%9D%98-ai-%ED%99%94%EC%A0%9C-top-6-2026%EB%85%84-10%EC%9B%94-11%EC%9D%BC-%EC%93%B0%EB%A0%88%EB%93%9C-%ED%8A%B8%EB%A0%8C%EB%93%9C": {
+    "cached_on": "2026-12-18",
+    "digest": "d0920c06032e183219898dd1b98a26f73d2b45245ec9595ae3b81cfc91e20f91",
     "event": null,
     "unverified": []
   },
@@ -1502,6 +1557,12 @@
   "https://sbhacks.com/": {
     "cached_on": "2026-12-13",
     "digest": "f7c2dd1f642770a0ff2252e7be2c523d37f98bcfcac06eecd0fa9c3e9ab591b6",
+    "event": null,
+    "unverified": []
+  },
+  "https://see.knu.ac.kr/eng/content/board/notice.html": {
+    "cached_on": "2026-12-18",
+    "digest": "fadd01469688689457079c0be0bc39be1bba3b3143bd811925a6fde3aebb90fb",
     "event": null,
     "unverified": []
   },
@@ -1705,10 +1766,12 @@
     "unverified": []
   },
   "https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026": {
-    "cached_on": "2026-12-13",
-    "digest": "c0487197017323a2ba608dcdd7457371085d691e11edb0d9ec633fe8bd907eca",
+    "cached_on": "2026-12-18",
+    "digest": "b30295019b7aaf909a17f81ae7a764bbd0212d751f3982177dc7b25eb50d4cbe",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
     "cached_on": "2026-12-13",
@@ -1722,9 +1785,10 @@
     "event": null
   },
   "https://www.daejeon.go.kr/drh/board/boardNormalView.do": {
-    "cached_on": "2026-12-05",
-    "digest": "dab2154f3417b8302e581ba160f276861e067c2fc3fadb774e43e895397a68d1",
-    "event": null
+    "cached_on": "2026-12-18",
+    "digest": "95670fe96edf4e7a56cdab171fa03ddec3075d0d204e8435804bcc8c698e2474",
+    "event": null,
+    "unverified": []
   },
   "https://www.fairbanksnative.org/johnson-omalley-program": {
     "cached_on": "2026-12-13",
@@ -1744,8 +1808,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-17",
-    "digest": "7fe80b01d6b3e320fd4fbc2048eea2e75031e72b04b07774ad536306269cf18f",
+    "cached_on": "2026-12-18",
+    "digest": "95878c1eabbd603d5ee407444ca1809a205e65557acb5b041a108fe71be58376",
     "event": null,
     "unverified": []
   },
@@ -1866,6 +1930,31 @@
       "submission_deadline": "2027-01-31",
       "submission_start": "2027-01-18",
       "title": "The Semantic Precision for AI Retrieval of Knowledge (SPARK) dbGaP Challenge"
+    },
+    "unverified": []
+  },
+  "https://www.ofcconference.org/submit-a-paper/machine-learning-submission": {
+    "digest": "95d3675d7a5a9aee5ab49277abe13f0322ab61a09bc5cac0223d8a402773d6fc",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "US",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Los Angeles Convention Center, Los Angeles, California, United States (OFC venue)",
+      "mode": "unknown",
+      "official_url": "https://www.ofcconference.org/submit-a-paper/machine-learning-submission",
+      "organizer": "Optical Fiber Communication Conference (OFC)",
+      "participants": null,
+      "prize": "Invited paper from the winner to the IEEE/Optica Journal of Optical Communications and Networking; challenge results and leaderboard repository",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-23",
+      "submission_start": null,
+      "title": "OFC 2027 ML Challenge"
     },
     "unverified": []
   },
