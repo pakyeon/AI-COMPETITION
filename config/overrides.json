@@ -15,6 +15,13 @@
       "event_end": null,
       "event_start": null,
       "submission_deadline": "2027-01-24T23:59:00-12:00"
+    },
+    "event-d10b4866106c5573": {
+      "application_deadline": "2027-01-04T23:59:00+09:00"
+    },
+    "event-0a666d17011d2990": {
+      "application_deadline": "2026-12-08",
+      "entry_submission_deadline": "2027-01-08"
     }
   }
 }
