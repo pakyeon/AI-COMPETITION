@@ -22,6 +22,15 @@
     "event-0a666d17011d2990": {
       "application_deadline": "2026-12-08",
       "entry_submission_deadline": "2027-01-08"
+    },
+    "event-38751bfb46eea645": {
+      "entry_submission_deadline": "2027-01-07T18:00:00+09:00"
+    },
+    "event-68b5610d6f94f1f9": {
+      "entry_submission_deadline": "2027-01-07T18:00:00+09:00"
     }
-  }
+  },
+  "superseded_notice_urls": [
+    "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view"
+  ]
 }

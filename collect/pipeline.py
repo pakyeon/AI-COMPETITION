@@ -419,13 +419,15 @@ def work(state_dir, site_dir, smoke=False):
     review_state = [item for item in read(state_dir / "review.json", []) if not excluded_source(item["url"])]
     previous_report = read(state_dir / "report.json", {})
     previous_failure_days = previous_report.get("failure_days", {})
-    events = {event["id"]: event.copy() for event in published["events"]}
+    superseded = {canonical(url) for url in overrides.get("superseded_notice_urls", [])}
+    events = {event["id"]: event.copy() for event in published["events"]
+              if canonical(event["official_url"]) not in superseded}
     ai = OpenAI()
     day = today()
     window = retention_window(day)
     cache = load_cache(state_dir, day)
     directories = listing_urls(config)
-    resolved = directories | {canonical(url) for url in overrides.get("resolved_review_urls", [])}
+    resolved = directories | superseded | {canonical(url) for url in overrides.get("resolved_review_urls", [])}
     next_review = (day + RECHECK_INTERVAL).isoformat()
     for item in review_state:
         item.setdefault("review_after", next_review)
@@ -488,6 +490,9 @@ def work(state_dir, site_dir, smoke=False):
         try:
             url = canonical(candidate["url"])
             if url in directories or excluded_source(url) or excluded_source(candidate.get("discovery_url") or ""):
+                continue
+            if url in superseded:
+                progress.mark(candidate, "duplicate")
                 continue
             if index_only_source(url):
                 # An undated landing page needs an explicit edition from search;
@@ -567,6 +572,9 @@ def work(state_dir, site_dir, smoke=False):
                             and not any(row["official_url"] == url for row in events.values())):
                         resolved.add(url)
                     continue
+            if canonical(event["official_url"]) in superseded:
+                progress.mark(candidate, "duplicate")
+                continue
             event = {**event, "source": name, "discovery_url": candidate.get("discovery_url") or url}
             outcome = merge(events, event, review, day, overrides)
             progress.mark(candidate, "dated")

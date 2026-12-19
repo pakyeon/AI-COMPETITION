@@ -154,6 +154,50 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(list(read(state / "state/metrics.json", {})), ["next"])
                 self.assertEqual(list(read(state / "state/verification.json", {})["events"]), ["next"])
 
+    def test_ask_replay_skips_only_the_umbrella_notice_and_keeps_both_tracks(self):
+        umbrella = "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do"
+        repost = umbrella + "?mode=view&articleNo=79261"
+        other = umbrella + "?articleNo=79262&mode=view"
+        first_deadline = "2027-01-07T18:00:00+09:00"
+        tracks = [
+            ("event-38751bfb46eea645", "9332", "2027-02-22T18:00:00+09:00"),
+            ("event-68b5610d6f94f1f9", "9333", "2027-03-05T18:00:00+09:00"),
+        ]
+        originals = [
+            {**self.event, "id": key, "official_url": f"https://aifactory.space/ko/competitions/{portal}",
+             "title": f"ASK Track {portal}", "application_deadline": first_deadline, "submission_deadline": final}
+            for key, portal, final in tracks
+        ]
+        repost_event = {**self.event, "id": "repost", "official_url": repost, "title": "ASK umbrella"}
+        other_event = {**self.event, "id": "same-board-other", "official_url": other, "title": "Other competition"}
+        name = "Fixture"
+        candidates = [{"url": repost, "source": name}] + [
+            {"url": e["official_url"], "source": name, "event": e}
+            for e in [*originals, repost_event, other_event]
+        ]
+        with TemporaryDirectory() as directory:
+            state = Path(directory) / "data"
+            site = Path(directory) / "site"
+            save(site / "events.json", {"events": [{**e, "source": name} for e in [*originals, repost_event]]})
+            save(state / "review.json", [{"url": repost}])
+            with patch("collect.pipeline.OpenAI") as ai, patch("collect.pipeline.today", return_value=self.day), patch(
+                "collect.pipeline.source_jobs", return_value=[(name, lambda: candidates, "")]
+            ), patch("collect.pipeline.discovery_jobs", return_value=[]), patch(
+                "collect.pipeline.recover_discovery"
+            ), patch.dict("os.environ", {"SOCIAL_RESULTS_DIR": ""}), redirect_stdout(StringIO()):
+                ai.return_value.key = "fixture"
+                ai.return_value.model = "fixture"
+                ai.return_value.extraction_requests = 0
+                work(state, site)
+                ai.return_value.extract.assert_not_called()
+            events = {e["id"]: e for e in read(site / "events.json", {})["events"]}
+            self.assertEqual(set(events), {"same-board-other", *(key for key, _, _ in tracks)})
+            self.assertEqual(read(state / "review.json", []), [])
+            for key, _, final in tracks:
+                self.assertEqual(events[key]["application_deadline"], first_deadline)
+                self.assertEqual(events[key]["entry_submission_deadline"], first_deadline)
+                self.assertEqual(events[key]["submission_deadline"], final)
+
     def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
         args = (self.review, self.day, self.overrides)
         timed = {**self.event, "submission_deadline": "2026-12-09T14:30:00+05:30"}

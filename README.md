@@ -34,6 +34,8 @@
 
 ## 데이터와 제보
 
+한 대회에 공식 트랙이 여러 개면 트랙마다 별도 일정으로 표시합니다. 같은 트랙을 다시 소개하는 종합 공지는 [정정 설정](config/overrides.json)에 정확한 공고 주소를 지정해 수집 대상에서 제외할 수 있습니다. 접수와 1차 제출 마감이 같은 시각이어도 두 단계는 따로 표시합니다.
+
 일정은 주최사가 공개한 날짜를 기준으로 게시합니다. 정정이나 새 대회 제보에는 **대회명, 공식 공고 주소, 확인할 일정**을 함께 남겨주세요. [제보와 수정 요청](https://github.com/pakyeon/AI-COMPETITION/issues/new)
 
 - [공개 일정 데이터](https://pakyeon.github.io/AI-COMPETITION/events.json) · [대회별 원본](data/events)
