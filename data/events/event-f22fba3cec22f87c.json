@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2027-01-17",
+  "application_start": "2026-10-29",
+  "country": "US",
+  "discovery_url": "https://langcode2027.github.io/task2",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": "2027-06-01",
+  "id": "event-f22fba3cec22f87c",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "San Francisco, California",
+  "mode": "hybrid",
+  "official_url": "https://langcode2027.github.io/task2",
+  "organizer": "LangCode 2027 workshop organizers",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-24",
+  "submission_start": null,
+  "title": "Shared Task 2: Adversarial Prompt Detection · LangCode 2027"
+}

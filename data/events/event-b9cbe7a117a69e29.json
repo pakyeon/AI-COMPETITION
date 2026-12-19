@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2027-01-08T18:00:00+09:00",
+  "application_start": "2026-12-28",
+  "country": "",
+  "discovery_url": "https://challenge.deepx.ai/2027/about",
+  "eligibility": "Individuals or teams of up to five; cross-university teams are allowed.",
+  "eligible_regions": "Domestic and international university undergraduate and graduate students, including students on leave and students expected to graduate",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-b9cbe7a117a69e29",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "",
+  "mode": "hybrid",
+  "official_url": "https://challenge.deepx.ai/2027/about",
+  "organizer": "DEEPX Co., Ltd., Korea AI Semiconductor Fabless Industry Association, and Seoul National University AI Semiconductor Graduate School Project Group",
+  "prize": "KRW 40,000,000 total; awards for 18 teams",
+  "source": "OpenAI 웹 검색 · 한국어",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "DEEPX NPU Physical AI Challenge 2027"
+}

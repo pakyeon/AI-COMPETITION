@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://nebiusaibuilderhackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32197",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://nebiusaibuilderhackathon.devpost.com/",
+  "organizer": "nebius",
+  "prize": "$50,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-03-11",
+  "submission_start": "2026-12-18",
+  "title": "Nebius AI Builder Hackathon"
+}

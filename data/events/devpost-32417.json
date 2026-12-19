@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://uf-in-brazil-ai-hackathon.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32417",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://uf-in-brazil-ai-hackathon.devpost.com/",
+  "organizer": "University of Florida",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-21",
+  "submission_start": "2026-12-17",
+  "title": "UF in Brazil AI Hackathon"
+}

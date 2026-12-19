@@ -175,8 +175,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-18",
-    "digest": "b3f33e4c9da9a4462c0a796f501cb3dd9e1ed119d14237e5814ce992c21aac94",
+    "cached_on": "2026-12-19",
+    "digest": "a3dd0b4de8ebe9f52fb2080597a12288e1f50e71d82e5bf9b6117ca60626ee2f",
     "event": null,
     "unverified": []
   },
@@ -418,6 +418,34 @@
     "event": null,
     "unverified": []
   },
+  "https://challenge.deepx.ai/2027/about": {
+    "digest": "2479b6245df211195b6d5434f1fca397c61902dd94ca45d687e280ccb4d026c6",
+    "event": {
+      "application_deadline": "2027-01-08T18:00:00+09:00",
+      "application_start": "2026-12-28",
+      "country": "",
+      "eligibility": "Individuals or teams of up to five; cross-university teams are allowed.",
+      "eligible_regions": "Domestic and international university undergraduate and graduate students, including students on leave and students expected to graduate",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "hybrid",
+      "official_url": "https://challenge.deepx.ai/2027/about",
+      "organizer": "DEEPX Co., Ltd., Korea AI Semiconductor Fabless Industry Association, and Seoul National University AI Semiconductor Graduate School Project Group",
+      "participants": null,
+      "prize": "KRW 40,000,000 total; awards for 18 teams",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "DEEPX NPU Physical AI Challenge 2027"
+    },
+    "unverified": [
+      "event_start",
+      "event_end"
+    ]
+  },
   "https://challenge.vibe-x.app/": {
     "digest": "44f40d09b975030903d490614e82b84e7effbf3707468b3d218a66a9e8b806c1",
     "event": {
@@ -469,8 +497,8 @@
     "unverified": []
   },
   "https://claude.com/": {
-    "cached_on": "2026-12-13",
-    "digest": "7841c60596f521b4c56e655be7408afa051d83aba4ce5010dc9cb4072f6749ff",
+    "cached_on": "2026-12-19",
+    "digest": "0f87824b71f709a7a4da0562db2f9b3a4e73f17dccfbde02bd37d78e83ba81bf",
     "event": null,
     "unverified": []
   },
@@ -553,10 +581,14 @@
     "unverified": []
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
-    "cached_on": "2026-12-13",
-    "digest": "40e63cebfb0d6d0542a551ab8c7f7025ada28bd69c5522def092c9cfba0693e0",
+    "cached_on": "2026-12-19",
+    "digest": "9647174ce1155cf98554c0fdce9732b126b603039b5bb0db816e7dc9267a4ad3",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track": {
     "digest": "81ab41509c2129a05e0b655ad448abecd0f85c9d639af62853233d02c3061e91",
@@ -757,6 +789,12 @@
   "https://dilab.hufs.ac.kr/deadlines": {
     "cached_on": "2026-12-12",
     "digest": "5ba67ed22c7ed5518d21b2a99b1bdd5c0c3e26c8efb361ce258a05ba398471bc",
+    "event": null,
+    "unverified": []
+  },
+  "https://dist.connpass.com/event/12990": {
+    "cached_on": "2026-12-19",
+    "digest": "6b2c480da3c77293e7cf94d5e0250383e1e42929a64c87106296d7e7b97b88fd",
     "event": null,
     "unverified": []
   },
@@ -1149,6 +1187,31 @@
     },
     "unverified": []
   },
+  "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view": {
+    "digest": "e536a3db6bdea66431491d5615888331af585cc1ff65c9d273a073e4acc210ab",
+    "event": {
+      "application_deadline": "2027-01-07T18:00:00+09:00",
+      "application_start": "2026-12-11T13:00:00+09:00",
+      "country": "",
+      "eligibility": "Anyone from Korea or abroad; individuals or teams of up to 6 members (track-specific eligibility may apply).",
+      "eligible_regions": "Worldwide",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": false,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view",
+      "organizer": "Ministry of Science and ICT; National Research Council of Science & Technology (NST); Korea Institute of Science and Technology (KIST)",
+      "participants": null,
+      "prize": "Total prize pool of KRW 32 million; GPU and Korean AI model support for finalists.",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "AI Co-Scientist Challenge Korea 2027 (ASK 2027)"
+    },
+    "unverified": []
+  },
   "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1": {
     "digest": "2033f5f4431ee9f865e338b91cae8d115fb71d7376a8da0de7b37ebdeadb4bb7",
     "event": {
@@ -1237,6 +1300,35 @@
       "title": "Edge AI for Smart Cities Hackathon 2027"
     },
     "unverified": []
+  },
+  "https://langcode2027.github.io/task2": {
+    "digest": "45fdc442203c2e48070738535986b6847af55a85aa7e02238bcf3709f402c788",
+    "event": {
+      "application_deadline": "2027-01-17",
+      "application_start": "2026-10-29",
+      "country": "US",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": "2027-06-01",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "San Francisco, California",
+      "mode": "hybrid",
+      "official_url": "https://langcode2027.github.io/task2",
+      "organizer": "LangCode 2027 workshop organizers",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-24",
+      "submission_start": null,
+      "title": "Shared Task 2: Adversarial Prompt Detection · LangCode 2027"
+    },
+    "unverified": [
+      "application_deadline",
+      "submission_deadline",
+      "event_end"
+    ]
   },
   "https://langcode2027.github.io/task2/leaderboard": {
     "digest": "1391daedbda6874fd6c5abc0b87a5eeffda06c5e2dc566c660d2fdaf1a62b3f6",
@@ -1784,6 +1876,14 @@
     "digest": "c440376a6dfa119ce38a3b14e94ad3f7895efaf4159b1653f0f8643c259db1a6",
     "event": null
   },
+  "https://www.akbc.ws/2027/shared-task": {
+    "cached_on": "2026-12-19",
+    "digest": "21d862ae25dc0b99efd309a42762c63a7e31ab276d9aab6185c05c4543f9e682",
+    "event": null,
+    "unverified": [
+      "submission_deadline"
+    ]
+  },
   "https://www.daejeon.go.kr/drh/board/boardNormalView.do": {
     "cached_on": "2026-12-18",
     "digest": "95670fe96edf4e7a56cdab171fa03ddec3075d0d204e8435804bcc8c698e2474",
@@ -1795,6 +1895,33 @@
     "digest": "94cb0d71de23b849a2dafcbd350f51e13a9f1a83d6973c50ec7b912a05ca0b7d",
     "event": null,
     "unverified": []
+  },
+  "https://www.fundexglobal.vc/hackathon/register": {
+    "digest": "1b107538166b2b0daacc9fe33ae657a6a5fe88e927e079fd21607c280fc2d517",
+    "event": {
+      "application_deadline": "2027-01-20",
+      "application_start": null,
+      "country": "",
+      "eligibility": "Open to people aged 18 or older. Teams of 1–4; beginners and no-code builders welcome. To compete for prizes, a team must have at least one contributing member living in Australia. Others may enter as Showcase entries without cash-prize eligibility.",
+      "eligible_regions": "Worldwide; prize-eligible teams must include at least one contributing member who lives in Australia.",
+      "event_end": "2027-01-25",
+      "event_start": "2027-01-23",
+      "kind": "hackathon",
+      "korea_eligible": false,
+      "location": "Online, from anywhere",
+      "mode": "online",
+      "official_url": "https://www.fundexglobal.vc/hackathon/register",
+      "organizer": "Fund’ex (Fundex Global Pty Ltd)",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "Beyond the Prompt 2027 AI Hackathon"
+    },
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://www.hankookilbo.com/news/article/A2026092114110000717": {
     "cached_on": "2026-12-16",
@@ -1808,8 +1935,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-18",
-    "digest": "95878c1eabbd603d5ee407444ca1809a205e65557acb5b041a108fe71be58376",
+    "cached_on": "2026-12-19",
+    "digest": "7bb99aa19b61f04f3b773b8fc00e1b31603c879669c0577d79be20942f49d361",
     "event": null,
     "unverified": []
   },
@@ -1931,6 +2058,12 @@
       "submission_start": "2027-01-18",
       "title": "The Semantic Precision for AI Retrieval of Knowledge (SPARK) dbGaP Challenge"
     },
+    "unverified": []
+  },
+  "https://www.nov.com/": {
+    "cached_on": "2026-12-19",
+    "digest": "396275daba8492e8ffe7b6f935d5e3d7373fb482ab113b998a06253f1cd5ec96",
+    "event": null,
     "unverified": []
   },
   "https://www.ofcconference.org/submit-a-paper/machine-learning-submission": {
