@@ -197,6 +197,10 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(events[key]["application_deadline"], first_deadline)
                 self.assertEqual(events[key]["entry_submission_deadline"], first_deadline)
                 self.assertEqual(events[key]["submission_deadline"], final)
+            self.assertIn("졸업생", events[tracks[0][0]]["eligibility"])
+            self.assertIn("증명서", events[tracks[0][0]]["eligibility"])
+            self.assertIn("도메인 연구자는", events[tracks[1][0]]["eligibility"])
+            self.assertIn("한국 국적자", events[tracks[1][0]]["eligibility"])
 
     def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
         args = (self.review, self.day, self.overrides)
