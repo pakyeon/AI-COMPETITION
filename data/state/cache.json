@@ -175,8 +175,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-19",
-    "digest": "a3dd0b4de8ebe9f52fb2080597a12288e1f50e71d82e5bf9b6117ca60626ee2f",
+    "cached_on": "2026-12-20",
+    "digest": "9f1f1d73476a71e1f32ae45e5156ae9afcde56e1ca3122451e27c7b796e214c6",
     "event": null,
     "unverified": []
   },
@@ -502,6 +502,14 @@
     "event": null,
     "unverified": []
   },
+  "https://cms.dankook.ac.kr/documents/portlet_file_entry/210668/AI_Co-Scientist_Challenge_Korea_2027_%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf/d782d1e1-2990-b638-9011-d4228c2a8e4f": {
+    "cached_on": "2026-12-20",
+    "digest": "f301e3738c0ebf6c8e5439744433789e15cc8a6adea69a62ff025d00ed50d4b9",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
   "https://cms.kookmin.ac.kr/software/bulletin/notice.do?articleNo=5939855&mode=view": {
     "digest": "4ce0ca163b5233d80f2c4e05148c3491aafb1e5d3bd4a6807c4401f45d7ff2a1",
     "event": {
@@ -624,6 +632,12 @@
   "https://connpass.com/event/17870": {
     "cached_on": "2026-12-13",
     "digest": "4a14b5e01e9ac5e74546baa63f83c5fc4cf8b1601eccd6ab619103e7d2fd6453",
+    "event": null,
+    "unverified": []
+  },
+  "https://connpass.com/event/19788": {
+    "cached_on": "2026-12-20",
+    "digest": "f264f8df5142f21ce5c616be1177884b2e5190c2db8da7b580b610b9fdfbe72b",
     "event": null,
     "unverified": []
   },
@@ -941,13 +955,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "8cdfdd0ae70f7ed2c6d4dba85fa0a792a71b5ad26dc872de8d038a4bbc96eb60",
+    "digest": "a9fcb5378ff8295d8f0529bd2808e730c97a512180625b48054744f20ed667f8",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "전국 대학생",
-      "eligible_regions": "대한민국",
+      "eligibility": "대학생 대상",
+      "eligible_regions": "South Korea",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -958,12 +972,14 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "open",
+      "status": "scheduled",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
     },
-    "unverified": []
+    "unverified": [
+      "application_deadline"
+    ]
   },
   "https://envisionbox.org/gesture_challenge_2026.html": {
     "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
@@ -1301,6 +1317,12 @@
     },
     "unverified": []
   },
+  "https://korean.visitseoul.net/": {
+    "cached_on": "2026-12-20",
+    "digest": "3622f1aeee50ed6b8f8d270b09902bc949720e355bad194839ce5330fb25eb35",
+    "event": null,
+    "unverified": []
+  },
   "https://langcode2027.github.io/task2": {
     "digest": "45fdc442203c2e48070738535986b6847af55a85aa7e02238bcf3709f402c788",
     "event": {
@@ -1540,10 +1562,22 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-18",
-    "digest": "637b9917f60f322bbe9c73211e847cf9b9c80a7ee09e5c5dbb6be5533aac41a0",
+    "cached_on": "2026-12-20",
+    "digest": "6ef4ada26cce9dcbc59cb8f5f7623507a8f6c7700c0c3d6a62cb64f4110222e3",
     "event": null,
     "unverified": []
+  },
+  "https://openapi.kiwoom.com/m/hackathon/hackathonIntro": {
+    "cached_on": "2026-12-20",
+    "digest": "54abf7f63a6087ffde614b62efe5f30437e4a4765a35ba089603b54ec5479714",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
   },
   "https://pemtpemt32.github.io/posts/2026-10-11-ai%ED%8A%B8%EB%A0%8C%EB%93%9C-%EC%98%A4%EB%8A%98%EC%9D%98-ai-%ED%99%94%EC%A0%9C-top-6-2026%EB%85%84-10%EC%9B%94-11%EC%9D%BC-%EC%93%B0%EB%A0%88%EB%93%9C-%ED%8A%B8%EB%A0%8C%EB%93%9C": {
     "cached_on": "2026-12-18",
@@ -1896,6 +1930,14 @@
     "event": null,
     "unverified": []
   },
+  "https://www.frenchtechshanghai.com/physical-ai-hackathon-2027/participants": {
+    "cached_on": "2026-12-20",
+    "digest": "2634959449cd64f1ebd81376090f15dea4a13facaa93deddf56817e99449b93b",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
   "https://www.fundexglobal.vc/hackathon/register": {
     "digest": "1b107538166b2b0daacc9fe33ae657a6a5fe88e927e079fd21607c280fc2d517",
     "event": {
@@ -1935,8 +1977,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-19",
-    "digest": "7bb99aa19b61f04f3b773b8fc00e1b31603c879669c0577d79be20942f49d361",
+    "cached_on": "2026-12-20",
+    "digest": "2d3c6bbcf7cb50835008a10dcde7e7bf2ad42d8590382d4722e627bb5436056c",
     "event": null,
     "unverified": []
   },

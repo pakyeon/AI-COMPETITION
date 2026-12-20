@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://christmas-build-cafe-kiro.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32428",
+  "kind": "hackathon",
+  "location": "COCIS Block A Level 4 Conference Room",
+  "mode": "onsite",
+  "official_url": "https://christmas-build-cafe-kiro.devpost.com/",
+  "organizer": "AWS Student Builder Group – Makerere",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-20",
+  "submission_start": "2026-12-19",
+  "title": "Christmas Build Cafe – Kiro Build Challenge"
+}

@@ -5,7 +5,7 @@
       "schedule"
     ],
     "message": "주최 측이 제출 마감일을 확정하면 일정을 다시 확인합니다.",
-    "review_after": "2026-12-20",
+    "review_after": "2026-12-27",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://sigturk.github.io/workshops/2027/shared-task"
   },
@@ -105,5 +105,36 @@
     "review_after": "2027-01-18",
     "source": "OpenAI 웹 검색 · 한국어",
     "url": "https://challenge.deepx.ai/2027/about"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-19",
+    "source": "OpenAI 웹 검색 · 한국어",
+    "url": "https://cms.dankook.ac.kr/documents/portlet_file_entry/210668/AI_Co-Scientist_Challenge_Korea_2027_%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf/d782d1e1-2990-b638-9011-d4228c2a8e4f"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-19",
+    "source": "HACK:ON 주최사 링크",
+    "url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-19",
+    "source": "OpenAI 웹 검색 · 해커톤",
+    "url": "https://www.frenchtechshanghai.com/physical-ai-hackathon-2027/participants"
   }
 ]
