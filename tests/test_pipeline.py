@@ -11,7 +11,7 @@ from collect import korea, sources
 from collect.network import Page
 from collect.openai_client import OpenAI, SCHEDULE_FIELDS, cited_schedule, dates_in_evidence
 from collect.pipeline import event_status, merge, normalize, prioritize_details, read, rotating, save, scale, unresolved_fields, work
-from collect.schedule import in_window, retention_window
+from collect.schedule import in_window, local_day, retention_window
 
 
 class PipelineTests(unittest.TestCase):
@@ -201,6 +201,44 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("증명서", events[tracks[0][0]]["eligibility"])
             self.assertIn("도메인 연구자는", events[tracks[1][0]]["eligibility"])
             self.assertIn("한국 국적자", events[tracks[1][0]]["eligibility"])
+
+    def test_organizer_corrections_survive_listing_replays(self):
+        root = Path(__file__).resolve().parents[1]
+        overrides = read(root / "config/overrides.json", {})
+        current = date(2026, 12, 21)
+        cases = {
+            "event-93bb30f5bde9825e": {
+                "application_deadline": "2026-12-21T20:00:00+09:00",
+                "event_end": "2026-12-21T20:00:00+09:00",
+                "submission_deadline": "2026-12-21T20:00:00+09:00",
+            },
+            "event-a436e0fbc199420f": {
+                "event_start": None, "location": "Greece", "eligibility": "Solo or team",
+            },
+            "devpost-32428": {
+                "submission_start": "2026-12-19", "submission_deadline": "2026-12-25",
+            },
+        }
+        for event_id, stale_fields in cases.items():
+            with self.subTest(event=event_id):
+                event = read(root / "data/events" / f"{event_id}.json", {})
+                stale = {**event, **stale_fields}
+                catalogue = {event_id: normalize(stale)}
+                merge(catalogue, stale, [], current, overrides)
+                for key in stale_fields:
+                    self.assertEqual(catalogue[event_id][key], event[key])
+                self.catalogue[event_id] = catalogue[event_id]
+        greece = self.catalogue["event-a436e0fbc199420f"]
+        self.assertEqual(greece["application_deadline"], "2027-02-07")
+        self.assertEqual((greece["event_start"], greece["event_end"]), ("2027-03-19", "2027-03-21"))
+        self.assertIn("2~6인 팀", greece["eligibility"])
+        self.assertIn("이력서", greece["eligibility"])
+        kiro = self.catalogue["devpost-32428"]
+        self.assertIsNone(kiro["application_deadline"])
+        self.assertEqual(local_day(kiro["submission_deadline"]), date(2026, 12, 26))
+        langchain = self.catalogue["event-93bb30f5bde9825e"]
+        self.assertEqual(langchain["submission_deadline"], "2026-12-22T20:00:00+09:00")
+        self.assertEqual(langchain["application_deadline"], langchain["submission_deadline"])
 
     def test_date_only_listing_keeps_the_official_time_until_the_date_changes(self):
         args = (self.review, self.day, self.overrides)
