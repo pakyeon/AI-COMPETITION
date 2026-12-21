@@ -96,16 +96,37 @@
     "unverified": []
   },
   "https://ai.eond.com/community/494029": {
-    "cached_on": "2026-12-16",
-    "digest": "f59b056bef68026991dd6acb4c9341fbbe4517368e5b0adec4d024780beeb5e7",
+    "cached_on": "2026-12-21",
+    "digest": "b2962b5c072ae5a7a384ca82c1fe75edc451e54dc46590a2e550beb98e63a69c",
     "event": null,
     "unverified": []
   },
   "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment": {
-    "cached_on": "2026-12-13",
-    "digest": "37c229e398befba3bf747fbf1a5d8a85303c9454405b647b18ac9b28b47bd78d",
-    "event": null,
-    "unverified": []
+    "digest": "99aed2282d64753aebce7ff7080b40244d425b8221616b5dd4e036cbad0c3f19",
+    "event": {
+      "application_deadline": "2026-09-21T20:00:00+09:00",
+      "application_start": "2026-09-14",
+      "country": "KR",
+      "eligibility": "Four-person teams of Kyungpook National University students who have completed or are participating in the AI Bootcamp intermediate or advanced program.",
+      "eligible_regions": "Participants in the AI Bootcamp; this announcement recruits a team from Kyungpook National University.",
+      "event_end": null,
+      "event_start": "2026-11-25",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "부여 롯데리조트",
+      "mode": "onsite",
+      "official_url": "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment",
+      "organizer": "교육부 / 한국산업기술진흥원(KIAT), 한국인공지능소프트웨어산업협회",
+      "participants": 40,
+      "prize": "총 7,250만 원",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "AI Bootcamp Innovation Challenger 2026"
+    },
+    "unverified": [
+      "event_end"
+    ]
   },
   "https://aichallenge4all.or.kr/": {
     "digest": "502b47cebaf1a92f94062b556ef1a029432edd3c07bbf35b17e73d9c74eae208",
@@ -175,8 +196,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-20",
-    "digest": "9f1f1d73476a71e1f32ae45e5156ae9afcde56e1ca3122451e27c7b796e214c6",
+    "cached_on": "2026-12-21",
+    "digest": "b0a3cbf1c2c323c97056c21e494af99e4295ae12628e4ead7556338c0b621981",
     "event": null,
     "unverified": []
   },
@@ -412,6 +433,12 @@
     },
     "unverified": []
   },
+  "https://boilermake.org/": {
+    "cached_on": "2026-12-21",
+    "digest": "688171d0a65a91d4059472e9aa8afd9c50afe4d715540d345450da6c5f5cd95f",
+    "event": null,
+    "unverified": []
+  },
   "https://borowiecki.dev/pdf/2611.26171": {
     "cached_on": "2026-12-10",
     "digest": "11ed8811579daed79c4a1819ab86df2eca00fa56facbd2c31a6b8e457b9747bf",
@@ -539,12 +566,12 @@
     ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view": {
-    "digest": "a9423320b997d8174a65a7f5c019245347551b64d63307aa1e503d67bccdc4c8",
+    "digest": "50b66137c31a79393e9bc1c8269ec558add469748da06b4d075c986de10f6056",
     "event": {
       "application_deadline": "2026-12-11",
       "application_start": "2026-10-06",
       "country": "",
-      "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
+      "eligibility": "Anyone; individuals or teams of up to 3. AI-based tools must be used.",
       "eligible_regions": "",
       "event_end": null,
       "event_start": null,
@@ -555,11 +582,11 @@
       "official_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
       "organizer": "세종사이버대학교 AI학과",
       "participants": null,
-      "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
+      "prize": "Grand Prize: KRW 300,000 (1 team); Excellence Award: KRW 200,000 (1 team).",
       "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
-      "title": "AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』"
+      "title": "일상의 편리를 위한 AI서비스개발 공모전"
     },
     "unverified": []
   },
@@ -724,24 +751,24 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "a6495ea4aa998cc61f7aaf45d8d785830cb8cc3a46669d91846f7768b1fbba63",
+    "digest": "b2bef882ffb1deb557a1e5b23773c66dfd2bcf6d971b5c2fa5e0ce3665938540",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 합니다.",
+      "eligibility": "서비스 기획과 사용자 경험 개선에 관심 있는 사람; 1인 참가만 가능. 데이커라면 누구나 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 함.",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "",
+      "location": "오프라인 발표·시연 (장소 미공개)",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘 (DACON)",
-      "participants": 495,
-      "prize": "총 1,000,000원",
-      "status": "open",
+      "organizer": "데이콘(DACON)",
+      "participants": 603,
+      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원); 우수 참가자에게 데이콘 채용 전형 참여 기회 제공",
+      "status": "upcoming",
       "submission_deadline": "2027-01-23T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
@@ -1107,6 +1134,33 @@
       "title": "2026 제5회 대국민 K-water AI 경진대회"
     },
     "unverified": []
+  },
+  "https://hackathongreece.ai/": {
+    "digest": "0bd2c3cf308bb72ac75d99127ebee9937d5eeb44dfce6b12a190cfbffbfa4729",
+    "event": {
+      "application_deadline": "2027-02-07",
+      "application_start": "2026-11-27",
+      "country": "GR",
+      "eligibility": "Anyone with a passion for AI; applicants may apply solo or as a team. Selected participants.",
+      "eligible_regions": "Worldwide",
+      "event_end": "2027-03-21",
+      "event_start": null,
+      "kind": "hackathon",
+      "korea_eligible": true,
+      "location": "Greece",
+      "mode": "onsite",
+      "official_url": "https://hackathongreece.ai/",
+      "organizer": "ACE",
+      "participants": 350,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "AI Hackathon Greece 2027"
+    },
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://hackcanada.org/": {
     "cached_on": "2026-12-13",
@@ -1562,8 +1616,8 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-20",
-    "digest": "6ef4ada26cce9dcbc59cb8f5f7623507a8f6c7700c0c3d6a62cb64f4110222e3",
+    "cached_on": "2026-12-21",
+    "digest": "175e60d06f728da20a37e2b9befd3a9ada92520693626a32463729ccc0c5ed9c",
     "event": null,
     "unverified": []
   },
@@ -1881,9 +1935,32 @@
     "unverified": []
   },
   "https://www.aclweb.org/portal/taxonomy/term/80": {
-    "cached_on": "2026-12-06",
-    "digest": "6608a198399329b7eab4a56809c66aff56002ad29fbb6975af5cfa571a181488",
-    "event": null
+    "digest": "4eeeb1cef4063a5e6394c319a45bbb1155323670dfb7b1c2ed4f5b91553665d9",
+    "event": {
+      "application_deadline": "2027-01-17",
+      "application_start": null,
+      "country": "USA",
+      "eligibility": "Individuals and teams of up to 5 are welcome.",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Online; associated workshop at NAACL 2027 in San Francisco",
+      "mode": "online",
+      "official_url": "https://www.aclweb.org/portal/taxonomy/term/80",
+      "organizer": "BLP 2027 organizers",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "BanglaKnight: Shared Task on Adversarial Bangla Prompt Classification at BLP 2027"
+    },
+    "unverified": [
+      "submission_start",
+      "submission_deadline"
+    ]
   },
   "https://www.ai-union.kr/registration": {
     "cached_on": "2026-12-13",
@@ -1977,8 +2054,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-20",
-    "digest": "2d3c6bbcf7cb50835008a10dcde7e7bf2ad42d8590382d4722e627bb5436056c",
+    "cached_on": "2026-12-21",
+    "digest": "d474e179784b34a0cf9e1d20edde70feb8e26f3b03be376e8ccd92fbbf2dd233",
     "event": null,
     "unverified": []
   },

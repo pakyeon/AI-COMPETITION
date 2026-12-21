@@ -1,0 +1,22 @@
+{
+  "application_deadline": "2027-01-17",
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://www.aclweb.org/portal/taxonomy/term/80",
+  "eligibility": "Individuals and teams of up to 5 are welcome.",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-6159b82110008bd9",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "Online; associated workshop at NAACL 2027 in San Francisco",
+  "mode": "online",
+  "official_url": "https://www.aclweb.org/portal/taxonomy/term/80",
+  "organizer": "BLP 2027 organizers",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "BanglaKnight: Shared Task on Adversarial Bangla Prompt Classification at BLP 2027"
+}

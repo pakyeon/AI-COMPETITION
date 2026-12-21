@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://ss-hacker-team-2-0.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32189",
+  "kind": "hackathon",
+  "location": "Global Online virtual online ",
+  "mode": "onsite",
+  "official_url": "https://ss-hacker-team-2-0.devpost.com/",
+  "organizer": "ss hacker team",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-04-30",
+  "submission_start": "2027-04-24",
+  "title": "SS Hacker Team Cybersecurity & AI Global Challenge 2.0"
+}

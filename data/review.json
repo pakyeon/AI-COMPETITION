@@ -136,5 +136,33 @@
     "review_after": "2027-01-19",
     "source": "OpenAI 웹 검색 · 해커톤",
     "url": "https://www.frenchtechshanghai.com/physical-ai-hackathon-2027/participants"
+  },
+  {
+    "fields": [
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-20",
+    "source": "한국어 검색 · SearXNG",
+    "url": "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment"
+  },
+  {
+    "fields": [
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-20",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://www.aclweb.org/portal/taxonomy/term/80"
+  },
+  {
+    "fields": [
+      "event_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-20",
+    "source": "OpenAI 웹 검색 · 해커톤",
+    "url": "https://hackathongreece.ai/"
   }
 ]

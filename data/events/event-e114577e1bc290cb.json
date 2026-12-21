@@ -3,7 +3,7 @@
   "application_start": "2026-10-06",
   "country": "",
   "discovery_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
-  "eligibility": "누구나 참여 가능; 개인 또는 3인 이하 팀",
+  "eligibility": "Anyone; individuals or teams of up to 3. AI-based tools must be used.",
   "eligible_regions": "",
   "event_end": null,
   "event_start": null,
@@ -14,9 +14,9 @@
   "mode": "unknown",
   "official_url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=138524&mode=view",
   "organizer": "세종사이버대학교 AI학과",
-  "prize": "대상 30만 원(1팀), 우수상 20만 원(1팀)",
+  "prize": "Grand Prize: KRW 300,000 (1 team); Excellence Award: KRW 200,000 (1 team).",
   "source": "세종사이버대 AI학과",
   "submission_deadline": "2026-12-11",
   "submission_start": null,
-  "title": "AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』"
+  "title": "일상의 편리를 위한 AI서비스개발 공모전"
 }
