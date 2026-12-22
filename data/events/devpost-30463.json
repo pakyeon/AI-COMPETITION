@@ -1,19 +1,19 @@
 {
   "application_deadline": null,
   "application_start": null,
-  "country": "",
+  "country": "US",
   "discovery_url": "https://developerweek-2027-hackathon.devpost.com/",
   "event_end": null,
   "event_start": null,
   "id": "devpost-30463",
   "kind": "hackathon",
   "location": "Santa Clara Convention Center + Online",
-  "mode": "onsite",
+  "mode": "hybrid",
   "official_url": "https://developerweek-2027-hackathon.devpost.com/",
   "organizer": "DevNetwork",
   "prize": "$13,000",
   "source": "Devpost",
-  "submission_deadline": "2027-02-11",
-  "submission_start": "2027-01-25",
+  "submission_deadline": "2027-02-11T10:00:00-08:00",
+  "submission_start": "2027-01-25T10:00:00-08:00",
   "title": "DeveloperWeek 2027 Hackathon"
 }
