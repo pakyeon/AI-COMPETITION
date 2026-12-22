@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://mva2027challenge.github.io/",
+  "eligibility": "Not specified",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-00495199e9c64bba",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://mva2027challenge.github.io/",
+  "organizer": "MVA2027 Organizing Committee",
+  "prize": "Cash prizes: 1st 200,000 JPY; 2nd 150,000 JPY; 3rd 100,000 JPY; 4th–5th 50,000 JPY",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-03-01",
+  "submission_start": null,
+  "title": "Small Multi-Object Trajectory Prediction for Spotting Birds Challenge 2027"
+}

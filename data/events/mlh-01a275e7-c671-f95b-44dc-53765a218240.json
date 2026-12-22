@@ -1,0 +1,18 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "IN",
+  "discovery_url": "https://www.mlh.com/events/innerve-11-0-73/prizes",
+  "event_end": "2027-01-30T23:59:59+00:00",
+  "event_start": "2027-01-29T14:00:00+00:00",
+  "id": "mlh-01a275e7-c671-f95b-44dc-53765a218240",
+  "kind": "hackathon",
+  "location": "Pune, maharashtra",
+  "mode": "onsite",
+  "official_url": "https://www.mlh.com/events/innerve-11-0-73/prizes",
+  "organizer": "",
+  "source": "MLH",
+  "submission_deadline": null,
+  "submission_start": null,
+  "title": "Innerve 11.0"
+}

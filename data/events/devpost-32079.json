@@ -1,5 +1,6 @@
 {
   "application_deadline": null,
+  "application_start": null,
   "country": "",
   "discovery_url": "https://learn-specs.devpost.com/",
   "event_end": null,
@@ -12,7 +13,7 @@
   "organizer": "Devpost",
   "prize": "$2,500",
   "source": "Devpost",
-  "submission_deadline": "2026-12-07",
-  "submission_start": "2026-11-10",
+  "submission_deadline": "2027-01-25",
+  "submission_start": "2026-12-22",
   "title": "Learn AR with SPECS"
 }

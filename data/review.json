@@ -164,5 +164,14 @@
     "review_after": "2027-01-20",
     "source": "OpenAI 웹 검색 · 해커톤",
     "url": "https://hackathongreece.ai/"
+  },
+  {
+    "fields": [
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-21",
+    "source": "AIcrowd",
+    "url": "https://www.aicrowd.com/challenges/meltingpot-challenge-2023"
   }
 ]

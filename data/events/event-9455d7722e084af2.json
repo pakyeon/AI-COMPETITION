@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": "2027-02-01",
+  "country": "",
+  "discovery_url": "https://lpcv.ai/2027LPCVC/introduction",
+  "eligibility": "Participants must be at least 18 years old (or the applicable higher age of majority) and have legal capacity. Residents, citizens, and entities in comprehensively sanctioned or embargoed jurisdictions, and restricted parties, are ineligible.",
+  "eligible_regions": "Worldwide, except excluded jurisdictions and restricted persons/entities",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-9455d7722e084af2",
+  "kind": "competition",
+  "korea_eligible": true,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://lpcv.ai/2027LPCVC/introduction",
+  "organizer": "LPCV; Purdue University and Qualcomm organizers/advisors",
+  "prize": "Per track: $6,000 champion, $3,000 second place, $1,000 third place; five $300 early-bird prizes per track",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-04-30",
+  "submission_start": "2027-03-01",
+  "title": "2027 IEEE Low-Power Computer Vision Challenge (LPCVC2027)"
+}

@@ -96,8 +96,8 @@
     "unverified": []
   },
   "https://ai.eond.com/community/494029": {
-    "cached_on": "2026-12-21",
-    "digest": "b2962b5c072ae5a7a384ca82c1fe75edc451e54dc46590a2e550beb98e63a69c",
+    "cached_on": "2026-12-22",
+    "digest": "81fea5b27a60a6996fddb3eb8db3e53976655a72034767b3ea1f9197582bf622",
     "event": null,
     "unverified": []
   },
@@ -196,8 +196,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-21",
-    "digest": "b0a3cbf1c2c323c97056c21e494af99e4295ae12628e4ead7556338c0b621981",
+    "cached_on": "2026-12-22",
+    "digest": "13f7ad5280d24421c5d076957e5e67553f34776dd7b59480ff95e18a3c4318da",
     "event": null,
     "unverified": []
   },
@@ -616,8 +616,8 @@
     "unverified": []
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
-    "cached_on": "2026-12-19",
-    "digest": "9647174ce1155cf98554c0fdce9732b126b603039b5bb0db816e7dc9267a4ad3",
+    "cached_on": "2026-12-22",
+    "digest": "8f4b12d7152909818a064cffb6641e26776a2020256532b28287acab149f66e2",
     "event": null,
     "unverified": [
       "application_deadline",
@@ -923,12 +923,12 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
-    "digest": "417d10c2ffff71dc6535500287935516d532c456b00a42e3cbccaf2bda832885",
+    "digest": "d03faee84c8c8f21762907c80a4bed649dfeaccb3fad88d75e47bdd6fa38b9a2",
     "event": {
       "application_deadline": "2026-07-03",
       "application_start": "2026-06-08",
       "country": "KR",
-      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 4인 이하 팀(1인 가능)",
+      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 1~4인 팀",
       "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": "2026-08-21",
@@ -982,13 +982,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "a9fcb5378ff8295d8f0529bd2808e730c97a512180625b48054744f20ed667f8",
+    "digest": "db608626aa76d2417bc2e1ad4ced38e5e3b633dbdbefcc17d7543f6601fe5472",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "대학생 대상",
-      "eligible_regions": "South Korea",
+      "eligibility": "전국 대학생 대상",
+      "eligible_regions": "대한민국 전국",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -999,14 +999,12 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "scheduled",
+      "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
     },
-    "unverified": [
-      "application_deadline"
-    ]
+    "unverified": []
   },
   "https://envisionbox.org/gesture_challenge_2026.html": {
     "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
@@ -1462,6 +1460,35 @@
     "event": null,
     "unverified": []
   },
+  "https://lpcv.ai/2027LPCVC/introduction": {
+    "digest": "3b49b69a33e9497323dc6f24d3746c13594a8a44fc7f1fbe68468587814ff9df",
+    "event": {
+      "application_deadline": null,
+      "application_start": "2027-02-01",
+      "country": "",
+      "eligibility": "Participants must be at least 18 years old (or the applicable higher age of majority) and have legal capacity. Residents, citizens, and entities in comprehensively sanctioned or embargoed jurisdictions, and restricted parties, are ineligible.",
+      "eligible_regions": "Worldwide, except excluded jurisdictions and restricted persons/entities",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://lpcv.ai/2027LPCVC/introduction",
+      "organizer": "LPCV; Purdue University and Qualcomm organizers/advisors",
+      "participants": null,
+      "prize": "Per track: $6,000 champion, $3,000 second place, $1,000 third place; five $300 early-bird prizes per track",
+      "status": "upcoming",
+      "submission_deadline": "2027-04-30",
+      "submission_start": "2027-03-01",
+      "title": "2027 IEEE Low-Power Computer Vision Challenge (LPCVC2027)"
+    },
+    "unverified": [
+      "application_start",
+      "submission_start",
+      "submission_deadline"
+    ]
+  },
   "https://luma.com/8kksnd3m": {
     "cached_on": "2026-12-16",
     "digest": "5d016bbece5e9935dd7dd9c19674881f536bdb0e7567c3b2e67deaa37f08cb5e",
@@ -1577,6 +1604,31 @@
     "event": null,
     "unverified": []
   },
+  "https://mva2027challenge.github.io/": {
+    "digest": "80ecb83779a7f06c87e0786567301c352034eed9585f4e498ebfa502c97cbd95",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "Not specified",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://mva2027challenge.github.io/",
+      "organizer": "MVA2027 Organizing Committee",
+      "participants": null,
+      "prize": "Cash prizes: 1st 200,000 JPY; 2nd 150,000 JPY; 3rd 100,000 JPY; 4th–5th 50,000 JPY",
+      "status": "scheduled",
+      "submission_deadline": "2027-03-01",
+      "submission_start": null,
+      "title": "Small Multi-Object Trajectory Prediction for Spotting Birds Challenge 2027"
+    },
+    "unverified": []
+  },
   "https://nasscom.in/ai/AIDeveloperMarathon/agentic-ai-hackathon": {
     "cached_on": "2026-12-13",
     "closed": true,
@@ -1616,8 +1668,8 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-21",
-    "digest": "175e60d06f728da20a37e2b9befd3a9ada92520693626a32463729ccc0c5ed9c",
+    "cached_on": "2026-12-22",
+    "digest": "96ada38cfe8b9e070fce5721e17d46fc09972f373c8f561c9596b2291fd6b122",
     "event": null,
     "unverified": []
   },
@@ -1732,6 +1784,12 @@
       "submission_deadline": null,
       "title": "강원 AI 창업아이디어 경진대회"
     },
+    "unverified": []
+  },
+  "https://sapporocpp.connpass.com/event/22403": {
+    "cached_on": "2026-12-22",
+    "digest": "02b781ef1d7529697e63d926b2bcd1c174f623f0eda5d0fdcea18cac18cbbe28",
+    "event": null,
     "unverified": []
   },
   "https://sbhacks.com/": {
@@ -1977,10 +2035,12 @@
     ]
   },
   "https://www.aicrowd.com/challenges/meltingpot-challenge-2023": {
-    "cached_on": "2026-12-13",
-    "digest": "5ea5a41d7c92662b326917b9ade869be97cbb8f8ba7885ace536bbd2f4eae803",
+    "cached_on": "2026-12-22",
+    "digest": "84ccba365eae1fa9724fd3cae19c272dc2150f9992a6b07c1fd838d94a4ec505",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "submission_deadline"
+    ]
   },
   "https://www.aicrowd.com/challenges/neurips-2023-citylearn-challenge": {
     "cached_on": "2026-12-04",
@@ -2054,8 +2114,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-21",
-    "digest": "d474e179784b34a0cf9e1d20edde70feb8e26f3b03be376e8ccd92fbbf2dd233",
+    "cached_on": "2026-12-22",
+    "digest": "5ba038a004efe75517f090dfbfebdf37ca40f0960534ac2e7fc4d1026ca0e277",
     "event": null,
     "unverified": []
   },
