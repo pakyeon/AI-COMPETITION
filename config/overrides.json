@@ -46,6 +46,26 @@
     "devpost-32428": {
       "submission_start": "2026-12-19T10:30:00+03:00",
       "submission_deadline": "2026-12-26T00:00:00+03:00"
+    },
+    "devpost-30463": {
+      "mode": "hybrid",
+      "country": "US",
+      "submission_start": "2027-01-25T10:00:00-08:00",
+      "submission_deadline": "2027-02-11T10:00:00-08:00"
+    },
+    "devpost-32319": {
+      "submission_deadline": "2026-12-27T12:00:00-05:00",
+      "eligibility": "현재 재학 중인 전 세계 고등학생 및 대학·대학원생 대상(제외 지역 적용). 만 18세 미만은 보호자 동의가 필요합니다.",
+      "prize": "총 표기 가치 $33,001 이상(팀 4인 기준 비현금 혜택 포함), 현금 부분 $93"
+    },
+    "event-9455d7722e084af2": {
+      "application_start": "2027-02-01T00:00:00-05:00",
+      "application_deadline": "2027-04-30T23:59:00-04:00",
+      "submission_start": "2027-03-01T00:00:00-05:00",
+      "submission_deadline": "2027-04-30T23:59:00-04:00"
+    },
+    "event-9a9241738793319a": {
+      "submission_deadline": "2027-01-11T23:59:00+09:00"
     }
   },
   "superseded_notice_urls": [

@@ -3,6 +3,7 @@
   "application_start": null,
   "country": "",
   "discovery_url": "https://forgehacks-december-2026.devpost.com/",
+  "eligibility": "현재 재학 중인 전 세계 고등학생 및 대학·대학원생 대상(제외 지역 적용). 만 18세 미만은 보호자 동의가 필요합니다.",
   "event_end": null,
   "event_start": null,
   "id": "devpost-32319",
@@ -11,9 +12,9 @@
   "mode": "online",
   "official_url": "https://forgehacks-december-2026.devpost.com/",
   "organizer": "ForgeHacks",
-  "prize": "$33,001",
+  "prize": "총 표기 가치 $33,001 이상(팀 4인 기준 비현금 혜택 포함), 현금 부분 $93",
   "source": "Devpost",
-  "submission_deadline": "2026-12-27",
+  "submission_deadline": "2026-12-27T12:00:00-05:00",
   "submission_start": "2026-12-20",
   "title": "ForgeHacks December 2026"
 }
