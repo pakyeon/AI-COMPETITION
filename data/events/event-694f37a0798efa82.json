@@ -16,7 +16,7 @@
   "organizer": "CLaS Team",
   "prize": "",
   "source": "OpenAI 웹 검색 · 경진대회",
-  "submission_deadline": "2027-01-31",
+  "submission_deadline": "2027-01-31T23:59:00-12:00",
   "submission_start": "2027-01-10",
   "title": "CLaS Shared Task at SemEval 2027"
 }

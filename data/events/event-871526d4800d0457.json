@@ -1,0 +1,21 @@
+{
+  "application_deadline": "2026-12-31T23:59:00+05:30",
+  "application_start": "2026-12-14",
+  "country": "",
+  "discovery_url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+  "eligibility": "전 세계 개인 또는 최대 4인 팀. 참가비 없음. 작품은 Future AGI를 사용해야 하며, 1월 9~10일 멘토링·선발 후 1월 16일 결선 발표.",
+  "eligible_regions": "전 세계",
+  "event_end": "2027-01-16",
+  "event_start": "2026-12-15",
+  "id": "event-871526d4800d0457",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+  "organizer": "Geek Room × Future AGI",
+  "prize": "$5,000",
+  "source": "Geek Room 공식 공고",
+  "submission_deadline": "2027-01-07T23:59:00+05:30",
+  "submission_start": null,
+  "title": "Future AGI Hacks"
+}

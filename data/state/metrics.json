@@ -530,6 +530,9 @@
     "participants": null,
     "status": "scheduled"
   },
+  "event-871526d4800d0457": {
+    "status": "open"
+  },
   "event-8751eb0e4269020c": {
     "participants": 454,
     "status": "open"
