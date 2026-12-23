@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://clas-semeval2027.github.io/clas.semeval2027/submit",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-694f37a0798efa82",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://clas-semeval2027.github.io/clas.semeval2027/submit",
+  "organizer": "CLaS Team",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-01-31",
+  "submission_start": "2027-01-10",
+  "title": "CLaS Shared Task at SemEval 2027"
+}

@@ -33,6 +33,8 @@
   },
   {
     "fields": [
+      "application_start",
+      "event_start",
       "event_end"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
@@ -173,5 +175,32 @@
     "review_after": "2027-01-21",
     "source": "AIcrowd",
     "url": "https://www.aicrowd.com/challenges/meltingpot-challenge-2023"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-22",
+    "source": "세종사이버대 AI학과",
+    "url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-22",
+    "source": "세종사이버대 AI학과",
+    "url": "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view"
+  },
+  {
+    "fields": [
+      "application_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-22",
+    "source": "서울대 공과대학",
+    "url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8633&md=v"
   }
 ]

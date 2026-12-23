@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://computational-science.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32369",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://computational-science.devpost.com/",
+  "organizer": "GlobalInnovationLeague",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-26",
+  "submission_start": "2026-12-10",
+  "title": "Computational Science Challenge"
+}

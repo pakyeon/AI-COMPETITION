@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://neuro-quest.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32335",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://neuro-quest.devpost.com/",
+  "organizer": "GlobalInnovationLeague",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2026-12-26",
+  "submission_start": "2026-12-05",
+  "title": "NeuroQuest - Exploring the Science of the Mind"
+}

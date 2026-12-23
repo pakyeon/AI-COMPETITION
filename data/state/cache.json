@@ -196,8 +196,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-22",
-    "digest": "13f7ad5280d24421c5d076957e5e67553f34776dd7b59480ff95e18a3c4318da",
+    "cached_on": "2026-12-23",
+    "digest": "338a05347e28572ee6f812d56f7737525ec50a8851d693101f29dc915dc10c6c",
     "event": null,
     "unverified": []
   },
@@ -523,9 +523,36 @@
     },
     "unverified": []
   },
+  "https://clas-semeval2027.github.io/clas.semeval2027/submit": {
+    "digest": "3c97d308142e6c950f650615e89c8b24af6ffc608a5c37cb0f07800fcbf81629",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://clas-semeval2027.github.io/clas.semeval2027/submit",
+      "organizer": "CLaS Team",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-31",
+      "submission_start": "2027-01-10",
+      "title": "CLaS Shared Task at SemEval 2027"
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
+  },
   "https://claude.com/": {
-    "cached_on": "2026-12-19",
-    "digest": "0f87824b71f709a7a4da0562db2f9b3a4e73f17dccfbde02bd37d78e83ba81bf",
+    "cached_on": "2026-12-23",
+    "digest": "c6c5bba9e606abed703ac5179b3c753d0156c34aa10bb86aab0f9770dab49a2d",
     "event": null,
     "unverified": []
   },
@@ -589,6 +616,22 @@
       "title": "일상의 편리를 위한 AI서비스개발 공모전"
     },
     "unverified": []
+  },
+  "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
+    "cached_on": "2026-12-23",
+    "digest": "9eee25f86cac87cacdd913c328f8311bd985d84dc2fbc6edafa0d3fedad0f900",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
+  "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
+    "cached_on": "2026-12-23",
+    "digest": "a19b11ae0a6dd14fe5030ee77f033780c43ed9b64cd2997bef2e4cc916e9573b",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -730,9 +773,9 @@
     "unverified": []
   },
   "https://dacon.io/competitions/official/236619/overview/schedule": {
-    "cached_on": "2026-12-16",
+    "cached_on": "2026-12-23",
     "closed": true,
-    "digest": "e1b78b11babe7603b79b9e9275f923f9135624d4bfb07ce68c27f56fcf22252d",
+    "digest": "0e1221fe7cd3304f7c6a88af2c04c404893de7edb9b20ce5312c83e3ad3fd9f9",
     "event": null,
     "unverified": []
   },
@@ -923,15 +966,15 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
-    "digest": "d03faee84c8c8f21762907c80a4bed649dfeaccb3fad88d75e47bdd6fa38b9a2",
+    "digest": "8e7d14accb9b85958ae954cdac030b9980001d8b0ec94a873552d3c25677e6a5",
     "event": {
       "application_deadline": "2026-07-03",
-      "application_start": "2026-06-08",
+      "application_start": null,
       "country": "KR",
-      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 1~4인 팀",
+      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 4인 이하 팀(1인 가능)",
       "eligible_regions": "대한민국",
       "event_end": null,
-      "event_start": "2026-08-21",
+      "event_start": null,
       "kind": "hackathon",
       "korea_eligible": true,
       "location": "천안 MG인재개발원",
@@ -939,38 +982,40 @@
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v",
       "organizer": "기상청 기상기후인재개발원",
       "participants": null,
-      "prize": "총 6개 팀, 총상금 1,000만 원(기후에너지환경부장관상, 기상청장상 등)",
+      "prize": "총상금 1,000만 원, 6개 팀 시상",
       "status": "open",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 기상·기후 AI 해커톤 경진대회"
     },
     "unverified": [
+      "application_start",
       "application_deadline",
+      "event_start",
       "event_end"
     ]
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v": {
-    "digest": "0cb591433a08ce113743c10a538260ef72ee1823328a44de8d5b8286daaa6062",
+    "digest": "1cf43e67f0fde987950dc910d3f14d3d4394b87395fad3234e97c4d6d41a8f92",
     "event": {
       "application_deadline": "2026-07-17",
       "application_start": null,
-      "country": "",
-      "eligibility": "학부생, 개인 또는 4인 이하 팀",
-      "eligible_regions": "국내외 대학 학부생",
+      "country": "KR",
+      "eligibility": "학부생; 개인 또는 4인 이하 팀",
+      "eligible_regions": "국내외",
       "event_end": "2026-08-07",
       "event_start": "2026-06-29",
       "kind": "competition",
       "korea_eligible": true,
-      "location": "",
+      "location": "서울대학교, 서울",
       "mode": "unknown",
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v",
       "organizer": "서울대학교 데이터사이언스대학원",
       "participants": null,
-      "prize": "대상 1팀 1,000만원, 금상 1팀 500만원, 은상 1팀 300만원, 동상 1팀 200만원, 장려상 3팀 100만원",
-      "status": "upcoming",
-      "submission_deadline": "2026-07-24",
-      "submission_start": "2026-06-29",
+      "prize": "대상 1팀 1,000만원, 금상 1팀 500만원, 은상 1팀 300만원, 동상 1팀 200만원, 장려상 3팀 각 100만원",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
       "title": "서울대학교 AI경진대회 (SNU AI Challenge 2026)"
     },
     "unverified": []
@@ -1005,6 +1050,33 @@
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
     },
     "unverified": []
+  },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8633&md=v": {
+    "digest": "ad27b40f5ddff149778e6fb0256b61d2ca76847c187cea3db3b4ecdeb629b016",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "KR",
+      "eligibility": "공과대학 학부생 대상",
+      "eligible_regions": "서울대학교 공과대학 학부생",
+      "event_end": "2027-02-12",
+      "event_start": "2027-01-18",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "고려대학교 신공학관 B112호",
+      "mode": "onsite",
+      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8633&md=v",
+      "organizer": "서울대학교 공학교육혁신센터",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-02-05",
+      "submission_start": null,
+      "title": "대학 건물 에너지(BEMS) 데이터분석 경진대회"
+    },
+    "unverified": [
+      "application_deadline"
+    ]
   },
   "https://envisionbox.org/gesture_challenge_2026.html": {
     "digest": "ad7833d425d49f621bfbaeb2f8a55390c4b3b80290f24b69a5e657a7c6841d83",
@@ -1829,6 +1901,12 @@
     },
     "unverified": []
   },
+  "https://sigfintech.github.io/finnlp2027/call-for-challenges.html": {
+    "cached_on": "2026-12-23",
+    "digest": "cee9d42cc4405038af57ddf44d165b9afe42707b09c283358566e96b062540e5",
+    "event": null,
+    "unverified": []
+  },
   "https://sigturk.github.io/workshops/2027/shared-task": {
     "cached_on": "2026-12-13",
     "digest": "2d531f107edf17cd31c1542c339f7b5713ca2fe0d5f9949249ae2a2593a771a0",
@@ -2061,6 +2139,12 @@
     "event": null,
     "unverified": []
   },
+  "https://www.disu.or.kr/community/notice": {
+    "cached_on": "2026-12-23",
+    "digest": "00812d6cd46423c3d311ded9aebd823ceec6d5f3c50fdf271865168334d36495",
+    "event": null,
+    "unverified": []
+  },
   "https://www.fairbanksnative.org/johnson-omalley-program": {
     "cached_on": "2026-12-13",
     "digest": "94cb0d71de23b849a2dafcbd350f51e13a9f1a83d6973c50ec7b912a05ca0b7d",
@@ -2103,8 +2187,8 @@
     ]
   },
   "https://www.hankookilbo.com/news/article/A2026092114110000717": {
-    "cached_on": "2026-12-16",
-    "digest": "5bedace4912aa4642dff0191ee5570673709c7d629166370528d722dea08de27",
+    "cached_on": "2026-12-23",
+    "digest": "1b58fbe075d612eef8832a27baaa21ce2e7d956a2fb6b2efb1d507a20417d9dc",
     "event": null,
     "unverified": []
   },
@@ -2114,8 +2198,8 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-22",
-    "digest": "5ba038a004efe75517f090dfbfebdf37ca40f0960534ac2e7fc4d1026ca0e277",
+    "cached_on": "2026-12-23",
+    "digest": "ea0c884886efe06f5c2c5f38c9f083034ff055f61f637b39f6a949b96f7b01ee",
     "event": null,
     "unverified": []
   },
