@@ -66,6 +66,18 @@
     },
     "event-9a9241738793319a": {
       "submission_deadline": "2027-01-11T23:59:00+09:00"
+    },
+    "devpost-31886": {
+      "application_start": "2026-11-18T06:00:00-08:00",
+      "application_deadline": "2027-02-01T12:00:00-08:00",
+      "submission_start": "2026-11-18T06:00:00-08:00",
+      "submission_deadline": "2027-02-01T12:00:00-08:00",
+      "eligible_regions": "미국, 캐나다(퀘벡 제외), EU·EEA, 영국, 스위스, 튀르키예 및 공식 규정에 열거된 기타 유럽 지역",
+      "eligibility": "한국 거주자는 단독 참가·팀 대표·수상 대상이 아닙니다. 참가 자격이 있는 대표의 팀원으로만 기여할 수 있습니다(공식 규정 §3).",
+      "korea_eligible": false
+    },
+    "event-694f37a0798efa82": {
+      "submission_deadline": "2027-01-31T23:59:00-12:00"
     }
   },
   "superseded_notice_urls": [
