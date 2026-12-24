@@ -78,9 +78,18 @@
     },
     "event-694f37a0798efa82": {
       "submission_deadline": "2027-01-31T23:59:00-12:00"
+    },
+    "devpost-32368": {
+      "mode": "hybrid"
+    },
+    "devpost-32197": {
+      "submission_start": "2026-12-18T10:00:00-08:00",
+      "submission_deadline": "2027-03-11T12:00:00-08:00",
+      "korea_eligible": true
     }
   },
   "superseded_notice_urls": [
-    "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view"
+    "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view",
+    "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007"
   ]
 }

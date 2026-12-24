@@ -156,7 +156,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_ask_replay_skips_only_the_umbrella_notice_and_keeps_both_tracks(self):
         umbrella = "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do"
-        repost = umbrella + "?mode=view&articleNo=79261"
+        reposts = [umbrella + "?mode=view&articleNo=79261",
+                   "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007"]
         other = umbrella + "?articleNo=79262&mode=view"
         first_deadline = "2027-01-07T18:00:00+09:00"
         tracks = [
@@ -168,18 +169,19 @@ class PipelineTests(unittest.TestCase):
              "title": f"ASK Track {portal}", "application_deadline": first_deadline, "submission_deadline": final}
             for key, portal, final in tracks
         ]
-        repost_event = {**self.event, "id": "repost", "official_url": repost, "title": "ASK umbrella"}
+        repost_events = [{**self.event, "id": f"repost-{i}", "official_url": repost, "title": "ASK umbrella"}
+                         for i, repost in enumerate(reposts)]
         other_event = {**self.event, "id": "same-board-other", "official_url": other, "title": "Other competition"}
         name = "Fixture"
-        candidates = [{"url": repost, "source": name}] + [
+        candidates = [{"url": repost, "source": name} for repost in reposts] + [
             {"url": e["official_url"], "source": name, "event": e}
-            for e in [*originals, repost_event, other_event]
+            for e in [*originals, *repost_events, other_event]
         ]
         with TemporaryDirectory() as directory:
             state = Path(directory) / "data"
             site = Path(directory) / "site"
-            save(site / "events.json", {"events": [{**e, "source": name} for e in [*originals, repost_event]]})
-            save(state / "review.json", [{"url": repost}])
+            save(site / "events.json", {"events": [{**e, "source": name} for e in [*originals, *repost_events]]})
+            save(state / "review.json", [{"url": repost} for repost in reposts])
             with patch("collect.pipeline.OpenAI") as ai, patch("collect.pipeline.today", return_value=self.day), patch(
                 "collect.pipeline.source_jobs", return_value=[(name, lambda: candidates, "")]
             ), patch("collect.pipeline.discovery_jobs", return_value=[]), patch(
@@ -214,6 +216,10 @@ class PipelineTests(unittest.TestCase):
             },
             "event-a436e0fbc199420f": {
                 "event_start": None, "location": "Greece", "eligibility": "Solo or team",
+            },
+            "devpost-32368": {"mode": "onsite"},
+            "devpost-32197": {
+                "submission_start": "2026-12-18", "submission_deadline": "2027-03-11", "korea_eligible": None,
             },
             "devpost-32428": {
                 "submission_start": "2026-12-19", "submission_deadline": "2026-12-25",
