@@ -164,6 +164,36 @@
     "event": null,
     "unverified": []
   },
+  "https://aifactory.space/en/competitions/9332": {
+    "digest": "07798396f38b9d6109ec5a87a1092d8c626c72613cc818098ac29a1fd792a7df",
+    "event": {
+      "application_deadline": "2027-01-07",
+      "application_start": "2026-12-11",
+      "country": "",
+      "eligibility": "Anyone domestic or international may participate, individually or in a team, subject to Track 1 restrictions. Track 1 team representatives must be Korean nationals and meet the specified early-career researcher or STEM degree requirements; other team members may be of any nationality or affiliation.",
+      "eligible_regions": "Worldwide; Track 1 team representatives must meet the stated Korean nationality and academic/researcher requirements.",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://aifactory.space/en/competitions/9332",
+      "organizer": "과학기술정보통신부",
+      "participants": 692,
+      "prize": "Total 12,000,000 KRW; top award 5,000,000 KRW.",
+      "status": "upcoming",
+      "submission_deadline": "2027-02-22",
+      "submission_start": "2026-12-11",
+      "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
+    },
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "submission_start",
+      "submission_deadline"
+    ]
+  },
   "https://aifactory.space/ko/competition": {
     "cached_on": "2026-12-13",
     "digest": "c9aad38d0569d418eb382640b3980d54b45540fe2249c8a614e90bdf44a39b16",
@@ -196,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-23",
-    "digest": "338a05347e28572ee6f812d56f7737525ec50a8851d693101f29dc915dc10c6c",
+    "cached_on": "2026-12-24",
+    "digest": "b1bffea25f7d94c0d3d98864d386965bf37b6115d24512a37fd2076b854680ad",
     "event": null,
     "unverified": []
   },
@@ -618,20 +648,18 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-23",
-    "digest": "9eee25f86cac87cacdd913c328f8311bd985d84dc2fbc6edafa0d3fedad0f900",
+    "cached_on": "2026-12-24",
+    "digest": "f1ba944f735ee178b881527b3ffb03afa5694d7a7ffeb6f5abb3232a4fca9433",
     "event": null,
     "unverified": [
       "schedule"
     ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-23",
-    "digest": "a19b11ae0a6dd14fe5030ee77f033780c43ed9b64cd2997bef2e4cc916e9573b",
+    "cached_on": "2026-12-24",
+    "digest": "c89ea1a4f0bf8a6f4607f668f138815203824c5667812950a524b0546461663c",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -666,6 +694,33 @@
       "application_deadline",
       "event_start",
       "event_end"
+    ]
+  },
+  "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007": {
+    "digest": "392c6137222cd7d803bba6238993b0ac1712d3ecd783667ab3beb7784ac36590",
+    "event": {
+      "application_deadline": "2027-01-07",
+      "application_start": null,
+      "country": "",
+      "eligibility": "Individuals or teams of up to 6, including the representative. Track 1 representatives must be STEM students (including enrolled students) or early-career researchers within 7 years of earning a doctorate. Track 2 generally requires a joint team of domain researchers and AI experts; domain researchers with AI expertise may participate individually.",
+      "eligible_regions": "Team representatives must be Korean nationals; if affiliated with an institution, they must belong to a domestic institution. Other team members may participate regardless of nationality or affiliation.",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007",
+      "organizer": "서강대학교 소프트웨어융합대학",
+      "participants": null,
+      "prize": "16 teams receive awards; each track's grand prize includes a ministerial award and KRW 5 million. Finalist teams receive computing and Korean AI model support. Track 2 top teams may receive linked commercialization R&D funding.",
+      "status": "upcoming",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "AI Co-Scientist Challenge Korea 2027"
+    },
+    "unverified": [
+      "application_deadline"
     ]
   },
   "https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track": {
@@ -731,6 +786,14 @@
     "digest": "3feec2796a71ba6546f57794a66742bb44e1fad97f80f5397b6f5dc14935c94e",
     "event": null,
     "unverified": []
+  },
+  "https://cse.cau.ac.kr/sub05/sub0501.php": {
+    "cached_on": "2026-12-24",
+    "digest": "a8f8d98c351e7ed8af4b7552f6d973fe9b4c7ea53d9480d780562e8b85073cc5",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://csefest.ruet.ac.bd/events/datathon": {
     "digest": "32fbb558ad7805654b992f06ce127a37c7644fa2668c828d7dee7778dc4f0593",
@@ -1027,13 +1090,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "db608626aa76d2417bc2e1ad4ced38e5e3b633dbdbefcc17d7543f6601fe5472",
+    "digest": "02a629c762ad0d3a0d6a0916818f5eabfa377d1e7e213a71c6ed879ef92d01f0",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "전국 대학생 대상",
-      "eligible_regions": "대한민국 전국",
+      "eligibility": "전국 대학생",
+      "eligible_regions": "전국",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -1044,7 +1107,7 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "upcoming",
+      "status": "scheduled",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
@@ -1974,8 +2037,8 @@
     }
   },
   "https://thinkyou.co.kr/contest/60159": {
-    "cached_on": "2026-12-17",
-    "digest": "2581067fa7ae6aa265a79264dfd19beacee88d9314f28d3548c327c3273ee83a",
+    "cached_on": "2026-12-24",
+    "digest": "a5f3c0f535388332beba1d7d2f2141f220d047233233c40daa93edddf913b59b",
     "event": null,
     "unverified": []
   },
@@ -2034,8 +2097,8 @@
     "unverified": []
   },
   "https://www.aclweb.org/portal/content/semeval-2027-task-7-cross-lingual-alignment-and-steering-large-language-models": {
-    "cached_on": "2026-12-06",
-    "digest": "fb00e070d6a443064c9485fc89c3c6c087a74b7d4dfb263e413586790ba75522",
+    "cached_on": "2026-12-24",
+    "digest": "804bd02bb72f10729dac6e0f45d20cbc5944060c704aad4cbd96cf74cecf3386",
     "event": null,
     "unverified": []
   },
@@ -2198,10 +2261,12 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-23",
-    "digest": "ea0c884886efe06f5c2c5f38c9f083034ff055f61f637b39f6a949b96f7b01ee",
+    "cached_on": "2026-12-24",
+    "digest": "b909c95cccebd5c6470fd898306747b05eecddad9dd2d59badb3aa393acf373a",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
     "digest": "3349a71711823af63b9118d8fe7cb14ce119c90d394d848761f7089a1699eed2",
@@ -2513,6 +2578,12 @@
       "submission_deadline"
     ]
   },
+  "https://www.who.int/health-topics/coronavirus": {
+    "cached_on": "2026-12-24",
+    "digest": "1e4276b7ed4c3b2bf2ff6b8a838d94b73f8224b86de06389f617092f9b2845d7",
+    "event": null,
+    "unverified": []
+  },
   "https://www.yapp.co.kr/hackathon": {
     "digest": "9a6040f6fd57678dd23f027769a2a7db54c67022157f77d00facbf825a7811ec",
     "event": {
@@ -2557,6 +2628,34 @@
       "submission_deadline": "2026-11-18",
       "title": "2026 AI 창업 경진대회"
     }
+  },
+  "https://yehackathon.tech/": {
+    "digest": "c00dd7555fe9945b547963692459f2026b1b0c51a8cd49aea436e54244ab40d9",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "PK",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2026-11-13",
+      "event_start": "2026-10-31",
+      "kind": "hackathon",
+      "korea_eligible": null,
+      "location": "Pakistan (specific venue not stated)",
+      "mode": "hybrid",
+      "official_url": "https://yehackathon.tech/",
+      "organizer": "Youth Empowerment",
+      "participants": null,
+      "prize": "Trophies, certificates, mentorship, and sponsor-provided rewards",
+      "status": "open",
+      "submission_deadline": "2026-11-13",
+      "submission_start": null,
+      "title": "YE Digital Hackathon 2026"
+    },
+    "unverified": [
+      "application_deadline",
+      "submission_start"
+    ]
   },
   "https://yoill.com/event-725b4885c1": {
     "cached_on": "2026-12-04",

@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://neighborhood-hacks-access-27.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32455",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://neighborhood-hacks-access-27.devpost.com/",
+  "organizer": "Neighborhood Hacks",
+  "prize": "$2,560",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-19",
+  "submission_start": "2027-01-15",
+  "title": "Neighborhood Hacks: Accessibility Challenge 2027"
+}

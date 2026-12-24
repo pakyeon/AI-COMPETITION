@@ -202,5 +202,39 @@
     "review_after": "2027-01-22",
     "source": "서울대 공과대학",
     "url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8633&md=v"
+  },
+  {
+    "fields": [
+      "application_deadline",
+      "submission_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-23",
+    "source": "Instagram · SearXNG",
+    "url": "https://yehackathon.tech/"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-23",
+    "source": "OpenAI 웹 검색 · 한국어",
+    "url": "https://cse.cau.ac.kr/sub05/sub0501.php"
+  },
+  {
+    "matched_url": "https://aifactory.space/ko/competitions/9332",
+    "message": "같은 이름의 대회가 다른 주소에 있습니다.",
+    "review_after": "2027-01-23",
+    "url": "https://aifactory.space/en/competitions/9332"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-23",
+    "source": "OpenAI 웹 검색 · 한국어",
+    "url": "https://www.inu.ac.kr/isis/3538/subview.do"
   }
 ]
