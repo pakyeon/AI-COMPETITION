@@ -53,6 +53,9 @@ def canonical(url):
     if host == "www.devpost.com":
         host = "devpost.com"
     path = parsed.path.rstrip("/") or "/"
+    if host == "www.akbc.ws" and parsed.path == "/2027/shared-task/":
+        # The undelimited URL serves the 2026 edition, not a redirect.
+        path = parsed.path
     query = ""
     if host in {"m.kwater.or.kr", "www.kwater.or.kr"} and path == "/kiwe/news/notiView.do":
         params = parse_qs(parsed.query)
