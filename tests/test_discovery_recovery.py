@@ -79,6 +79,14 @@ class PublicBoardTests(unittest.TestCase):
                     self.assertEqual(result, values if accepted else {}, label)
                     self.assertEqual(flagged, [] if accepted else [field])
 
+    def test_akbc_shared_task_editions_keep_distinct_urls(self):
+        base = "https://www.akbc.ws/2027/shared-task"
+        self.assertEqual(canonical(base), base)
+        self.assertEqual(canonical(base + "/?utm_source=search#dates"), base + "/")
+        self.assertNotEqual(canonical(base), canonical(base + "/"))
+        self.assertEqual(canonical("https://www.akbc.ws/2027/about/"),
+                         "https://www.akbc.ws/2027/about")
+
     def test_public_program_ids_survive_search_parameters(self):
         start = korean_feeds.BOARDS["K-Startup"]
         biz = "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do"
