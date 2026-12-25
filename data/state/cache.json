@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "07798396f38b9d6109ec5a87a1092d8c626c72613cc818098ac29a1fd792a7df",
+    "digest": "b25ac0f3ac504446b8ee0625f9b481236443fb83717e4725f097d0e7d055e1f9",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
       "country": "",
-      "eligibility": "Anyone domestic or international may participate, individually or in a team, subject to Track 1 restrictions. Track 1 team representatives must be Korean nationals and meet the specified early-career researcher or STEM degree requirements; other team members may be of any nationality or affiliation.",
-      "eligible_regions": "Worldwide; Track 1 team representatives must meet the stated Korean nationality and academic/researcher requirements.",
+      "eligibility": "Open to domestic and international participants. Track 1 representatives must be early-career researchers or students in science/engineering; team members other than the representative may be of any nationality or affiliation.",
+      "eligible_regions": "Worldwide; Track 1 team representatives must meet the specified Korean nationality and academic/research eligibility criteria.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,8 +180,8 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 692,
-      "prize": "Total 12,000,000 KRW; top award 5,000,000 KRW.",
+      "participants": 758,
+      "prize": "Total reward: 12,000,000 KRW; top prize: 5,000,000 KRW.",
       "status": "upcoming",
       "submission_deadline": "2027-02-22",
       "submission_start": "2026-12-11",
@@ -226,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-24",
-    "digest": "b1bffea25f7d94c0d3d98864d386965bf37b6115d24512a37fd2076b854680ad",
+    "cached_on": "2026-12-25",
+    "digest": "34744109ad6629f33760df3ba628fb0cf778571d5a1a012f3bcefc67db43b23b",
     "event": null,
     "unverified": []
   },
@@ -366,8 +366,8 @@
     "unverified": []
   },
   "https://alphasquare.co.kr/home/stock-summary": {
-    "cached_on": "2026-12-16",
-    "digest": "132461c9631f467a9d0de787b078374edde3dff41201f5fc022600c4035edba2",
+    "cached_on": "2026-12-25",
+    "digest": "48c6cec4fa5a15617ad689b0795f16e01a2216ba5e342acd348604194cd741a0",
     "event": null,
     "unverified": []
   },
@@ -648,16 +648,14 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-24",
-    "digest": "f1ba944f735ee178b881527b3ffb03afa5694d7a7ffeb6f5abb3232a4fca9433",
+    "cached_on": "2026-12-25",
+    "digest": "60e95301fa2702cfdb790a2b51a515a1f093781676a6f190240cf83ae68dde23",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-24",
-    "digest": "c89ea1a4f0bf8a6f4607f668f138815203824c5667812950a524b0546461663c",
+    "cached_on": "2026-12-25",
+    "digest": "5d4f57d5b1051436e570c14770c35ab2da395ab18ac05105cfb538f4912eb9a2",
     "event": null,
     "unverified": []
   },
@@ -1011,6 +1009,12 @@
     },
     "unverified": []
   },
+  "https://en.wikipedia.org/wiki/Deepak_Chopra": {
+    "cached_on": "2026-12-25",
+    "digest": "843ee76dc997a6a9b1ef48675d25f67f480421cbdf6c27dd279f6291b0357f25",
+    "event": null,
+    "unverified": []
+  },
   "https://en.wikipedia.org/wiki/Essay": {
     "cached_on": "2026-12-04",
     "digest": "b7a8ef943ca469154e04c95dd1b5bd9b3f5eaee96aef7a750311402f4dd1b431",
@@ -1084,9 +1088,28 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8305&md=v": {
-    "cached_on": "2026-12-18",
-    "digest": "12593402ea2bc75afc79dc7203701a9832aa2e799ff6c56b8303e577366d0cd1",
-    "event": null,
+    "digest": "d9b16ac469cb5a5e14d0de0e719ba4b95fb67388b4e1490872284cef909b7093",
+    "event": {
+      "application_deadline": "2026-09-09",
+      "application_start": "2026-08-18",
+      "country": "",
+      "eligibility": "전 국민, 개인 또는 3인 이내 팀",
+      "eligible_regions": "대한민국",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8305&md=v",
+      "organizer": "부산관광공사",
+      "participants": null,
+      "prize": "3개 팀 선정, 총 1,000,000원 포상금",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026년 부산관광공사 공공데이터·AI 활용 아이디어 공모전"
+    },
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
@@ -1809,8 +1832,8 @@
     "unverified": []
   },
   "https://openapi.kiwoom.com/m/hackathon/hackathonIntro": {
-    "cached_on": "2026-12-20",
-    "digest": "54abf7f63a6087ffde614b62efe5f30437e4a4765a35ba089603b54ec5479714",
+    "cached_on": "2026-12-25",
+    "digest": "f3889821ecce39572a600e2f7e5caca3f5d8423a48c4e9df390aa440fa121897",
     "event": null,
     "unverified": [
       "application_start",
@@ -2261,12 +2284,10 @@
     "event": null
   },
   "https://www.inu.ac.kr/isis/3538/subview.do": {
-    "cached_on": "2026-12-24",
-    "digest": "b909c95cccebd5c6470fd898306747b05eecddad9dd2d59badb3aa393acf373a",
+    "cached_on": "2026-12-25",
+    "digest": "2a65392d76e713b38bd300d56e96a9e9315e188d7246d9cb6a7efa066a39454e",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://www.kps.co.kr/web/Board/47820/detailView.do?menu=2467": {
     "digest": "3349a71711823af63b9118d8fe7cb14ce119c90d394d848761f7089a1699eed2",
