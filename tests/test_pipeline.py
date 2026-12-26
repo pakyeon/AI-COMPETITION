@@ -75,6 +75,20 @@ class PipelineTests(unittest.TestCase):
         merge(self.catalogue, second, self.review, self.day, self.overrides)
         self.assertEqual(self.catalogue["first"]["submission_deadline"], "2026-12-20")
 
+    def test_daker_keeps_first_submission_and_holds_unconfirmed_presentation_deadline(self):
+        root = Path(__file__).resolve().parents[1]
+        overrides = read(root / "config/overrides.json", {})
+        event_id = "event-443ba54b397d71c0"
+        stored = read(root / "data/events" / f"{event_id}.json", {})
+        self.assertIsNone(stored["submission_deadline"])
+        self.catalogue[event_id] = normalize(stored)
+        self.catalogue[event_id]["submission_deadline"] = "2027-01-23T10:00:00+09:00"
+        for conflicting in ("2027-01-23T10:00:00+09:00", "2027-01-27T10:00:00+09:00"):
+            incoming = {**stored, "submission_deadline": conflicting}
+            merge(self.catalogue, incoming, self.review, self.day, overrides)
+            self.assertEqual(self.catalogue[event_id]["entry_submission_deadline"], "2027-01-04T10:00:00+09:00")
+            self.assertIsNone(self.catalogue[event_id]["submission_deadline"])
+
     def test_seoul_day_and_cancellation(self):
         event = normalize({**self.event, "submission_deadline": "2026-12-02T23:00:00+00:00"})
         self.assertEqual(event_status(event, self.day), "open")

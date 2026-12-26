@@ -17,7 +17,7 @@
   "organizer": "데이콘 (DACON)",
   "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
   "source": "DAKER",
-  "submission_deadline": "2027-01-27T10:00:00+09:00",
+  "submission_deadline": null,
   "submission_start": "2026-12-02T10:00:00+09:00",
   "title": "월간 해커톤: HUMAN IN THE LOOP"
 }
