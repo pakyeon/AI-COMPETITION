@@ -3,7 +3,7 @@
   "application_start": "2026-12-02T10:00:00+09:00",
   "country": "",
   "discovery_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-  "eligibility": "서비스 기획과 사용자 경험 개선에 관심 있는 사람; 1인 참가만 가능. 데이커라면 누구나 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 함.",
+  "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 합니다.",
   "eligible_regions": "",
   "entry_submission_deadline": "2027-01-04T10:00:00+09:00",
   "event_end": "2027-01-29T17:00:00+09:00",
@@ -14,10 +14,10 @@
   "location": "오프라인 발표·시연 (장소 미공개)",
   "mode": "hybrid",
   "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-  "organizer": "데이콘(DACON)",
-  "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원); 우수 참가자에게 데이콘 채용 전형 참여 기회 제공",
+  "organizer": "데이콘 (DACON)",
+  "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
   "source": "DAKER",
-  "submission_deadline": "2027-01-23T10:00:00+09:00",
+  "submission_deadline": null,
   "submission_start": "2026-12-02T10:00:00+09:00",
   "title": "월간 해커톤: HUMAN IN THE LOOP"
 }

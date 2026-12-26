@@ -4,7 +4,8 @@
   },
   "events": {
     "event-443ba54b397d71c0": {
-      "entry_submission_deadline": "2027-01-04T10:00:00+09:00"
+      "entry_submission_deadline": "2027-01-04T10:00:00+09:00",
+      "submission_deadline": null
     },
     "event-1f4d74692571bfec": {
       "event_end": "2026-12-13T18:00:00+01:00",
