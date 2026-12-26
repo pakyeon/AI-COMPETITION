@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://code-red-5-0-32464.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32464",
+  "kind": "hackathon",
+  "location": "Jaipur, India",
+  "mode": "onsite",
+  "official_url": "https://code-red-5-0-32464.devpost.com/",
+  "organizer": "ACIC-VGU Foundation",
+  "prize": "₹ 1,800,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-17",
+  "submission_start": "2027-01-13",
+  "title": "CODE RED 5.0"
+}

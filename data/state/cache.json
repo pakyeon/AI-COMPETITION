@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "b25ac0f3ac504446b8ee0625f9b481236443fb83717e4725f097d0e7d055e1f9",
+    "digest": "6f370bc3843a31daff7724f495de830c3cdb506ddac914de896f0abc5a35d204",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
       "country": "",
-      "eligibility": "Open to domestic and international participants. Track 1 representatives must be early-career researchers or students in science/engineering; team members other than the representative may be of any nationality or affiliation.",
-      "eligible_regions": "Worldwide; Track 1 team representatives must meet the specified Korean nationality and academic/research eligibility criteria.",
+      "eligibility": "Track 1 팀 대표는 신청 마감일 기준 신진연구자(박사학위 취득 7년 이내) 또는 이공계 학·석·박사여야 함. 대표의 국적·소속 요건은 기관 소속자는 국내 기관 소속 한국 국적자, 기관 비소속자는 한국 국적자. 팀원은 국적 및 소속 제한 없음.",
+      "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표는 별도 자격 요건 적용",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,8 +180,8 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 758,
-      "prize": "Total reward: 12,000,000 KRW; top prize: 5,000,000 KRW.",
+      "participants": 808,
+      "prize": "총 상금 1,200만원. 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원",
       "status": "upcoming",
       "submission_deadline": "2027-02-22",
       "submission_start": "2026-12-11",
@@ -226,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-25",
-    "digest": "34744109ad6629f33760df3ba628fb0cf778571d5a1a012f3bcefc67db43b23b",
+    "cached_on": "2026-12-26",
+    "digest": "1601f8d13cb565d302eac9459df500e2a806e83878abf5486ab01025152ccf8f",
     "event": null,
     "unverified": []
   },
@@ -648,14 +648,16 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-25",
-    "digest": "60e95301fa2702cfdb790a2b51a515a1f093781676a6f190240cf83ae68dde23",
+    "cached_on": "2026-12-26",
+    "digest": "feca61fca40d4a784d2ace77aad709de399bc9a6322d8a89972679609624fff2",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-25",
-    "digest": "5d4f57d5b1051436e570c14770c35ab2da395ab18ac05105cfb538f4912eb9a2",
+    "cached_on": "2026-12-26",
+    "digest": "ed6916d6da3873a19191bb9759e0aee1430497c602729641b9c55c7368a6fc9f",
     "event": null,
     "unverified": []
   },
@@ -834,7 +836,7 @@
     "unverified": []
   },
   "https://dacon.io/competitions/official/236619/overview/schedule": {
-    "cached_on": "2026-12-23",
+    "cached_on": "2026-12-26",
     "closed": true,
     "digest": "0e1221fe7cd3304f7c6a88af2c04c404893de7edb9b20ce5312c83e3ad3fd9f9",
     "event": null,
@@ -855,49 +857,49 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "b2bef882ffb1deb557a1e5b23773c66dfd2bcf6d971b5c2fa5e0ce3665938540",
+    "digest": "e63132e290844fbae6f9496c01168e61cbaec48b15b57b5e4471c987f6fe8623",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "서비스 기획과 사용자 경험 개선에 관심 있는 사람; 1인 참가만 가능. 데이커라면 누구나 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 함.",
+      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 합니다.",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "오프라인 발표·시연 (장소 미공개)",
+      "location": "",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘(DACON)",
-      "participants": 603,
-      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원); 우수 참가자에게 데이콘 채용 전형 참여 기회 제공",
+      "organizer": "데이콘 (DACON)",
+      "participants": 828,
+      "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
       "status": "upcoming",
-      "submission_deadline": "2027-01-23T10:00:00+09:00",
+      "submission_deadline": "2027-01-27T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
     },
     "unverified": []
   },
   "https://daker.ai/public/hackathons/kic-ai-agent-competition": {
-    "digest": "d9f6f5865cb5ae4845d175aae4f7025c169f29bfa1a75d8e7c551571ba397baa",
+    "digest": "e2aaf7fc67807ba10540c56cd1e52adeeb0256068eda28c2560a4838086632e7",
     "event": {
       "application_deadline": "2026-11-12T10:00:00+09:00",
       "application_start": "2026-10-01T10:00:00+09:00",
       "country": "",
-      "eligibility": "누구나 참가 가능; 만 14세 미만은 참가 신청 전 문의 필요",
-      "eligible_regions": "",
+      "eligibility": "개인 또는 팀 참여 가능; 만 14세 미만은 사전 문의 필요",
+      "eligible_regions": "누구나 참가 가능",
       "event_end": "2026-12-29T23:59:00+09:00",
       "event_start": "2026-12-29T10:00:00+09:00",
       "kind": "competition",
       "korea_eligible": null,
-      "location": "",
+      "location": "온라인 발표 평가",
       "mode": "online",
       "official_url": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
       "organizer": "한국투자공사(KIC)",
-      "participants": 1231,
-      "prize": "총 15,000,000원",
-      "status": "scheduled",
+      "participants": null,
+      "prize": "총 15,000,000원: 최우수상 6,000,000원(1팀), 우수상 각 3,000,000원(2팀), 장려상 각 1,000,000원(3팀)",
+      "status": "upcoming",
       "submission_deadline": "2026-12-22T10:00:00+09:00",
       "submission_start": "2026-10-01T10:00:00+09:00",
       "title": "국부펀드 KIC, AI 에이전트 공모전"
@@ -1007,6 +1009,12 @@
       "submission_start": "2026-10-30",
       "title": "EmbodiedX Benchmark and Challenge — Season 1"
     },
+    "unverified": []
+  },
+  "https://en.wikipedia.org/wiki/Coronavirus": {
+    "cached_on": "2026-12-26",
+    "digest": "d029579c20e2b7cf3223b553752549e41a4cce19a04f23e7e2b1aa8f0c353ce9",
+    "event": null,
     "unverified": []
   },
   "https://en.wikipedia.org/wiki/Deepak_Chopra": {
@@ -1265,6 +1273,12 @@
     "cached_on": "2026-12-04",
     "digest": "e1bf6de9dee602563e8f27ed487ff70d9fdab47148138a74618d129ec46375c2",
     "event": null
+  },
+  "https://hackable.co.kr/project/ai-hackathon/1474-je-2-hoe-superb-ai-x-bdai-vision-ai-haekeoton-2027": {
+    "cached_on": "2026-12-26",
+    "digest": "4c15c3a5309272068015a6c888a0a814fdb78c4970487ae99c9b9a3c9a3ff295",
+    "event": null,
+    "unverified": []
   },
   "https://hackathon.imaginationgroup.co.kr/kwater": {
     "digest": "a618b655e6dc6ba099d7fd57b323707f25d908e816e1a08e22cc0bf564287697",
@@ -1690,13 +1704,13 @@
     "unverified": []
   },
   "https://luma.com/wjdcuwk4": {
-    "digest": "afa2e86e4efde75f0a370a64be557ffe8ef7ca14a180dab3ca080169575af3dc",
+    "digest": "28fb90358db7262417487f93ea20d06bc660935e04a9ca252dbc42b28bd9c137",
     "event": {
       "application_deadline": null,
       "application_start": null,
       "country": "KR",
-      "eligibility": "Anyone with an idea and willingness to build; individual participation.",
-      "eligible_regions": "Open to anyone excited about Conversational AI and AI glasses.",
+      "eligibility": "Open to anyone excited about Conversational AI and AI glasses; individual participation.",
+      "eligible_regions": "",
       "event_end": "2026-12-06",
       "event_start": "2026-12-06",
       "kind": "hackathon",
@@ -1706,7 +1720,7 @@
       "official_url": "https://luma.com/wjdcuwk4",
       "organizer": "Agora and Rokid",
       "participants": null,
-      "prize": "Mystery prizes",
+      "prize": "Mystery prizes; exact prizes not specified.",
       "status": "ended",
       "submission_deadline": null,
       "submission_start": null,
@@ -1826,8 +1840,8 @@
     "unverified": []
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-22",
-    "digest": "96ada38cfe8b9e070fce5721e17d46fc09972f373c8f561c9596b2291fd6b122",
+    "cached_on": "2026-12-26",
+    "digest": "f601f07aaeaebf37b6ba38459f78ad60cb344f41e4cef77a91712fa66172a9a1",
     "event": null,
     "unverified": []
   },
@@ -2069,6 +2083,12 @@
     "cached_on": "2026-12-13",
     "closed": true,
     "digest": "672a4ddd71b8770ee55ab637137c5be53993a2d5edad90c4d29c28b882554f6c",
+    "event": null,
+    "unverified": []
+  },
+  "https://uofthacks.com/": {
+    "cached_on": "2026-12-26",
+    "digest": "bf9b4796dfe3ca016def69119063ba5ac6ff4c324a02e4f5b6e74b104acffa42",
     "event": null,
     "unverified": []
   },
@@ -2544,6 +2564,12 @@
       "submission_start": "2026-12-14",
       "title": "SLAIO Kaggle Challenge"
     },
+    "unverified": []
+  },
+  "https://www.smartcity.or.kr/Notice2": {
+    "cached_on": "2026-12-26",
+    "digest": "9e134a37fad582af8b5f8b3d065fa0663f07a3ed02e3bbe972a7496d1e0e1a34",
+    "event": null,
     "unverified": []
   },
   "https://www.snu.ac.kr/snunow/events?bbsidx=180620&md=v": {

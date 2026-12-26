@@ -1,54 +1,38 @@
 {
   "awaiting_schedule": 1,
-  "confirmed": 184,
-  "date": "2026-12-25",
+  "confirmed": 186,
+  "date": "2026-12-26",
   "detail_checks": 16,
   "failure_days": {
     "Devpost": {
-      "count": 11,
-      "date": "2026-12-25"
+      "count": 12,
+      "date": "2026-12-26"
     },
     "K-water 공고": {
-      "count": 7,
-      "date": "2026-12-25"
-    },
-    "OpenAI 웹 검색 · 경진대회": {
-      "count": 1,
-      "date": "2026-12-25"
-    },
-    "OpenAI 웹 검색 · 한국어": {
-      "count": 1,
-      "date": "2026-12-25"
+      "count": 8,
+      "date": "2026-12-26"
     },
     "Threads": {
-      "count": 21,
-      "date": "2026-12-25"
+      "count": 22,
+      "date": "2026-12-26"
     },
     "Threads · 로그인": {
-      "count": 2,
-      "date": "2026-12-25"
+      "count": 3,
+      "date": "2026-12-26"
     },
     "국토안전관리원 공모": {
-      "count": 1,
-      "date": "2026-12-25"
-    },
-    "기업마당": {
-      "count": 1,
-      "date": "2026-12-25"
-    },
-    "한국어 검색 · SearXNG": {
-      "count": 1,
-      "date": "2026-12-25"
+      "count": 2,
+      "date": "2026-12-26"
     }
   },
   "openai_enabled": true,
-  "openai_extraction_requests": 10,
+  "openai_extraction_requests": 12,
   "openai_model": "gpt-6-luna",
   "retention": {
-    "end": "2027-06-25",
-    "excluded_candidates": 5,
+    "end": "2027-06-26",
+    "excluded_candidates": 4,
     "removed_events": 0,
-    "start": "2026-06-25"
+    "start": "2026-06-26"
   },
   "review_count": 24,
   "searxng_enabled": true,
@@ -147,16 +131,16 @@
       "verified": 0
     },
     "DAKER": {
-      "changed": 0,
+      "changed": 2,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 2,
+      "detail_checks": 2,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
       "found": 2,
       "new": 0,
       "successful_jobs": 1,
-      "verified": 0
+      "verified": 2
     },
     "DAKER 공지": {
       "changed": 0,
@@ -171,18 +155,19 @@
       "verified": 0
     },
     "Devpost": {
-      "changed": 52,
+      "changed": 47,
       "date_review": 0,
-      "detail_checks": 1,
-      "detail_deferred": 1,
+      "detail_checks": 2,
+      "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [
+        "HTTP 403",
         "HTTP 403"
       ],
-      "found": 64,
-      "new": 0,
+      "found": 62,
+      "new": 2,
       "successful_jobs": 1,
-      "verified": 61
+      "verified": 59
     },
     "DrivenData": {
       "changed": 0,
@@ -236,7 +221,7 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 1,
-      "detail_deferred": 1,
+      "detail_deferred": 2,
       "detail_no_event": 1,
       "errors": [],
       "found": 8,
@@ -249,7 +234,7 @@
           "new": 0,
           "verified": 0
         },
-        "hackatón inteligencia artificial inscripción competencia aprendizaje automático fecha límite": {
+        "hackathon inteligência artificial inscrições competição ciência de dados prazo": {
           "error": null,
           "found": 4,
           "new": 0,
@@ -300,9 +285,9 @@
     "MLH": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 0,
-      "detail_deferred": 19,
-      "detail_no_event": 0,
+      "detail_checks": 1,
+      "detail_deferred": 18,
+      "detail_no_event": 1,
       "errors": [],
       "found": 24,
       "new": 0,
@@ -324,19 +309,16 @@
     "OpenAI 웹 검색 · 경진대회": {
       "changed": 0,
       "date_review": 0,
-      "detail_checks": 2,
-      "detail_deferred": 1,
+      "detail_checks": 0,
+      "detail_deferred": 2,
       "detail_no_event": 0,
-      "errors": [
-        "ValueError (event page has too little readable text)",
-        "ValueError (event page has too little readable text)"
-      ],
-      "found": 5,
+      "errors": [],
+      "found": 2,
       "new": 0,
       "queries": {
-        "machine learning competition submission deadline active Kaggle DrivenData AIcrowd Zindi EvalAI CodaBench": {
+        "AI shared task leaderboard final prediction submission deadline workshop SemEval WSDM NLP": {
           "error": null,
-          "found": 5,
+          "found": 2,
           "new": 0,
           "verified": 0
         }
@@ -348,17 +330,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 2,
-      "detail_deferred": 0,
-      "detail_no_event": 1,
-      "errors": [
-        "HTTP 500"
-      ],
-      "found": 1,
+      "detail_deferred": 1,
+      "detail_no_event": 2,
+      "errors": [],
+      "found": 3,
       "new": 0,
       "queries": {
-        "국내 AI 해커톤 참가 신청 또는 AI 서비스 개발 대회. 서울 외 지역과 온라인 행사 포함": {
+        "한국 AI 창업·공공 AI 서비스 공모전 접수 또는 비전 AI·데이터톤 제출 일정": {
           "error": null,
-          "found": 1,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -370,15 +350,15 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 0,
-      "detail_deferred": 5,
+      "detail_deferred": 3,
       "detail_no_event": 0,
       "errors": [],
-      "found": 5,
+      "found": 3,
       "new": 0,
       "queries": {
-        "generative AI LLM agentic AI hackathon apply registration open": {
+        "multimodal AI computer vision speech robotics hackathon register open": {
           "error": null,
-          "found": 5,
+          "found": 3,
           "new": 0,
           "verified": 0
         }
@@ -403,13 +383,13 @@
       "found": 0,
       "new": 0,
       "queries": {
-        "machine learning competition deadline": {
+        "AI agent challenge": {
           "error": "content_unavailable",
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "인공지능 공모전": {
+        "바이브코딩 대회": {
           "error": "content_unavailable",
           "found": 0,
           "new": 0,
@@ -423,20 +403,20 @@
       "changed": 0,
       "date_review": 0,
       "detail_checks": 1,
-      "detail_deferred": 0,
+      "detail_deferred": 1,
       "detail_no_event": 1,
       "errors": [],
       "found": 4,
       "new": 0,
       "posts_checked": 1,
       "queries": {
-        "machine learning competition deadline": {
+        "AI agent challenge": {
           "error": null,
           "found": 0,
           "new": 0,
           "verified": 0
         },
-        "인공지능 공모전": {
+        "바이브코딩 대회": {
           "error": null,
           "found": 0,
           "new": 0,
@@ -518,12 +498,10 @@
       "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
-      "errors": [
-        "URLError (TimeoutError)"
-      ],
+      "errors": [],
       "found": 0,
       "new": 0,
-      "successful_jobs": 0,
+      "successful_jobs": 1,
       "verified": 0
     },
     "상지대 일반공지": {
@@ -540,12 +518,12 @@
     },
     "서울대 공과대학": {
       "changed": 0,
-      "date_review": 1,
-      "detail_checks": 2,
+      "date_review": 0,
+      "detail_checks": 0,
       "detail_deferred": 0,
       "detail_no_event": 0,
       "errors": [],
-      "found": 2,
+      "found": 0,
       "new": 0,
       "successful_jobs": 1,
       "verified": 0
@@ -564,7 +542,7 @@
     },
     "세종사이버대 AI학과": {
       "changed": 0,
-      "date_review": 0,
+      "date_review": 1,
       "detail_checks": 2,
       "detail_deferred": 1,
       "detail_no_event": 2,
@@ -599,27 +577,24 @@
       "date_review": 0,
       "detail_checks": 2,
       "detail_deferred": 10,
-      "detail_no_event": 0,
-      "errors": [
-        "URLError (TimeoutError)",
-        "URLError (TimeoutError)"
-      ],
+      "detail_no_event": 1,
+      "errors": [],
       "found": 12,
       "new": 0,
       "queries": {
-        "site:go.kr AI 활용 아이디어 공모전 접수": {
+        "AI 해커톤 참가 신청 국내": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "국내 AI 에이전트 바이브코딩 챌린지 참가 모집": {
+        "site:dacon.io/competitions AI 인공지능 데이터 분석 경진대회 참가 접수": {
           "error": null,
           "found": 4,
           "new": 0,
           "verified": 0
         },
-        "비전 AI 피지컬 AI 자율주행 경진대회 모집": {
+        "site:luma.com Seoul AI hackathon registration": {
           "error": null,
           "found": 4,
           "new": 0,
