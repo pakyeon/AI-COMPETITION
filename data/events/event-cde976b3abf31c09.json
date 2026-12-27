@@ -12,11 +12,11 @@
   "korea_eligible": null,
   "location": "Los Angeles Convention Center, Los Angeles, California, United States (OFC venue)",
   "mode": "unknown",
-  "official_url": "https://www.ofcconference.org/submit-a-paper/machine-learning-submission",
+  "official_url": "https://www.ofcconference.org/program/ofc-ml-challenge/",
   "organizer": "Optical Fiber Communication Conference (OFC)",
   "prize": "Invited paper from the winner to the IEEE/Optica Journal of Optical Communications and Networking; challenge results and leaderboard repository",
   "source": "OpenAI 웹 검색 · 경진대회",
-  "submission_deadline": "2027-01-23",
+  "submission_deadline": "2027-01-30T23:59:59+00:00",
   "submission_start": null,
   "title": "OFC 2027 ML Challenge"
 }
