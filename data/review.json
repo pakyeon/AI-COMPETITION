@@ -1,11 +1,10 @@
 [
   {
-    "awaiting_schedule": true,
     "fields": [
       "schedule"
     ],
-    "message": "주최 측이 제출 마감일을 확정하면 일정을 다시 확인합니다.",
-    "review_after": "2026-12-27",
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-26",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://sigturk.github.io/workshops/2027/shared-task"
   },
@@ -236,5 +235,14 @@
     "review_after": "2027-01-23",
     "source": "OpenAI 웹 검색 · 한국어",
     "url": "https://www.inu.ac.kr/isis/3538/subview.do"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-26",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://www.imageclef.org/2027"
   }
 ]

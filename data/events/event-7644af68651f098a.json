@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "CH",
+  "discovery_url": "https://celltrackingchallenge.net/ctc-viii",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": "2027-05-25",
+  "event_start": "2027-05-25",
+  "id": "event-7644af68651f098a",
+  "kind": "challenge",
+  "korea_eligible": null,
+  "location": "Lausanne, Switzerland",
+  "mode": "unknown",
+  "official_url": "https://celltrackingchallenge.net/ctc-viii",
+  "organizer": "Cell Tracking Challenge",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-04-25",
+  "submission_start": null,
+  "title": "8th Cell Tracking Challenge Edition at ISBI 2027"
+}

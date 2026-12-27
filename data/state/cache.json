@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "6f370bc3843a31daff7724f495de830c3cdb506ddac914de896f0abc5a35d204",
+    "digest": "3731eb9e8f075c0c67e688e57d1b6d8b61684c43c003f312b8530250a47e3666",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
       "country": "",
-      "eligibility": "Track 1 팀 대표는 신청 마감일 기준 신진연구자(박사학위 취득 7년 이내) 또는 이공계 학·석·박사여야 함. 대표의 국적·소속 요건은 기관 소속자는 국내 기관 소속 한국 국적자, 기관 비소속자는 한국 국적자. 팀원은 국적 및 소속 제한 없음.",
-      "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표는 별도 자격 요건 적용",
+      "eligibility": "Open to individuals or teams. Track 1 team representatives must be early-career researchers or STEM students; representative citizenship and affiliation requirements apply. Other team members may have any nationality or affiliation.",
+      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated researcher or STEM student qualifications.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,8 +180,8 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 808,
-      "prize": "총 상금 1,200만원. 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원",
+      "participants": 870,
+      "prize": "Total reward: 12,000,000 KRW; top prize 5,000,000 KRW.",
       "status": "upcoming",
       "submission_deadline": "2027-02-22",
       "submission_start": "2026-12-11",
@@ -226,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-26",
-    "digest": "1601f8d13cb565d302eac9459df500e2a806e83878abf5486ab01025152ccf8f",
+    "cached_on": "2026-12-27",
+    "digest": "8e6170f54dabbed552c61adba89012d1ac744dcb17676680a0e369860882a79b",
     "event": null,
     "unverified": []
   },
@@ -475,6 +475,37 @@
     "event": null,
     "unverified": []
   },
+  "https://caffeine.ai/": {
+    "cached_on": "2026-12-27",
+    "digest": "491764daf36240850195e663d635f072ce7bd199545a2eef87ad9d3d636d670e",
+    "event": null,
+    "unverified": []
+  },
+  "https://celltrackingchallenge.net/ctc-viii": {
+    "digest": "d5b58fe01ed564a8acb62c37e3a544585b0cf6eeeefb3216f74849da35a80e56",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "CH",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-05-25",
+      "event_start": "2027-05-25",
+      "kind": "challenge",
+      "korea_eligible": null,
+      "location": "Lausanne, Switzerland",
+      "mode": "unknown",
+      "official_url": "https://celltrackingchallenge.net/ctc-viii",
+      "organizer": "Cell Tracking Challenge",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-04-25",
+      "submission_start": null,
+      "title": "8th Cell Tracking Challenge Edition at ISBI 2027"
+    },
+    "unverified": []
+  },
   "https://challenge.deepx.ai/2027/about": {
     "digest": "2479b6245df211195b6d5434f1fca397c61902dd94ca45d687e280ccb4d026c6",
     "event": {
@@ -648,18 +679,18 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-26",
-    "digest": "feca61fca40d4a784d2ace77aad709de399bc9a6322d8a89972679609624fff2",
+    "cached_on": "2026-12-27",
+    "digest": "568ec399abcb0d5c2aaf3e4d579e721371928e406f36b39b728fb84d700e122f",
+    "event": null,
+    "unverified": []
+  },
+  "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
+    "cached_on": "2026-12-27",
+    "digest": "c69a1e035ac977a67b1e87fa4bfaf0c7076ebb9b4156a858b130fe77adbfce70",
     "event": null,
     "unverified": [
       "schedule"
     ]
-  },
-  "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-26",
-    "digest": "ed6916d6da3873a19191bb9759e0aee1430497c602729641b9c55c7368a6fc9f",
-    "event": null,
-    "unverified": []
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -1121,13 +1152,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "02a629c762ad0d3a0d6a0916818f5eabfa377d1e7e213a71c6ed879ef92d01f0",
+    "digest": "b799cde100a8fa09344ad959bbee2252f9518aa4fd868da174fc42777ca2c830",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
       "eligibility": "전국 대학생",
-      "eligible_regions": "전국",
+      "eligible_regions": "대한민국",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -1138,7 +1169,7 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "scheduled",
+      "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
@@ -2008,8 +2039,8 @@
     "unverified": []
   },
   "https://sigturk.github.io/workshops/2027/shared-task": {
-    "cached_on": "2026-12-13",
-    "digest": "2d531f107edf17cd31c1542c339f7b5713ca2fe0d5f9949249ae2a2593a771a0",
+    "cached_on": "2026-12-27",
+    "digest": "38d4ab50031a69bf092069b59ce4b905e9c2cd6219addb92d0a50aca2be12da6",
     "event": null,
     "unverified": [
       "schedule"
@@ -2074,8 +2105,8 @@
     }
   },
   "https://thinkyou.co.kr/contest/60159": {
-    "cached_on": "2026-12-24",
-    "digest": "a5f3c0f535388332beba1d7d2f2141f220d047233233c40daa93edddf913b59b",
+    "cached_on": "2026-12-27",
+    "digest": "d8bf8d2542d2eeac4d9520405efaa5f534927e4c592e150ce6b52a0ba38d7c90",
     "event": null,
     "unverified": []
   },
@@ -2246,8 +2277,8 @@
     "unverified": []
   },
   "https://www.disu.or.kr/community/notice": {
-    "cached_on": "2026-12-23",
-    "digest": "00812d6cd46423c3d311ded9aebd823ceec6d5f3c50fdf271865168334d36495",
+    "cached_on": "2026-12-27",
+    "digest": "c179547297288923b83bb1b6823f0c28e8bb8df256b1e3f7631838e686ad1541",
     "event": null,
     "unverified": []
   },
@@ -2297,6 +2328,14 @@
     "digest": "1b58fbe075d612eef8832a27baaa21ce2e7d956a2fb6b2efb1d507a20417d9dc",
     "event": null,
     "unverified": []
+  },
+  "https://www.imageclef.org/2027": {
+    "cached_on": "2026-12-27",
+    "digest": "d9e10b9cac4c5b7fd5808c54a50a87ac7f41fc1fbd78eb09a633619250dae5a1",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://www.inu.ac.kr/bbs/nas/1830/387221/download": {
     "cached_on": "2026-12-04",
