@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "3731eb9e8f075c0c67e688e57d1b6d8b61684c43c003f312b8530250a47e3666",
+    "digest": "ce0be239fa59b20c9bfb6718be135a62525551a3c071bdfb5749976cc22740dc",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
-      "country": "",
-      "eligibility": "Open to individuals or teams. Track 1 team representatives must be early-career researchers or STEM students; representative citizenship and affiliation requirements apply. Other team members may have any nationality or affiliation.",
-      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated researcher or STEM student qualifications.",
+      "country": "KR",
+      "eligibility": "Open to interested individuals or teams from Korea and abroad. Track 1 representatives must be early-career researchers or students/graduates in science or engineering; additional representative nationality/affiliation requirements apply.",
+      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated eligibility requirements.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,9 +180,9 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 870,
-      "prize": "Total reward: 12,000,000 KRW; top prize 5,000,000 KRW.",
-      "status": "upcoming",
+      "participants": 979,
+      "prize": "Total prize pool: 12,000,000 KRW; top award 5,000,000 KRW.",
+      "status": "open",
       "submission_deadline": "2027-02-22",
       "submission_start": "2026-12-11",
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
@@ -226,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-27",
-    "digest": "8e6170f54dabbed552c61adba89012d1ac744dcb17676680a0e369860882a79b",
+    "cached_on": "2026-12-28",
+    "digest": "8b134ef9331e2c22d4648b0b6a5cfccef10c1ec8258951aecb8b372b33d0a438",
     "event": null,
     "unverified": []
   },
@@ -679,14 +679,16 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-27",
-    "digest": "568ec399abcb0d5c2aaf3e4d579e721371928e406f36b39b728fb84d700e122f",
+    "cached_on": "2026-12-28",
+    "digest": "1d46b328b41aafa45018037a360a0eaa0c5c089c75451834a4c01ba3f1a84569",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-27",
-    "digest": "c69a1e035ac977a67b1e87fa4bfaf0c7076ebb9b4156a858b130fe77adbfce70",
+    "cached_on": "2026-12-28",
+    "digest": "d8195d936e7289f4cf10ccdb842df4ef0c89d8377eb57792074e59847e75234a",
     "event": null,
     "unverified": [
       "schedule"
@@ -826,6 +828,17 @@
       "schedule"
     ]
   },
+  "https://cse.snu.ac.kr/ko/community/notice/25565": {
+    "cached_on": "2026-12-28",
+    "digest": "e681a09f443d2b4333f84debbebd0f7287f9c90779fd378f1eeac88900662e3b",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ]
+  },
   "https://csefest.ruet.ac.bd/events/datathon": {
     "digest": "32fbb558ad7805654b992f06ce127a37c7644fa2668c828d7dee7778dc4f0593",
     "event": {
@@ -888,24 +901,24 @@
     "unverified": []
   },
   "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026": {
-    "digest": "e63132e290844fbae6f9496c01168e61cbaec48b15b57b5e4471c987f6fe8623",
+    "digest": "369edd685c6bbca5120caff6ed6bc4aabc473c4c79e726bee2a9456cfbf7ea55",
     "event": {
       "application_deadline": "2027-01-04T10:00:00+09:00",
       "application_start": "2026-12-02T10:00:00+09:00",
       "country": "",
-      "eligibility": "데이커라면 누구나. 1인 팀으로만 참가 가능하며, 데이콘 채용에 관심 있는 경우 채용 결격사유가 없어야 합니다.",
+      "eligibility": "데이커라면 누구나; 1인 팀 참가만 가능",
       "eligible_regions": "",
       "event_end": "2027-01-29T17:00:00+09:00",
       "event_start": "2027-01-29T10:00:00+09:00",
       "kind": "hackathon",
       "korea_eligible": null,
-      "location": "",
+      "location": "오프라인 최종 발표 장소 미공개",
       "mode": "hybrid",
       "official_url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
-      "organizer": "데이콘 (DACON)",
-      "participants": 828,
-      "prize": "총 1,000,000원: 1등 600,000원, 2등 300,000원, 3등 100,000원. 우수 참가자에게 데이콘 채용 전형 참여 기회 제공.",
-      "status": "upcoming",
+      "organizer": "데이콘(DACON)",
+      "participants": 891,
+      "prize": "총 1,000,000원 (1등 600,000원, 2등 300,000원, 3등 100,000원)",
+      "status": "open",
       "submission_deadline": "2027-01-27T10:00:00+09:00",
       "submission_start": "2026-12-02T10:00:00+09:00",
       "title": "월간 해커톤: HUMAN IN THE LOOP"
@@ -1375,6 +1388,15 @@
     "event": null,
     "unverified": []
   },
+  "https://hackon.kr/e/1430a87b": {
+    "cached_on": "2026-12-28",
+    "digest": "9d383acf75923ff9c6c7cf5c14e7795b407f68970aeedc922f6e854e5be57592",
+    "event": null,
+    "unverified": [
+      "submission_deadline",
+      "event_start"
+    ]
+  },
   "https://hackon.kr/e/629ff289": {
     "digest": "08c2ac25de1e3c8f2a33d37c14ab4bd50239ce95be9f8ea5f2129b36884687f1",
     "event": {
@@ -1801,6 +1823,12 @@
     "event": null,
     "unverified": []
   },
+  "https://mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do": {
+    "cached_on": "2026-12-28",
+    "digest": "5b3502ab0d89a488c10dda63e730eb7f092fcdec03f5e862bb375249c9bacebb",
+    "event": null,
+    "unverified": []
+  },
   "https://msfsaddons.com/2026/12/05/a2a-comanche-250-update-2-2-2-garmin-g5-hypoxia-msfs-2024": {
     "cached_on": "2026-12-17",
     "digest": "289fdee9869cffddc0804ba083b68c9553fcf9a5a36d5064c5158e7440a3162b",
@@ -1895,29 +1923,14 @@
     "unverified": []
   },
   "https://propaganda.math.unipd.it/semeval2027task9": {
-    "digest": "eb8019e37201d733034922f13c0f8927d882632ef57ad78783b058dc8d268be5",
-    "event": {
-      "application_deadline": null,
-      "application_start": "2026-09-18",
-      "country": "",
-      "eligibility": "Teams must provide member names, affiliations, and emails; teams apply to one or more subtask-language combinations. No geographic restriction is stated.",
-      "eligible_regions": "",
-      "event_end": null,
-      "event_start": null,
-      "kind": "competition",
-      "korea_eligible": null,
-      "location": "",
-      "mode": "online",
-      "official_url": "https://propaganda.math.unipd.it/semeval2027task9",
-      "organizer": "SemEval 2027 task organizers",
-      "participants": null,
-      "prize": "",
-      "status": "upcoming",
-      "submission_deadline": "2027-01-31",
-      "submission_start": "2027-01-12",
-      "title": "SemEval 2027 Task 9: Analysis of Multimodal Framing in the News"
-    },
-    "unverified": []
+    "cached_on": "2026-12-28",
+    "digest": "cbd41acb9a45deaa2fcb96deefabcf54d0b1e25f3368872aa01b3a80e87ed3fc",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "submission_start",
+      "submission_deadline"
+    ]
   },
   "https://quantiphy.stanford.edu/competition": {
     "digest": "38e928b6d976f3b0f5e4eb64ced67f26f691ae9a86a35d1716bf8bfbc8ccac88",
@@ -2120,6 +2133,12 @@
   "https://uofthacks.com/": {
     "cached_on": "2026-12-26",
     "digest": "bf9b4796dfe3ca016def69119063ba5ac6ff4c324a02e4f5b6e74b104acffa42",
+    "event": null,
+    "unverified": []
+  },
+  "https://virtualdj.com/download": {
+    "cached_on": "2026-12-28",
+    "digest": "3a6a8da3adaf2d42c6610064cad35aec1524369a78bfe17d57598f1e7418cbfd",
     "event": null,
     "unverified": []
   },
@@ -2473,6 +2492,33 @@
     "digest": "396275daba8492e8ffe7b6f935d5e3d7373fb482ab113b998a06253f1cd5ec96",
     "event": null,
     "unverified": []
+  },
+  "https://www.ofcconference.org/program/ofc-ml-challenge": {
+    "digest": "c39503765b5115fe413dfef1f344adb1941c1ff6a77e6498555addb44f44f78c",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "US",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-03-11",
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Los Angeles Convention Center, Los Angeles, California",
+      "mode": "hybrid",
+      "official_url": "https://www.ofcconference.org/program/ofc-ml-challenge",
+      "organizer": "Optical Fiber Communication Conference (OFC)",
+      "participants": null,
+      "prize": "Invited papers from the ML Challenge winner to the IEEE/Optica Journal of Optical Communications and Networking (JOCN)",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-30T23:59:59+00:00",
+      "submission_start": null,
+      "title": "OFC 2027 ML Challenge"
+    },
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://www.ofcconference.org/submit-a-paper/machine-learning-submission": {
     "digest": "95d3675d7a5a9aee5ab49277abe13f0322ab61a09bc5cac0223d8a402773d6fc",

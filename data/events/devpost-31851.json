@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://hackcwru2027.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-31851",
+  "kind": "hackathon",
+  "location": "Sears Think[box]",
+  "mode": "onsite",
+  "official_url": "https://hackcwru2027.devpost.com/",
+  "organizer": "HackCWRU",
+  "prize": "$10,000",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-24",
+  "submission_start": "2027-01-22",
+  "title": "HackCWRU2027"
+}

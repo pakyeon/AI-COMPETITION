@@ -244,5 +244,47 @@
     "review_after": "2027-01-26",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://www.imageclef.org/2027"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-27",
+    "source": "한국어 검색 · SearXNG",
+    "url": "https://cse.snu.ac.kr/ko/community/notice/25565"
+  },
+  {
+    "fields": [
+      "event_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-27",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://www.ofcconference.org/program/ofc-ml-challenge"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-27",
+    "source": "HACK:ON",
+    "url": "https://hackon.kr/e/1430a87b"
+  },
+  {
+    "fields": [
+      "application_start",
+      "submission_start",
+      "submission_deadline"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-27",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://propaganda.math.unipd.it/semeval2027task9"
   }
 ]

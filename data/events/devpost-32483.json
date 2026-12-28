@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://uec-buildfest.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32483",
+  "kind": "hackathon",
+  "location": "Online",
+  "mode": "online",
+  "official_url": "https://uec-buildfest.devpost.com/",
+  "organizer": "not yet",
+  "prize": "₹ 0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-03",
+  "submission_start": "2026-12-27",
+  "title": "UEC BuildFest"
+}
