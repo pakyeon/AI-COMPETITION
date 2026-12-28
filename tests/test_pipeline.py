@@ -89,6 +89,23 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(self.catalogue[event_id]["entry_submission_deadline"], "2027-01-04T10:00:00+09:00")
             self.assertIsNone(self.catalogue[event_id]["submission_deadline"])
 
+    def test_daker_refresh_retains_optional_recruiting_context(self):
+        root = Path(__file__).resolve().parents[1]
+        overrides = read(root / "config/overrides.json", {})
+        event_id = "event-443ba54b397d71c0"
+        stored = read(root / "data/events" / f"{event_id}.json", {})
+        self.catalogue[event_id] = normalize(stored)
+        incoming = {**stored, "eligibility": "데이커라면 누구나; 1인 팀 참가만 가능",
+                    "prize": "총 1,000,000원"}
+        merge(self.catalogue, incoming, self.review, self.day, overrides)
+        published = self.catalogue[event_id]
+        self.assertEqual(published["eligibility"], stored["eligibility"])
+        self.assertIn("채용을 희망하는 경우에만", published["eligibility"])
+        self.assertEqual(published["prize"], stored["prize"])
+        self.assertIn("채용 전형 참여 기회", published["prize"])
+        self.assertEqual(published["entry_submission_deadline"], "2027-01-04T10:00:00+09:00")
+        self.assertIsNone(published["submission_deadline"])
+
     def test_seoul_day_and_cancellation(self):
         event = normalize({**self.event, "submission_deadline": "2026-12-02T23:00:00+00:00"})
         self.assertEqual(event_status(event, self.day), "open")
