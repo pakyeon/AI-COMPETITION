@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "JP",
+  "discovery_url": "https://www.akbc.ws/2027/shared-task/",
+  "eligibility": "",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-e3ab13dae491b9f9",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "Kyoto, Japan",
+  "mode": "hybrid",
+  "official_url": "https://www.akbc.ws/2027/shared-task/",
+  "organizer": "AKBC 2027",
+  "prize": "",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-05-20",
+  "submission_start": null,
+  "title": "AKBC 2027 Shared Task"
+}

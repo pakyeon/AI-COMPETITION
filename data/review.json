@@ -32,8 +32,6 @@
   },
   {
     "fields": [
-      "application_start",
-      "event_start",
       "event_end"
     ],
     "message": "공고 일정의 근거를 확인해 주세요.",
@@ -78,15 +76,6 @@
     "review_after": "2027-01-18",
     "source": "한국어 검색 · SearXNG",
     "url": "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4"
-  },
-  {
-    "fields": [
-      "submission_deadline"
-    ],
-    "message": "공고 일정의 근거를 확인해 주세요.",
-    "review_after": "2027-01-18",
-    "source": "OpenAI 웹 검색 · 경진대회",
-    "url": "https://www.akbc.ws/2027/shared-task/"
   },
   {
     "fields": [
@@ -286,5 +275,25 @@
     "review_after": "2027-01-27",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://propaganda.math.unipd.it/semeval2027task9"
+  },
+  {
+    "fields": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-28",
+    "source": "한국어 검색 · SearXNG",
+    "url": "https://luma.com/hzx0ffcg"
+  },
+  {
+    "fields": [
+      "event_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-28",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://ofc-ml-challenge.github.io/ofc-2027-ml-challenge/submission.html"
   }
 ]

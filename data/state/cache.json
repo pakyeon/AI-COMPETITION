@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "ce0be239fa59b20c9bfb6718be135a62525551a3c071bdfb5749976cc22740dc",
+    "digest": "10dbe75a7d087ff76dc91c35c7ed387bd5fc1f6163277f969f61e2db6ec175db",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
-      "country": "KR",
-      "eligibility": "Open to interested individuals or teams from Korea and abroad. Track 1 representatives must be early-career researchers or students/graduates in science or engineering; additional representative nationality/affiliation requirements apply.",
-      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated eligibility requirements.",
+      "country": "",
+      "eligibility": "Anyone in Korea or abroad may participate, individually or in a team, subject to Track 1 restrictions. Team representatives in the stated categories must be Korean nationals; other team members may have any nationality or affiliation.",
+      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated eligibility requirements, including Korean nationality for representatives in the specified categories.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,11 +180,11 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 979,
-      "prize": "Total prize pool: 12,000,000 KRW; top award 5,000,000 KRW.",
+      "participants": 1141,
+      "prize": "Total reward: KRW 12,000,000; top prize KRW 5,000,000.",
       "status": "open",
       "submission_deadline": "2027-02-22",
-      "submission_start": "2026-12-11",
+      "submission_start": "2027-02-01",
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
     "unverified": [
@@ -226,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-28",
-    "digest": "8b134ef9331e2c22d4648b0b6a5cfccef10c1ec8258951aecb8b372b33d0a438",
+    "cached_on": "2026-12-29",
+    "digest": "0432b5739c4e4f433d5ee9728b04ffcdefe0a2a8ada9ba5bc98799d14611db86",
     "event": null,
     "unverified": []
   },
@@ -612,8 +612,8 @@
     ]
   },
   "https://claude.com/": {
-    "cached_on": "2026-12-23",
-    "digest": "c6c5bba9e606abed703ac5179b3c753d0156c34aa10bb86aab0f9770dab49a2d",
+    "cached_on": "2026-12-29",
+    "digest": "90941d95c1117c11e9bcd9a8b43faafa3a702ddedaf4b14a0ba0761223fbba95",
     "event": null,
     "unverified": []
   },
@@ -679,20 +679,18 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-28",
-    "digest": "1d46b328b41aafa45018037a360a0eaa0c5c089c75451834a4c01ba3f1a84569",
+    "cached_on": "2026-12-29",
+    "digest": "baba3e12871a4deba5e4528667ae725a6441db9999059e8d0f14f8f247d1e86d",
     "event": null,
     "unverified": [
       "schedule"
     ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-28",
-    "digest": "d8195d936e7289f4cf10ccdb842df4ef0c89d8377eb57792074e59847e75234a",
+    "cached_on": "2026-12-29",
+    "digest": "73942abc0777f278a83444811344ac34d3219a34be3b87e2227b3f5ff41cad8e",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://competition.phail.ai/": {
     "digest": "05aac118587ebd27a6fb4a8b6c721b72a26ba96ad1389b934b2880b0bd7229c8",
@@ -720,8 +718,8 @@
     "unverified": []
   },
   "https://computer.knu.ac.kr/bbs/board.php?wr_id=652&bo_table=sub6_4": {
-    "cached_on": "2026-12-22",
-    "digest": "8f4b12d7152909818a064cffb6641e26776a2020256532b28287acab149f66e2",
+    "cached_on": "2026-12-29",
+    "digest": "45fd4f7ed899b17ff9a5c0a7a4ced4cc28f79eb862c0d53019a2525f8b83489a",
     "event": null,
     "unverified": [
       "application_deadline",
@@ -1085,32 +1083,30 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
-    "digest": "8e7d14accb9b85958ae954cdac030b9980001d8b0ec94a873552d3c25677e6a5",
+    "digest": "b39c8876db70b17ad85e12be37379d3fb26472487e7e00a66a73a88bb2305fd9",
     "event": {
       "application_deadline": "2026-07-03",
-      "application_start": null,
+      "application_start": "2026-06-08",
       "country": "KR",
-      "eligibility": "만 19세 이상 내국인(접수 마감일 기준), 4인 이하 팀(1인 가능)",
+      "eligibility": "만 19세 이상 내국인(접수 마감일 기준); 1~4인 팀",
       "eligible_regions": "대한민국",
       "event_end": null,
-      "event_start": null,
+      "event_start": "2026-08-21",
       "kind": "hackathon",
       "korea_eligible": true,
-      "location": "천안 MG인재개발원",
+      "location": "MG인재개발원, 천안",
       "mode": "onsite",
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v",
       "organizer": "기상청 기상기후인재개발원",
       "participants": null,
-      "prize": "총상금 1,000만 원, 6개 팀 시상",
+      "prize": "총상금 1,000만 원; 총 6개 팀 시상",
       "status": "open",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 기상·기후 AI 해커톤 경진대회"
     },
     "unverified": [
-      "application_start",
       "application_deadline",
-      "event_start",
       "event_end"
     ]
   },
@@ -1165,13 +1161,13 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "b799cde100a8fa09344ad959bbee2252f9518aa4fd868da174fc42777ca2c830",
+    "digest": "d5dbdb6d763cee2cb388b1dee270b44ab0f1df586d6070d4163dbc454616afc7",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "전국 대학생",
-      "eligible_regions": "대한민국",
+      "eligibility": "전국 대학생 대상",
+      "eligible_regions": "대한민국 전국 대학생",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
@@ -1182,7 +1178,7 @@
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "upcoming",
+      "status": "scheduled",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
@@ -1308,8 +1304,8 @@
     }
   },
   "https://gcontest.co.kr/front/m/comp/view/38408": {
-    "cached_on": "2026-12-16",
-    "digest": "31230ae63a037727b18a90868d5bbf7551f77048ed8ba5f56a63c0a644b4606a",
+    "cached_on": "2026-12-29",
+    "digest": "5afea57465dd32c45e9cff7efabd11fbb333b9877444603a843740182b355b79",
     "event": null,
     "unverified": []
   },
@@ -1725,6 +1721,16 @@
       "event_end"
     ]
   },
+  "https://luma.com/hzx0ffcg": {
+    "cached_on": "2026-12-29",
+    "digest": "8d35b13be686d313543958b9c025939e956065cbea362401ec753a6fa0705624",
+    "event": null,
+    "unverified": [
+      "submission_deadline",
+      "event_start",
+      "event_end"
+    ]
+  },
   "https://luma.com/lablab-ckep": {
     "digest": "94b7fbcff1cab9b2bf1d0a57140f47d3d87075bdc21327e5835de353f80cb137",
     "event": {
@@ -1897,6 +1903,33 @@
       "title": "AIGCTrustDetect@COLING 2027 Shared Tasks (Tasks 1 and 2)"
     },
     "unverified": []
+  },
+  "https://ofc-ml-challenge.github.io/ofc-2027-ml-challenge/submission.html": {
+    "digest": "3e252ec26835bd72c0b7a1aaf56b70b82769776891707ba397bf13b83e76e397",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": "2027-03-11",
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "hybrid",
+      "official_url": "https://ofc-ml-challenge.github.io/ofc-2027-ml-challenge/submission.html",
+      "organizer": "Smart Internet Lab, University of Bristol",
+      "participants": null,
+      "prize": "Winning team invited to contribute papers to the IEEE/Optica Journal of Optical Communications and Networking (JOCN); challenge results and leaderboard repository; further awards to be announced.",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-30T23:59:59+00:00",
+      "submission_start": null,
+      "title": "OFC 2027 ML Challenge"
+    },
+    "unverified": [
+      "event_start"
+    ]
   },
   "https://openai.com/": {
     "cached_on": "2026-12-26",
@@ -2289,6 +2322,33 @@
       "submission_deadline"
     ]
   },
+  "https://www.akbc.ws/2027/shared-task/": {
+    "digest": "5946b0c1fe8c61e210d70c71fc8781d06853798284d602bdc4dab0649b430e10",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "JP",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Kyoto, Japan",
+      "mode": "hybrid",
+      "official_url": "https://www.akbc.ws/2027/shared-task/",
+      "organizer": "AKBC 2027",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-05-20",
+      "submission_start": null,
+      "title": "AKBC 2027 Shared Task"
+    },
+    "unverified": [
+      "submission_deadline"
+    ]
+  },
   "https://www.daejeon.go.kr/drh/board/boardNormalView.do": {
     "cached_on": "2026-12-18",
     "digest": "95670fe96edf4e7a56cdab171fa03ddec3075d0d204e8435804bcc8c698e2474",
@@ -2364,6 +2424,12 @@
   "https://www.inu.ac.kr/isis/3538/subview.do": {
     "cached_on": "2026-12-25",
     "digest": "2a65392d76e713b38bd300d56e96a9e9315e188d7246d9cb6a7efa066a39454e",
+    "event": null,
+    "unverified": []
+  },
+  "https://www.kim.or.kr/upload/board_files/board_files_261228140323651.pdf": {
+    "cached_on": "2026-12-29",
+    "digest": "f301e3738c0ebf6c8e5439744433789e15cc8a6adea69a62ff025d00ed50d4b9",
     "event": null,
     "unverified": []
   },
@@ -2461,6 +2527,12 @@
     "unverified": [
       "submission_deadline"
     ]
+  },
+  "https://www.nationalcar.com/en/home.html": {
+    "cached_on": "2026-12-29",
+    "digest": "d8963942a2eda08ed13a2847ce053371b82346328310aa16e292d723d7b8c198",
+    "event": null,
+    "unverified": []
   },
   "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge": {
     "digest": "73abe0470d8f588375105be03e692e15e51b04b8bd08b9165cc869a23e1e801d",
