@@ -7,6 +7,10 @@
     "https://www.ofcconference.org/program/ofc-ml-challenge/": "event-cde976b3abf31c09"
   },
   "events": {
+    "event-e3ab13dae491b9f9": {
+      "entry_submission_deadline": "2027-05-20T23:59:00-12:00",
+      "submission_deadline": "2027-05-27T23:59:00-12:00"
+    },
     "event-443ba54b397d71c0": {
       "eligibility": "데이커라면 누구나; 1인 팀 참가만 가능. 데이콘 채용을 희망하는 경우에만 채용 결격사유가 없어야 합니다.",
       "entry_submission_deadline": "2027-01-04T10:00:00+09:00",

@@ -5,6 +5,7 @@
   "discovery_url": "https://www.akbc.ws/2027/shared-task/",
   "eligibility": "",
   "eligible_regions": "",
+  "entry_submission_deadline": "2027-05-20T23:59:00-12:00",
   "event_end": null,
   "event_start": null,
   "id": "event-e3ab13dae491b9f9",
@@ -16,7 +17,7 @@
   "organizer": "AKBC 2027",
   "prize": "",
   "source": "OpenAI 웹 검색 · 경진대회",
-  "submission_deadline": "2027-05-20",
+  "submission_deadline": "2027-05-27T23:59:00-12:00",
   "submission_start": null,
   "title": "AKBC 2027 Shared Task"
 }
