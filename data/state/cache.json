@@ -165,32 +165,31 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "10dbe75a7d087ff76dc91c35c7ed387bd5fc1f6163277f969f61e2db6ec175db",
+    "digest": "e2747359ca2b96a3db0283804c1883460b2094e2071dd381d8f3f8c40af6f359",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
-      "country": "",
-      "eligibility": "Anyone in Korea or abroad may participate, individually or in a team, subject to Track 1 restrictions. Team representatives in the stated categories must be Korean nationals; other team members may have any nationality or affiliation.",
-      "eligible_regions": "Domestic and international participants; Track 1 team representatives must meet the stated eligibility requirements, including Korean nationality for representatives in the specified categories.",
+      "country": "KR",
+      "eligibility": "개인 또는 팀으로 참가. Track 1 팀 대표는 신진연구자 또는 이공계 학·석·박사여야 하며, 대표의 소속·국적 요건이 적용됨.",
+      "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표자는 별도 학력·경력 요건 적용",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
       "korea_eligible": true,
-      "location": "",
-      "mode": "online",
+      "location": "대한민국; 시상식은 일산 KINTEX",
+      "mode": "hybrid",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 1141,
-      "prize": "Total reward: KRW 12,000,000; top prize KRW 5,000,000.",
-      "status": "open",
+      "participants": 1277,
+      "prize": "총 상금 1,200만원; 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원",
+      "status": "upcoming",
       "submission_deadline": "2027-02-22",
-      "submission_start": "2027-02-01",
+      "submission_start": null,
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
     "unverified": [
       "application_start",
       "application_deadline",
-      "submission_start",
       "submission_deadline"
     ]
   },
@@ -226,8 +225,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-29",
-    "digest": "0432b5739c4e4f433d5ee9728b04ffcdefe0a2a8ada9ba5bc98799d14611db86",
+    "cached_on": "2026-12-30",
+    "digest": "3ed6c396b11aa6d0113c11d4f92a4be3815cb938d411f2c1703cf21c296cd679",
     "event": null,
     "unverified": []
   },
@@ -679,16 +678,14 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-29",
-    "digest": "baba3e12871a4deba5e4528667ae725a6441db9999059e8d0f14f8f247d1e86d",
+    "cached_on": "2026-12-30",
+    "digest": "214af1a5b9cf96e85527167214b06ab8a9c635c597abd938468e280000322b6c",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-29",
-    "digest": "73942abc0777f278a83444811344ac34d3219a34be3b87e2227b3f5ff41cad8e",
+    "cached_on": "2026-12-30",
+    "digest": "6c5ce4ca9c8c772c4b429a6f9f09f953063296a6ffe326d7cdc65db5eab733d2",
     "event": null,
     "unverified": []
   },
@@ -1083,7 +1080,7 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
-    "digest": "b39c8876db70b17ad85e12be37379d3fb26472487e7e00a66a73a88bb2305fd9",
+    "digest": "0e06a187923b5c9851b5205c3e507da8bfc3a085082f70fdf4c2570a3d75f9e7",
     "event": {
       "application_deadline": "2026-07-03",
       "application_start": "2026-06-08",
@@ -1094,7 +1091,7 @@
       "event_start": "2026-08-21",
       "kind": "hackathon",
       "korea_eligible": true,
-      "location": "MG인재개발원, 천안",
+      "location": "천안 MG인재개발원",
       "mode": "onsite",
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v",
       "organizer": "기상청 기상기후인재개발원",
@@ -1106,31 +1103,30 @@
       "title": "2026 기상·기후 AI 해커톤 경진대회"
     },
     "unverified": [
-      "application_deadline",
       "event_end"
     ]
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v": {
-    "digest": "1cf43e67f0fde987950dc910d3f14d3d4394b87395fad3234e97c4d6d41a8f92",
+    "digest": "644c0a7154a61fd8d3ada58a254483777910c9121df7ca073970f5834a6bea57",
     "event": {
       "application_deadline": "2026-07-17",
       "application_start": null,
-      "country": "KR",
-      "eligibility": "학부생; 개인 또는 4인 이하 팀",
-      "eligible_regions": "국내외",
+      "country": "",
+      "eligibility": "Undergraduate students; individual or teams of up to four",
+      "eligible_regions": "Domestic and international undergraduate students at universities",
       "event_end": "2026-08-07",
       "event_start": "2026-06-29",
       "kind": "competition",
       "korea_eligible": true,
-      "location": "서울대학교, 서울",
-      "mode": "unknown",
+      "location": "",
+      "mode": "hybrid",
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8191&md=v",
       "organizer": "서울대학교 데이터사이언스대학원",
       "participants": null,
-      "prize": "대상 1팀 1,000만원, 금상 1팀 500만원, 은상 1팀 300만원, 동상 1팀 200만원, 장려상 3팀 각 100만원",
-      "status": "open",
-      "submission_deadline": null,
-      "submission_start": null,
+      "prize": "Grand Prize: ₩10,000,000; Gold: ₩5,000,000; Silver: ₩3,000,000; Bronze: ₩2,000,000; three Encouragement Prizes: ₩1,000,000 each",
+      "status": "upcoming",
+      "submission_deadline": "2026-07-24",
+      "submission_start": "2026-06-29",
       "title": "서울대학교 AI경진대회 (SNU AI Challenge 2026)"
     },
     "unverified": []
@@ -2151,8 +2147,8 @@
     }
   },
   "https://thinkyou.co.kr/contest/60159": {
-    "cached_on": "2026-12-27",
-    "digest": "d8bf8d2542d2eeac4d9520405efaa5f534927e4c592e150ce6b52a0ba38d7c90",
+    "cached_on": "2026-12-30",
+    "digest": "a8e8c53031b39c3366261e52a1f3edeb0cc6d5d6d2e4a5f79e0b802b8aea7bb5",
     "event": null,
     "unverified": []
   },
@@ -2401,6 +2397,12 @@
     "unverified": [
       "event_start"
     ]
+  },
+  "https://www.goyang.go.kr/www/index.do": {
+    "cached_on": "2026-12-30",
+    "digest": "a933782f6c5ce828d561838003956bf95645d2c7f4429ab32f45e3d8c9957492",
+    "event": null,
+    "unverified": []
   },
   "https://www.hankookilbo.com/news/article/A2026092114110000717": {
     "cached_on": "2026-12-23",
