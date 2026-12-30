@@ -106,6 +106,26 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(published["entry_submission_deadline"], "2027-01-04T10:00:00+09:00")
         self.assertIsNone(published["submission_deadline"])
 
+    def test_akbc_2027_preserves_test_and_required_paper_deadlines(self):
+        root = Path(__file__).resolve().parents[1]
+        overrides = read(root / "config/overrides.json", {})
+        event_id = "event-e3ab13dae491b9f9"
+        stored = read(root / "data/events" / f"{event_id}.json", {})
+        first = "2027-05-20T23:59:00-12:00"
+        final = "2027-05-27T23:59:00-12:00"
+        self.assertEqual(stored["official_url"], "https://www.akbc.ws/2027/shared-task/")
+        self.assertEqual(stored["entry_submission_deadline"], first)
+        self.assertEqual(stored["submission_deadline"], final)
+        self.assertEqual(local_day(first), date(2027, 5, 21))
+        self.assertEqual(local_day(final), date(2027, 5, 28))
+        self.catalogue[event_id] = normalize(stored)
+        incoming = {**stored, "entry_submission_deadline": None,
+                    "submission_deadline": "2027-05-20"}
+        merge(self.catalogue, incoming, self.review, date(2026, 12, 30), overrides)
+        self.assertEqual(self.catalogue[event_id]["entry_submission_deadline"], first)
+        self.assertEqual(self.catalogue[event_id]["submission_deadline"], final)
+        self.assertEqual(self.catalogue[event_id]["official_url"], stored["official_url"])
+
     def test_seoul_day_and_cancellation(self):
         event = normalize({**self.event, "submission_deadline": "2026-12-02T23:00:00+00:00"})
         self.assertEqual(event_status(event, self.day), "open")
