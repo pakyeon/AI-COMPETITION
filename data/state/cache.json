@@ -102,24 +102,24 @@
     "unverified": []
   },
   "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment": {
-    "digest": "99aed2282d64753aebce7ff7080b40244d425b8221616b5dd4e036cbad0c3f19",
+    "digest": "3e75dd1b4c49a2883d01eac46562a74fb9c4b648412c439745cd8737a3abb251",
     "event": {
       "application_deadline": "2026-09-21T20:00:00+09:00",
       "application_start": "2026-09-14",
       "country": "KR",
-      "eligibility": "Four-person teams of Kyungpook National University students who have completed or are participating in the AI Bootcamp intermediate or advanced program.",
-      "eligible_regions": "Participants in the AI Bootcamp; this announcement recruits a team from Kyungpook National University.",
+      "eligibility": "경북대학교 재학생 4인 팀; AI부트캠프 중급·고급 프로그램 이수 또는 참여 중이어야 함",
+      "eligible_regions": "경북대학교 AI부트캠프 중급·고급 프로그램 이수자 또는 참여 중인 본교 재학생",
       "event_end": null,
       "event_start": "2026-11-25",
       "kind": "competition",
-      "korea_eligible": true,
+      "korea_eligible": null,
       "location": "부여 롯데리조트",
       "mode": "onsite",
       "official_url": "https://aibootcamp.knu.ac.kr/notices/2026-09-13-competition-team-recruitment",
       "organizer": "교육부 / 한국산업기술진흥원(KIAT), 한국인공지능소프트웨어산업협회",
-      "participants": 40,
+      "participants": 160,
       "prize": "총 7,250만 원",
-      "status": "upcoming",
+      "status": "open",
       "submission_deadline": null,
       "submission_start": null,
       "title": "AI Bootcamp Innovation Challenger 2026"
@@ -165,31 +165,32 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "e2747359ca2b96a3db0283804c1883460b2094e2071dd381d8f3f8c40af6f359",
+    "digest": "e9ed027a22af78ff2091cb335639387023ec2f4390de56d11a3412b9590fc103",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
-      "country": "KR",
-      "eligibility": "개인 또는 팀으로 참가. Track 1 팀 대표는 신진연구자 또는 이공계 학·석·박사여야 하며, 대표의 소속·국적 요건이 적용됨.",
-      "eligible_regions": "국내·외 누구나 참여 가능. Track 1 대표자는 별도 학력·경력 요건 적용",
+      "country": "",
+      "eligibility": "관심 있는 국내·외 누구나 참가 가능. 단, Track 1 팀 대표는 신진연구자 또는 이공계 학·석·박사 요건을 충족해야 하며, 대표 자격에 국적 요건이 있음.",
+      "eligible_regions": "국내·외",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
       "korea_eligible": true,
-      "location": "대한민국; 시상식은 일산 KINTEX",
-      "mode": "hybrid",
+      "location": "",
+      "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 1277,
-      "prize": "총 상금 1,200만원; 대상 500만원, 최우수상 300만원, 우수상 6팀 각 100만원",
-      "status": "upcoming",
+      "participants": 1398,
+      "prize": "총 1,200만원",
+      "status": "open",
       "submission_deadline": "2027-02-22",
-      "submission_start": null,
+      "submission_start": "2026-12-11",
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
     "unverified": [
       "application_start",
       "application_deadline",
+      "submission_start",
       "submission_deadline"
     ]
   },
@@ -225,8 +226,8 @@
     "unverified": []
   },
   "https://aifactory.space/ko/competitions/9324": {
-    "cached_on": "2026-12-30",
-    "digest": "3ed6c396b11aa6d0113c11d4f92a4be3815cb938d411f2c1703cf21c296cd679",
+    "cached_on": "2026-12-31",
+    "digest": "fe880435230c82fbad75d81aac162e750b2f411a58bf0fb9e1adba2d2364fa1f",
     "event": null,
     "unverified": []
   },
@@ -363,6 +364,14 @@
     "digest": "dd7616f3503da55522700e364b0d8993ec2c488aff17e3a40422d5baeecba7a1",
     "event": null,
     "unverified": []
+  },
+  "https://algonautsproject.com/2027/challenge.html": {
+    "cached_on": "2026-12-31",
+    "digest": "0fcfa54e3f172da0e392c22a403d05f34fe22186b737eabbc2ce2f079a26ed43",
+    "event": null,
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://alphasquare.co.kr/home/stock-summary": {
     "cached_on": "2026-12-25",
@@ -678,14 +687,16 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-30",
-    "digest": "214af1a5b9cf96e85527167214b06ab8a9c635c597abd938468e280000322b6c",
+    "cached_on": "2026-12-31",
+    "digest": "17f2fec0f47c3b9efbe826e35d1c097551d77e1599c8c9eeb6a2536d6dcd1f76",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-30",
-    "digest": "6c5ce4ca9c8c772c4b429a6f9f09f953063296a6ffe326d7cdc65db5eab733d2",
+    "cached_on": "2026-12-31",
+    "digest": "44bd98d0a790abefa55bc03c3f47c593fca45402a6a980b2c453b9ed009a5e18",
     "event": null,
     "unverified": []
   },
@@ -824,14 +835,30 @@
     ]
   },
   "https://cse.snu.ac.kr/ko/community/notice/25565": {
-    "cached_on": "2026-12-28",
-    "digest": "e681a09f443d2b4333f84debbebd0f7287f9c90779fd378f1eeac88900662e3b",
-    "event": null,
+    "digest": "07b3f64dfba2d661f2279a7eea06a647e0e6882f3b797e771a1f7ba80b2699c4",
+    "event": {
+      "application_deadline": "2026-09-30",
+      "application_start": "2026-09-07",
+      "country": "",
+      "eligibility": "전국 예비·신규 창업자, 2~4인 팀; 팀원 전원이 참가 요건을 충족해야 함",
+      "eligible_regions": "전국",
+      "event_end": "2026-10-31",
+      "event_start": "2026-10-01",
+      "kind": "competition",
+      "korea_eligible": true,
+      "location": "부산",
+      "mode": "unknown",
+      "official_url": "https://cse.snu.ac.kr/ko/community/notice/25565",
+      "organizer": "주관기관 미기재 (부산광역시 관련 대회)",
+      "participants": null,
+      "prize": "총 700만 원 상당 생성형 AI 이용권; 수상팀 대상 후속 창업·사업화 지원 총 1억 원 규모",
+      "status": "open",
+      "submission_deadline": null,
+      "submission_start": null,
+      "title": "2026 AI 창업 경진대회"
+    },
     "unverified": [
-      "application_start",
-      "application_deadline",
-      "event_start",
-      "event_end"
+      "application_deadline"
     ]
   },
   "https://csefest.ruet.ac.bd/events/datathon": {
@@ -1057,8 +1084,8 @@
     "unverified": []
   },
   "https://en.wikipedia.org/wiki/Deepak_Chopra": {
-    "cached_on": "2026-12-25",
-    "digest": "843ee76dc997a6a9b1ef48675d25f67f480421cbdf6c27dd279f6291b0357f25",
+    "cached_on": "2026-12-31",
+    "digest": "873bb6962b99ef5f17b4344b710e71b31285aa457481debb539f6e5114a9c417",
     "event": null,
     "unverified": []
   },
@@ -1157,29 +1184,31 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v": {
-    "digest": "d5dbdb6d763cee2cb388b1dee270b44ab0f1df586d6070d4163dbc454616afc7",
+    "digest": "b5b5d962410ac716f7b68df065775053ad6db84c926f6480a7e891f9aedf7d59",
     "event": {
       "application_deadline": "2026-11-11",
       "application_start": "2026-10-27",
       "country": "KR",
-      "eligibility": "전국 대학생 대상",
-      "eligible_regions": "대한민국 전국 대학생",
+      "eligibility": "대학생 대상",
+      "eligible_regions": "전국 대학생",
       "event_end": "2026-11-20",
       "event_start": "2026-11-19",
       "kind": "hackathon",
-      "korea_eligible": true,
+      "korea_eligible": null,
       "location": "한림대학교 레크레이션 센터 3층 체육관",
       "mode": "onsite",
       "official_url": "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8499&md=v",
       "organizer": "한림대학교 창업지원본부",
       "participants": 100,
       "prize": "총 상금 15,000,000원",
-      "status": "scheduled",
+      "status": "upcoming",
       "submission_deadline": null,
       "submission_start": null,
       "title": "2026 AI활용 전국 대학생 창업 해커톤 대회"
     },
-    "unverified": []
+    "unverified": [
+      "application_deadline"
+    ]
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8633&md=v": {
     "digest": "ad27b40f5ddff149778e6fb0256b61d2ca76847c187cea3db3b4ecdeb629b016",
@@ -1928,8 +1957,8 @@
     ]
   },
   "https://openai.com/": {
-    "cached_on": "2026-12-26",
-    "digest": "f601f07aaeaebf37b6ba38459f78ad60cb344f41e4cef77a91712fa66172a9a1",
+    "cached_on": "2026-12-31",
+    "digest": "a3ff2d153329e2ec3e80639e71023423a41b735bd67a7e85acab9a740a34d52e",
     "event": null,
     "unverified": []
   },
@@ -2049,6 +2078,31 @@
     "event": null,
     "unverified": []
   },
+  "https://semeval.github.io/SemEval2027": {
+    "digest": "9d686638a0e1cba6d7a42e3a2ca306f2941d8bbddcdad317456f6be6eba56b23",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "JP",
+      "eligibility": "",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "Kyoto, Japan",
+      "mode": "unknown",
+      "official_url": "https://semeval.github.io/SemEval2027",
+      "organizer": "SemEval",
+      "participants": null,
+      "prize": "",
+      "status": "upcoming",
+      "submission_deadline": "2027-01-31",
+      "submission_start": null,
+      "title": "SemEval-2027"
+    },
+    "unverified": []
+  },
   "https://seonbom.com/apply": {
     "digest": "559777ab06525981c9192eccd043d2c29ef357697f48147a1caa1993164bbe05",
     "event": {
@@ -2122,6 +2176,12 @@
   "https://smartcity-ai.kr/apply": {
     "cached_on": "2026-12-13",
     "digest": "5fc1536d403eb9c2e0269e8ebf7fb48280dad1c137aaec6f852a9a6efa9c2920",
+    "event": null,
+    "unverified": []
+  },
+  "https://teca-official.co.kr/hackathon/hackon-winter-ai": {
+    "cached_on": "2026-12-31",
+    "digest": "cd0e91cebcdd0bda707084b314f568b2ce8a55554c8546ded2c2e97d21ffaa58",
     "event": null,
     "unverified": []
   },
@@ -2559,6 +2619,12 @@
       "submission_start": "2027-01-18",
       "title": "The Semantic Precision for AI Retrieval of Knowledge (SPARK) dbGaP Challenge"
     },
+    "unverified": []
+  },
+  "https://www.nipa.kr/home/2-1/17074": {
+    "cached_on": "2026-12-31",
+    "digest": "a734bbec43757d8ac1f698d797713eb44cd25b4e743e8f0b06cf9022f3375847",
+    "event": null,
     "unverified": []
   },
   "https://www.nov.com/": {

@@ -295,5 +295,14 @@
     "review_after": "2027-01-28",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://ofc-ml-challenge.github.io/ofc-2027-ml-challenge/submission.html"
+  },
+  {
+    "fields": [
+      "schedule"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-30",
+    "source": "OpenAI 웹 검색 · 경진대회",
+    "url": "https://algonautsproject.com/2027/challenge.html"
   }
 ]
