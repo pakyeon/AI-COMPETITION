@@ -551,10 +551,6 @@
     "participants": 1381,
     "status": "open"
   },
-  "event-7b1eab776fa2cda3": {
-    "participants": null,
-    "status": "upcoming"
-  },
   "event-7ee83b1d387ea316": {
     "status": "open"
   },
@@ -675,10 +671,6 @@
     "status": "ended"
   },
   "event-d10b4866106c5573": {
-    "participants": null,
-    "status": "scheduled"
-  },
-  "event-d4d4b63bf2b522b2": {
     "participants": null,
     "status": "scheduled"
   },

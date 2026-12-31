@@ -108,6 +108,8 @@
   },
   "superseded_notice_urls": [
     "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view",
-    "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007"
+    "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007",
+    "https://semeval.github.io/SemEval2027",
+    "https://clas-semeval2027.github.io/clas.semeval2027/dates"
   ]
 }
