@@ -255,6 +255,42 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("도메인 연구자는", events[tracks[1][0]]["eligibility"])
             self.assertIn("한국 국적자", events[tracks[1][0]]["eligibility"])
 
+    def test_semeval_replay_keeps_individual_tasks_not_workshop_or_duplicate_dates(self):
+        umbrella = "https://semeval.github.io/SemEval2027/"
+        duplicate = "https://clas-semeval2027.github.io/clas.semeval2027/dates/"
+        canonical = "https://clas-semeval2027.github.io/clas.semeval2027/submit"
+        other = "https://propaganda.math.unipd.it/semeval2027task9"
+        name = "Fixture"
+        records = [
+            {**self.event, "id": "umbrella", "official_url": umbrella, "title": "SemEval-2027"},
+            {**self.event, "id": "duplicate", "official_url": duplicate, "title": "CLaS dates"},
+            {**self.event, "id": "event-694f37a0798efa82", "official_url": canonical,
+             "title": "CLaS separate task", "submission_deadline": "2027-01-31"},
+            {**self.event, "id": "other-task", "official_url": other, "title": "Separate task 9"},
+        ]
+        candidates = [{"url": url, "source": name} for url in (umbrella, duplicate)] + [
+            {"url": e["official_url"], "source": name, "event": e} for e in records
+        ]
+        with TemporaryDirectory() as directory:
+            state = Path(directory) / "data"
+            site = Path(directory) / "site"
+            save(site / "events.json", {"events": [{**e, "source": name} for e in records]})
+            save(state / "review.json", [{"url": url} for url in (umbrella, duplicate)])
+            with patch("collect.pipeline.OpenAI") as ai, patch("collect.pipeline.today", return_value=self.day), patch(
+                "collect.pipeline.source_jobs", return_value=[(name, lambda: candidates, "")]
+            ), patch("collect.pipeline.discovery_jobs", return_value=[]), patch(
+                "collect.pipeline.recover_discovery"
+            ), patch.dict("os.environ", {"SOCIAL_RESULTS_DIR": ""}), redirect_stdout(StringIO()):
+                ai.return_value.key = "fixture"
+                ai.return_value.model = "fixture"
+                ai.return_value.extraction_requests = 0
+                work(state, site)
+                ai.return_value.extract.assert_not_called()
+            events = {e["id"]: e for e in read(site / "events.json", {})["events"]}
+            self.assertEqual(set(events), {"event-694f37a0798efa82", "other-task"})
+            self.assertEqual(events["event-694f37a0798efa82"]["submission_deadline"], "2027-01-31T23:59:00-12:00")
+            self.assertEqual(read(state / "review.json", []), [])
+
     def test_organizer_corrections_survive_listing_replays(self):
         root = Path(__file__).resolve().parents[1]
         overrides = read(root / "config/overrides.json", {})
