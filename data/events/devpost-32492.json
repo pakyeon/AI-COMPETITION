@@ -1,0 +1,19 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://htcj-las-vegas.devpost.com/",
+  "event_end": null,
+  "event_start": null,
+  "id": "devpost-32492",
+  "kind": "hackathon",
+  "location": "Hybrid: Las Vegas + Online (TBC)",
+  "mode": "onsite",
+  "official_url": "https://htcj-las-vegas.devpost.com/",
+  "organizer": "hack the concrete jungle",
+  "prize": "$0",
+  "source": "Devpost",
+  "submission_deadline": "2027-01-10",
+  "submission_start": "2027-01-06",
+  "title": "Hack the Concrete Jungle: Las Vegas — CES 2027 Black Tech, AI & Business"
+}

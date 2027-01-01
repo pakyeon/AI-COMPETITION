@@ -304,5 +304,16 @@
     "review_after": "2027-01-30",
     "source": "OpenAI 웹 검색 · 경진대회",
     "url": "https://algonautsproject.com/2027/challenge.html"
+  },
+  {
+    "fields": [
+      "application_start",
+      "application_deadline",
+      "event_start"
+    ],
+    "message": "공고 일정의 근거를 확인해 주세요.",
+    "review_after": "2027-01-31",
+    "source": "한국어 검색 · SearXNG",
+    "url": "https://newsroom.deepx.ai/ko/news/deepx-npu-physical-ai-challenge-2027"
   }
 ]

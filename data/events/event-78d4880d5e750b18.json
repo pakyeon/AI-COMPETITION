@@ -1,0 +1,22 @@
+{
+  "application_deadline": null,
+  "application_start": null,
+  "country": "",
+  "discovery_url": "https://lpcv.ai/2027LPCVC/tracks/track1",
+  "eligibility": "Not specified on the page.",
+  "eligible_regions": "",
+  "event_end": null,
+  "event_start": null,
+  "id": "event-78d4880d5e750b18",
+  "kind": "competition",
+  "korea_eligible": null,
+  "location": "",
+  "mode": "online",
+  "official_url": "https://lpcv.ai/2027LPCVC/tracks/track1",
+  "organizer": "Low-Power Computer Vision Challenge (LPCVC)",
+  "prize": "Champion: $6,000; 2nd place: $3,000; 3rd place: $1,000; Early Bird: $300 each for 5 winners",
+  "source": "OpenAI 웹 검색 · 경진대회",
+  "submission_deadline": "2027-04-30",
+  "submission_start": "2027-03-01",
+  "title": "2027 Low-Power Computer Vision Challenge (2027 LPCVC), Track 1 — Object Retrieval"
+}

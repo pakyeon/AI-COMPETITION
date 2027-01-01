@@ -165,13 +165,13 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "e9ed027a22af78ff2091cb335639387023ec2f4390de56d11a3412b9590fc103",
+    "digest": "bc0e18571aaccbddfe4ab33562f2fed383f602f59f92fe3866995afa3f0ff16b",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
       "country": "",
-      "eligibility": "관심 있는 국내·외 누구나 참가 가능. 단, Track 1 팀 대표는 신진연구자 또는 이공계 학·석·박사 요건을 충족해야 하며, 대표 자격에 국적 요건이 있음.",
-      "eligible_regions": "국내·외",
+      "eligibility": "개인 또는 팀 참가. Track 1 대표는 박사학위 취득 7년 이내 신진연구자 또는 이공계 학·석·박사여야 하며, 기관 소속자는 국내 기관 소속 한국 국적자, 비소속자는 한국 국적자여야 함. 대표 외 팀원은 국적·소속 제한 없음.",
+      "eligible_regions": "국내외 누구나 참여 가능. Track 1 팀 대표는 별도 학력·경력 요건 충족 필요.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
@@ -180,9 +180,9 @@
       "mode": "online",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 1398,
+      "participants": 1453,
       "prize": "총 1,200만원",
-      "status": "open",
+      "status": "upcoming",
       "submission_deadline": "2027-02-22",
       "submission_start": "2026-12-11",
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
@@ -687,16 +687,14 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2026-12-31",
-    "digest": "17f2fec0f47c3b9efbe826e35d1c097551d77e1599c8c9eeb6a2536d6dcd1f76",
+    "cached_on": "2027-01-01",
+    "digest": "55302247359b00c56bb72213c51db015fd4ea46af2ad5347059d5126c39e7f80",
     "event": null,
-    "unverified": [
-      "schedule"
-    ]
+    "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2026-12-31",
-    "digest": "44bd98d0a790abefa55bc03c3f47c593fca45402a6a980b2c453b9ed009a5e18",
+    "cached_on": "2027-01-01",
+    "digest": "bf0969832c35a89fe9b26ca589426a17a3e03a465714e5bc0929a9e326936244",
     "event": null,
     "unverified": []
   },
@@ -1106,6 +1104,12 @@
     "event": null,
     "unverified": []
   },
+  "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=6565&md=v": {
+    "cached_on": "2027-01-01",
+    "digest": "803eb360a85431859a99f8dc45def242da834926db4d1e0e2edbf89e7ead8c56",
+    "event": null,
+    "unverified": []
+  },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8185&md=v": {
     "digest": "0e06a187923b5c9851b5205c3e507da8bfc3a085082f70fdf4c2570a3d75f9e7",
     "event": {
@@ -1159,12 +1163,12 @@
     "unverified": []
   },
   "https://eng.snu.ac.kr/communication/notice/notice?bbsidx=8305&md=v": {
-    "digest": "d9b16ac469cb5a5e14d0de0e719ba4b95fb67388b4e1490872284cef909b7093",
+    "digest": "9590947d3153bfdef9a1cc03b756842815ba74c344fdd146c23a6ed704320f42",
     "event": {
       "application_deadline": "2026-09-09",
       "application_start": "2026-08-18",
       "country": "",
-      "eligibility": "전 국민, 개인 또는 3인 이내 팀",
+      "eligibility": "전 국민; 개인 또는 3인 이내 팀",
       "eligible_regions": "대한민국",
       "event_end": null,
       "event_start": null,
@@ -1177,8 +1181,8 @@
       "participants": null,
       "prize": "3개 팀 선정, 총 1,000,000원 포상금",
       "status": "open",
-      "submission_deadline": null,
-      "submission_start": null,
+      "submission_deadline": "2026-09-09",
+      "submission_start": "2026-08-18",
       "title": "2026년 부산관광공사 공공데이터·AI 활용 아이디어 공모전"
     },
     "unverified": []
@@ -1735,6 +1739,34 @@
       "submission_deadline"
     ]
   },
+  "https://lpcv.ai/2027LPCVC/tracks/track1": {
+    "digest": "3bc7e47a6c7e8429dd5d4611085aad91bd8df720537ab8408f952be43939c813",
+    "event": {
+      "application_deadline": null,
+      "application_start": null,
+      "country": "",
+      "eligibility": "Not specified on the page.",
+      "eligible_regions": "",
+      "event_end": null,
+      "event_start": null,
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "online",
+      "official_url": "https://lpcv.ai/2027LPCVC/tracks/track1",
+      "organizer": "Low-Power Computer Vision Challenge (LPCVC)",
+      "participants": null,
+      "prize": "Champion: $6,000; 2nd place: $3,000; 3rd place: $1,000; Early Bird: $300 each for 5 winners",
+      "status": "upcoming",
+      "submission_deadline": "2027-04-30",
+      "submission_start": "2027-03-01",
+      "title": "2027 Low-Power Computer Vision Challenge (2027 LPCVC), Track 1 — Object Retrieval"
+    },
+    "unverified": [
+      "submission_start",
+      "submission_deadline"
+    ]
+  },
   "https://luma.com/8kksnd3m": {
     "cached_on": "2026-12-16",
     "digest": "5d016bbece5e9935dd7dd9c19674881f536bdb0e7567c3b2e67deaa37f08cb5e",
@@ -1897,6 +1929,16 @@
     "digest": "0165e73a1cf6d546c4fced4f5eb8f3005144e4687361abd214b683ebc475a875",
     "event": null,
     "unverified": []
+  },
+  "https://newsroom.deepx.ai/ko/news/deepx-npu-physical-ai-challenge-2027": {
+    "cached_on": "2027-01-01",
+    "digest": "56293b252242d04efab22590c60e27ee85a6238ee8a4c063294112cd6b3d38ab",
+    "event": null,
+    "unverified": [
+      "application_start",
+      "application_deadline",
+      "event_start"
+    ]
   },
   "https://nipa.korea.ac.kr/bbs/koreaSejong/664/184108/download.do": {
     "cached_on": "2026-12-08",
@@ -2470,6 +2512,12 @@
     "event": null,
     "unverified": []
   },
+  "https://www.hankyung.com/article/202609244987i": {
+    "cached_on": "2027-01-01",
+    "digest": "98ee431d601417c64040a3ebd4154a1158e9c3445287eba8b791dfa1bedb0f1a",
+    "event": null,
+    "unverified": []
+  },
   "https://www.imageclef.org/2027": {
     "cached_on": "2026-12-27",
     "digest": "d9e10b9cac4c5b7fd5808c54a50a87ac7f41fc1fbd78eb09a633619250dae5a1",
@@ -2622,8 +2670,8 @@
     "unverified": []
   },
   "https://www.nipa.kr/home/2-1/17074": {
-    "cached_on": "2026-12-31",
-    "digest": "a734bbec43757d8ac1f698d797713eb44cd25b4e743e8f0b06cf9022f3375847",
+    "cached_on": "2027-01-01",
+    "digest": "be750f79c6ff92d3416f5df595bea4c995142d2fedfaa2e10d8846be4e18f2cf",
     "event": null,
     "unverified": []
   },
