@@ -95,6 +95,12 @@
     },
     "unverified": []
   },
+  "https://ai.cau.ac.kr/sub07/sub0701.php": {
+    "cached_on": "2027-01-02",
+    "digest": "46ae14736fd53ad7dc3e63090f2455fe988c509a9acdb3114f58d65051517083",
+    "event": null,
+    "unverified": []
+  },
   "https://ai.eond.com/community/494029": {
     "cached_on": "2026-12-22",
     "digest": "81fea5b27a60a6996fddb3eb8db3e53976655a72034767b3ea1f9197582bf622",
@@ -165,32 +171,31 @@
     "unverified": []
   },
   "https://aifactory.space/en/competitions/9332": {
-    "digest": "bc0e18571aaccbddfe4ab33562f2fed383f602f59f92fe3866995afa3f0ff16b",
+    "digest": "873a585d15af700076a3297e1f73cca6045332312e43bbbb4ed06d60487fb9f7",
     "event": {
       "application_deadline": "2027-01-07",
       "application_start": "2026-12-11",
       "country": "",
-      "eligibility": "개인 또는 팀 참가. Track 1 대표는 박사학위 취득 7년 이내 신진연구자 또는 이공계 학·석·박사여야 하며, 기관 소속자는 국내 기관 소속 한국 국적자, 비소속자는 한국 국적자여야 함. 대표 외 팀원은 국적·소속 제한 없음.",
-      "eligible_regions": "국내외 누구나 참여 가능. Track 1 팀 대표는 별도 학력·경력 요건 충족 필요.",
+      "eligibility": "개인 또는 팀 참가. Track 1 팀 대표는 신청 마감일 기준 박사학위 취득 7년 이내의 신진연구자 또는 이공계 학·석·박사여야 하며, 별도 국적·소속 요건 적용.",
+      "eligible_regions": "국내외 누구나 참여 가능. Track 1 대표는 신진연구자 또는 이공계 학·석·박사 요건 충족 필요.",
       "event_end": null,
       "event_start": null,
       "kind": "competition",
       "korea_eligible": true,
       "location": "",
-      "mode": "online",
+      "mode": "hybrid",
       "official_url": "https://aifactory.space/en/competitions/9332",
       "organizer": "과학기술정보통신부",
-      "participants": 1453,
+      "participants": 1550,
       "prize": "총 1,200만원",
       "status": "upcoming",
       "submission_deadline": "2027-02-22",
-      "submission_start": "2026-12-11",
+      "submission_start": null,
       "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)"
     },
     "unverified": [
       "application_start",
       "application_deadline",
-      "submission_start",
       "submission_deadline"
     ]
   },
@@ -687,15 +692,44 @@
     "unverified": []
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141881&mode=view": {
-    "cached_on": "2027-01-01",
-    "digest": "55302247359b00c56bb72213c51db015fd4ea46af2ad5347059d5126c39e7f80",
+    "cached_on": "2027-01-02",
+    "digest": "d12fd6e0bb73f977d0485a7c61d6d20b4ee61a56181f586503a6d449919513c7",
     "event": null,
-    "unverified": []
+    "unverified": [
+      "schedule"
+    ]
   },
   "https://cms.sjcu.ac.kr/artificial-intelligence/community/data.do?articleNo=141907&mode=view": {
-    "cached_on": "2027-01-01",
-    "digest": "bf0969832c35a89fe9b26ca589426a17a3e03a465714e5bc0929a9e326936244",
+    "cached_on": "2027-01-02",
+    "digest": "83ddf0da29766bc948b992a02805cc93d63240b9855e278e904620831a25af67",
     "event": null,
+    "unverified": [
+      "schedule"
+    ]
+  },
+  "https://cmsfox.ewha.ac.kr/teachers/board/notice.do?articleNo=802610&mode=view": {
+    "digest": "bf2570d7178361c16d793aa2eb1028cef8ebb077306bd941cbbbc168fc8bc43c",
+    "event": {
+      "application_deadline": "2026-11-15",
+      "application_start": "2026-11-06",
+      "country": "",
+      "eligibility": "사범대학 재학생, 개인 또는 2~4인 팀",
+      "eligible_regions": "이화여자대학교 사범대학 재학생",
+      "event_end": "2027-01-15",
+      "event_start": "2027-01-15",
+      "kind": "competition",
+      "korea_eligible": null,
+      "location": "",
+      "mode": "unknown",
+      "official_url": "https://cmsfox.ewha.ac.kr/teachers/board/notice.do?articleNo=802610&mode=view",
+      "organizer": "이화여자대학교 사범대학 / 2026 교원양성기관 교육과정 개발 사업단",
+      "participants": null,
+      "prize": "총 장학금 500만 원(6팀)",
+      "status": "upcoming",
+      "submission_deadline": "2026-12-30",
+      "submission_start": null,
+      "title": "2026 AIEdu 경진대회"
+    },
     "unverified": []
   },
   "https://competition.phail.ai/": {
@@ -891,6 +925,13 @@
     "cached_on": "2026-12-04",
     "digest": "a21cf235644d02c4528e2fd1fc3e8dffeaaa4791891f4684457b7bd77fb8e83a",
     "event": null
+  },
+  "https://dacon.io/competitions/official/236619/overview/evaluation": {
+    "cached_on": "2027-01-02",
+    "closed": true,
+    "digest": "0e1221fe7cd3304f7c6a88af2c04c404893de7edb9b20ce5312c83e3ad3fd9f9",
+    "event": null,
+    "unverified": []
   },
   "https://dacon.io/competitions/official/236619/overview/rules": {
     "cached_on": "2026-12-16",
@@ -2507,8 +2548,8 @@
     "unverified": []
   },
   "https://www.hankookilbo.com/news/article/A2026092114110000717": {
-    "cached_on": "2026-12-23",
-    "digest": "1b58fbe075d612eef8832a27baaa21ce2e7d956a2fb6b2efb1d507a20417d9dc",
+    "cached_on": "2027-01-02",
+    "digest": "c0d1e086f8a355c2f7d7ca60f6606a19513f7db7f3763545cdcd6758a738e3a5",
     "event": null,
     "unverified": []
   },
@@ -2670,8 +2711,8 @@
     "unverified": []
   },
   "https://www.nipa.kr/home/2-1/17074": {
-    "cached_on": "2027-01-01",
-    "digest": "be750f79c6ff92d3416f5df595bea4c995142d2fedfaa2e10d8846be4e18f2cf",
+    "cached_on": "2027-01-02",
+    "digest": "c95001da19b207c8a3855aff06eda3fbabe73167bd6c36b560e57eca6998996b",
     "event": null,
     "unverified": []
   },
@@ -2709,7 +2750,7 @@
     ]
   },
   "https://www.ofcconference.org/submit-a-paper/machine-learning-submission": {
-    "digest": "95d3675d7a5a9aee5ab49277abe13f0322ab61a09bc5cac0223d8a402773d6fc",
+    "digest": "2ab2380ec6484a59028b5a8913a0d62eb8a63bfebe0f605a79ffa497f13dfdbf",
     "event": {
       "application_deadline": null,
       "application_start": null,
@@ -2720,18 +2761,21 @@
       "event_start": null,
       "kind": "competition",
       "korea_eligible": null,
-      "location": "Los Angeles Convention Center, Los Angeles, California, United States (OFC venue)",
-      "mode": "unknown",
+      "location": "Los Angeles Convention Center, Los Angeles, California",
+      "mode": "hybrid",
       "official_url": "https://www.ofcconference.org/submit-a-paper/machine-learning-submission",
       "organizer": "Optical Fiber Communication Conference (OFC)",
       "participants": null,
-      "prize": "Invited paper from the winner to the IEEE/Optica Journal of Optical Communications and Networking; challenge results and leaderboard repository",
+      "prize": "Invited paper for the winner in the IEEE/Optica Journal of Optical Communications and Networking (JOCN); results leaderboard repository",
       "status": "upcoming",
       "submission_deadline": "2027-01-23",
       "submission_start": null,
       "title": "OFC 2027 ML Challenge"
     },
-    "unverified": []
+    "unverified": [
+      "event_start",
+      "event_end"
+    ]
   },
   "https://www.qwerhacks.com/": {
     "digest": "28c3e1126a3ae8ce2a0e433bf5c5c836a2b87be3724f5d5d37d4c3e6379c02b5",
