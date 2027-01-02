@@ -291,6 +291,70 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(events["event-694f37a0798efa82"]["submission_deadline"], "2027-01-31T23:59:00-12:00")
             self.assertEqual(read(state / "review.json", []), [])
 
+    def test_uec_holds_conflicting_deadline_and_keeps_hybrid_format(self):
+        root = Path(__file__).resolve().parents[1]
+        overrides = read(root / "config/overrides.json", {})
+        event_id = "devpost-32483"
+        stored = read(root / "data/events" / f"{event_id}.json", {})
+        self.assertIsNone(stored["submission_deadline"])
+        self.assertEqual(stored["submission_start"], "2026-12-28")
+        self.catalogue[event_id] = normalize(stored)
+        for advertised in ("2027-01-20", "2027-01-20T23:45:00+05:30", "2027-01-03"):
+            incoming = {**stored, "submission_start": "2026-12-27",
+                        "submission_deadline": advertised, "mode": "online",
+                        "status": "open", "eligibility": "", "location": "Online"}
+            merge(self.catalogue, incoming, self.review, date(2027, 1, 2), overrides)
+            current = self.catalogue[event_id]
+            self.assertIsNone(current["submission_deadline"])
+            self.assertEqual(current["submission_start"], "2026-12-28")
+            self.assertEqual(current["mode"], "hybrid")
+            self.assertEqual(current["status"], "scheduled")
+            self.assertIn("선발팀만 현장 결선", current["eligibility"])
+            self.assertIsNone(current["korea_eligible"])
+
+    def test_lpcvc_replay_preserves_three_tracks_and_excludes_umbrella(self):
+        root = Path(__file__).resolve().parents[1]
+        umbrella = "https://lpcv.ai/2027LPCVC/introduction"
+        track_ids = ("event-78d4880d5e750b18", "event-06aeb958637b7a21", "event-8d2f3fbb8e78ca46")
+        name = "Fixture"
+        records = [{**self.event, "id": "umbrella", "official_url": umbrella, "title": "LPCVC umbrella"}]
+        for idx, event_id in enumerate(track_ids, 1):
+            event = read(root / "data/events" / f"{event_id}.json", {})
+            self.assertIn(f"Track {idx}:", event["title"])
+            records.append({**event, "status": "upcoming", "source": name,
+                            "application_start": None, "application_deadline": None,
+                            "submission_start": "2027-03-01", "submission_deadline": "2027-04-30"})
+        candidates = [{"url": umbrella + "/", "source": name},
+                      {"url": umbrella, "source": name, "event": records[0]}]
+        candidates += [{"url": e["official_url"] + "/", "source": name,
+                        "event": {**e, "official_url": e["official_url"] + "/"}} for e in records[1:]]
+        current = date(2027, 1, 2)
+        with TemporaryDirectory() as directory:
+            state = Path(directory) / "data"
+            site = Path(directory) / "site"
+            save(site / "events.json", {"events": records})
+            save(state / "review.json", [{"url": umbrella + "/"}])
+            with patch("collect.pipeline.OpenAI") as ai, patch("collect.pipeline.today", return_value=current), patch(
+                "collect.pipeline.source_jobs", return_value=[(name, lambda: candidates, "")]
+            ), patch("collect.pipeline.discovery_jobs", return_value=[]), patch(
+                "collect.pipeline.recover_discovery"
+            ), patch.dict("os.environ", {"SOCIAL_RESULTS_DIR": ""}), redirect_stdout(StringIO()):
+                ai.return_value.key = "fixture"
+                ai.return_value.model = "fixture"
+                ai.return_value.extraction_requests = 0
+                work(state, site)
+                ai.return_value.extract.assert_not_called()
+            events = {event["id"]: event for event in read(site / "events.json", {})["events"]}
+            self.assertEqual(set(events), set(track_ids))
+            self.assertEqual(len({event["official_url"] for event in events.values()}), 3)
+            self.assertEqual(read(state / "review.json", []), [])
+            for event in events.values():
+                self.assertEqual(event["application_start"], "2027-02-01T00:00:00-05:00")
+                self.assertEqual(event["submission_start"], "2027-03-01T00:00:00-05:00")
+                self.assertEqual(event["application_deadline"], "2027-04-30T23:59:00-04:00")
+                self.assertEqual(event["submission_deadline"], "2027-04-30T23:59:00-04:00")
+                self.assertEqual(local_day(event["submission_deadline"]), date(2027, 5, 1))
+
     def test_organizer_corrections_survive_listing_replays(self):
         root = Path(__file__).resolve().parents[1]
         overrides = read(root / "config/overrides.json", {})

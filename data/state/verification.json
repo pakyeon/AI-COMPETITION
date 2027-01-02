@@ -440,6 +440,10 @@
       "first_seen": "2026-12-13",
       "last_verified": "2026-12-13"
     },
+    "event-06aeb958637b7a21": {
+      "first_seen": "2027-01-02",
+      "last_verified": "2027-01-02"
+    },
     "event-0a666d17011d2990": {
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-13"
@@ -562,7 +566,7 @@
     },
     "event-78d4880d5e750b18": {
       "first_seen": "2027-01-01",
-      "last_verified": "2027-01-01"
+      "last_verified": "2027-01-02"
     },
     "event-7acbad5b755dd97b": {
       "first_seen": "2026-12-06",
@@ -592,6 +596,10 @@
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-13"
     },
+    "event-8d2f3fbb8e78ca46": {
+      "first_seen": "2027-01-02",
+      "last_verified": "2027-01-02"
+    },
     "event-8d32089102e8a15a": {
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-06"
@@ -607,10 +615,6 @@
     "event-93bb30f5bde9825e": {
       "first_seen": "2026-12-04",
       "last_verified": "2026-12-13"
-    },
-    "event-9455d7722e084af2": {
-      "first_seen": "2026-12-22",
-      "last_verified": "2026-12-22"
     },
     "event-98d6326fe3451471": {
       "first_seen": "2026-12-07",

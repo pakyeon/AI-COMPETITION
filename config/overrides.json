@@ -69,12 +69,6 @@
       "eligibility": "현재 재학 중인 전 세계 고등학생 및 대학·대학원생 대상(제외 지역 적용). 만 18세 미만은 보호자 동의가 필요합니다.",
       "prize": "총 표기 가치 $33,001 이상(팀 4인 기준 비현금 혜택 포함), 현금 부분 $93"
     },
-    "event-9455d7722e084af2": {
-      "application_start": "2027-02-01T00:00:00-05:00",
-      "application_deadline": "2027-04-30T23:59:00-04:00",
-      "submission_start": "2027-03-01T00:00:00-05:00",
-      "submission_deadline": "2027-04-30T23:59:00-04:00"
-    },
     "event-9a9241738793319a": {
       "submission_deadline": "2027-01-11T23:59:00+09:00"
     },
@@ -104,12 +98,65 @@
     "event-cde976b3abf31c09": {
       "official_url": "https://www.ofcconference.org/program/ofc-ml-challenge/",
       "submission_deadline": "2027-01-30T23:59:59+00:00"
+    },
+    "devpost-32483": {
+      "country": "IN",
+      "eligibility": "만 18~24세 재학생, 2~4인 팀(여성 팀원 필수). 국가·지역 제한 있음. 온라인 예선 제출 마감은 공식 헤더(1월 20일 23:45 IST)와 본문·규정(1월 3일)이 달라 확인 필요. 선발팀만 현장 결선 참가.",
+      "eligible_regions": "국가·지역 제한 있음 (상세 대상 미확인)",
+      "korea_eligible": null,
+      "location": "온라인 예선 / 현장 결선(일정 미정)",
+      "mode": "hybrid",
+      "organizer": "Google Developer Groups (GDG) UEC, Ujjain Engineering College",
+      "prize": "Goodies & Perks (세부 내용 미정)",
+      "status": "scheduled",
+      "submission_deadline": null,
+      "submission_start": "2026-12-28"
+    },
+    "event-78d4880d5e750b18": {
+      "application_deadline": "2027-04-30T23:59:00-04:00",
+      "application_start": "2027-02-01T00:00:00-05:00",
+      "eligibility": "Participants must be at least 18 years old (or the applicable higher age of majority) and have legal capacity. Residents, citizens, and entities in comprehensively sanctioned or embargoed jurisdictions, and restricted parties, are ineligible.",
+      "eligible_regions": "Worldwide, except excluded jurisdictions and restricted persons/entities",
+      "korea_eligible": true,
+      "mode": "online",
+      "organizer": "LPCV; Purdue University and Qualcomm organizers/advisors",
+      "prize": "$6,000 champion, $3,000 second place, $1,000 third place; five $300 early-bird prizes (this track)",
+      "submission_deadline": "2027-04-30T23:59:00-04:00",
+      "submission_start": "2027-03-01T00:00:00-05:00",
+      "title": "2027 IEEE Low-Power Computer Vision Challenge (LPCVC) — Track 1: Object Retrieval"
+    },
+    "event-06aeb958637b7a21": {
+      "application_deadline": "2027-04-30T23:59:00-04:00",
+      "application_start": "2027-02-01T00:00:00-05:00",
+      "eligibility": "Participants must be at least 18 years old (or the applicable higher age of majority) and have legal capacity. Residents, citizens, and entities in comprehensively sanctioned or embargoed jurisdictions, and restricted parties, are ineligible.",
+      "eligible_regions": "Worldwide, except excluded jurisdictions and restricted persons/entities",
+      "korea_eligible": true,
+      "mode": "online",
+      "organizer": "LPCV; Purdue University and Qualcomm organizers/advisors",
+      "prize": "$6,000 champion, $3,000 second place, $1,000 third place; five $300 early-bird prizes (this track)",
+      "submission_deadline": "2027-04-30T23:59:00-04:00",
+      "submission_start": "2027-03-01T00:00:00-05:00",
+      "title": "2027 IEEE Low-Power Computer Vision Challenge (LPCVC) — Track 2: Vision-Language Action (VLA)"
+    },
+    "event-8d2f3fbb8e78ca46": {
+      "application_deadline": "2027-04-30T23:59:00-04:00",
+      "application_start": "2027-02-01T00:00:00-05:00",
+      "eligibility": "Participants must be at least 18 years old (or the applicable higher age of majority) and have legal capacity. Residents, citizens, and entities in comprehensively sanctioned or embargoed jurisdictions, and restricted parties, are ineligible.",
+      "eligible_regions": "Worldwide, except excluded jurisdictions and restricted persons/entities",
+      "korea_eligible": true,
+      "mode": "online",
+      "organizer": "LPCV; Purdue University and Qualcomm organizers/advisors",
+      "prize": "$6,000 champion, $3,000 second place, $1,000 third place; five $300 early-bird prizes (this track)",
+      "submission_deadline": "2027-04-30T23:59:00-04:00",
+      "submission_start": "2027-03-01T00:00:00-05:00",
+      "title": "2027 IEEE Low-Power Computer Vision Challenge (LPCVC) — Track 3: Tampered Image Segmentation"
     }
   },
   "superseded_notice_urls": [
     "https://hmsnt.yonsei.ac.kr/hmsnt/announcement/notice.do?articleNo=79261&mode=view",
     "https://computing.sogang.ac.kr/ko/community/externalInfo/detail/2007",
     "https://semeval.github.io/SemEval2027",
-    "https://clas-semeval2027.github.io/clas.semeval2027/dates"
+    "https://clas-semeval2027.github.io/clas.semeval2027/dates",
+    "https://lpcv.ai/2027LPCVC/introduction"
   ]
 }
